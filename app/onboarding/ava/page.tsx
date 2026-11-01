@@ -20,7 +20,7 @@ import { TrackedCheckoutLink } from '@/components/analytics/TrackedCheckoutLink'
 import { trackOnboardingSubmitted } from '@/lib/analytics/events';
 import { trackVercelEvent } from '@/lib/analytics/vercel-events';
 
-const CONTACT_EMAIL = 'colecollins763@gmail.com';
+const CONTACT_EMAIL = 'hello@frontporchgrowth.com';
 
 type SubmissionStatus = 'idle' | 'sending' | 'sent' | 'email';
 

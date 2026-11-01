@@ -36,7 +36,7 @@ export function SuiteShell({ children }: { children: ReactNode }) {
       </nav>
       {children}
       <footer className={styles.footer}>
-        <p>Front Porch Growth · Cole · colecollins763@gmail.com</p>
+        <p>Front Porch Growth · Cole · hello@frontporchgrowth.com</p>
         <nav>
           <Link href="/missed-call">Missed-Call Text-Back</Link>
           <Link href="/google-profile">Google Profile Setup</Link>

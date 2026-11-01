@@ -24,6 +24,8 @@ import { DestinationLockedError } from '@/lib/ava/destination-edit';
 import { AVA_VOICE_OPTIONS, isAvaVoiceKey } from '@/lib/ava/voice-options';
 
 const NOTIFICATION_EMAIL = 'colecollins763@gmail.com';
+// Shown to visitors (mailto fallback); forwards to Cole. Notifications still go to NOTIFICATION_EMAIL.
+const PUBLIC_CONTACT_EMAIL = 'hello@frontporchgrowth.com';
 const MAX_FIELD_LENGTH = 4_000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -237,7 +239,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error: 'Online delivery is not configured yet.',
-          emailFallback: NOTIFICATION_EMAIL,
+          emailFallback: PUBLIC_CONTACT_EMAIL,
           onboardingId,
           provisioning,
           ...(persistenceWarning ? { warning: persistenceWarning } : {}),
@@ -267,7 +269,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error: 'Online delivery is temporarily unavailable.',
-          emailFallback: NOTIFICATION_EMAIL,
+          emailFallback: PUBLIC_CONTACT_EMAIL,
           onboardingId,
           provisioning,
           ...(persistenceWarning ? { warning: persistenceWarning } : {}),
@@ -302,7 +304,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error: 'Could not send your setup details.',
-        emailFallback: NOTIFICATION_EMAIL,
+        emailFallback: PUBLIC_CONTACT_EMAIL,
       },
       { status: 500 },
     );

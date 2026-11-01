@@ -232,7 +232,7 @@ export default async function AvaPage({ searchParams }: AvaPageProps) {
         </p>
         {checkoutUnavailable && (
           <p className="ratecard-alert">
-            Checkout couldn&apos;t open a Stripe payment page just now. Email colecollins763@gmail.com and Cole can
+            Checkout couldn&apos;t open a Stripe payment page just now. Email hello@frontporchgrowth.com and Cole can
             start the plan with you directly.
           </p>
         )}

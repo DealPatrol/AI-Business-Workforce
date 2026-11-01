@@ -39,7 +39,7 @@ export default function PrivacyPage() {
           Executive Receptionist is an AI phone receptionist offered as Executive Receptionist by Workforce AI and operated by DealPatrol.
         </p>
         <p>
-          Email <a href="mailto:colecollins763@gmail.com">colecollins763@gmail.com</a>
+          Email <a href="mailto:hello@frontporchgrowth.com">hello@frontporchgrowth.com</a>
           <br />
           DealPatrol
           <br />
@@ -91,7 +91,7 @@ export default function PrivacyPage() {
 
         <h2>Contact</h2>
         <p>
-          Questions about this page: <a href="mailto:colecollins763@gmail.com">colecollins763@gmail.com</a>
+          Questions about this page: <a href="mailto:hello@frontporchgrowth.com">hello@frontporchgrowth.com</a>
           <br />
           DealPatrol, 12476 County Road 747, Hanceville, AL 35077
         </p>

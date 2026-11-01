@@ -52,7 +52,7 @@ export default function TermsPage() {
         </p>
         <h2>Contact</h2>
         <p>
-          Questions: <a href="mailto:colecollins763@gmail.com">colecollins763@gmail.com</a>. Privacy details are on the <Link href="/privacy">privacy page</Link>.
+          Questions: <a href="mailto:hello@frontporchgrowth.com">hello@frontporchgrowth.com</a>. Privacy details are on the <Link href="/privacy">privacy page</Link>.
         </p>
       </article>
     </SuiteShell>

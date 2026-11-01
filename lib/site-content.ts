@@ -6,7 +6,7 @@
 /** A real customer quote. While this is null, preview deployments show a clearly marked placeholder box and production shows nothing. */
 export const CUSTOMER_QUOTE: { quote: string; name: string; business: string } | null = null;
 
-export const CONTACT_EMAIL = 'colecollins763@gmail.com';
+export const CONTACT_EMAIL = 'hello@frontporchgrowth.com';
 
 export const TRADES = [
   { slug: 'plumbers', name: 'Plumbers', icon: 'droplets', moment: 'The “water won’t stop” call', postcardSlug: null },

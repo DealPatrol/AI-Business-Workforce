@@ -240,7 +240,7 @@ export default function ReceptionistPage() {
         </div>
         <p className={styles.fine}>
           Part of <Link href="/">Front Porch Growth</Link>. Questions:{' '}
-          <a href="mailto:colecollins763@gmail.com">colecollins763@gmail.com</a>
+          <a href="mailto:hello@frontporchgrowth.com">hello@frontporchgrowth.com</a>
         </p>
       </section>
 

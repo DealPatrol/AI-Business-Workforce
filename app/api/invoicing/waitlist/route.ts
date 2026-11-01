@@ -47,7 +47,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error('invoicing waitlist unavailable', error);
     return NextResponse.json(
-      { error: 'The waitlist is not connected yet. Email colecollins763@gmail.com and we will add you.' },
+      { error: 'The waitlist is not connected yet. Email hello@frontporchgrowth.com and we will add you.' },
       { status: 503 },
     );
   }

@@ -3,7 +3,7 @@
 import { FormEvent, useState } from 'react';
 import { AVA_PLAN_KEYS, AVA_PLANS } from '@/lib/ava/pricing';
 
-const CONTACT_EMAIL = 'colecollins763@gmail.com';
+const CONTACT_EMAIL = 'hello@frontporchgrowth.com';
 
 function mailtoFallback(data: FormData) {
   const subject = encodeURIComponent(`HVAC Executive Receptionist trial: ${String(data.get('business') || 'New shop')}`);

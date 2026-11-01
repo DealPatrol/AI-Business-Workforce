@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 const NOTIFICATION_EMAIL = 'colecollins763@gmail.com';
+// Shown to visitors (mailto fallback); forwards to Cole. Notifications still go to NOTIFICATION_EMAIL.
+const PUBLIC_CONTACT_EMAIL = 'hello@frontporchgrowth.com';
 const MAX_FIELD_LENGTH = 2_000;
 
 type RequestField =
@@ -66,7 +68,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error: 'Online delivery is not configured yet.',
-          emailFallback: NOTIFICATION_EMAIL,
+          emailFallback: PUBLIC_CONTACT_EMAIL,
         },
         { status: 503 },
       );
@@ -110,7 +112,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error: 'Online delivery is temporarily unavailable.',
-          emailFallback: NOTIFICATION_EMAIL,
+          emailFallback: PUBLIC_CONTACT_EMAIL,
         },
         { status: 502 },
       );
@@ -122,7 +124,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error: 'Could not send the request.',
-        emailFallback: NOTIFICATION_EMAIL,
+        emailFallback: PUBLIC_CONTACT_EMAIL,
       },
       { status: 500 },
     );

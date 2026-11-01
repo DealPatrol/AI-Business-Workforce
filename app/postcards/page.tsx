@@ -21,7 +21,7 @@ import { absoluteSiteUrl } from '@/lib/site-url';
 import styles from './home.module.css';
 import { PostcardPackagePicker } from './package-picker';
 
-const CONTACT_EMAIL = 'colecollins763@gmail.com';
+const CONTACT_EMAIL = 'hello@frontporchgrowth.com';
 
 const seo = pageSeo('/postcards');
 const title = renderedTitle(seo);

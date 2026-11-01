@@ -51,7 +51,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
           </ul>
           <a
             className="button"
-            href={`mailto:colecollins763@gmail.com?subject=${estimateSubject}`}
+            href={`mailto:hello@frontporchgrowth.com?subject=${estimateSubject}`}
           >
             <Mail /> Request a Demo Estimate
           </a>

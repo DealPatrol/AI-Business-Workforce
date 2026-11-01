@@ -6,7 +6,7 @@ import { ArrowLeft, Check, Loader2, Mail, Sparkles } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { POSTCARD_FULFILLMENT_COPY, POSTCARD_PACKAGES_HREF, POSTCARD_PRICE_SUMMARY } from '@/lib/postcards/pricing';
 
-const CONTACT_EMAIL = 'colecollins763@gmail.com';
+const CONTACT_EMAIL = 'hello@frontporchgrowth.com';
 
 function buildEmailFallback(form: HTMLFormElement) {
   const data = new FormData(form);
