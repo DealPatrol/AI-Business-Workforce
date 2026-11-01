@@ -5,12 +5,8 @@ import styles from './suite.module.css';
 const NAV = [
   { href: '/postcards', label: 'Postcards' },
   { href: '/receptionist', label: 'Executive Receptionist' },
-  { href: '/reputation', label: 'Reviews' },
-  { href: '/lead-scout', label: 'Leads' },
-  { href: '/agents', label: 'Agents' },
-  { href: '/compare', label: 'Compare' },
-  { href: '/dashboard/prospector', label: 'Lead Finder' },
   { href: '/pricing', label: 'Pricing' },
+  { href: '/more-tools', label: 'More tools' },
 ];
 
 export function SuiteShell({ children }: { children: ReactNode }) {
@@ -34,8 +30,8 @@ export function SuiteShell({ children }: { children: ReactNode }) {
             </Link>
           ))}
         </div>
-        <Link className={styles.navCta} href="/pricing">
-          See pricing
+        <Link className={styles.navCta} href="/">
+          Home
         </Link>
       </nav>
       {children}

@@ -23,9 +23,9 @@ export const ROOT_SEO: SeoSpec = {
 
 const PAGES = {
   '/': {
-    title: 'Front Porch Growth: Postcards & AI Receptionist',
+    title: 'Never Miss a Job Call: AI Receptionist for Trades',
     description:
-      'YardMailer postcards from $3.54 a card and an AI Receptionist with a free 7-day trial, then $77 a month. For home-service businesses.',
+      'An AI receptionist answers your missed calls and texts you the lead. YardMailer postcards bring in new customers. Free 7-day trial, then from $77/mo.',
     titleMode: 'absolute',
     receptionist: true,
   },
@@ -56,6 +56,13 @@ const PAGES = {
       'AI Receptionist answers HVAC calls 24/7, takes no-heat and no-cool details, and texts you. Free 7-day trial, then $77/mo.',
     titleMode: 'absolute',
     receptionist: true,
+  },
+  '/more-tools': {
+    title: 'More tools for home-service pros | Front Porch Growth',
+    description:
+      'Review requests, lead search, ready-to-copy drafts, and an invoicing waitlist for plumbers, HVAC, roofers, lawn care, and cleaning companies.',
+    titleMode: 'absolute',
+    receptionist: false,
   },
   '/pricing': {
     title: 'Pricing | Front Porch Growth',

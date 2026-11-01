@@ -1,15 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { TrackedCheckoutLink } from '@/components/analytics/TrackedCheckoutLink';
-import { SuiteShell } from '@/components/suite/SuiteShell';
-import {
-  POSTCARD_PRICE_SUMMARY,
-  POSTCARD_SETUP_LABEL,
-  POSTCARD_SIZES,
-  postcardPackageRows,
-} from '@/lib/postcards/pricing';
-import styles from '@/components/suite/suite.module.css';
+import { ArrowRight } from 'lucide-react';
+import { PostcardPrice, ReceptionistPlans } from '@/components/site/sections';
+import { SiteShell } from '@/components/site/SiteChrome';
+import { AVA_PLANS } from '@/lib/ava/pricing';
 import { metadataTitle, pageSeo, renderedTitle } from '@/lib/seo/pages';
+import { CONTACT_EMAIL } from '@/lib/site-content';
 
 const seo = pageSeo('/pricing');
 const title = renderedTitle(seo);
@@ -19,79 +15,55 @@ export const metadata: Metadata = {
   title: metadataTitle(seo),
   description,
   alternates: { canonical: '/pricing' },
-  openGraph: {
-    title,
-    description,
-    url: '/pricing',
-    siteName: 'Front Porch Growth',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-  },
+  openGraph: { title, description, url: '/pricing', siteName: 'Front Porch Growth', type: 'website' },
+  twitter: { card: 'summary_large_image', title, description },
 };
-
-const rows = [
-  ['YardMailer setup', 'Charged once. Later orders leave it off when you are signed in and a paid setup is already on your account.', POSTCARD_SETUP_LABEL],
-  ['YardMailer 4×6', 'Per card. Postage, printing, and mailing included.', POSTCARD_SIZES['4x6'].unitLabel],
-  ['YardMailer 6×9', 'Per card. Postage, printing, and mailing included.', POSTCARD_SIZES['6x9'].unitLabel],
-  ...postcardPackageRows().map((row) => [
-    `${row.quantity} cards`,
-    'Package total, including the one-time setup fee',
-    `4×6 ${row.fourBySixLabel} · 6×9 ${row.sixByNineLabel}`,
-  ]),
-  ['Custom quantity', 'Minimum 100 cards, computed on the postcards page', 'Setup plus per card'],
-  ['Executive Receptionist Starter', '300 voice minutes, 7-day trial, $0 setup', '$77/month'],
-  ['Executive Receptionist Growth', '800 voice minutes, 7-day trial, $0 setup', '$168/month'],
-  ['Executive Receptionist Pro', '1,800 voice minutes, 7-day trial, $0 setup', '$324/month'],
-  ['Lead Finder', 'Signed-in Maps search and approved drafts', 'No separate public price'],
-  ['Lead Scout', 'Public listing search. Does not contact anyone.', 'No separate public price'],
-  ['Writing agents', 'Drafts on the page. Nothing is sent.', 'No separate public price'],
-  ['ReputationFlow', 'Separate site. Free starter, or Professional', '$20/month on their pricing page'],
-  ['Invoicing', 'Coming soon', 'Waitlist'],
-];
 
 export default function PricingPage() {
   return (
-    <SuiteShell>
-      <section className={styles.section}>
-        <span className={styles.eyebrow}>PRICING</span>
-        <h1>Published prices, one page.</h1>
-        <p>
-          {POSTCARD_PRICE_SUMMARY} There is no monthly postcard plan. Executive Receptionist’s Starter, Growth, and Pro plans are $77, $168, and $324 a month. Those are different products. ReputationFlow’s $20 price is on tryreputationflow.com, not a new charge here.
-        </p>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th>Product</th>
-              <th>What it is</th>
-              <th>Price</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(([product, detail, price]) => (
-              <tr key={product}>
-                <td>{product}</td>
-                <td>{detail}</td>
-                <td>{price}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <div className={styles.priceRow}>
-          <Link className={styles.button} href="/postcards#packages">
-            See postcard packages
-          </Link>
-          <TrackedCheckoutLink className={styles.button} href="/api/checkout?plan=starter" plan="starter">
-            Start Executive Receptionist trial
-          </TrackedCheckoutLink>
-          <Link className={styles.button} href="/#invoicing">
-            Join the invoicing list
-          </Link>
+    <SiteShell>
+      <section className="page-hero">
+        <div className="f-wrap">
+          <span className="f-eyebrow">Simple pricing</span>
+          <h1>Pick what you need. Start free.</h1>
+          <p className="f-lede">
+            Answer every call with the receptionist, bring in new customers with postcards, or do both.
+          </p>
         </div>
       </section>
-    </SuiteShell>
+
+      <section className="f-section tight bg-paper">
+        <div className="f-wrap">
+          <div className="section-head">
+            <span className="f-eyebrow">Answer every call</span>
+            <h2>Executive Receptionist</h2>
+            <p>Every plan starts with a free 7-day trial and $0 setup. Plans are {AVA_PLANS.starter.monthlyLabel}, {AVA_PLANS.growth.monthlyLabel}, and {AVA_PLANS.pro.monthlyLabel} a month.</p>
+          </div>
+          <ReceptionistPlans />
+        </div>
+      </section>
+
+      <section className="f-section tight">
+        <div className="f-wrap">
+          <div className="section-head" style={{ marginBottom: 0 }}>
+            <span className="f-eyebrow">Get new customers</span>
+            <h2>YardMailer postcards</h2>
+          </div>
+          <PostcardPrice />
+        </div>
+      </section>
+
+      <section className="f-section tight bg-paper">
+        <div className="narrow" style={{ textAlign: 'center' }}>
+          <h2 style={{ fontSize: 32 }}>Not sure which one fits?</h2>
+          <p style={{ marginTop: 14, color: 'var(--muted)', fontSize: 20 }}>
+            The free trial is the easiest way to see it work. Or ask Cole at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          </p>
+          <p style={{ marginTop: 22 }}>
+            <Link className="link-arrow" href="/more-tools">Looking for something else? See more tools <ArrowRight size={18} aria-hidden="true" /></Link>
+          </p>
+        </div>
+      </section>
+    </SiteShell>
   );
 }

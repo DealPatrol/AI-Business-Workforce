@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: absoluteSiteUrl('/'), lastModified: now, changeFrequency: 'weekly', priority: 1 },
     { url: absoluteSiteUrl('/postcards'), lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: absoluteSiteUrl('/more-tools'), lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: absoluteSiteUrl('/pricing'), lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: absoluteSiteUrl('/compare'), lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: absoluteSiteUrl('/reputation'), lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
