@@ -306,7 +306,7 @@ export default function HomePage() {
               <div className="f-postcard">
                 <div className="pic">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/postcard-yard.png" alt="Sample postcard showing a front yard today and with new landscaping" width={1024} height={1024} loading="lazy" />
+                  <img src="/postcard-yard-sample.jpg" alt="Sample postcard showing a front yard today and with new landscaping" width={900} height={900} loading="lazy" />
                 </div>
                 <div className="pc-back">
                   <span className="f-qr" aria-hidden="true"><QrCode size={48} /></span>
