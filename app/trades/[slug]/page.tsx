@@ -5,6 +5,7 @@ import { ArrowRight, Mail, MessageSquareText, PhoneCall } from 'lucide-react';
 import { TrackedCheckoutLink } from '@/components/analytics/TrackedCheckoutLink';
 import { DemoCallLink, SampleLeadText } from '@/components/site/sections';
 import { SiteShell } from '@/components/site/SiteChrome';
+import { TrialNote } from '@/components/site/TrialNote';
 import { TradeIcon } from '@/components/site/TradeIcon';
 import { faqNode, jsonLdGraph } from '@/lib/ava/structured-data';
 import { AVA_PLANS } from '@/lib/ava/pricing';
@@ -48,11 +49,11 @@ export default async function TradePage({ params }: { params: Promise<{ slug: st
     outcome.faq,
     {
       q: 'What does it cost?',
-      a: `Executive Receptionist is free for 7 days with $0 setup, then ${AVA_PLANS.starter.monthlyLabel}, ${AVA_PLANS.growth.monthlyLabel}, or ${AVA_PLANS.pro.monthlyLabel} a month. Postcards are a ${POSTCARD_SETUP_LABEL} one-time setup plus ${POSTCARD_SIZES['4x6'].unitLabel} or ${POSTCARD_SIZES['6x9'].unitLabel} a card, with printing and postage included.`,
+      a: `Executive Receptionist is free for your first 7 days with $0 setup. A card is required to start, but you are not charged during the 7 days, and if you cancel before they end you pay nothing. After that it is ${AVA_PLANS.starter.monthlyLabel}, ${AVA_PLANS.growth.monthlyLabel}, or ${AVA_PLANS.pro.monthlyLabel} a month. Postcards are a ${POSTCARD_SETUP_LABEL} one-time setup plus ${POSTCARD_SIZES['4x6'].unitLabel} or ${POSTCARD_SIZES['6x9'].unitLabel} a card, with printing and postage included.`,
     },
     {
       q: 'How do I get started?',
-      a: 'Press the free-trial button. After checkout you fill out a short setup form, and a real person connects your phone number.',
+      a: 'Press the free-7-days button and enter your card on secure checkout. After checkout you fill out a short setup form, and a real person connects your phone number.',
     },
   ];
 
@@ -80,18 +81,19 @@ export default async function TradePage({ params }: { params: Promise<{ slug: st
       <section className="page-hero">
         <div className="f-wrap hero-grid" style={{ display: 'grid', gap: 40, alignItems: 'center' }}>
           <div>
+            <p className="free-ribbon">First 7 days free</p>
             <span className="pill"><TradeIcon name={trade.icon} size={20} /> For {label}</span>
             <h1>{outcome.h1}</h1>
             <p className="f-lede">{outcome.lede}</p>
             <div className="hero-actions">
               <TrackedCheckoutLink className="btn btn-big" href="/api/checkout?plan=starter" plan="starter">
-                Start your free 7-day trial
+                Start my free 7 days
               </TrackedCheckoutLink>
               <Link className="link-arrow" href={postcardHref}>
                 Or get more calls with postcards <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </div>
-            <p className="micro">Free for 7 days · $0 setup · Plans from {AVA_PLANS.starter.monthlyLabel}/month after</p>
+            <TrialNote price={`${AVA_PLANS.starter.monthlyLabel}/month`} />
           </div>
         </div>
       </section>
@@ -179,12 +181,13 @@ export default async function TradePage({ params }: { params: Promise<{ slug: st
       <section className="bg-dark final">
         <div className="f-wrap">
           <h2>Never lose another {JOB_LABEL[slug] ?? 'service'} job to voicemail.</h2>
-          <p>Try the receptionist free for 7 days, with $0 setup.</p>
+          <p>Your first 7 days are free, with $0 setup.</p>
           <div className="row">
             <TrackedCheckoutLink className="btn btn-big" href="/api/checkout?plan=starter" plan="starter">
-              Start your free 7-day trial
+              Start my free 7 days
             </TrackedCheckoutLink>
           </div>
+          <TrialNote dark center price={`${AVA_PLANS.starter.monthlyLabel}/month`} />
         </div>
       </section>
     </SiteShell>

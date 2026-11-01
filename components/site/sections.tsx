@@ -6,6 +6,7 @@ import { LIVE_DEMO_PHONE_DISPLAY, LIVE_DEMO_PHONE_HREF } from '@/lib/ava/demo-ph
 import { POSTCARD_SETUP_LABEL, POSTCARD_SIZES, postcardPackageRows } from '@/lib/postcards/pricing';
 import { TRADES } from '@/lib/site-content';
 import { TradeIcon } from './TradeIcon';
+import { TrialNote } from './TrialNote';
 
 /** Receptionist plan cards. Every checkout button posts the same plan keys the old site used. */
 export function ReceptionistPlans() {
@@ -18,7 +19,9 @@ export function ReceptionistPlans() {
           <article key={key} className={plan.featured ? 'plan featured' : 'plan'}>
             {plan.featured ? <span className="flag">GREAT FOR BUSY SHOPS</span> : null}
             <h3>{plan.label}</h3>
+            <p className="free-badge">7 DAYS FREE</p>
             <p className="amount">
+              <small>then </small>
               {plan.monthlyLabel}
               <small> /month</small>
             </p>
@@ -26,12 +29,13 @@ export function ReceptionistPlans() {
             <ul>
               <li><Check size={20} aria-hidden="true" />{plan.minutes.toLocaleString('en-US')} minutes of calls a month</li>
               <li><Check size={20} aria-hidden="true" />Answers 24/7 and texts you the lead</li>
-              <li><Check size={20} aria-hidden="true" />Free for 7 days, $0 setup</li>
+              <li><Check size={20} aria-hidden="true" />First 7 days free, $0 setup</li>
             </ul>
             <p className="f-fine">Need more minutes? Extra minutes are {plan.overageLabel.replace(' after included usage', '')}.</p>
             <TrackedCheckoutLink className={plan.featured ? 'btn block' : 'btn green block'} href={`/api/checkout?plan=${plan.key}`} plan={plan.key}>
-              Start free 7-day trial
+              Start my free 7 days
             </TrackedCheckoutLink>
+            <p className="fine">Card required. Not charged for 7 days. Cancel before then and pay nothing.</p>
           </article>
         );
       })}

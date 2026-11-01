@@ -105,7 +105,6 @@
 .fpg .strip{background:var(--green-900);color:#fff}
 .fpg .strip ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
 .fpg .strip li{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
-.fpg .strip svg{color:var(--sun);flex:none}
 @media(min-width:860px){.fpg .strip ul{grid-template-columns:repeat(4,1fr);padding:26px 0}}
 
 /* Cards / grids */
@@ -271,3 +270,25 @@ footer.fpg-footer p{margin-left:0}
   .fpg .f-actions .btn{width:100%}
   .fpg .f-actions .link-arrow{justify-content:center}
 }
+
+/* Free-trial emphasis */
+.fpg .free-ribbon{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;font-weight:800;font-size:17px;letter-spacing:.02em;padding:9px 18px 9px 14px;border-radius:999px;margin:0 10px 16px 0;box-shadow:0 8px 18px rgba(194,65,12,.25)}
+.fpg .free-line{margin-top:18px;font-family:var(--fpg-display),Georgia,serif;font-weight:700;font-size:clamp(24px,3.6vw,34px);line-height:1.15;color:var(--orange-dark)}
+.fpg .f-hero .f-lede{margin-top:14px}
+.fpg .trial-note{margin-top:16px;max-width:34em;font-size:15.5px;color:var(--muted);line-height:1.45}
+.fpg .trial-note p{margin:0}
+.fpg .trial-note .tn-lead{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--green-900);margin-bottom:4px}
+.fpg .trial-note .tn-lead svg{color:var(--orange)}
+.fpg .trial-note a{color:inherit;font-weight:700}
+.fpg .trial-note.dark{color:#c8d9cd}
+.fpg .trial-note.dark .tn-lead{color:#fff}
+.fpg .trial-note.dark .tn-lead svg{color:var(--sun)}
+.fpg .trial-note.center{margin-inline:auto;text-align:center}
+.fpg .trial-note.center .tn-lead{justify-content:center}
+.fpg .plan .free-badge{align-self:flex-start;background:var(--orange);color:#fff;font-weight:800;font-size:15px;letter-spacing:.06em;padding:7px 14px;border-radius:999px;margin:0}
+.fpg .plan .free-badge+.amount{margin-top:-2px}
+.fpg .plan .amount small:first-child{font-size:18px}
+.fpg .plan .fine{font-size:14px;text-align:center}
+.fpg .fine-inline{font-size:14px;color:var(--muted);margin:0;line-height:1.4}
+.fpg .f-actions .fine-inline{margin-top:2px}
+@media(max-width:419px){.fpg-header .f-logo img{max-width:46vw;height:30px}.fpg-header .cta .btn{padding:10px 14px;font-size:15px;min-height:44px}}

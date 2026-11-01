@@ -158,6 +158,10 @@ export function buildAvaCheckoutParams(input: AvaCheckoutInput) {
   params.set('allow_promotion_codes', 'true');
   // Stripe Checkout trial: 7 days before first charge when using price_data or Dashboard prices without their own trial.
   params.set('subscription_data[trial_period_days]', '7');
+  // A card is always collected up front to start the trial (this is Stripe's default for subscriptions; set explicitly so it can't drift).
+  params.set('payment_method_collection', 'always');
+  // Safety net: if a trial ever ends with no payment method on file, cancel instead of leaving an unpaid subscription.
+  params.set('subscription_data[trial_settings][end_behavior][missing_payment_method]', 'cancel');
   appendRecurringPrice(params, 0, {
     priceId: input.priceId,
     unitAmount: plan.monthlyCents,

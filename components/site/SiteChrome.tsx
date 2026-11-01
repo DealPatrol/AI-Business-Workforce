@@ -21,8 +21,8 @@ export function SiteHeader() {
         </nav>
         <div className="cta">
           <TrackedCheckoutLink className="btn" href="/api/checkout?plan=starter" plan="starter">
-            <span className="long">Start free trial</span>
-            <span className="short">Free trial</span>
+            <span className="long">Start my free 7 days</span>
+            <span className="short">Free 7 days</span>
           </TrackedCheckoutLink>
         </div>
       </div>

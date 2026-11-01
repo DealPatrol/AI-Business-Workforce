@@ -5,6 +5,7 @@ import {
   CalendarX2,
   Check,
   Clock,
+  Gift,
   MessageSquareText,
   MoonStar,
   Phone,
@@ -17,6 +18,7 @@ import { TrackedCheckoutLink } from '@/components/analytics/TrackedCheckoutLink'
 import { SampleCall } from '@/components/ava/SampleCall';
 import { DemoCallLink, PostcardPrice, ReceptionistPlans, SampleLeadText, TradePicker } from '@/components/site/sections';
 import { SiteShell } from '@/components/site/SiteChrome';
+import { TrialNote } from '@/components/site/TrialNote';
 import { faqNode } from '@/lib/ava/structured-data';
 import { LIVE_DEMO_PHONE_DISPLAY, LIVE_DEMO_PHONE_HREF } from '@/lib/ava/demo-phone';
 import {
@@ -38,7 +40,7 @@ const planPrices = `${AVA_PLANS.starter.monthlyLabel}, ${AVA_PLANS.growth.monthl
 const HOME_FAQS = [
   {
     q: 'What happens after I start the free trial?',
-    a: 'You pick a plan and check out securely with Stripe, which starts your 7-day free trial. Then you fill out a short setup form about your business. A real person on our side connects your phone number, so you never have to figure out the tech.',
+    a: 'You pick a plan and enter your card on Stripe’s secure checkout, which starts your 7 free days. You are not charged during the 7 days, and if you cancel before they end you pay nothing. Then you fill out a short setup form about your business. A real person on our side connects your phone number, so you never have to figure out the tech.',
   },
   {
     q: 'What does the receptionist actually do on a call?',
@@ -46,7 +48,7 @@ const HOME_FAQS = [
   },
   {
     q: 'What does it cost after the trial?',
-    a: `The trial is free for 7 days with $0 setup. After that the plans are ${planPrices}. Starter includes ${AVA_PLANS.starter.minutes} minutes of calls, Growth ${AVA_PLANS.growth.minutes}, and Pro ${AVA_PLANS.pro.minutes.toLocaleString('en-US')}. Extra minutes are ${AVA_PLANS.starter.overageLabel.replace(' after included usage', '')}, ${AVA_PLANS.growth.overageLabel.replace(' after included usage', '')}, or ${AVA_PLANS.pro.overageLabel.replace(' after included usage', '')} depending on the plan.`,
+    a: `Your first 7 days are free with $0 setup, and a card is required to start. You are not charged until the 7 days are over. After that the plans are ${planPrices}. Starter includes ${AVA_PLANS.starter.minutes} minutes of calls, Growth ${AVA_PLANS.growth.minutes}, and Pro ${AVA_PLANS.pro.minutes.toLocaleString('en-US')}. Extra minutes are ${AVA_PLANS.starter.overageLabel.replace(' after included usage', '')}, ${AVA_PLANS.growth.overageLabel.replace(' after included usage', '')}, or ${AVA_PLANS.pro.overageLabel.replace(' after included usage', '')} depending on the plan.`,
   },
   {
     q: 'Can I hear it before I pay?',
@@ -114,25 +116,27 @@ export default function HomePage() {
       <section className="f-hero" id="start">
         <div className="f-wrap hero-grid">
           <div>
+            <p className="free-ribbon"><Gift size={20} aria-hidden="true" /> First 7 days free</p>
             <span className="pill">
               <Check size={18} aria-hidden="true" /> For plumbers, HVAC, roofers, lawn care &amp; cleaners
             </span>
             <h1>
               Stop losing jobs to <em>missed calls.</em>
             </h1>
+            <p className="free-line">Try your AI receptionist free for 7 days.</p>
             <p className="f-lede">
               When you’re on a roof, under a sink, or asleep, your AI receptionist picks up, gets the caller’s name, number,
               and what they need, and texts it straight to you. You call back and book the job.
             </p>
             <div className="hero-actions">
               <TrackedCheckoutLink className="btn btn-big" href="/api/checkout?plan=starter" plan="starter">
-                Start your free 7-day trial
+                Start my free 7 days
               </TrackedCheckoutLink>
               <a className="link-arrow" href="#hear-it">
                 Hear it answer a call <ArrowRight size={18} aria-hidden="true" />
               </a>
             </div>
-            <p className="micro">Free for 7 days · $0 setup · Plans from {AVA_PLANS.starter.monthlyLabel}/month after</p>
+            <TrialNote price={`${AVA_PLANS.starter.monthlyLabel}/month`} />
             <div className="hero-links">
               <Link className="link-arrow" href="/postcards">
                 Want more calls coming in? See postcard mailers <ArrowRight size={18} aria-hidden="true" />
@@ -165,7 +169,7 @@ export default function HomePage() {
             <li><Clock size={24} aria-hidden="true" /> Answers 24/7</li>
             <li><MessageSquareText size={24} aria-hidden="true" /> Texts you every lead</li>
             <li><Wallet size={24} aria-hidden="true" /> $0 setup</li>
-            <li><ShieldCheck size={24} aria-hidden="true" /> Free for 7 days</li>
+            <li><ShieldCheck size={24} aria-hidden="true" /> First 7 days free</li>
           </ul>
         </div>
       </div>
@@ -207,8 +211,8 @@ export default function HomePage() {
           </div>
           <ol className="f-steps">
             <li>
-              <h3>Start your free trial</h3>
-              <p>Pick a plan and check out securely. Your first 7 days are free, and setup is $0.</p>
+              <h3>Start your free 7 days</h3>
+              <p>Pick a plan and enter your card on secure checkout. Your first 7 days are free, you aren’t charged during them, and setup is $0.</p>
             </li>
             <li>
               <h3>Tell us about your business</h3>
@@ -221,7 +225,7 @@ export default function HomePage() {
           </ol>
           <div style={{ textAlign: 'center', marginTop: 34 }}>
             <TrackedCheckoutLink className="btn btn-big" href="/api/checkout?plan=starter" plan="starter">
-              Start your free 7-day trial
+              Start my free 7 days
             </TrackedCheckoutLink>
           </div>
         </div>
@@ -246,11 +250,12 @@ export default function HomePage() {
                   <li><Check size={22} aria-hidden="true" /> Texts the lead to your phone</li>
                 </ul>
               </div>
-              <div className="price-line"><strong>From {AVA_PLANS.starter.monthlyLabel}/month</strong> · free 7-day trial · $0 setup</div>
+              <div className="price-line"><strong>7 days free</strong>, then {AVA_PLANS.starter.monthlyLabel}/month · $0 setup</div>
               <div className="f-actions">
                 <TrackedCheckoutLink className="btn" href="/api/checkout?plan=starter" plan="starter">
-                  Start free 7-day trial
+                  Start my free 7 days
                 </TrackedCheckoutLink>
+                <p className="fine-inline">Card required. No charge for 7 days. Cancel before then and pay nothing.</p>
                 <Link className="link-arrow" href="/receptionist">See how it works <ArrowRight size={18} aria-hidden="true" /></Link>
               </div>
             </article>
@@ -343,7 +348,7 @@ export default function HomePage() {
           <div className="section-head">
             <span className="f-eyebrow">Simple pricing</span>
             <h2 id="pricing-title">Pick a plan and start free.</h2>
-            <p>Every receptionist plan starts with 7 days free and $0 setup.</p>
+            <p>Every receptionist plan starts with 7 days free and $0 setup. A card is required to start, and you aren’t charged for 7 days.</p>
           </div>
           <ReceptionistPlans />
           <PostcardPrice />
@@ -386,15 +391,16 @@ export default function HomePage() {
       <section className="bg-dark final" aria-labelledby="final-title">
         <div className="f-wrap">
           <h2 id="final-title">Your next customer is calling right now.</h2>
-          <p>Let the receptionist pick up. Try it free for 7 days, with $0 setup.</p>
+          <p>Let the receptionist pick up. Your first 7 days are free, with $0 setup.</p>
           <div className="row">
             <TrackedCheckoutLink className="btn btn-big" href="/api/checkout?plan=starter" plan="starter">
-              Start your free 7-day trial
+              Start my free 7 days
             </TrackedCheckoutLink>
             <a className="btn btn-big btn-light" href={LIVE_DEMO_PHONE_HREF}>
               <Phone size={22} aria-hidden="true" /> Call the demo: {LIVE_DEMO_PHONE_DISPLAY}
             </a>
           </div>
+          <TrialNote dark center price={`${AVA_PLANS.starter.monthlyLabel}/month`} />
         </div>
       </section>
     </SiteShell>
