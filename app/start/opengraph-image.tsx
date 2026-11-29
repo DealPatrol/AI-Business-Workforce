@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Ava, the AI receptionist: every call answered. Plans from $25/month, Starter first month $1';
+export const alt = 'Ava, the AI receptionist: every call answered. Core $397/month for 300 AI minutes';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -43,7 +43,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 24, color: '#cfd8d1' }}>
           <span>Home services · Online stores</span>
-          <span>Start for $1 · then $79/mo · Pro 1,200 min $397/mo</span>
+          <span>Core $397/mo · 300 AI minutes · then $0.35/min</span>
         </div>
       </div>
     ),

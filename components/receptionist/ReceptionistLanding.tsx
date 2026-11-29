@@ -15,8 +15,8 @@ import styles from '@/app/receptionist/receptionist.module.css';
 
 const trustPoints = [
   'Prices published below',
-  'Starter: first month $1, then $79/mo',
-  'Pro: 1,200 minutes, best value',
+  'Core: $397/mo, 300 AI minutes, then $0.35/min',
+  'Full Shop: $789/mo, 1,000 minutes, then $0.25/min',
   'Try the live demo before you pay',
 ];
 
@@ -28,8 +28,8 @@ const defaultHero = {
 
 const storeTrustPoints = [
   'Prices published below',
-  'Starter: first month $1, then $79/mo',
-  'Same five monthly plans as every business',
+  'Core: $397/mo, 300 AI minutes, then $0.35/min',
+  'Same plans as every business',
   'Try the live demo before you pay',
 ];
 
@@ -223,8 +223,8 @@ export function ReceptionistLanding({ niche }: Props) {
           <a className={styles.gold} href="#demo">
             Try the live demo
           </a>
-          <PlanCheckoutButton plan="starter" className={styles.quiet}>
-            Start for $1
+          <PlanCheckoutButton plan="core" className={styles.quiet}>
+            Get Core
           </PlanCheckoutButton>
         </div>
         <p className={styles.fine}>

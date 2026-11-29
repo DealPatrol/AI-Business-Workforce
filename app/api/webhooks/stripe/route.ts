@@ -114,12 +114,15 @@ async function notifyCheckout(customer: AvaCustomerRecord, sessionId: string) {
   const planLabel = isStore ? 'Online Store' : plan?.label || customer.plan || 'Executive Receptionist';
   const priceLabel = isStore ? AVA_STORE_OFFER.monthlyLabel : plan?.monthlyLabel || '';
   const minutes = customer.included_minutes ?? plan?.minutes;
+  const setupSentence = plan?.setupLabel
+    ? `Listed setup fee is ${plan.setupLabel} once. Promo code FOUNDING waives that setup fee when it is applied at checkout.`
+    : 'Setup fee is $0.';
 
   if (customer.email && !customer.buyer_onboarding_email_sent_at) {
     await sendResendEmail({
       to: customer.email,
       subject: `Finish setting up Executive Receptionist ${planLabel}`,
-      html: `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;color:#17211b"><h1>Your Executive Receptionist plan is started</h1><p>Thanks for starting Executive Receptionist ${escapeHtml(planLabel)}${isStore ? ` (${escapeHtml(AVA_STORE_OFFER.priceLine)})` : planKey ? ` (${escapeHtml(avaPlanBillingLine(planKey))}${minutes ? ` ${escapeHtml(String(minutes))} minutes included each month.` : ''})` : priceLabel ? ` (${escapeHtml(priceLabel)}/mo)` : ''}. Setup fee is $0.</p><p><a href="${escapeHtml(link)}">Finish setup</a> so we can build your receptionist from your hours, services, and call rules.</p><p>Cole attaches the phone number after you submit the form. Executive Receptionist is not answering your business line until that number is connected and you pass a test call.</p></div>`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;color:#17211b"><h1>Your Executive Receptionist plan is started</h1><p>Thanks for starting Executive Receptionist ${escapeHtml(planLabel)}${isStore ? ` (${escapeHtml(AVA_STORE_OFFER.priceLine)})` : planKey ? ` (${escapeHtml(avaPlanBillingLine(planKey))}${minutes ? ` ${escapeHtml(String(minutes))} minutes included each month.` : ''})` : priceLabel ? ` (${escapeHtml(priceLabel)}/mo)` : ''}. ${escapeHtml(setupSentence)}</p><p><a href="${escapeHtml(link)}">Finish setup</a> so we can build your receptionist from your hours, services, and call rules.</p><p>Cole attaches the phone number after you submit the form. Executive Receptionist is not answering your business line until that number is connected and you pass a test call.</p></div>`,
     });
     await markAvaCustomerNotified(customer.id, 'buyer_onboarding_email_sent_at');
     customer.buyer_onboarding_email_sent_at = new Date().toISOString();
@@ -226,15 +229,19 @@ async function handleSubscriptionChange(object: Record<string, unknown>, deleted
   if (!subscriptionId && !customerId) return { skipped: true as const };
 
   // A plan switch in the Stripe customer portal changes the price but not the metadata, so the price wins.
+  // Scan every subscription item. The monthly price is the one that maps; a one-time setup price does not.
   const items = asRecord(object.items).data;
-  const priceId = asString(asRecord(asRecord(Array.isArray(items) ? items[0] : undefined).price).id);
-  const planFromPrice = avaPlanForPriceId(priceId);
+  const planFromPrice =
+    (Array.isArray(items) ? items : [])
+      .map((item) => avaPlanForPriceId(asString(asRecord(asRecord(item).price).id)))
+      .find((key) => key != null) ?? null;
+  const mapped = planFromPrice ? AVA_PLANS[planFromPrice] : null;
   const write = {
     stripeCustomerId: customerId,
     stripeSubscriptionId: subscriptionId,
     plan: planFromPrice || metadata.plan,
-    includedMinutes: planFromPrice ? AVA_PLANS[planFromPrice].minutes : readCount(metadata.included_minutes),
-    overageCents: readCount(metadata.overage_cents),
+    includedMinutes: mapped ? mapped.minutes : readCount(metadata.included_minutes),
+    overageCents: mapped ? mapped.overageCentsPerMinute : readCount(metadata.overage_cents),
     subscriptionStatus: deleted ? 'canceled' : asString(object.status) || 'incomplete',
     product: 'ava' as const,
   };

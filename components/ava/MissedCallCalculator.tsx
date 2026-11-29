@@ -60,12 +60,12 @@ export function MissedCallCalculator() {
         <code>{result.formula}</code>
       </div>
       <p className="missed-calc-note">
-        Executive Receptionist plans run from {AVA_PLANS.starter.monthlyLabel} a month (Starter, first month{' '}
-        {AVA_PLANS.starter.firstMonthLabel}) to {AVA_PLANS.elite.monthlyLabel} a month. The calculator does not
+        Core is {AVA_PLANS.core.monthlyLabel} a month for {AVA_PLANS.core.minutesLabel}, then {AVA_PLANS.core.overageLabel}.
+        Full Shop is {AVA_PLANS.fullshop.monthlyLabel} a month. The calculator does not
         subtract the plan, so you can compare the two figures yourself.
       </p>
-      <TrackedCheckoutLink className="sales-btn" href="/api/checkout?plan=starter" plan="starter">
-        Start for $1
+      <TrackedCheckoutLink className="sales-btn" href="/api/checkout?plan=core" plan="core">
+        Get Core
       </TrackedCheckoutLink>
     </form>
   );

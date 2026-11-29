@@ -19,7 +19,7 @@ export function BlogChrome({ site, children }: { site: BlogSite; children: React
           <Link href="/pricing">Pricing</Link>
           {er ? (
             <a className="blog-nav-cta" href="/hvac?utm_source=blog&utm_medium=nav&utm_campaign=blog">
-              Start for $1
+              Get Core
             </a>
           ) : (
             <a className="blog-nav-cta" href="/ai-visibility?utm_source=blog&utm_medium=nav&utm_campaign=blog">

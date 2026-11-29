@@ -253,14 +253,23 @@ function SalesAvaQualifyContent() {
     }
   }
 
-  const planKey = (qualification?.planInterest || 'growth').toLowerCase().includes('starter')
-    ? 'starter'
-    : (qualification?.planInterest || '').toLowerCase().includes('elite')
-      ? 'elite'
-      : (qualification?.planInterest || '').toLowerCase().includes('pro')
-        ? 'pro'
-        : 'growth';
-  const checkoutLabel = planKey === 'starter' ? 'Start Starter for $1' : `Get ${planKey[0].toUpperCase()}${planKey.slice(1)}`;
+  const interest = (qualification?.planInterest || '').toLowerCase();
+  const planKey = interest.includes('full')
+    ? 'fullshop'
+    : interest.includes('text')
+      ? 'textback'
+      : interest.includes('elite')
+        ? 'elite'
+        : interest.includes('starter')
+          ? 'starter'
+          : interest.includes('overflow')
+            ? 'overflow'
+            : interest.includes('growth')
+              ? 'growth'
+              : interest.includes('pro')
+                ? 'pro'
+                : 'core';
+  const checkoutLabel = planKey === 'textback' ? 'Join the Text-Back waitlist' : planKey === 'fullshop' ? 'Get Full Shop' : `Get ${planKey[0].toUpperCase()}${planKey.slice(1)}`;
   const prefillQs = qualification
     ? [
         `qualificationId=${encodeURIComponent(qualification.id)}`,

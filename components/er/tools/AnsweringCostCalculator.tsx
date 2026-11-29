@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { AVA_PLAN_KEYS, AVA_PLANS } from '@/lib/ava/pricing';
+import { AVA_PLANS, avaVoicePlanForMinutes } from '@/lib/ava/pricing';
 import styles from '../er-site.module.css';
 
 type Mode = 'minute' | 'call';
@@ -21,7 +21,7 @@ export function AnsweringCostCalculator() {
   const [base, setBase] = useState('0');
   const minutes = Math.round(num(calls) * num(length));
   const theirs = num(base) + (mode === 'minute' ? minutes : num(calls)) * num(rate);
-  const planKey = AVA_PLAN_KEYS.find((k) => AVA_PLANS[k].minutes >= minutes) ?? 'elite';
+  const planKey = avaVoicePlanForMinutes(minutes);
   const plan = AVA_PLANS[planKey];
   return (
     <div className={styles.tool}>
@@ -62,14 +62,14 @@ export function AnsweringCostCalculator() {
       )}
       <p className={styles.result}>
         Ava {plan.label}: <b>{plan.monthlyLabel}</b> a month for {plan.minutesLabel}
-        {plan.firstMonthLabel ? ` (first month ${plan.firstMonthLabel})` : ''}.
+        {plan.setupLabel ? `, plus a ${plan.setupLabel} setup` : ''}
+        {plan.overageLabel ? `. Then ${plan.overageLabel}` : ''}.
       </p>
-      {minutes > AVA_PLANS.elite.minutes ? (
-        <p className={styles.note}>That is more than Elite’s 2,000 minutes. Call (256) 595-3354 to talk it through.</p>
+      {minutes > AVA_PLANS.fullshop.minutes ? (
+        <p className={styles.note}>That is more than Full Shop’s 1,000 included minutes. Extra minutes are $0.25 each on the next invoice. Call (256) 595-3354 to talk it through.</p>
       ) : null}
       <p className={styles.note}>
-        Your inputs, not an industry average. Starter and up have no per-minute overage (Overflow bills $1/min after 60): past your minutes she keeps answering and we reach out about a
-        bigger plan.
+        Your inputs, not an industry average. Core is $0.35/min after 300. Full Shop is $0.25/min after 1,000. Those minutes are billed on the next invoice.
       </p>
     </div>
   );

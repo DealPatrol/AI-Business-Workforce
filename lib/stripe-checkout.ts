@@ -56,9 +56,14 @@ type AvaCheckoutInput = {
   origin: string;
   planKey: AvaPlanKey;
   priceId?: string;
-  /** Optional metered overage price (Overflow only). Metered prices take no quantity. */
+  /** One-time setup price for Core and Full Shop. Not an overage price. */
+  setupPriceId?: string;
+  /**
+   * Ignored. Overage prices are manual invoice items, never Checkout line items.
+   * Kept so older callers cannot accidentally attach one by passing it.
+   */
   overagePriceId?: string;
-  /** Once-only coupon that makes the first month $1 (Starter only). */
+  /** Once-only coupon that makes the first month $1 (grandfathered Starter only). */
   firstMonthCouponId?: string;
   qualificationId?: string;
   prefillToken?: string;
@@ -155,9 +160,11 @@ export function readStripeCouponId(value: string | undefined) {
 }
 
 /**
- * Monthly plan checkout. Starter gets the once-only first-month coupon ($79 - $78 = $1 today, then $79/mo).
- * Overflow, Growth, Pro and Elite charge the full monthly price today. No trial on any plan.
- * Overflow also discloses its $1/min overage after 60 minutes in the Checkout submit text.
+ * Monthly plan checkout.
+ * Core and Full Shop add a one-time setup price as a second line item.
+ * Promo codes are allowed unless a coupon is already applied (Stripe rejects both).
+ * Starter still applies its once-only first-month coupon, so that session has no promo field.
+ * Overage prices are never Checkout line items. They are manual invoice items.
  */
 export function buildAvaCheckoutParams(input: AvaCheckoutInput) {
   const plan = AVA_PLANS[input.planKey];
@@ -165,6 +172,8 @@ export function buildAvaCheckoutParams(input: AvaCheckoutInput) {
   if (!input.priceId) throw new Error(`${plan.priceEnv} is not set`);
   const introCoupon = plan.firstMonthCents != null ? input.firstMonthCouponId || '' : '';
   if (plan.firstMonthCents != null && !introCoupon) throw new Error(`${plan.couponEnv} is not set`);
+  const setupPriceId = plan.setupCents != null ? input.setupPriceId || '' : '';
+  if (plan.setupCents != null && !setupPriceId) throw new Error(`${plan.setupPriceEnv} is not set`);
 
   const params = new URLSearchParams();
   const successParts = [
@@ -181,15 +190,23 @@ export function buildAvaCheckoutParams(input: AvaCheckoutInput) {
   params.set('branding_settings[display_name]', AVA_CHECKOUT_DISPLAY_NAME);
   params.set('line_items[0][price]', input.priceId);
   params.set('line_items[0][quantity]', '1');
-  if (plan.overageCentsPerMinute != null && input.overagePriceId) {
-    params.set('line_items[1][price]', input.overagePriceId);
+  if (setupPriceId) {
+    params.set('line_items[1][price]', setupPriceId);
+    params.set('line_items[1][quantity]', '1');
   }
+  // Stripe rejects allow_promotion_codes together with discounts.
   if (introCoupon) params.set('discounts[0][coupon]', introCoupon);
+  else params.set('allow_promotion_codes', 'true');
+  const setup = plan.setupLabel ? ` plus ${plan.setupLabel} one-time setup` : '';
+  const promo = plan.setupCents != null ? ' Promo code FOUNDING waives the setup fee.' : '';
   const overage = plan.overageLabel ? ` ${plan.overageLabel}, billed on your next invoice.` : '';
-  const renewal = `${plan.monthlyLabel}/month, renews automatically each month. ${plan.minutesLabel} included per month.${overage} Cancel anytime.`;
+  const minutes = plan.minutes > 0 ? ` ${plan.minutesLabel} of AI voice included per month.` : ' No AI voice on this plan.';
+  const renewal = `${plan.monthlyLabel}/month, renews automatically each month.${minutes}${overage}${promo} Cancel anytime.`;
   params.set(
     'custom_text[submit][message]',
-    plan.firstMonthLabel ? `Today: ${plan.firstMonthLabel} for your first month. Then ${renewal}` : `Today: ${plan.monthlyLabel} for your first month. Then ${renewal}`,
+    plan.firstMonthLabel
+      ? `Today: ${plan.firstMonthLabel} for your first month. Then ${renewal}`
+      : `Today: ${plan.monthlyLabel} for your first month${setup}. Then ${renewal}`,
   );
   const meta: Record<string, string> = {
     product: 'ava',
@@ -198,6 +215,7 @@ export function buildAvaCheckoutParams(input: AvaCheckoutInput) {
     included_minutes: String(plan.minutes),
     monthly_cents: String(plan.monthlyCents),
   };
+  if (plan.setupCents != null) meta.setup_cents = String(plan.setupCents);
   if (plan.overageCentsPerMinute != null) meta.overage_cents = String(plan.overageCentsPerMinute);
   if (input.qualificationId) meta.qualification_id = input.qualificationId;
   for (const [key, value] of Object.entries(meta)) {

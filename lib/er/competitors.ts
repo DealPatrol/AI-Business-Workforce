@@ -29,21 +29,20 @@ export type Competitor = {
 
 export const AVA_FACTS = {
   plans: [
-    { name: 'Starter', price: '$79/month ($1 first month)', includes: '100 minutes' },
-    { name: 'Growth', price: '$197/month', includes: '300 minutes' },
-    { name: 'Pro', price: '$397/month', includes: '1,200 minutes' },
-    { name: 'Elite', price: '$789/month', includes: '2,000 minutes, priority setup' },
+    { name: 'Text-Back', price: '$97/month, waitlist', includes: 'No AI voice. Not for sale until carrier verification' },
+    { name: 'Core', price: '$397/month + $497 setup', includes: '300 AI minutes, then $0.35/min' },
+    { name: 'Full Shop', price: '$789/month + $997 setup', includes: '1,000 AI minutes, then $0.25/min' },
   ],
-  billing: 'Flat monthly plan by included minutes. Month to month.',
-  overage: 'Overflow ($25, 60 minutes) bills $1/min after 60. Starter and up have no per-minute overage. Past your minutes Ava keeps answering and we reach out about a bigger plan.',
-  trial: 'Starter is $1 for the first month. Call the demo line any time.',
+  billing: 'Monthly plan plus a one-time setup fee on Core and Full Shop. Promo code FOUNDING waives setup. Month to month.',
+  overage: 'Core bills $0.35/min after 300. Full Shop bills $0.25/min after 1,000. Extra minutes are added to the next invoice.',
+  trial: 'No free trial. Call the demo line any time.',
   rows: [
     ['Answers 24/7', 'Yes, on the calls you forward'],
     ['Says it is AI', 'Yes, in the greeting'],
     ['Spanish', 'Switches when the caller does'],
     ['Call summary', 'Emailed after every call, plus your Desk call log'],
     ['Booking', 'Into your Desk calendar once your hours are set there'],
-    ['Setup', 'Done for you from your website and notes; you forward your line'],
+    ['Setup', 'Done for you. Core $497 once, Full Shop $997 once. FOUNDING waives it'],
   ] as [string, string][],
 };
 
@@ -64,14 +63,14 @@ export const COMPETITORS: Competitor[] = [
     overage: 'Extra AI calls are $3.00 each on the $150 plan, per Smith.ai’s feature table.',
     trial: 'Free AI tier with 25 calls a month. Staffed plans list a 30-day money-back guarantee.',
     example:
-      'Example: 100 calls a month. Smith.ai AI Pro is $150 for 75 calls plus 25 extra at $3.00, about $225. The staffed plan is $810 for 90 calls plus 10 at $10.50, about $915. Ava Growth is $197 for 300 minutes, which is about 100 three-minute calls.',
+      'Example: 100 calls a month, about three minutes each, is about 300 minutes. Smith.ai AI Pro is $150 for 75 calls plus 25 extra at $3.00, about $225. Ava Core is $397 for 300 AI minutes, then $0.35/min, plus a $497 setup.',
     theyWin: [
       'A free tier you can test on real calls.',
       'Staffed receptionists and AI-to-human transfer if you want a person on the line.',
       'Published CRM integrations.',
     ],
     avaWins: [
-      'Billed by minutes on a flat plan, with no per-call overage charge.',
+      'Billed by included minutes, then a published per-minute rate on the next invoice.',
       'A trade-specific demo you can call right now at (256) 952-4935.',
       'Setup is done for you from your website and a few notes.',
     ],
@@ -80,7 +79,7 @@ export const COMPETITORS: Competitor[] = [
     faqs: [
       {
         q: 'Is Ava cheaper than Smith.ai?',
-        a: 'It depends on volume. At about 100 calls a month, Smith.ai’s AI plan works out near $225 and Ava Growth is $197. Smith.ai’s free tier is cheaper if you get fewer than 25 calls a month.',
+        a: 'Often Smith.ai is cheaper on the monthly bill. At about 100 three-minute calls, Smith.ai’s AI plan works out near $225 and Ava Core is $397 plus a $497 setup. Smith.ai’s free tier is cheaper if you get fewer than 25 calls a month.',
       },
       {
         q: 'Does Ava transfer calls to a live person like Smith.ai?',
@@ -105,11 +104,11 @@ export const COMPETITORS: Competitor[] = [
     overage: 'Ruby’s plans page did not show an overage rate in its text when checked.',
     trial: 'Ruby’s plans page asks you to talk to sales to build a plan.',
     example:
-      'Example: 300 minutes a month. Ruby’s 200-minute plan is $720 and the 500-minute plan is $1,725. Ava Growth is $197 for 300 minutes.',
+      'Example: 300 minutes a month. Ruby’s 200-minute plan is $720 and the 500-minute plan is $1,725. Ava Core is $397 for 300 AI minutes, then $0.35/min, plus a $497 setup.',
     theyWin: ['A real person answers every call.', 'Live website chat plans.', 'Long track record as a staffed service.'],
     avaWins: [
-      'A fraction of the per-minute price: Ava Growth is about $0.66 a minute included.',
-      'No per-minute overage charge on Starter and up.',
+      'A lower monthly price than Ruby’s staffed minutes: Ava Core is $397 for 300 minutes, about $1.32 a minute included, then $0.35/min.',
+      'Extra minutes are a published rate on the next invoice, not a surprise.',
       'Nights, weekends and holidays at the same flat monthly price.',
     ],
     sourceUrl: 'https://www.ruby.com/plans-and-pricing/',
@@ -141,12 +140,12 @@ export const COMPETITORS: Competitor[] = [
     overage: 'Extra customers bill at the plan rate (79¢, 26¢ or 15¢).',
     trial: 'Goodcall says you can start free with a demo agent.',
     example:
-      'Example: 100 calls a month from about 80 different people. Goodcall Starter is $79. Ava Starter is $79 after a $1 first month, but includes 100 minutes, so a busy line would move up to Growth at $197.',
+      'Example: 100 calls a month from about 80 different people. Goodcall Starter is $79. Ava Core is $397 for 300 AI minutes, then $0.35/min, plus a $497 setup.',
     theyWin: ['Unmetered minutes, so long calls cost nothing extra.', 'Lower price at higher call volume.', 'Self-serve agent editing.'],
     avaWins: [
       'Setup done for you, with a greeting and intake questions written for your trade.',
       'A callable demo shop at (256) 952-4935 before you pay.',
-      'Starter’s first month is $1.',
+      'Promo code FOUNDING waives the one-time setup fee.',
     ],
     sourceUrl: 'https://www.goodcall.com/pricing',
     sourceLabel: 'goodcall.com/pricing',
@@ -173,12 +172,12 @@ export const COMPETITORS: Competitor[] = [
     overage: 'Rosie’s pricing page lists the question but its answer was not readable in the page text when checked.',
     trial: '7-day free trial.',
     example:
-      'Example: 300 minutes a month. Rosie Scale is $149 for 1,000 minutes. Ava Growth is $197 for 300 minutes.',
+      'Example: 300 minutes a month. Rosie Scale is $149 for 1,000 minutes. Ava Core is $397 for 300 AI minutes, then $0.35/min, plus a $497 setup.',
     theyWin: ['Lower price per minute.', 'Mobile apps.', 'Transfers and in-call texting on higher plans.'],
     avaWins: [
       'Setup written for you by Cole from your website and notes, not a do-it-yourself build.',
       'Trade-specific intake questions for HVAC, plumbing, roofing and more.',
-      'A $1 first month on Starter.',
+      'Promo code FOUNDING waives the one-time setup fee.',
     ],
     sourceUrl: 'https://heyrosie.com/pricing',
     sourceLabel: 'heyrosie.com/pricing',
@@ -204,7 +203,7 @@ export const COMPETITORS: Competitor[] = [
     overage: 'Overage credits: 1,000 included, then $10 per 1,000 credits on auto-reload.',
     trial: '7-day free trial.',
     example:
-      'Example: 300 minutes a month. Frontdesk is $99 for 200 minutes, with the rest drawn from overage credits. Ava Growth is $197 for 300 minutes with no overage charge.',
+      'Example: 300 minutes a month. Frontdesk is $99 for 200 minutes, with the rest drawn from overage credits. Ava Core is $397 for 300 AI minutes, then $0.35/min, plus a $497 setup.',
     theyWin: ['More tools in one plan, such as web chat and a CRM.', 'Lower entry price.', 'Annual discount.'],
     avaWins: ['No overage credits to track; one flat monthly price.', 'Setup done for you.', 'Built around trade calls, with a callable demo shop.'],
     sourceUrl: 'https://www.myaifrontdesk.com/pricing',
@@ -212,7 +211,7 @@ export const COMPETITORS: Competitor[] = [
     faqs: [
       {
         q: 'Which is simpler to budget?',
-        a: 'Ava bills one flat monthly price with no overage charge. Frontdesk includes 200 minutes and then draws on overage credits.',
+        a: 'Ava Core is $397 for 300 minutes, then $0.35/min on the next invoice. Frontdesk includes 200 minutes and then draws on overage credits.',
       },
     ],
   },
@@ -231,7 +230,7 @@ export const COMPETITORS: Competitor[] = [
     overage: 'Extra AI calls from $1.00 down to $0.45 each. Calls under 15 seconds use no credits.',
     trial: '7-day free trial. Every plan includes 10 AI calls.',
     example:
-      'Example: one user and 100 AI-answered calls. Quo Starter at $19 plus the $49 credit tier is about $68 a month. Ava Growth is $197 for 300 minutes.',
+      'Example: one user and 100 AI-answered calls. Quo Starter at $19 plus the $49 credit tier is about $68 a month. Ava Core is $397 for 300 AI minutes, then $0.35/min, plus a $497 setup.',
     theyWin: ['A full business phone system with texting and shared numbers.', 'Lower price if you also need a new phone system.', 'Many integrations.'],
     avaWins: [
       'Keep your current number and carrier; you just forward calls to Ava.',

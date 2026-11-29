@@ -46,7 +46,7 @@ describe('holiday call coverage planner', () => {
   it('does not claim texting or holiday surcharges', () => {
     const text = HOLIDAY_FAQS.map((f) => `${f.q} ${f.a}`).join('\n');
     assert.doesNotMatch(text, /texts you|sends you a text|holiday surcharge applies/i);
-    assert.match(text, /\$25/);
-    assert.match(text, /\$79/);
+    assert.match(text, /\$397/);
+    assert.match(text, /\$0\.35/);
   });
 });

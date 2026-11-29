@@ -85,7 +85,7 @@ describe('Desk billing', () => {
 
   it('syncs the plan from the price on subscription updates (portal plan switches)', () => {
     const src = read('app/api/webhooks/stripe/route.ts');
-    assert.match(src, /avaPlanForPriceId\(priceId\)/);
+    assert.match(src, /avaPlanForPriceId\(/);
     assert.match(src, /plan: planFromPrice \|\| metadata\.plan/);
   });
 

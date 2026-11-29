@@ -113,8 +113,8 @@ export default async function AvaPage({ searchParams }: AvaPageProps) {
           <a href="#how">How it works</a>
           <a href="#pricing">Rate card</a>
         </nav>
-        <TrackedCheckoutLink className="btn btn-ink" href="/api/checkout?plan=starter" plan="starter">
-          Start for $1
+        <TrackedCheckoutLink className="btn btn-ink" href="/api/checkout?plan=core" plan="core">
+          Get Core
         </TrackedCheckoutLink>
       </header>
 
@@ -136,8 +136,8 @@ export default async function AvaPage({ searchParams }: AvaPageProps) {
             <a className="btn btn-outline" href={LIVE_DEMO_URL} target="_blank" rel="noopener noreferrer">
               Try the live demo
             </a>
-            <TrackedCheckoutLink className="btn btn-outline" href="/api/checkout?plan=starter" plan="starter">
-              Start for $1 <ArrowRight size={17} />
+            <TrackedCheckoutLink className="btn btn-outline" href="/api/checkout?plan=core" plan="core">
+              Get Core <ArrowRight size={17} />
             </TrackedCheckoutLink>
           </div>
           <SampleCall
@@ -146,13 +146,13 @@ export default async function AvaPage({ searchParams }: AvaPageProps) {
             surface="ava-home"
           />
           <p className="hero-prices">
-            <a href="#pricing">Starter $79/mo, first month $1</a>
+            <a href="#pricing">Core $397/mo, 300 AI minutes</a>
             <span aria-hidden="true">·</span>
-            Pro 1,200 minutes $397/mo
+            Full Shop 1,000 minutes $789/mo
             <span aria-hidden="true">·</span>
             Month to month
           </p>
-          <p className="hero-fine">{AVA_OFFER.starterIntro}</p>
+          <p className="hero-fine">{AVA_OFFER.summary}</p>
         </div>
 
         <aside className="call-log" aria-label="Sample of calls Executive Receptionist answered tonight">
@@ -300,17 +300,17 @@ export default async function AvaPage({ searchParams }: AvaPageProps) {
 
       {/* ── Final CTA ────────────────────────────────────────── */}
       <section className="finale">
-        <p className="stamp stamp-light">Starter: first month $1 · $0 setup</p>
+        <p className="stamp stamp-light">Core $397/mo · $497 setup · FOUNDING waives setup</p>
         <h2>
           Put Executive Receptionist on the <em>phones.</em>
         </h2>
         <p>
-          Talk to her above, then pick a plan. Starter&apos;s first month is $1, then $79 a month. Pro gives you 1,200
-          minutes for $397 a month, the best value per minute. Tomorrow&apos;s after-hours calls answer themselves.
+          Talk to her above, then pick a plan. Core is $397 a month for 300 AI minutes, then $0.35 a minute, plus a $497
+          setup. Full Shop is $789 a month for 1,000 minutes, then $0.25 a minute. Tomorrow&apos;s after-hours calls answer themselves.
         </p>
         <div className="hero-ctas">
-          <TrackedCheckoutLink className="btn btn-paper" href="/api/checkout?plan=starter" plan="starter">
-            Start for $1 <ArrowRight size={17} />
+          <TrackedCheckoutLink className="btn btn-paper" href="/api/checkout?plan=core" plan="core">
+            Get Core <ArrowRight size={17} />
           </TrackedCheckoutLink>
           <a className="btn btn-ghostlight" href="#talk-to-ava">
             Talk to Executive Receptionist first

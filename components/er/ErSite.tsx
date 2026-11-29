@@ -40,8 +40,8 @@ export function ErSiteHeader() {
           <Link href="/desk">Log in</Link>
         </nav>
         <span className={styles.headerCta}>
-          <TrackedCheckoutLink className={styles.btnDark} href="/api/checkout?plan=starter" plan="starter">
-            Start for $1
+          <TrackedCheckoutLink className={styles.btnDark} href="/api/checkout?plan=core" plan="core">
+            Get Core
           </TrackedCheckoutLink>
         </span>
       </div>
@@ -131,11 +131,11 @@ export function ErCloser({ heading = 'Hear her, then put her on your line.' }: {
           </a>
           <Link className={styles.closerCard} href="/pricing">
             <strong>See pricing</strong>
-            Five monthly plans, $25 to $789.
+            Core $397/mo and Full Shop $789/mo.
           </Link>
           <Link className={styles.closerCard} href="/start">
-            <strong>Start for $1</strong>
-            Starter’s first month is $1, then $79/month.
+            <strong>Get Core</strong>
+            300 AI minutes, then $0.35/min. $497 setup.
           </Link>
         </div>
       </div>

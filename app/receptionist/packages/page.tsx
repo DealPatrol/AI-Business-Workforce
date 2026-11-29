@@ -5,7 +5,7 @@ import { EditorialShell } from '@/components/er/EditorialShell';
 import styles from '@/components/er/editorial.module.css';
 import { AVA_DEMO_LINE } from '@/lib/ava/demo-line';
 import { GBP_BUNDLES, GBP_CARE, GBP_SETUP, bundleMonthlySavingsLabel, usd } from '@/lib/ava/gbp-packages';
-import { AVA_OFFER, AVA_PLAN_INCLUDES, AVA_PLAN_KEYS, AVA_PLANS } from '@/lib/ava/pricing';
+import { AVA_OFFER, AVA_PLAN_INCLUDES, AVA_PLANS, AVA_PUBLIC_PLAN_KEYS } from '@/lib/ava/pricing';
 import { avaOfferNodes, avaOrganization, faqNode, jsonLdGraph } from '@/lib/ava/structured-data';
 import { metadataTitle, pageSeo, renderedTitle } from '@/lib/seo/pages';
 import { executiveReceptionistUrl } from '@/lib/site-url';
@@ -23,12 +23,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description: seo.description, images: ['/og-default.png'] },
 };
 
-const DIRECT_ANSWER = `Executive Receptionist publishes every price. Ava, the AI receptionist, is ${AVA_PLAN_KEYS.map((k) => `${AVA_PLANS[k].label} ${AVA_PLANS[k].monthlyLabel}`).join(', ')} a month (Starter's first month is $1). Google Business Profile care is ${GBP_CARE.care.monthlyLabel} or ${GBP_CARE.carePlus.monthlyLabel}, and the three Ava + Google profile bundles run ${GBP_BUNDLES.map((b) => `${usd(b.monthlyCents)}`).join(', ')} a month with the ${usd(GBP_SETUP.priceCents)} profile setup included. Month to month, cancel anytime. Run by Cole Collins in Hanceville, Alabama.`;
+const DIRECT_ANSWER = `Executive Receptionist publishes every price. Ava, the AI receptionist, is ${AVA_PUBLIC_PLAN_KEYS.map((k) => `${AVA_PLANS[k].label} ${AVA_PLANS[k].monthlyLabel}`).join(', ')} a month. Core and Full Shop add a one-time setup fee. Promo code FOUNDING waives that fee. Text-Back is a waitlist. Google Business Profile care is ${GBP_CARE.care.monthlyLabel} or ${GBP_CARE.carePlus.monthlyLabel}, and the three Ava + Google profile bundles run ${GBP_BUNDLES.map((b) => `${usd(b.monthlyCents)}`).join(', ')} a month with the ${usd(GBP_SETUP.priceCents)} profile setup included. Those bundles still use the grandfathered receptionist prices. Month to month, cancel anytime. Run by Cole Collins in Hanceville, Alabama.`;
 
 const FAQS = [
   {
     q: 'How much does an AI receptionist cost for a small trade business?',
-    a: `${AVA_OFFER.summary} There is no setup fee for Ava and no contract.`,
+    a: `${AVA_OFFER.summary} Core and Full Shop charge a one-time setup fee. There is no annual contract.`,
   },
   {
     q: 'What is Google Business Profile management, and what does it cost here?',
@@ -98,8 +98,8 @@ export default function PackagesPage() {
               <Link className={styles.btnInk} href="/receptionist/book-a-demo">
                 Book a 15-minute demo
               </Link>
-              <TrackedCheckoutLink className={styles.btnBrass} href="/api/checkout?plan=starter" plan="starter">
-                Start Ava for $1
+              <TrackedCheckoutLink className={styles.btnBrass} href="/api/checkout?plan=core" plan="core">
+                Get Core
               </TrackedCheckoutLink>
               <a className={styles.btnGhost} href={AVA_DEMO_LINE.href}>
                 Call the demo line {AVA_DEMO_LINE.display}
@@ -158,7 +158,7 @@ export default function PackagesPage() {
         <section className={styles.section} id="ava">
           <div className={styles.wrap}>
             <p className={styles.kicker}>Ava alone · AI receptionist</p>
-            <h2>Five plans, sold by the minute you need.</h2>
+            <h2>Three plans. Core and Full Shop are sold by AI minutes.</h2>
             <p>{AVA_OFFER.overageNote}</p>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -172,7 +172,7 @@ export default function PackagesPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {AVA_PLAN_KEYS.map((key) => {
+                  {AVA_PUBLIC_PLAN_KEYS.map((key) => {
                     const plan = AVA_PLANS[key];
                     return (
                       <tr key={key}>
@@ -182,14 +182,21 @@ export default function PackagesPage() {
                         </td>
                         <td>{plan.minutesLabel}</td>
                         <td>
-                          {plan.monthlyLabel}/mo{plan.firstMonthLabel ? ` (first month ${plan.firstMonthLabel})` : ''}
+                          {plan.monthlyLabel}/mo
+                          {plan.setupLabel ? <div className={styles.note}>{plan.setupLabel} setup</div> : null}
                           {plan.overageLabel ? <div className={styles.note}>{plan.overageLabel}</div> : null}
                         </td>
                         <td>{plan.perMinuteLabel}</td>
                         <td>
-                          <TrackedCheckoutLink className={styles.btnGhost} href={`/api/checkout?plan=${key}`} plan={key}>
-                            Start {plan.label}
-                          </TrackedCheckoutLink>
+                          {plan.purchasable ? (
+                            <TrackedCheckoutLink className={styles.btnGhost} href={`/api/checkout?plan=${key}`} plan={key}>
+                              Get {plan.label}
+                            </TrackedCheckoutLink>
+                          ) : (
+                            <a className={styles.btnGhost} href="/missed-call">
+                              Join the waitlist
+                            </a>
+                          )}
                         </td>
                       </tr>
                     );

@@ -58,7 +58,7 @@ export default function MissedCallPage() {
           </article>
           <article className={styles.card}>
             <h2>Join the waitlist</h2>
-            <p>Planned price after launch: $39/month. There is no live checkout and no texts are being sent from this page.</p>
+            <p>Planned price after launch: $97/month. No setup fee. No AI voice. There is no live checkout and no texts are being sent from this page.</p>
             <p>
               Service can start only after carrier registration is approved. Join the waitlist and Cole will email you when
               it can legally run.
@@ -74,8 +74,9 @@ export default function MissedCallPage() {
         </p>
         <p>
           Want the call answered, not just a later callback text? <Link href="https://executivereceptionist.com/">Executive Receptionist</Link>{' '}
-          answers with a voice receptionist and emails you the summary. Pricing: plans from $25 a month; Starter’s first
-          month is $1.
+          answers with a voice receptionist and emails you the summary. Voice plans are Core at $397 a month (300 AI
+          minutes, then $0.35/min, $497 setup) and Full Shop at $789 a month (1,000 AI minutes, then $0.25/min, $997
+          setup). Promo code FOUNDING waives setup. This text-back page is not that checkout.
         </p>
         <section className={styles.faq}>
           {FAQS.map((faq) => (

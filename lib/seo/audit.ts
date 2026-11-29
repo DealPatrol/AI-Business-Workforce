@@ -111,7 +111,7 @@ export function resolveRouteSeo(route: string, companyNames: string[]): Resolved
       absolute(
         `/receptionist/${niche.slug}`,
         `AI Receptionist for ${niche.name} Shops`,
-        `Hear a sample ${niche.name} call, then talk to a demo receptionist in your browser. From $25/mo.`,
+        `Hear a sample ${niche.name} call, then talk to a demo receptionist in your browser. Core $397/mo.`,
         true,
       ),
     );

@@ -158,15 +158,14 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         "type": "ul",
         "items": [
-          "**Starter:** first month $1, then $79/month for 100 minutes.",
-          "**Growth:** $197/month for 300 minutes.",
-          "**Pro:** $397/month for 1,200 minutes.",
-          "**Elite:** $789/month for 2,000 minutes, with priority setup."
+          "**Text-Back:** $97/month, no AI voice, waitlist until carrier verification.",
+          "**Core:** $397/month for 300 AI minutes, then $0.35/min, plus a $497 setup.",
+          "**Full Shop:** $789/month for 1,000 AI minutes, then $0.25/min, plus a $997 setup."
         ]
       },
       {
         "type": "p",
-        "text": "If you run past your minutes, Ava keeps answering. Cancel anytime."
+        "text": "If you run past your included minutes, Ava keeps answering and the extra minutes are added to the next invoice. Cancel anytime."
       },
       {
         "type": "p",
@@ -351,10 +350,9 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         "type": "ul",
         "items": [
-          "**Starter:** $1 for the first month, then $79/month for 100 minutes.",
-          "**Growth:** $197/month for 300 minutes.",
-          "**Pro:** $397/month for 1,200 minutes, the lowest price per minute.",
-          "**Elite:** $789/month for 2,000 minutes, with priority setup."
+          "**Text-Back:** $97/month, no AI voice, waitlist until carrier verification.",
+          "**Core:** $397/month for 300 AI minutes, then $0.35/min, plus a $497 setup.",
+          "**Full Shop:** $789/month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives setup."
         ]
       },
       {
@@ -450,7 +448,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "items": [
           "**Forward missed calls to the owner or the on-call tech.** This is the most common setup. It works until the person on call is already under a house, asleep, or out of signal.",
           "**A traditional answering service.** A person takes a message on a script. Ask what they do with an active leak, what they cost after midnight, and how the lead reaches you.",
-          "**An AI receptionist.** Executive Receptionist’s Ava answers the forwarded line, tells the caller she is AI, asks the questions you approve (is the water still running, where is the shutoff, name, callback number, address), and emails you the lead. [Ava for plumbing shops](https://executivereceptionist.com/ava/ai-answering-service-for-plumbers?utm_source=blog&utm_medium=article&utm_campaign=after-hours-plumbing-calls) explains the setup. Starter is $79 a month for 100 minutes, and Starter is the only plan whose first month is $1. She does not quote a price you have not approved, and she does not roll a truck.",
+          "**An AI receptionist.** Executive Receptionist’s Ava answers the forwarded line, tells the caller she is AI, asks the questions you approve (is the water still running, where is the shutoff, name, callback number, address), and emails you the lead. [Ava for plumbing shops](https://executivereceptionist.com/ava/ai-answering-service-for-plumbers?utm_source=blog&utm_medium=article&utm_campaign=after-hours-plumbing-calls) explains the setup. Core is $397 a month for 300 AI minutes, then $0.35 a minute, plus a $497 setup. She does not quote a price you have not approved, and she does not roll a truck.",
           "**A mix.** Many shops keep the phone ringing to the truck during the day and forward nights and overflow."
         ]
       },

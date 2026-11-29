@@ -32,7 +32,7 @@ const PAGES = {
   '/start': {
     title: 'Ava AI Receptionist: Home Services and Online Stores',
     description:
-      'Ava answers calls for home-service shops and online stores, handles routine questions, and passes the rest to you. From $25/mo.',
+      'Ava answers calls for home-service shops and online stores, handles routine questions, and passes the rest to you. Core $397/mo.',
     titleMode: 'absolute',
     receptionist: true,
   },
@@ -43,23 +43,23 @@ const PAGES = {
     receptionist: false,
   },
   '/ava': {
-    title: 'AI Receptionist for Home Services, Plans from $25/mo',
+    title: 'AI Receptionist for Home Services, Core $397/mo',
     description:
-      'AI Receptionist for HVAC and plumbing. It takes the job details and emails you a summary. From $25/mo.',
+      'AI Receptionist for HVAC and plumbing. It takes the job details and emails you a summary. Core $397/mo.',
     titleMode: 'absolute',
     receptionist: true,
   },
   '/receptionist': {
     title: 'AI Receptionist for HVAC and Plumbing',
     description:
-      'AI Receptionist for HVAC and plumbing. It answers 24/7, takes the job details, and emails you a summary. From $25/mo.',
+      'AI Receptionist for HVAC and plumbing. It answers 24/7, takes the job details, and emails you a summary. Core $397/mo.',
     titleMode: 'absolute',
     receptionist: true,
   },
   '/receptionist/packages': {
-    title: 'AI Receptionist + Google Profile Packages, From $25/mo',
+    title: 'AI Receptionist + Google Profile Packages, Core $397/mo',
     description:
-      'Ava AI receptionist plans from $25/mo, Google Business Profile care from $99/mo, and bundles from $159/mo with setup included. Alabama trades and beyond.',
+      'Ava AI receptionist plans Core $397/mo, Google Business Profile care from $99/mo, and bundles from $159/mo with setup included. Alabama trades and beyond.',
     titleMode: 'absolute',
     receptionist: true,
   },
@@ -73,14 +73,14 @@ const PAGES = {
   '/receptionist-demo': {
     title: 'Try the AI Receptionist Demo',
     description:
-      'Hear a prerecorded AI Receptionist call or talk in the browser, then pick a plan. Starter’s first month is $1, then $79 a month.',
+      'Hear a prerecorded AI Receptionist call or talk in the browser, then pick a plan. Core is $397 a month for 300 AI minutes.',
     titleMode: 'absolute',
     receptionist: true,
   },
   '/hvac': {
     title: 'AI Receptionist for HVAC Companies | Executive Receptionist',
     description:
-      'HVAC virtual receptionist and 24/7 answering service: Ava answers no-heat, no-AC, and after-hours calls and emails you every lead. From $25/mo.',
+      'HVAC virtual receptionist and 24/7 answering service: Ava answers no-heat, no-AC, and after-hours calls and emails you every lead. Core $397/mo.',
     titleMode: 'absolute',
     receptionist: true,
   },
@@ -94,56 +94,56 @@ const PAGES = {
   '/business': {
     title: 'AI Receptionist for Any Business | Executive Receptionist',
     description:
-      'Ava answers every call 24/7, takes the name, number and reason, flags urgent calls, and emails you. From $25/mo.',
+      'Ava answers every call 24/7, takes the name, number and reason, flags urgent calls, and emails you. Core $397/mo.',
     titleMode: 'absolute',
     receptionist: true,
   },
   '/dental': {
     title: 'AI Receptionist & Answering Service for Dentists',
     description:
-      'Ava answers the calls your front desk misses, flags patients in pain as urgent, and emails you every call. From $25/mo.',
+      'Ava answers the calls your front desk misses, flags patients in pain as urgent, and emails you every call. Core $397/mo.',
     titleMode: 'absolute',
     receptionist: true,
   },
   '/law': {
     title: 'AI Receptionist & After-Hours Answering for Law Firms',
     description:
-      'Ava answers your firm’s calls 24/7, in court or after hours, takes the name, number and matter, flags urgent calls, and emails you. From $25/mo.',
+      'Ava answers your firm’s calls 24/7, in court or after hours, takes the name, number and matter, flags urgent calls, and emails you. Core $397/mo.',
     titleMode: 'absolute',
     receptionist: true,
   },
   '/salon': {
     title: 'AI Receptionist for Salons | Executive Receptionist',
     description:
-      'Ava answers while your hands are full, takes the name, number and service wanted, and emails you. From $25/mo.',
+      'Ava answers while your hands are full, takes the name, number and service wanted, and emails you. Core $397/mo.',
     titleMode: 'absolute',
     receptionist: true,
   },
   '/auto-repair': {
     title: 'AI Receptionist for Auto Repair Shops',
     description:
-      'Ava answers while you are in the bays, takes the vehicle and the problem, flags breakdowns, and emails you. From $25/mo.',
+      'Ava answers while you are in the bays, takes the vehicle and the problem, flags breakdowns, and emails you. Core $397/mo.',
     titleMode: 'absolute',
     receptionist: true,
   },
   '/med-spa': {
     title: 'AI Receptionist for Med Spas | Executive Receptionist',
     description:
-      'Ava answers consult and pricing calls while you are with clients, flags urgent ones, and emails you. From $25/mo.',
+      'Ava answers consult and pricing calls while you are with clients, flags urgent ones, and emails you. Core $397/mo.',
     titleMode: 'absolute',
     receptionist: true,
   },
   '/real-estate': {
     title: 'AI Receptionist for Real Estate Agents',
     description:
-      'Ava answers buyer and seller calls while you are at a showing, flags urgent ones, and emails you every call. From $25/mo.',
+      'Ava answers buyer and seller calls while you are at a showing, flags urgent ones, and emails you every call. Core $397/mo.',
     titleMode: 'absolute',
     receptionist: true,
   },
   '/pricing': {
     title: 'AI Receptionist & Postcard Pricing | Front Porch Growth',
     description:
-      'AI receptionist plans from $25 to $789 a month (Starter’s first month $1), plus YardMailer postcards: $127 setup, then $3.54 a card.',
+      'AI receptionist Core $397 to Full Shop $789 a month, plus a one-time setup fee, plus YardMailer postcards: $127 setup, then $3.54 a card.',
     titleMode: 'absolute',
     receptionist: false,
   },
@@ -280,7 +280,7 @@ const PAGES = {
   '/onboarding/ava': {
     title: 'AI Receptionist setup',
     description:
-      'Tell us about your business so Executive Receptionist can be set up. It answers calls and emails you the lead. From $25/mo.',
+      'Tell us about your business so Executive Receptionist can be set up. It answers calls and emails you the lead. Core $397/mo.',
     titleMode: 'absolute',
     receptionist: true,
   },

@@ -161,7 +161,7 @@ export function AvaGuidePage({ guide, homeHref }: { guide: AvaGuide; homeHref: s
           <h1>{guide.h1}</h1>
           {guide.directAnswer ? <p className="direct-answer">{guide.directAnswer}</p> : null}
           <p>{guide.lede}</p>
-          <p className="trial-line">Starter: first month $1, then $79/month. Pro: 1,200 minutes for $397/month. Cancel anytime.</p>
+          <p className="trial-line">Core: $397/month for 300 AI minutes, then $0.35/min, plus a $497 setup. Cancel anytime.</p>
           <p className="demo-line">
             Hear her now: call <a href={AVA_DEMO_LINE.href}>{AVA_DEMO_LINE.display}</a>. She answers as {AVA_DEMO_LINE.answersAs}.
           </p>
@@ -169,8 +169,8 @@ export function AvaGuidePage({ guide, homeHref }: { guide: AvaGuide; homeHref: s
             <a className="sales-btn" href={AVA_DEMO_LINE.href}>
               <PhoneCall size={18} /> Call the demo line
             </a>
-            <TrackedCheckoutLink className="sales-btn secondary" href="/api/checkout?plan=starter" plan="starter">
-              Start for $1 <ArrowRight size={18} />
+            <TrackedCheckoutLink className="sales-btn secondary" href="/api/checkout?plan=core" plan="core">
+              Get Core <ArrowRight size={18} />
             </TrackedCheckoutLink>
           </div>
           <div className="trust-row">
@@ -221,7 +221,7 @@ export function AvaGuidePage({ guide, homeHref }: { guide: AvaGuide; homeHref: s
             <article>
               <small>01</small>
               <h3>One flat monthly price</h3>
-              <p>Plans include minutes, from 60 to 2,000 a month. Overflow ($25, 60 minutes) bills $1/min after 60. On Starter and up there is no per-minute overage: past your minutes Ava keeps answering and we reach out about a bigger plan.</p>
+              <p>Core includes 300 AI minutes, then $0.35/min. Full Shop includes 1,000 AI minutes, then $0.25/min. Extra minutes are added to the next invoice. Text-Back has no AI voice and is on the waitlist.</p>
             </article>
             <article>
               <small>02</small>
@@ -284,7 +284,7 @@ export function AvaGuidePage({ guide, homeHref }: { guide: AvaGuide; homeHref: s
         <div className="section-title">
           <span className="kicker">SETUP</span>
           <h2>Live on your line in three steps.</h2>
-          <p>Keep your number. Setup is included on every plan.</p>
+          <p>Keep your number. Core and Full Shop include a one-time setup fee. Promo code FOUNDING waives it.</p>
         </div>
         <div className="steps-grid">
           {AVA_SETUP_STEPS.map((step, index) => (
@@ -300,11 +300,10 @@ export function AvaGuidePage({ guide, homeHref }: { guide: AvaGuide; homeHref: s
       <section className="pricing" id="pricing">
         <div className="section-title">
           <span className="kicker">PRICING</span>
-          <h2>Five monthly plans. $0 setup.</h2>
+          <h2>Core and Full Shop. Setup is charged once.</h2>
           <p>
-            Checkout is Stripe. Starter&apos;s first month is $1; every other plan bills its monthly price from the first
-            month. Included minutes reset each month. Past your minutes, Ava keeps answering and we reach out about a
-            bigger plan.
+            Checkout is Stripe. Core is $397 plus a $497 setup; Full Shop is $789 plus a $997 setup. Promo code FOUNDING waives setup. Plans bill monthly from the first
+            month. Included minutes reset each month. Past those minutes, Ava keeps answering and the extra minutes go on the next invoice.
           </p>
         </div>
         <AvaPlanCards />
@@ -364,14 +363,14 @@ export function AvaGuidePage({ guide, homeHref }: { guide: AvaGuide; homeHref: s
         <p>
           The sample call is a landscaping estimate. You can also call the demo line at {AVA_DEMO_LINE.display},
           where she answers as {AVA_DEMO_LINE.answersAs}. Checkout opens Stripe for the plan you pick. Plans run
-          from $25 to $789 a month.
+          Core at $397 a month and Full Shop at $789 a month.
         </p>
         <div>
           <Link className="sales-btn light" href={liveHref}>
             <PhoneCall size={18} /> Try the live demo
           </Link>
-          <TrackedCheckoutLink className="sales-btn outline" href="/api/checkout?plan=starter" plan="starter">
-            Start for $1
+          <TrackedCheckoutLink className="sales-btn outline" href="/api/checkout?plan=core" plan="core">
+            Get Core
           </TrackedCheckoutLink>
         </div>
       </section>

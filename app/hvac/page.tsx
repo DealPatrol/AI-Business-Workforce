@@ -166,14 +166,14 @@ export default function HvacPage() {
           every lead right after the call, so your office can call back and schedule the job.
         </p>
         <div className="hvac-cta-row">
-          <PlanCheckoutButton plan="starter" className="hvac-btn hvac-btn-primary">
-            Start for $1
+          <PlanCheckoutButton plan="core" className="hvac-btn hvac-btn-primary">
+            Get Core
           </PlanCheckoutButton>
           <a className="hvac-btn hvac-btn-ghost" href={DEMO_LINK} target="_blank" rel="noopener noreferrer">
             <PhoneCall size={18} /> Talk to the HVAC demo
           </a>
         </div>
-        <p className="hvac-small">{AVA_OFFER.starterIntro}</p>
+        <p className="hvac-small">{AVA_OFFER.summary}</p>
         <p className="hvac-small">
           The demo is Ava answering for a made-up shop, &quot;Demo Heating &amp; Air.&quot; Try a no-heat call, a broken
           AC, or ask what a service call costs. It runs in your browser; allow the microphone.

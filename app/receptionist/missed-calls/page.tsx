@@ -80,11 +80,11 @@ export default async function MissedCallsPage({ searchParams }: PageProps) {
         <p className={styles.morning}>{ad.morning}</p>
         <section className={styles.offer} aria-label="Price and trial">
           <p className={styles.price}>
-            {AVA_PLANS.starter.firstMonthLabel}
-            <span> first month on Starter, then {AVA_PLANS.starter.monthlyLabel}/month</span>
+            {AVA_PLANS.core.monthlyLabel}
+            <span>/month on Core, {AVA_PLANS.core.minutesLabel}, then {AVA_PLANS.core.overageLabel}</span>
           </p>
-          <TrialSignupLink className={styles.cta} href="/api/checkout?plan=starter" plan="starter">
-            Start for $1
+          <TrialSignupLink className={styles.cta} href="/api/checkout?plan=core" plan="core">
+            Get Core
           </TrialSignupLink>
           <p className={styles.fine}>
             {AVA_OFFER.summary} The checkout is Stripe. This page does not start a charge by itself.
