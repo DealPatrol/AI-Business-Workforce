@@ -2,7 +2,7 @@ import { parseStaffContacts, toE164 } from '@/lib/analytics/contact';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { formatAvaLeadSmsBody, sendAvaLeadSms, type AvaLeadSmsResult } from '@/lib/ava/sms';
 import { avaOwnerEmail, escapeHtml, sendResendEmail } from '@/lib/ava/mail';
-import { decidePostCallGate, planPostCallEffects } from '@/lib/ava/post-call-gate';
+import { decidePostCallGate, isNoContentCall, planPostCallEffects } from '@/lib/ava/post-call-gate';
 import { isJunkCallType, meterStoreCall } from '@/lib/ava/store-call-billing';
 import { findLeadByConversationId, insertLead } from '@/lib/leads/store';
 import { getSiteUrl } from '@/lib/site-url';
@@ -22,6 +22,13 @@ export type ExtractedCallLead = {
   agentId: string;
   callerName: string;
   callerPhone: string;
+  /**
+   * Where callerPhone came from. Only 'analysis' (the number the caller gave) and 'caller_id' are safe
+   * to text. 'transcript' is a number found in what the caller said, which anyone can plant.
+   */
+  callerPhoneSource: 'analysis' | 'caller_id' | 'transcript' | '';
+  /** A different number the caller said out loud, kept for the owner but never texted. */
+  spokenPhoneNote: string;
   need: string;
   summary: string;
   address: string;
@@ -97,10 +104,45 @@ function pickCollected(collected: Record<string, unknown>, ...keys: string[]) {
   return '';
 }
 
+/** First phone-like number the CALLER said. Agent turns are ignored so Ava's own words never count. */
 function phoneFromTranscript(transcript: TranscriptTurn[]) {
-  const blob = transcript.map((turn) => turn.message).join('\n');
+  const blob = transcript
+    .filter((turn) => turn.role === 'user')
+    .map((turn) => turn.message)
+    .join('\n');
   const match = blob.match(/(?:\+?1[\s.-]*)?(?:\(?\d{3}\)?[\s.-]*)\d{3}[\s.-]*\d{4}/);
   return match ? toE164(match[0]) : '';
+}
+
+/**
+ * The callback number, in order: the number the analysis collected, then caller ID, then (last
+ * resort, only when there is no caller ID) a number the caller said. If the caller said a number that
+ * differs from what we picked, it is returned as a note for the owner, never as the text target.
+ */
+export function pickCallerPhone(input: {
+  analyzed: string;
+  callerId: string;
+  transcript: TranscriptTurn[];
+}): { phone: string; source: ExtractedCallLead['callerPhoneSource']; spokenNote: string } {
+  const spoken = phoneFromTranscript(input.transcript);
+  const chosen = input.analyzed
+    ? { phone: input.analyzed, source: 'analysis' as const }
+    : input.callerId
+      ? { phone: input.callerId, source: 'caller_id' as const }
+      : spoken
+        ? { phone: spoken, source: 'transcript' as const }
+        : { phone: '', source: '' as const };
+  const spokenNote =
+    spoken && chosen.phone && spoken !== chosen.phone
+      ? `Caller also said ${spoken}; Ava did not text it. Confirm before using it.`
+      : '';
+  return { phone: chosen.phone, source: chosen.source, spokenNote };
+}
+
+/** The only number a customer text may go to: the one the caller gave or caller ID, never a transcript guess. */
+export function phoneSafeToText(lead: Pick<ExtractedCallLead, 'callerPhone' | 'callerPhoneSource' | 'spokenPhoneNote'>) {
+  if (lead.spokenPhoneNote) return '';
+  return lead.callerPhoneSource === 'analysis' || lead.callerPhoneSource === 'caller_id' ? lead.callerPhone : '';
 }
 
 /**
@@ -148,15 +190,19 @@ export function extractPostCallLead(event: unknown): ExtractedCallLead | null {
     transcriptText ||
     'Completed Executive Receptionist call';
 
+  const callerPhone = pickCallerPhone({
+    analyzed: toE164(pickCollected(collected, 'caller_phone', 'phone', 'callback_number', 'callback')),
+    callerId: toE164(asString(phoneCall.external_number)) || toE164(asString(phoneCall.from)),
+    transcript,
+  });
+
   return {
     conversationId: asString(data.conversation_id),
     agentId: asString(data.agent_id),
     callerName: pickCollected(collected, 'caller_name', 'customer_name', 'name').slice(0, 200),
-    callerPhone:
-      toE164(pickCollected(collected, 'caller_phone', 'phone', 'callback_number', 'callback')) ||
-      toE164(asString(phoneCall.external_number)) ||
-      toE164(asString(phoneCall.from)) ||
-      phoneFromTranscript(transcript),
+    callerPhone: callerPhone.phone,
+    callerPhoneSource: callerPhone.source,
+    spokenPhoneNote: callerPhone.spokenNote,
     need: pickCollected(
       collected,
       'need',
@@ -308,6 +354,7 @@ export function deskLeadNotes(lead: ExtractedCallLead, bookedWindow = '') {
   const lines: string[] = [];
   if (bookedWindow) lines.push(`Ava booked: ${bookedWindow}`);
   if (isJunkCallType(lead.callType)) lines.push(`Ava marked this call as ${lead.callType}.`);
+  if (lead.spokenPhoneNote) lines.push(lead.spokenPhoneNote);
   if (lead.address) lines.push(`Address: ${lead.address}`);
   if (lead.urgency) lines.push(`Urgency: ${lead.urgency}`);
   if (lead.email) lines.push(`Email: ${lead.email}`);
@@ -366,7 +413,13 @@ export async function savePostCallLead(lead: ExtractedCallLead) {
     smsConsent: target.onboarding?.sms_consent,
     phone: target.onboarding ? staffDestinations(target.onboarding).phone : '',
   });
-  const effects = planPostCallEffects(target.decision, { smsAllowed: ownerSms.send });
+  const junk = isJunkCallType(lead.callType);
+  const noContent = isNoContentCall(lead);
+  const effects = planPostCallEffects(target.decision, { smsAllowed: ownerSms.send, junk, noContent });
+  // An instant hangup with nothing collected is dropped, same as the hourly reconcile job.
+  if (target.decision.process && noContent) {
+    return { skipped: true as const, reason: 'no_content_call' as const };
+  }
   // Demo agents, Executive Receptionist, and any other unknown agent_id stop here.
   // effects.sendSms is false, so Twilio is not called and no credit is spent.
   if (!effects.saveLead || !target.onboarding) {
@@ -454,8 +507,8 @@ export async function savePostCallLead(lead: ExtractedCallLead) {
     return { skipped: false as const, duplicate: true, leadId: row.id };
   }
 
-  const subject = `${booked ? 'Booked by Ava' : 'New Executive Receptionist lead'}${lead.callerName ? ` — ${lead.callerName}` : ''}${lead.need ? ` — ${lead.need}` : ''}`;
-  const html = `<div style="font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#17211b"><h1 style="font-size:22px">New Executive Receptionist lead</h1><p>Executive Receptionist finished a call for ${escapeHtml(match?.business_name || 'your business')}.</p><table style="border-collapse:collapse;width:100%"><tr><td><b>Caller</b></td><td>${escapeHtml(lead.callerName || 'Not provided')}</td></tr><tr><td><b>Phone</b></td><td>${escapeHtml(lead.callerPhone || 'Not provided')}</td></tr><tr><td><b>Need</b></td><td>${escapeHtml(lead.need || 'Not provided')}</td></tr><tr><td><b>Address</b></td><td>${escapeHtml(lead.address || 'Not provided')}</td></tr><tr><td><b>Urgency</b></td><td>${escapeHtml(lead.urgency || 'Not provided')}</td></tr>${lead.orderNumber ? `<tr><td><b>Order</b></td><td>${escapeHtml(lead.orderNumber)}</td></tr>` : ''}${lead.email ? `<tr><td><b>Email</b></td><td>${escapeHtml(lead.email)}</td></tr>` : ''}${lead.escalationReason ? `<tr><td><b>Needs a person</b></td><td>${escapeHtml(lead.escalationReason)}</td></tr>` : ''}</table>${booked ? `<p style="background:#eef5ef;padding:12px;border-radius:8px"><b>Ava booked this caller for ${escapeHtml(booked.window)}.</b><br><a href="${escapeHtml(booked.googleUrl)}">Add to Google Calendar</a>${booked.icsUrl ? ` · <a href="${escapeHtml(booked.icsUrl)}">Download .ics (Outlook, Apple)</a>` : ''}</p>` : ''}<p>Transcript and recording: <a href="${escapeHtml(`${getSiteUrl()}/desk`)}">open your Desk</a>.</p><h2 style="font-size:18px">Summary</h2><p style="white-space:pre-wrap">${escapeHtml(lead.summary)}</p></div>`;
+  const subject = `${junk ? '[Marked not a fit] ' : ''}${booked ? 'Booked by Ava' : 'New Executive Receptionist lead'}${lead.callerName ? ` — ${lead.callerName}` : ''}${lead.need ? ` — ${lead.need}` : ''}`;
+  const html = `<div style="font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#17211b"><h1 style="font-size:22px">New Executive Receptionist lead</h1><p>Executive Receptionist finished a call for ${escapeHtml(match?.business_name || 'your business')}.</p><table style="border-collapse:collapse;width:100%"><tr><td><b>Caller</b></td><td>${escapeHtml(lead.callerName || 'Not provided')}</td></tr><tr><td><b>Phone</b></td><td>${escapeHtml(lead.callerPhone || 'Not provided')}${lead.spokenPhoneNote ? `<br><i>${escapeHtml(lead.spokenPhoneNote)}</i>` : ''}</td></tr><tr><td><b>Need</b></td><td>${escapeHtml(lead.need || 'Not provided')}</td></tr><tr><td><b>Address</b></td><td>${escapeHtml(lead.address || 'Not provided')}</td></tr><tr><td><b>Urgency</b></td><td>${escapeHtml(lead.urgency || 'Not provided')}</td></tr>${lead.orderNumber ? `<tr><td><b>Order</b></td><td>${escapeHtml(lead.orderNumber)}</td></tr>` : ''}${lead.email ? `<tr><td><b>Email</b></td><td>${escapeHtml(lead.email)}</td></tr>` : ''}${lead.escalationReason ? `<tr><td><b>Needs a person</b></td><td>${escapeHtml(lead.escalationReason)}</td></tr>` : ''}</table>${booked ? `<p style="background:#eef5ef;padding:12px;border-radius:8px"><b>Ava booked this caller for ${escapeHtml(booked.window)}.</b><br><a href="${escapeHtml(booked.googleUrl)}">Add to Google Calendar</a>${booked.icsUrl ? ` · <a href="${escapeHtml(booked.icsUrl)}">Download .ics (Outlook, Apple)</a>` : ''}</p>` : ''}<p>Transcript and recording: <a href="${escapeHtml(`${getSiteUrl()}/desk`)}">open your Desk</a>.</p><h2 style="font-size:18px">Summary</h2><p style="white-space:pre-wrap">${escapeHtml(lead.summary)}</p></div>`;
 
   let sms: AvaLeadSmsResult = { ...SMS_SKIPPED_NO_CONSENT };
   if (effects.sendEmail) {
