@@ -140,10 +140,14 @@ describe('aerial leads scoring', () => {
 });
 
 describe('aerial leads pricing and parcels', () => {
-  it('prices sq ft x rate, rounded to $5, with an optional floor', () => {
+  it('prices max($150, sq ft x rate rounded to $5)', () => {
+    assert.equal(estimatePrice(300), 150);
+    assert.equal(estimatePrice(517), 155);
+    assert.equal(estimatePrice(1000), 300);
     assert.equal(estimatePrice(550), 165);
-    assert.equal(estimatePrice(406), 120);
+    assert.equal(estimatePrice(406), 150);
     assert.equal(estimatePrice(100, { ratePerSqft: 0.3, minimumPrice: 99, roundTo: 5 }), 99);
+    assert.equal(parsePriceConfig({}).minimumPrice, 150);
     assert.deepEqual(parsePriceConfig({ ratePerSqft: '0.25' }).ratePerSqft, 0.25);
     assert.deepEqual(parsePriceConfig({ ratePerSqft: 'abc' }).ratePerSqft, 0.3);
   });
