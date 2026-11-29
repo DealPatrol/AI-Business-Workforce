@@ -10,7 +10,7 @@ import { FRONT_PORCH_GROWTH_ORIGIN } from '@/lib/site-url';
 import fpg from '@/components/fpg/fpg.module.css';
 import { ClosingCards } from '@/components/fpg/Blocks';
 import { FPG_COMPARE_CHECKED_LABEL } from '@/lib/fpg/competitors';
-import { ER_HOME, FPG_FREE_TOOLS, FPG_PUBLIC_PHONE, FPG_PUBLIC_PHONE_HREF, FPG_SERVICES, fpgIndustries } from '@/lib/fpg/site';
+import { ER_HOME, FPG_FREE_TOOLS, FPG_PLANS, FPG_PUBLIC_PHONE, FPG_PUBLIC_PHONE_HREF, FPG_SERVICES, fpgIndustries } from '@/lib/fpg/site';
 
 const seo = pageSeo('/');
 const title = renderedTitle(seo);
@@ -19,7 +19,7 @@ const description = seo.description;
 const HOME_FAQS = [
   {
     q: 'What is Front Porch Growth?',
-    a: 'Front Porch Growth is a set of marketing tools for home-service shops: done-for-you AI Search Visibility (HVAC, plumbing, electrical and roofing), YardMailer postcards, Google Business Profile setup, a free SEO and AI-visibility grader, Lead Scout, and review-request tools. Cole Collins built it in Hanceville, Alabama.',
+    a: 'Front Porch Growth is a set of marketing tools for home-service shops. The main plans are $79 a month for review requests and missed-call text-back, $99 for a done-for-you Google profile, and $149 for both. We also do AI Search Visibility (HVAC, plumbing, electrical and roofing), YardMailer postcards, Google Business Profile setup, a free SEO and AI-visibility grader, Lead Scout, and review-request tools. Cole Collins built it in Hanceville, Alabama.',
   },
   {
     q: 'Where is the AI receptionist?',
@@ -122,26 +122,55 @@ export default function SuiteHomePage() {
       <div className={fpg.wrap}>
         <section className={fpg.hero} id="start">
           <span className={fpg.eyebrow}>Front Porch Growth · Marketing for home-service shops</span>
-          <h1>Get found, and get picked, by the homeowners near you.</h1>
+          <h1>More Google reviews, a busier profile, and no missed calls.</h1>
           <p className={fpg.lede}>
-            Postcards that show a homeowner a project for their own house, a Google profile set up right, honest review requests, and AI search work
-            so ChatGPT and Google’s AI can name your shop. Published prices, and nothing goes out until you approve it.
+            Plans start at $79 a month, with no contract. We ask every customer for a review by text, keep your Google profile posting, draft your
+            review replies, and text back the callers you miss. Nothing goes out until you approve it.
           </p>
           <div className={fpg.actions}>
-            <Link className={fpg.primary} href="/ai-visibility">
+            <a className={fpg.primary} href={FPG_PLANS[0].href}>
+              Start with Reviews + Text-Back, $79/mo
+            </a>
+            <a className={fpg.secondary} href="#plans">
+              Compare the three plans
+            </a>
+            <Link className={fpg.secondary} href="/ai-visibility">
               Grade my site free
-            </Link>
-            <Link className={fpg.secondary} href="/ai-search-visibility">
-              Get a free AI Gap Report
-            </Link>
-            <Link className={fpg.secondary} href="/pricing">
-              See prices
             </Link>
           </div>
           <p className={fpg.fine}>
             Questions first? Call <a href={FPG_PUBLIC_PHONE_HREF}>{FPG_PUBLIC_PHONE}</a>. Need the phone answered instead? That is our sister brand,{' '}
             <a href={ER_HOME}>Executive Receptionist</a>.
           </p>
+        </section>
+
+        <section className={fpg.section} id="plans">
+          <span className={fpg.kicker}>Plans</span>
+          <h2 className={fpg.h2}>Three flat plans. Month to month. Cancel anytime.</h2>
+          <ul className={fpg.grid3}>
+            {FPG_PLANS.map((plan) => (
+              <li className={fpg.card} key={plan.key}>
+                {plan.badge ? <span className={fpg.tag}>{plan.badge}</span> : null}
+                <h3>{plan.name}</h3>
+                <p>{plan.blurb}</p>
+                <span className={fpg.price}>
+                  {plan.price}
+                  {plan.period}
+                </span>
+                <ul className={fpg.list}>
+                  {plan.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+                <p>
+                  <a className={fpg.primary} href={plan.href}>
+                    Choose {plan.name}
+                  </a>
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className={fpg.fine}>Per location, billed monthly. Setup takes about 5 minutes and needs no card. Want the done-for-you AI search work instead? <Link href="/ai-search-visibility">See AI Search Visibility</Link>.</p>
         </section>
 
         <section className={fpg.section} id="why">

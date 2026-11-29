@@ -15,13 +15,41 @@ export const ER_COMPARE = 'https://executivereceptionist.com/compare';
 
 export type FpgLink = { href: string; label: string; detail?: string };
 
-export const FPG_SERVICES: Array<FpgLink & { price: string }> = [
+export const FPG_LOCAL_ORIGIN = 'https://fpg-local-growth.vercel.app';
+
+/** The lead offer: three flat monthly plans, no contract. Checkout lives on the Front Porch Growth Local app. */
+export const FPG_PLANS: Array<{ key: string; name: string; price: string; period: string; blurb: string; bullets: string[]; href: string; badge?: string }> = [
   {
-    href: '/ai-search-visibility',
-    label: 'AI Search Visibility',
-    price: 'Free Gap Report · $497 Sprint · from $1,997/mo',
-    detail: 'Done-for-you work so ChatGPT, Google AI Overviews and Perplexity can find and cite your shop. For HVAC, plumbing, electrical, roofing, dental, med spa, law and B2B.',
+    key: 'reviews',
+    name: 'Reviews + Text-Back',
+    price: '$79',
+    period: '/month',
+    blurb: 'The two features shops use most, without a contract.',
+    bullets: ['Text-message review requests', 'Missed-call text-back', 'Review page and QR code for the truck', 'AI-drafted review replies you approve'],
+    href: `${FPG_LOCAL_ORIGIN}/signup?plan=reviews`,
   },
+  {
+    key: 'profile',
+    name: 'Local Profile',
+    price: '$99',
+    period: '/month',
+    blurb: 'A busy, active Google profile, done for you.',
+    bullets: ['3 Google Business Profile posts a week', 'Replies drafted for every review', 'Weekly Google Maps rank grid', 'Monthly profile checkup'],
+    href: `${FPG_LOCAL_ORIGIN}/signup?plan=profile`,
+  },
+  {
+    key: 'complete',
+    name: 'Front Porch Complete',
+    price: '$149',
+    period: '/month',
+    blurb: 'Profile, reviews and text-back in one plan.',
+    bullets: ['Everything in Local Profile', 'Everything in Reviews + Text-Back', 'Priority setup with Cole'],
+    href: `${FPG_LOCAL_ORIGIN}/signup?plan=complete`,
+    badge: 'Best value',
+  },
+];
+
+export const FPG_SERVICES: Array<FpgLink & { price: string }> = [
   {
     href: '/postcards',
     label: 'YardMailer postcards',
@@ -45,6 +73,12 @@ export const FPG_SERVICES: Array<FpgLink & { price: string }> = [
     label: 'Business lead lists',
     price: 'From $20, one time',
     detail: 'A spreadsheet of businesses in the industry you sell to, with the email each one publishes.',
+  },
+  {
+    href: '/ai-search-visibility',
+    label: 'AI Search Visibility',
+    price: 'Free Gap Report · $497 Sprint · from $1,997/mo',
+    detail: 'Done-for-you work so ChatGPT, Google AI Overviews and Perplexity can find and cite your shop. For HVAC, plumbing, electrical, roofing, dental, med spa, law and B2B.',
   },
 ];
 

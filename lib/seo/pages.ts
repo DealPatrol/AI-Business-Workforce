@@ -23,9 +23,9 @@ export const ROOT_SEO: SeoSpec = {
 
 const PAGES = {
   '/': {
-    title: 'Local Growth & AI Search for Trades | Front Porch Growth',
+    title: 'Review & Google Profile Plans $79-$149 | Front Porch Growth',
     description:
-      'AI search visibility for Alabama trades, YardMailer postcards, Google profile setup, and a free AI visibility grader. From Hanceville, AL.',
+      'Month-to-month plans for home-service shops: review requests and missed-call text-back $79, Google profile $99, both $149. No contract. Hanceville, AL.',
     titleMode: 'absolute',
     receptionist: false,
   },
