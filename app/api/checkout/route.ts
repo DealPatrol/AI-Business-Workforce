@@ -15,6 +15,7 @@ import {
   safeCancelPath,
   type AvaPlanKey,
 } from '@/lib/stripe-checkout';
+import { AVA_PLANS } from '@/lib/ava/pricing';
 import { startAvaPlanCheckout } from '@/lib/ava/plan-checkout';
 import { buildGbpBundleCheckoutParams, buildGbpCareCheckoutParams, startGbpCheckout } from '@/lib/ava/gbp-checkout';
 import { gbpBundleFromParam, gbpCareKeyFromParam } from '@/lib/ava/gbp-packages';
@@ -31,9 +32,10 @@ function sanitizePrefillToken(value: unknown) {
   return token;
 }
 
-/** Old buttons and links may still post plan=pilot; they start the Starter plan now. */
+/** Old buttons may still post plan=pilot; those start grandfathered Starter. A blank plan starts Core. */
 function normalizeAvaPlan(planKey: string): AvaPlanKey | null {
-  if (planKey === '' || planKey === 'pilot') return 'starter';
+  if (planKey === 'pilot') return 'starter';
+  if (planKey === '') return 'core';
   return isAvaPlanKey(planKey) ? planKey : null;
 }
 
@@ -216,6 +218,14 @@ export async function POST(req: NextRequest) {
     const avaPlan = normalizeAvaPlan(planKey);
     if (!avaPlan) {
       return checkoutError(req, 'Invalid Executive Receptionist plan.', 400, '/pricing#plans');
+    }
+    if (!AVA_PLANS[avaPlan].purchasable) {
+      return checkoutError(
+        req,
+        'Text-Back is on the waitlist until carrier verification is approved.',
+        409,
+        '/missed-call',
+      );
     }
     const result = await avaCheckoutUrl(
       req,

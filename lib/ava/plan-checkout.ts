@@ -21,9 +21,20 @@ export function avaPlanForPriceId(priceId: string | null | undefined, env: NodeJ
   return null;
 }
 
-/** Optional metered overage price for Overflow (STRIPE_AVA_OVERFLOW_MINUTE_PRICE_ID). Unset today. */
+/** One-time setup price for Core and Full Shop. Empty on plans with no setup fee. */
+export function avaSetupPriceId(planKey: AvaPlanKey, env: NodeJS.ProcessEnv = process.env) {
+  const name = AVA_PLANS[planKey].setupPriceEnv;
+  return name ? readStripePriceId(env[name]) : '';
+}
+
+/**
+ * Overage price id for manual invoice items. Checkout never adds this as a line item.
+ * Overflow reads STRIPE_AVA_OVERFLOW_MINUTE_PRICE_ID. Core and Full Shop read their
+ * STRIPE_AVA_*_OVERAGE_PRICE_ID vars.
+ */
 export function avaOveragePriceId(planKey: AvaPlanKey, env: NodeJS.ProcessEnv = process.env) {
-  return planKey === 'overflow' ? readStripePriceId(env.STRIPE_AVA_OVERFLOW_MINUTE_PRICE_ID) : '';
+  const name = AVA_PLANS[planKey].overagePriceEnv;
+  return name ? readStripePriceId(env[name]) : '';
 }
 
 /** Starter's once-only first-month coupon from env. */
@@ -39,6 +50,12 @@ export async function startAvaPlanCheckout(input: {
   qualificationId?: string;
   prefillToken?: string;
 }) {
+  if (!AVA_PLANS[input.planKey].purchasable) {
+    return {
+      error: 'Text-Back is on the waitlist until carrier verification is approved.',
+      status: 409 as const,
+    };
+  }
   const secret = process.env.STRIPE_SECRET_KEY;
   if (!secret) {
     console.error('STRIPE_SECRET_KEY is not set; Executive Receptionist checkout cannot start.');
@@ -50,7 +67,7 @@ export async function startAvaPlanCheckout(input: {
       origin: input.origin,
       planKey: input.planKey,
       priceId: avaPlanPriceId(input.planKey),
-      overagePriceId: avaOveragePriceId(input.planKey),
+      setupPriceId: avaSetupPriceId(input.planKey),
       firstMonthCouponId: avaFirstMonthCouponId(input.planKey),
       qualificationId: input.qualificationId,
       prefillToken: input.prefillToken,

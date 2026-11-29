@@ -15,9 +15,10 @@ in-person setup claims.
 
 Env vars:
 - `STRIPE_AVA_OVERFLOW_PRICE_ID` = the $25/month price. It's set for Production and Preview.
-- `STRIPE_AVA_OVERFLOW_MINUTE_PRICE_ID` is optional and **unset**. If it's set to a metered
-  recurring price, Checkout adds it as a second line item, the same way the store plan adds
-  `store_call`.
+- `STRIPE_AVA_OVERFLOW_MINUTE_PRICE_ID` is optional and **unset**. Checkout does not add it.
+  Overage prices, including Core (`STRIPE_AVA_CORE_OVERAGE_PRICE_ID`) and Full Shop
+  (`STRIPE_AVA_FULLSHOP_OVERAGE_PRICE_ID`), are manual invoice items. They are never Checkout
+  line items.
 
 There's no metered price yet. Creating one needs a Billing Meter, and the Stripe connector we
 used can't create meters. Billing Meters are the current Stripe requirement for metered prices.
@@ -26,17 +27,17 @@ To switch to automatic metering later:
    `payload[stripe_customer_id]`, value `payload[value]`.
 2. Create a monthly metered price on the product, graduated tiers: 1–60 at $0, then 61+ at
    $1.00. Report every answered minute, and the first 60 are free.
-3. Set `STRIPE_AVA_OVERFLOW_MINUTE_PRICE_ID`. New checkouts will include it.
+3. Set `STRIPE_AVA_OVERFLOW_MINUTE_PRICE_ID` for the invoice-item reporter. Checkout will not add it.
 4. Add a reporter, for example in `/api/webhooks/elevenlabs` next to `meterStoreCall`, that sends
    `ceil(call_duration_secs / 60)` per conversation with identifier
    `overflow_min_<conversation_id>`, for customers with `plan='overflow'`.
 
 ## Checkout
 
-`/api/checkout?plan=overflow` and `/buy/overflow` create a subscription Checkout Session with the
-$25 price. There's no coupon and no trial. The submit text says "60 minutes included per month.
-$1/min after 60, billed on your next invoice." Metadata: `plan=overflow`,
-`included_minutes=60`, `overage_cents=100`.
+`/api/checkout?plan=overflow` and `/buy/overflow` still create a subscription Checkout Session with the
+$25 price for grandfathered buyers. There's no coupon and no trial. The submit text discloses
+$1/min after 60, billed on the next invoice. Metadata: `plan=overflow`,
+`included_minutes=60`, `overage_cents=100`. The overage price is not a Checkout line item.
 
 ## Overage reporting today: manual
 

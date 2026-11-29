@@ -48,17 +48,17 @@ const MISSED_CALL_SEO: Record<MissedCallTrade, { title: string; description: str
   hvac: {
     title: 'After-Hours AI Receptionist for HVAC Missed Calls',
     description:
-      'AI Receptionist answers missed HVAC calls and emails you the lead. From $79/mo, first month $1.',
+      'AI Receptionist answers missed HVAC calls and emails you the lead. Core $397/mo.',
   },
   plumbing: {
     title: 'AI Receptionist for Missed Plumbing Calls',
     description:
-      'AI Receptionist answers missed plumbing calls and emails you the lead. From $79/mo, first month $1.',
+      'AI Receptionist answers missed plumbing calls and emails you the lead. Core $397/mo.',
   },
   roofing: {
     title: 'AI Receptionist for Missed Roofing Calls',
     description:
-      'AI Receptionist answers missed roofing calls and emails you the lead. From $79/mo, first month $1.',
+      'AI Receptionist answers missed roofing calls and emails you the lead. Core $397/mo.',
   },
 };
 

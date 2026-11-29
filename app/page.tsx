@@ -23,7 +23,7 @@ const HOME_FAQS = [
   },
   {
     q: 'Where is the AI receptionist?',
-    a: 'Ava, the AI receptionist, lives at Executive Receptionist (executivereceptionist.com). Front Porch Growth links there instead of republishing that product. Starter on that site is $79 a month, and Starter is the only plan whose first month is $1.',
+    a: 'Ava, the AI receptionist, lives at Executive Receptionist (executivereceptionist.com). Front Porch Growth links there instead of republishing that product. Core on that site is $397 a month for 300 AI minutes, then $0.35 a minute, plus a $497 setup.',
   },
   {
     q: 'What does a YardMailer postcard cost?',

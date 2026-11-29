@@ -36,7 +36,7 @@ export const TRADE_PAGES: TradePage[] = [
       },
       {
         q: 'Which plan answers after hours?',
-        a: 'Plans from $25 a month; Starter’s first month is $1. That is the same price as the pricing page.',
+        a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. That is the same price as the pricing page.',
       },
     ],
   },

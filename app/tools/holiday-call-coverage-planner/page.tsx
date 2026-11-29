@@ -77,11 +77,11 @@ export default function HolidayPlannerPage() {
           <p>
             Forward the holiday calls to Ava. She says she is an AI receptionist, takes the caller’s name, number, address and what they need, puts the
             urgent ones at the top, and emails you a summary after each call. Plans are flat monthly prices with included minutes, the same on
-            December 25 as on a Tuesday. Starter is $79 a month and the first month is $1.
+            December 25 as on a Tuesday. Core is $397 a month for 300 AI minutes, then $0.35 a minute.
           </p>
           <div className={s.actions}>
-            <TrackedCheckoutLink className={s.btnDark} href="/api/checkout?plan=starter" plan="starter">
-              Start for $1 before the holidays
+            <TrackedCheckoutLink className={s.btnDark} href="/api/checkout?plan=core" plan="core">
+              Get Core before the holidays
             </TrackedCheckoutLink>
             <a className={s.btnLight} href={AVA_DEMO_LINE.href}>
               Hear Ava: {AVA_DEMO_LINE.display}

@@ -1,7 +1,7 @@
 import { exampleSentence } from '@/lib/ava/missed-call-math';
 import { BLS_RECEPTIONIST, GOOGLE_NEARBY_SEARCH } from '@/lib/ava/sources';
 import { AVA_DEMO_LINE } from '@/lib/ava/demo-line';
-import { AVA_PLANS } from '@/lib/ava/pricing';
+import { AVA_OFFER } from '@/lib/ava/pricing';
 
 export type GuideKind = 'trade' | 'guide' | 'comparison' | 'calculator';
 
@@ -54,8 +54,8 @@ const nearbySource: GuideSource = {
   text: `${GOOGLE_NEARBY_SEARCH.name} (${GOOGLE_NEARBY_SEARCH.period}). ${GOOGLE_NEARBY_SEARCH.summary}`,
 };
 
-/** One plan sentence built from AVA_PLANS so trade-page answers never drift from the price list. */
-const PLAN_SENTENCE = `Plans start at Overflow ${AVA_PLANS.overflow.monthlyLabel} a month (${AVA_PLANS.overflow.minutesLabel}, then ${AVA_PLANS.overflow.overageLabel}) and Starter ${AVA_PLANS.starter.monthlyLabel} a month (${AVA_PLANS.starter.minutesLabel}, first month ${AVA_PLANS.starter.firstMonthLabel}); Growth is ${AVA_PLANS.growth.monthlyLabel}, Pro ${AVA_PLANS.pro.monthlyLabel}, and Elite ${AVA_PLANS.elite.monthlyLabel}. Month to month.`;
+/** One plan sentence built from AVA_OFFER so trade-page answers never drift from the price list. */
+const PLAN_SENTENCE = AVA_OFFER.summary;
 
 function costFaq(trade: string): GuideFaq {
   return {
@@ -80,7 +80,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     eyebrow: 'AI answering service for plumbers',
     h1: 'AI answering service for plumbers',
     directAnswer:
-      'Executive Receptionist is an AI answering service for plumbing shops. She answers the calls you forward, asks whether the water is shut off, takes the name, callback number, address, and what’s wrong, and emails you the lead. Plans are Starter $79 a month (first month $1, 100 minutes), Growth $197, Pro $397, and Elite $789. Hear her on the demo line at (256) 952-4935.',
+      'Executive Receptionist is an AI answering service for plumbing shops. She answers the calls you forward, asks whether the water is shut off, takes the name, callback number, address, and what’s wrong, and emails you the lead. Plans are Core $397 a month (300 AI minutes, then $0.35/min, $497 setup) and Full Shop $789 a month (1,000 AI minutes, then $0.25/min, $997 setup). Text-Back is a $97 waitlist with no AI voice. Hear her on the demo line at (256) 952-4935.',
     audience: 'plumbing companies and owner-operators',
     lede:
       'A homeowner with water on the floor does not wait on voicemail. Executive Receptionist picks up, asks whether they can shut the water off, and emails you a lead you can dispatch or call back.',
@@ -101,7 +101,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       'How soon they need someone on site',
     ],
     roiTitle: 'What a missed plumbing call is worth — as an example you edit',
-    roiBody: `Emergency calls are the ones that will not leave a second voicemail. ${exampleSentence({ missedPerWeek: 6, oneIn: 4, jobValue: 425, jobLabel: 'plumbing job' })} A plan from $25 a month is the published price to compare against your own version of that example.`,
+    roiBody: `Emergency calls are the ones that will not leave a second voicemail. ${exampleSentence({ missedPerWeek: 6, oneIn: 4, jobValue: 425, jobLabel: 'plumbing job' })} A plan from $397 a month on Core is the published price to compare against your own version of that example.`,
     faqs: [
       {
         q: 'Can Executive Receptionist tell an emergency from a faucet quote?',
@@ -117,7 +117,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'How much does an AI answering service for plumbers cost?',
-        a: 'Five monthly plans: Overflow $25 (60 minutes, then $1/min after 60), Starter $79 (100 minutes, first month $1), Growth $197 (300 minutes), Pro $397 (1,200 minutes), Elite $789 (2,000 minutes). Month to month, cancel anytime. On Starter and up, if you run past your minutes, Ava keeps answering and we reach out about a bigger plan.',
+        a: 'Text-Back is $97 a month (waitlist, no AI voice). Core is $397 a month (300 AI minutes, then $0.35/min) with a $497 setup. Full Shop is $789 a month (1,000 AI minutes, then $0.25/min) with a $997 setup. Month to month, cancel anytime. On Starter and up, if you run past your minutes, Ava keeps answering and we reach out about a bigger plan.',
       },
     ],
     related: ['ai-answering-service-for-hvac', 'ai-receptionist-for-hvac-and-plumbing-in-alabama', 'ai-receptionist-vs-answering-service'],
@@ -129,7 +129,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for HVAC',
     metaTitle: 'AI Receptionist & Answering Service for HVAC Companies',
     description:
-      'AI Receptionist answers HVAC calls 24/7, takes the job details, and emails you the lead. From $25/mo.',
+      'AI Receptionist answers HVAC calls 24/7, takes the job details, and emails you the lead. Core $397/mo.',
     eyebrow: 'AI answering service for HVAC',
     h1: 'Pick up the no-cool call while the tech is on another roof.',
     audience: 'HVAC contractors and heating and cooling teams',
@@ -174,9 +174,9 @@ export const AVA_GUIDES: AvaGuide[] = [
     navLabel: 'Roofers',
     blurb: 'Storm, leak, inspection, and replacement calls while crews are on roofs.',
     title: 'AI Answering Service for Roofers',
-    metaTitle: 'AI Receptionist for Roofing Companies, Plans from $25/mo',
+    metaTitle: 'AI Receptionist for Roofing Companies, Core $397/mo',
     description:
-      'AI Receptionist answers roofing calls 24/7, takes the job details, and emails you the lead. From $25/mo.',
+      'AI Receptionist answers roofing calls 24/7, takes the job details, and emails you the lead. Core $397/mo.',
     eyebrow: 'AI answering service for roofers',
     h1: 'Catch the storm calls that hit while every ladder is already up.',
     audience: 'roofing contractors and storm-response crews',
@@ -223,7 +223,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for Electricians',
     metaTitle: 'AI Receptionist & Answering Service for Electricians',
     description:
-      'AI Receptionist answers electrical calls and emails you the lead. She does not give electrical advice. From $25/mo.',
+      'AI Receptionist answers electrical calls and emails you the lead. She does not give electrical advice. Core $397/mo.',
     eyebrow: 'AI answering service for electricians',
     h1: 'Take the panel call without stepping off the ladder.',
     audience: 'electrical contractors',
@@ -246,7 +246,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       'Repair now or an estimate later',
     ],
     roiTitle: 'Use your own average ticket, not a national electrical average',
-    roiBody: `Service calls and panel replacements should not share one pretend average. ${exampleSentence({ missedPerWeek: 5, oneIn: 4, jobValue: 280, jobLabel: 'electrical service call' })} If you mostly sell panel upgrades, raise the job value. The point is to see the gap next to a plan from $25 a month, with your numbers.`,
+    roiBody: `Service calls and panel replacements should not share one pretend average. ${exampleSentence({ missedPerWeek: 5, oneIn: 4, jobValue: 280, jobLabel: 'electrical service call' })} If you mostly sell panel upgrades, raise the job value. The point is to see the gap next to a plan from $397 a month on Core, with your numbers.`,
     faqs: [
       {
         q: 'Will Executive Receptionist tell people how to reset a breaker?',
@@ -268,9 +268,9 @@ export const AVA_GUIDES: AvaGuide[] = [
     navLabel: 'Landscapers',
     blurb: 'Installs, cleanups, and design-build estimates while the crew is on site.',
     title: 'AI Answering Service for Landscapers',
-    metaTitle: 'AI Receptionist for Landscapers, 24/7, Plans from $25/mo',
+    metaTitle: 'AI Receptionist for Landscapers, 24/7, Core $397/mo',
     description:
-      'AI Receptionist answers landscaping calls 24/7, takes the job details, and emails you the lead. From $25/mo.',
+      'AI Receptionist answers landscaping calls 24/7, takes the job details, and emails you the lead. Core $397/mo.',
     eyebrow: 'AI answering service for landscapers',
     h1: 'Stay on the install. Let Executive Receptionist take the next estimate call.',
     audience: 'landscaping companies',
@@ -315,9 +315,9 @@ export const AVA_GUIDES: AvaGuide[] = [
     navLabel: 'Lawn care',
     blurb: 'Weekly mowing, cleanups, and route leads while you are on a mower.',
     title: 'AI Answering Service for Lawn Care',
-    metaTitle: 'AI Receptionist for Lawn Care Companies, Plans from $25/mo',
+    metaTitle: 'AI Receptionist for Lawn Care Companies, Core $397/mo',
     description:
-      'AI Receptionist answers lawn care calls 24/7, takes the job details, and emails you the lead. From $25/mo.',
+      'AI Receptionist answers lawn care calls 24/7, takes the job details, and emails you the lead. Core $397/mo.',
     eyebrow: 'AI answering service for lawn care',
     h1: 'Take the new-route call without killing the mower.',
     audience: 'lawn care and mowing companies',
@@ -364,7 +364,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for Pest Control',
     metaTitle: 'AI Receptionist & Answering Service for Pest Control',
     description:
-      'AI receptionist and answering service for pest control: Ava answers 24/7, asks what they saw and where, and emails you the lead. From $25/mo.',
+      'AI receptionist and answering service for pest control: Ava answers 24/7, asks what they saw and where, and emails you the lead. Core $397/mo.',
     eyebrow: 'AI answering service for pest control',
     h1: 'AI receptionist and answering service for pest control companies',
     directAnswer: `Executive Receptionist (Ava) is an AI receptionist for pest control companies. She answers the calls you forward 24/7, asks what the caller saw, where, and whether children or pets live there, then emails you the lead with the name, callback number, and address. She does not recommend pesticides or promise a treatment. ${PLAN_SENTENCE} Demo line: ${AVA_DEMO_LINE.display}.`,
@@ -417,7 +417,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for Cleaning Companies',
     metaTitle: 'AI Receptionist & Answering Service for Cleaning Companies',
     description:
-      'AI receptionist for cleaning companies: Ava answers 24/7, takes beds, baths, pets and move-out dates, and emails you the lead. From $25/mo.',
+      'AI receptionist for cleaning companies: Ava answers 24/7, takes beds, baths, pets and move-out dates, and emails you the lead. Core $397/mo.',
     eyebrow: 'AI answering service for cleaning companies',
     h1: 'AI receptionist and answering service for cleaning companies',
     directAnswer: `Executive Receptionist (Ava) is an AI receptionist for house cleaning and commercial cleaning companies. She answers the calls you forward 24/7, asks beds and baths, pets, and whether it is a recurring, deep, or move-out clean, then emails you the lead. She does not quote a price unless you give her one. ${PLAN_SENTENCE} Demo line: ${AVA_DEMO_LINE.display}.`,
@@ -470,7 +470,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for Painters',
     metaTitle: 'AI Receptionist & Answering Service for Painters',
     description:
-      'AI Receptionist answers painting calls 24/7, takes the job details, and emails you the lead. From $25/mo.',
+      'AI Receptionist answers painting calls 24/7, takes the job details, and emails you the lead. Core $397/mo.',
     eyebrow: 'AI answering service for painters',
     h1: 'Take the estimate call without climbing down.',
     audience: 'painting contractors',
@@ -517,7 +517,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for General Contractors',
     metaTitle: 'AI Receptionist & Answering Service for General Contractors',
     description:
-      'AI Receptionist answers contractor calls and emails you the lead. She does not produce a bid on the call. From $25/mo.',
+      'AI Receptionist answers contractor calls and emails you the lead. She does not produce a bid on the call. Core $397/mo.',
     eyebrow: 'AI answering service for general contractors',
     h1: 'Capture the remodel call while you are on a jobsite.',
     audience: 'general contractors and remodeling companies',
@@ -552,7 +552,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'How is this different from a call center?',
-        a: 'A call center is a staffing service with its own price sheet. Executive Receptionist is software on a published plan: five monthly plans from $25 a month (Starter’s first month is $1), with included minutes listed on the plan.',
+        a: 'A call center is a staffing service with its own price sheet. Executive Receptionist is software on a published plan: Core at $397 a month for 300 AI minutes and Full Shop at $789 a month for 1,000 AI minutes, with the allowance listed on the plan.',
       },
     ],
     related: ['ai-receptionist-vs-answering-service', 'ai-answering-service-for-painters', 'ai-answering-service-for-roofers'],
@@ -564,7 +564,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for Dentists',
     metaTitle: 'AI Receptionist & Answering Service for Dentists',
     description:
-      'AI Receptionist for dental front-desk overflow. Not a HIPAA product. Confirm what she may say before you forward the line. From $25/mo.',
+      'AI Receptionist for dental front-desk overflow. Not a HIPAA product. Confirm what she may say before you forward the line. Core $397/mo.',
     eyebrow: 'AI answering service for dental offices',
     h1: 'Cover the front desk when the chair is full and the phone is still ringing.',
     audience: 'dental practices and small clinics',
@@ -611,7 +611,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for Law Firms',
     metaTitle: 'AI Receptionist & Answering Service for Law Firms',
     description:
-      'AI Receptionist takes a name and number for a law-firm callback. She does not give legal advice or run a conflict check. From $25/mo.',
+      'AI Receptionist takes a name and number for a law-firm callback. She does not give legal advice or run a conflict check. Core $397/mo.',
     eyebrow: 'AI answering service for law firms',
     h1: 'Take the consult call when everyone is in a hearing.',
     audience: 'small law firms and solo practices',
@@ -658,7 +658,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for Garage Door Companies',
     metaTitle: 'AI Receptionist for Garage Door Companies',
     description:
-      'AI Receptionist answers garage-door calls and emails you the lead. She does not talk anyone through a spring repair. From $25/mo.',
+      'AI Receptionist answers garage-door calls and emails you the lead. She does not talk anyone through a spring repair. Core $397/mo.',
     eyebrow: 'AI answering service for garage door companies',
     h1: 'Answer the stuck-door call while you are on another driveway.',
     audience: 'garage door repair and installation companies',
@@ -705,7 +705,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for Tree Service',
     metaTitle: 'AI Receptionist for Tree Service Companies',
     description:
-      'AI Receptionist answers tree-service calls and emails you the address. Downed power lines stay a utility call. From $25/mo.',
+      'AI Receptionist answers tree-service calls and emails you the address. Downed power lines stay a utility call. Core $397/mo.',
     eyebrow: 'AI answering service for tree service',
     h1: 'Take the storm-limb call while the chipper is already running.',
     audience: 'tree service and arborist companies',
@@ -752,7 +752,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for Pool Companies',
     metaTitle: 'AI Receptionist & Answering Service for Pool Companies',
     description:
-      'AI Receptionist answers pool-company calls and emails you the lead. She does not prescribe chemicals. From $25/mo.',
+      'AI Receptionist answers pool-company calls and emails you the lead. She does not prescribe chemicals. Core $397/mo.',
     eyebrow: 'AI answering service for pool companies',
     h1: 'Answer the green-pool call while you are in someone else’s equipment pit.',
     audience: 'pool service and repair companies',
@@ -799,7 +799,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for Fencing Companies',
     metaTitle: 'AI Receptionist & Answering Service for Fence Companies',
     description:
-      'AI Receptionist answers fencing calls 24/7, takes the job details, and emails you the lead. From $25/mo.',
+      'AI Receptionist answers fencing calls 24/7, takes the job details, and emails you the lead. Core $397/mo.',
     eyebrow: 'AI answering service for fencing companies',
     h1: 'AI receptionist and answering service for fence companies',
     directAnswer: `Executive Receptionist (Ava) is an AI receptionist for fence companies. She answers the calls you forward 24/7, asks wood, vinyl, or chain link, repair or new, and whether they need a gate, then emails you the lead with the address so you can measure. She does not quote per foot unless you approve a price list. ${PLAN_SENTENCE} Demo line: ${AVA_DEMO_LINE.display}.`,
@@ -847,9 +847,9 @@ export const AVA_GUIDES: AvaGuide[] = [
     navLabel: 'Small business',
     blurb: 'When the owner is the receptionist and the phone rings during the work.',
     title: 'AI Receptionist for Small Business',
-    metaTitle: 'AI Receptionist for Small Business, Plans from $25/mo',
+    metaTitle: 'AI Receptionist for Small Business, Core $397/mo',
     description:
-      'AI Receptionist for small businesses that miss calls while the owner works. It takes a name and number, then emails you. From $25/mo.',
+      'AI Receptionist for small businesses that miss calls while the owner works. It takes a name and number, then emails you. Core $397/mo.',
     eyebrow: 'AI receptionist for small business',
     h1: 'A front desk for the shop where the owner still answers the phone.',
     audience: 'small businesses whose owner or a single employee answers the phone',
@@ -872,7 +872,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       'Anything else you put on a short list',
     ],
     roiTitle: 'Compare Executive Receptionist with a person, using a real wage figure',
-    roiBody: `The U.S. Bureau of Labor Statistics reported median pay for receptionists of $37,230 a year, $17.90 an hour, in May 2024. That is about $3,103 a month before employer taxes, benefits, recruiting, or coverage outside one shift. Executive Receptionist is five monthly plans from $25 a month, and does not do every task that person does — it answers and emails you the lead. ${exampleSentence({ missedPerWeek: 5, oneIn: 4, jobValue: 250, jobLabel: 'job or appointment you would have called back' })}`,
+    roiBody: `The U.S. Bureau of Labor Statistics reported median pay for receptionists of $37,230 a year, $17.90 an hour, in May 2024. That is about $3,103 a month before employer taxes, benefits, recruiting, or coverage outside one shift. Executive Receptionist is Core at $397 a month and Full Shop at $789 a month, and does not do every task that person does — it answers and emails you the lead. ${exampleSentence({ missedPerWeek: 5, oneIn: 4, jobValue: 250, jobLabel: 'job or appointment you would have called back' })}`,
     faqs: [
       {
         q: 'Is an AI receptionist the same as an answering service?',
@@ -880,7 +880,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'What does setup cost?',
-        a: '$0 setup. Plans run from $25 a month (60 minutes, then $1/min after 60) to $789 a month (2,000 minutes). Starter’s first month is $1.',
+        a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives setup.',
       },
       {
         q: 'Can any small business use it?',
@@ -923,7 +923,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       'A lead summary you can act on',
     ],
     roiTitle: 'Put the prices next to each other without a fake percentage',
-    roiBody: `Executive Receptionist’s prices are on this site: five monthly plans from $25 a month (Starter’s first month is $1), with 60, 100, 300, 1,200, or 2,000 included minutes. On Starter and up, past your minutes she keeps answering and we reach out about a bigger plan, with no surprise per-minute charges. A human answering service will give you its own quote. A W-2 receptionist at the May 2024 median is about $3,103 a month in wages alone. ${exampleSentence({ missedPerWeek: 6, oneIn: 4, jobValue: 300, jobLabel: 'callback you would have made' })} Use the calculator so the missed-call side is yours.`,
+    roiBody: `Executive Receptionist’s prices are on this site: Core at $397 a month for 300 AI minutes, then $0.35/min, and Full Shop at $789 a month for 1,000 AI minutes, then $0.25/min. Extra minutes are added to the next invoice. A human answering service will give you its own quote. A W-2 receptionist at the May 2024 median is about $3,103 a month in wages alone. ${exampleSentence({ missedPerWeek: 6, oneIn: 4, jobValue: 300, jobLabel: 'callback you would have made' })} Use the calculator so the missed-call side is yours.`,
     columns: [
       {
         title: 'Voicemail',
@@ -941,7 +941,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     faqs: [
       {
         q: 'Is Executive Receptionist cheaper than an answering service?',
-        a: 'Executive Receptionist’s price is published. Theirs may not be, until you ask. Compare the quote they send with plans from $25 a month. Do not trust a chart that says “save 80%” without showing both invoices.',
+        a: 'Executive Receptionist’s price is published. Theirs may not be, until you ask. Compare the quote they send with plans from $397 a month on Core. Do not trust a chart that says “save 80%” without showing both invoices.',
       },
       {
         q: 'Can Executive Receptionist transfer to a person?',
@@ -968,7 +968,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       {
         option: 'Pro',
         cost: '$397/month',
-        notes: '1,200 minutes included. Best value per minute on the published plans.',
+        notes: '1,000 AI minutes on Full Shop, then $0.25/min. Core is 300 AI minutes, then $0.35/min.',
       },
       {
         option: 'Elite',
@@ -997,7 +997,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'Missed Call Cost Calculator',
     metaTitle: 'AI Receptionist Missed-Call Cost Calculator',
     description:
-      'Estimate missed-call value with your numbers. The calculator shows the formula. It is not a promise. From $25/mo.',
+      'Estimate missed-call value with your numbers. The calculator shows the formula. It is not a promise. Core $397/mo.',
     eyebrow: 'Missed call cost calculator',
     h1: 'What missed calls cost is the arithmetic you put in.',
     audience: 'owners who want a missed-call figure without a fake industry average',
@@ -1017,11 +1017,11 @@ export const AVA_GUIDES: AvaGuide[] = [
       'Decide the booking assumption yourself',
       'Use a job value you have actually charged',
       'Read the formula under the result',
-      'Compare it with plans from $25 a month',
+      'Compare it with plans from $397 a month on Core',
     ],
     roiTitle: 'How the formula works',
     roiBody:
-      'Monthly example = missed calls per week × (1 ÷ “1 in N”) × job value × 52 ÷ 12. The 52 ÷ 12 step turns a week into a month. It assumes every week looks like the week you typed. It ignores seasonality, capacity, and the calls you would have turned down. Executive Receptionist is five monthly plans from $25 a month. The calculator does not subtract that for you, so you can see both numbers.',
+      'Monthly example = missed calls per week × (1 ÷ “1 in N”) × job value × 52 ÷ 12. The 52 ÷ 12 step turns a week into a month. It assumes every week looks like the week you typed. It ignores seasonality, capacity, and the calls you would have turned down. Executive Receptionist is Core at $397 a month and Full Shop at $789 a month. The calculator does not subtract that for you, so you can see both numbers.',
     faqs: [
       {
         q: 'Why is there no official missed-call percentage?',
@@ -1046,7 +1046,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'Missed-Call Answering for Home Services',
     metaTitle: 'AI Receptionist for Missed Home-Service Calls',
     description:
-      'Use an AI Receptionist on calls you do not answer: after hours, overflow, and weekends. She emails you the lead. From $25/mo.',
+      'Use an AI Receptionist on calls you do not answer: after hours, overflow, and weekends. She emails you the lead. Core $397/mo.',
     eyebrow: 'Missed-call answering for home services',
     h1: 'You do not have to give Executive Receptionist every call. Give her the ones you miss.',
     audience: 'home-service businesses that already answer some of the time',
@@ -1099,7 +1099,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     eyebrow: 'Buyer checklist for HVAC companies',
     h1: 'How to choose an AI receptionist for an HVAC company',
     directAnswer:
-      'The useful test is not a “best of” badge. It is whether the receptionist can answer a no-heat or no-cool call, take the job details, and get that lead to you without inventing a price or an arrival time. Executive Receptionist (Ava) does that for HVAC shops: she answers forwarded calls 24/7, asks the questions you approve, and emails you the lead. Plans are Starter $79 a month (first month $1, 100 minutes), Growth $197, Pro $397, and Elite $789. Call the demo line at (256) 952-4935; she answers as Porchlight Heating & Air, a made-up HVAC company. Ava’s main HVAC page, with sample calls and plans, is executivereceptionist.com/hvac.',
+      'The useful test is not a “best of” badge. It is whether the receptionist can answer a no-heat or no-cool call, take the job details, and get that lead to you without inventing a price or an arrival time. Executive Receptionist (Ava) does that for HVAC shops: she answers forwarded calls 24/7, asks the questions you approve, and emails you the lead. Plans are Core $397 a month (300 AI minutes, then $0.35/min, $497 setup) and Full Shop $789 a month (1,000 AI minutes, then $0.25/min, $997 setup). Text-Back is a $97 waitlist with no AI voice. Call the demo line at (256) 952-4935; she answers as Porchlight Heating & Air, a made-up HVAC company. Ava’s main HVAC page, with sample calls and plans, is executivereceptionist.com/hvac.',
     audience: 'HVAC contractors comparing AI receptionist options',
     lede:
       'HVAC phones spike in heat waves and cold snaps, often while every tech is already on a roof or in a crawlspace. A receptionist that only takes a name is not enough. You need the address, what the system is doing, and whether anyone in the house is medically vulnerable — then an email you can act on.',
@@ -1128,7 +1128,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'How much does Executive Receptionist cost for an HVAC shop?',
-        a: 'Five monthly plans: Overflow $25 (60 minutes, then $1/min after 60), Starter $79 (100 minutes, first month $1), Growth $197 (300 minutes), Pro $397 (1,200 minutes), Elite $789 (2,000 minutes). Month to month, cancel anytime. There is no free plan. On Starter and up, if you run past your minutes, Ava keeps answering and we reach out about a bigger plan.',
+        a: 'Text-Back is $97 a month (waitlist, no AI voice). Core is $397 a month (300 AI minutes, then $0.35/min) with a $497 setup. Full Shop is $789 a month (1,000 AI minutes, then $0.25/min) with a $997 setup. Month to month, cancel anytime. There is no free plan. On Starter and up, if you run past your minutes, Ava keeps answering and we reach out about a bigger plan.',
       },
       {
         q: 'Can I hear it before I buy?',
@@ -1157,7 +1157,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     eyebrow: 'AI receptionist for HVAC and plumbing in Alabama',
     h1: 'AI receptionist for HVAC and plumbing in Alabama',
     directAnswer:
-      'Executive Receptionist is an AI phone receptionist run by Cole Collins in Hanceville, Alabama. HVAC and plumbing shops in Gadsden, Birmingham, Huntsville, Cullman, Decatur, and the rest of the state can forward missed and after-hours calls to her. She takes the name, callback number, address, and what’s wrong, and emails you the lead. Plans are Starter $79 a month (first month $1, 100 minutes), Growth $197, Pro $397, and Elite $789. Call the demo line at (256) 952-4935; it is an Alabama number, and she answers as a made-up HVAC shop.',
+      'Executive Receptionist is an AI phone receptionist run by Cole Collins in Hanceville, Alabama. HVAC and plumbing shops in Gadsden, Birmingham, Huntsville, Cullman, Decatur, and the rest of the state can forward missed and after-hours calls to her. She takes the name, callback number, address, and what’s wrong, and emails you the lead. Plans are Core $397 a month (300 AI minutes, then $0.35/min, $497 setup) and Full Shop $789 a month (1,000 AI minutes, then $0.25/min, $997 setup). Text-Back is a $97 waitlist with no AI voice. Call the demo line at (256) 952-4935; it is an Alabama number, and she answers as a made-up HVAC shop.',
     audience: 'Alabama HVAC and plumbing shop owners',
     lede:
       'The setup is the same in every city: you keep your business number and forward the calls you cannot pick up. Cole is based in Hanceville, near Cullman and Gadsden, and works with shops across Alabama. This page does not claim a list of current customers in each city.',
@@ -1186,7 +1186,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'What does it cost in Alabama?',
-        a: 'The same published plans as the rest of the country: Starter $79 a month (100 minutes, first month $1), Growth $197, Pro $397, Elite $789. Month to month, cancel anytime. There is no separate Alabama rate.',
+        a: 'The same published plans as the rest of the country: Core $397 a month (300 AI minutes, then $0.35/min, $497 setup) and Full Shop $789 a month (1,000 AI minutes, then $0.25/min, $997 setup). Month to month, cancel anytime. There is no separate Alabama rate.',
       },
       {
         q: 'Is the demo line a local number?',
@@ -1218,7 +1218,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         city: 'Cullman',
-        body: 'Cullman is close to the operator’s Hanceville address. HVAC and plumbing shops here use the same five monthly plans, from $25 a month on Overflow, or $1 the first month on Starter, then $79 a month.',
+        body: 'Cullman is close to the operator’s Hanceville address. HVAC and plumbing shops here use the same plans, Core at $397 a month (300 AI minutes, then $0.35/min, $497 setup) and Full Shop at $789 a month.',
       },
       {
         city: 'Decatur',
@@ -1246,11 +1246,11 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'After-Hours Answering Service for Small Businesses',
     metaTitle: 'After-Hours AI Receptionist & Answering Service',
     description:
-      'An AI after-hours answering service: Ava answers nights, weekends and holidays, takes the details, and emails you the lead. From $25/mo.',
+      'An AI after-hours answering service: Ava answers nights, weekends and holidays, takes the details, and emails you the lead. Core $397/mo.',
     eyebrow: 'After-hours answering service',
     h1: 'After-hours answering service that picks up every time',
     directAnswer:
-      'Executive Receptionist (Ava) answers the calls you forward after you close: nights, weekends and holidays. She says she is an AI receptionist, takes the name, callback number, address and what the caller needs, flags the urgent ones at the top of the summary, and emails you the lead. Plans are Starter $79 a month (first month $1, 100 minutes), Growth $197, Pro $397 and Elite $789. Hear her at (256) 952-4935.',
+      'Executive Receptionist (Ava) answers the calls you forward after you close: nights, weekends and holidays. She says she is an AI receptionist, takes the name, callback number, address and what the caller needs, flags the urgent ones at the top of the summary, and emails you the lead. Plans are Core $397 a month (300 AI minutes, then $0.35/min, $497 setup) and Full Shop $789 a month (1,000 AI minutes, then $0.25/min, $997 setup). Text-Back is a $97 waitlist with no AI voice. Hear her at (256) 952-4935.',
     audience: 'small businesses that close before their callers do',
     lede:
       'Forward your line when you lock up. Ava answers, asks the questions you approved, and the lead is in your inbox before you open in the morning.',
@@ -1283,7 +1283,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'What does it cost?',
-        a: 'Overflow $25 a month (60 minutes, then $1/min after 60), Starter $79 a month (100 minutes, first month $1), Growth $197 (300), Pro $397 (1,200), Elite $789 (2,000). No per-minute overage on Starter and up.',
+        a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. No per-minute overage on Starter and up.',
       },
     ],
     related: ['missed-call-answering-home-services', 'ai-receptionist-vs-answering-service', 'missed-call-cost-calculator'],
@@ -1296,11 +1296,11 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'Bilingual Answering Service: English and Spanish',
     metaTitle: 'Spanish & English AI Receptionist for Small Business',
     description:
-      'A bilingual AI answering service: Ava answers in English and switches to Spanish when the caller does, then emails you the lead. From $25/mo.',
+      'A bilingual AI answering service: Ava answers in English and switches to Spanish when the caller does, then emails you the lead. Core $397/mo.',
     eyebrow: 'Bilingual answering service',
     h1: 'An answering service that switches to Spanish when your caller does',
     directAnswer:
-      'Executive Receptionist (Ava) answers in English and switches to Spanish when a caller starts in Spanish, then keeps going: name, callback number, address and what they need. She emails you the summary. Spanish is included on every plan: Starter $79 a month (first month $1), Growth $197, Pro $397, Elite $789. Try it on the demo line, (256) 952-4935, by speaking Spanish.',
+      'Executive Receptionist (Ava) answers in English and switches to Spanish when a caller starts in Spanish, then keeps going: name, callback number, address and what they need. She emails you the summary. Spanish is included on Core and Full Shop. Try it on the demo line, (256) 952-4935, by speaking Spanish.',
     audience: 'shops with Spanish-speaking customers',
     lede:
       'A caller who opens with “¿Hablan español?” gets an answer in Spanish, not a voicemail. You get the lead in your email.',
@@ -1346,7 +1346,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     eyebrow: 'Emergency call answering',
     h1: 'Emergency call answering that follows your rules',
     directAnswer:
-      'You write what counts as urgent: no heat with a baby at home, water still running, a tree on the roof. Executive Receptionist (Ava) asks about it on every call and flags those calls at the top of the summary she emails you. She does not dispatch a truck or promise an arrival time. For a gas smell or danger, she tells the caller to call 911 or the gas company. Plans from $25 a month (Starter first month $1). Demo: (256) 952-4935.',
+      'You write what counts as urgent: no heat with a baby at home, water still running, a tree on the roof. Executive Receptionist (Ava) asks about it on every call and flags those calls at the top of the summary she emails you. She does not dispatch a truck or promise an arrival time. For a gas smell or danger, she tells the caller to call 911 or the gas company. Core is $397 a month for 300 AI minutes, then $0.35/min. Demo: (256) 952-4935.',
     audience: 'contractors who take emergency calls',
     lede:
       'Emergency calls come at the worst time. Ava gets the address and the problem while the caller is still on the line, and you decide who calls back.',
@@ -1391,7 +1391,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     eyebrow: 'AI answering service for septic companies',
     h1: 'AI answering service for septic companies',
     directAnswer:
-      'Executive Receptionist (Ava) answers the calls you forward for your septic business: backups, alarms, pump-outs and inspections. She takes the name, callback number, address and what is happening, and emails you the lead. Plans are Starter $79 a month (first month $1, 100 minutes), Growth $197, Pro $397 and Elite $789. Demo line: (256) 952-4935.',
+      'Executive Receptionist (Ava) answers the calls you forward for your septic business: backups, alarms, pump-outs and inspections. She takes the name, callback number, address and what is happening, and emails you the lead. Plans are Core $397 a month (300 AI minutes, then $0.35/min, $497 setup) and Full Shop $789 a month (1,000 AI minutes, then $0.25/min, $997 setup). Text-Back is a $97 waitlist with no AI voice. Demo line: (256) 952-4935.',
     audience: 'septic pumping and repair companies',
     lede: 'A backup into the house is a call that won’t wait. Ava picks up while you are on a pump job and gets the details you need to call back.',
     pain: 'Septic work is mostly in the field. When the phone rings during a pump-out, it goes to voicemail, and a homeowner with a backup calls the next company.',
@@ -1422,7 +1422,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'How much does it cost?',
-        a: 'Overflow $25 a month (60 minutes, then $1/min after 60), Starter $79 a month (100 minutes, first month $1), Growth $197 (300), Pro $397 (1,200), Elite $789 (2,000). Month to month.',
+        a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. Month to month.',
       },
     ],
     related: ['ai-answering-service-for-plumbers', 'emergency-call-answering', 'missed-call-cost-calculator'],
@@ -1434,11 +1434,11 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for Water Damage Restoration',
     metaTitle: 'AI Receptionist for Water Damage Restoration',
     description:
-      'An AI answering service for water damage restoration companies: Ava answers 24/7, takes the loss details, and emails you the lead. From $25/mo.',
+      'An AI answering service for water damage restoration companies: Ava answers 24/7, takes the loss details, and emails you the lead. Core $397/mo.',
     eyebrow: 'AI answering service for restoration companies',
     h1: 'AI answering service for water damage restoration',
     directAnswer:
-      'Executive Receptionist (Ava) answers restoration calls you forward, day or night. She asks where the water is coming from, whether it is stopped, the address and the callback number, and emails you the lead with urgent calls flagged first. Plans are Starter $79 a month (first month $1), Growth $197, Pro $397, Elite $789. Demo line: (256) 952-4935.',
+      'Executive Receptionist (Ava) answers restoration calls you forward, day or night. She asks where the water is coming from, whether it is stopped, the address and the callback number, and emails you the lead with urgent calls flagged first. Plans are Core $397 a month (300 AI minutes, then $0.35/min, $497 setup) and Full Shop $789 a month (1,000 AI minutes, then $0.25/min, $997 setup). Demo line: (256) 952-4935.',
     audience: 'water damage restoration companies',
     lede: 'A flooded basement call comes in at 2 AM. Ava answers, gets the source and the address, and you decide who rolls.',
     pain: 'Restoration jobs go to the company that answers first. Voicemail at night means the job goes to someone else.',
@@ -1465,7 +1465,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'How much does it cost?',
-        a: 'Overflow $25 a month (60 minutes, then $1/min after 60), Starter $79 a month (100 minutes, first month $1), Growth $197 (300), Pro $397 (1,200), Elite $789 (2,000).',
+        a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice.',
       },
     ],
     related: ['emergency-call-answering', 'ai-answering-service-for-plumbers', 'after-hours-answering-service'],
@@ -1477,11 +1477,11 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for Locksmiths',
     metaTitle: 'AI Receptionist & Answering Service for Locksmiths',
     description:
-      'An AI answering service for locksmiths: Ava answers 24/7, takes the lockout details and location, and emails you the lead. From $25/mo.',
+      'An AI answering service for locksmiths: Ava answers 24/7, takes the lockout details and location, and emails you the lead. Core $397/mo.',
     eyebrow: 'AI answering service for locksmiths',
     h1: 'AI answering service for locksmiths',
     directAnswer:
-      'Executive Receptionist (Ava) answers locksmith calls you forward: lockouts, rekeys, lock changes and car keys. She takes the name, callback number, location and what is needed, and emails you the lead. Plans are Starter $79 a month (first month $1), Growth $197, Pro $397, Elite $789. Demo line: (256) 952-4935.',
+      'Executive Receptionist (Ava) answers locksmith calls you forward: lockouts, rekeys, lock changes and car keys. She takes the name, callback number, location and what is needed, and emails you the lead. Plans are Core $397 a month (300 AI minutes, then $0.35/min, $497 setup) and Full Shop $789 a month (1,000 AI minutes, then $0.25/min, $997 setup). Demo line: (256) 952-4935.',
     audience: 'locksmiths and lock-and-key shops',
     lede: 'A locked-out caller calls until somebody answers. Ava answers and gets the location so you can call back fast.',
     pain: 'Locksmiths work alone in the field a lot. Every call missed during a job is a lockout that goes to the next listing.',
@@ -1508,7 +1508,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'How much does it cost?',
-        a: 'Overflow $25 a month (60 minutes, then $1/min after 60), Starter $79 a month (100 minutes, first month $1), Growth $197 (300), Pro $397 (1,200), Elite $789 (2,000).',
+        a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice.',
       },
     ],
     related: ['ai-answering-service-for-garage-door', 'after-hours-answering-service', 'missed-call-cost-calculator'],
@@ -1525,7 +1525,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     eyebrow: 'Gadsden, Alabama',
     h1: 'AI answering service for Gadsden shops',
     directAnswer:
-      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama, about an hour from Gadsden. Shops in Gadsden, Rainbow City, Attalla, Southside and the rest of Etowah County keep their number and forward missed or after-hours calls to Ava. She takes the details and emails you the lead. Plans are the same statewide: Starter $79 a month (first month $1), Growth $197, Pro $397, Elite $789. The demo line, (256) 952-4935, is a 256 number.',
+      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama, about an hour from Gadsden. Shops in Gadsden, Rainbow City, Attalla, Southside and the rest of Etowah County keep their number and forward missed or after-hours calls to Ava. She takes the details and emails you the lead. Plans are the same statewide: Core $397 a month (300 AI minutes, then $0.35/min, $497 setup) and Full Shop $789 a month (1,000 AI minutes, then $0.25/min, $997 setup). The demo line, (256) 952-4935, is a 256 number.',
     audience: 'Gadsden and Etowah County shops',
     lede: 'Same setup as anywhere: keep your number, forward the calls you can’t take, and get every lead by email. Setup is done over the phone and email.',
     pain: 'Small Gadsden shops are often one or two trucks with the owner answering the phone. When everyone is on a job, calls go to voicemail.',
@@ -1546,7 +1546,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'Is there a local rate?',
-        a: 'No. The same five plans apply statewide: Overflow $25 (60 minutes, then $1/min after 60), Starter $79 (first month $1), Growth $197, Pro $397, Elite $789.',
+        a: 'No. The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice.',
       },
       {
         q: 'Which Gadsden trades is it set up for?',
@@ -1572,7 +1572,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     eyebrow: 'Birmingham, Alabama',
     h1: 'AI answering service for Birmingham shops',
     directAnswer:
-      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama, north of Birmingham. Shops in Birmingham, Hoover, Vestavia Hills, Trussville and the rest of the metro keep their number and forward missed or after-hours calls to Ava. She takes the details and emails you the lead. Plans are the same statewide: Starter $79 a month (first month $1), Growth $197, Pro $397, Elite $789. Demo line: (256) 952-4935.',
+      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama, north of Birmingham. Shops in Birmingham, Hoover, Vestavia Hills, Trussville and the rest of the metro keep their number and forward missed or after-hours calls to Ava. She takes the details and emails you the lead. Plans are the same statewide: Core $397 a month (300 AI minutes, then $0.35/min, $497 setup) and Full Shop $789 a month (1,000 AI minutes, then $0.25/min, $997 setup). Demo line: (256) 952-4935.',
     audience: 'Birmingham-area home-service shops',
     lede: 'Keep your 205 number, forward what you can’t take, and get every lead by email. Setup is done over the phone and email.',
     pain: 'Birmingham shops juggle lunch-hour overflow, drive time across the metro and after-hours calls. Each unanswered call can go to the next listing.',
@@ -1597,7 +1597,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'Which Birmingham trades is it set up for?',
-        a: 'HVAC, plumbing, electrical, roofing, and other home-service shops across the metro. The greeting and questions are written for your trade, and every call is emailed to you as a lead. Starter is $79 a month with the first month $1.',
+        a: 'HVAC, plumbing, electrical, roofing, and other home-service shops across the metro. The greeting and questions are written for your trade, and every call is emailed to you as a lead. Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup.',
       },
       {
         q: 'Does Ava tell Birmingham callers she is AI?',
@@ -1619,7 +1619,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     eyebrow: 'Cullman, Alabama',
     h1: 'AI answering service for Cullman shops',
     directAnswer:
-      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama, in Cullman County. HVAC, plumbing, roofing, and electrical shops in Cullman, Hanceville, Good Hope, Vinemont, and the rest of the county keep their number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Starter $79 a month (first month $1), Growth $197, Pro $397, Elite $789. The demo line, (256) 952-4935, is a 256 number.',
+      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama, in Cullman County. HVAC, plumbing, roofing, and electrical shops in Cullman, Hanceville, Good Hope, Vinemont, and the rest of the county keep their number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Core $397 a month (300 AI minutes, then $0.35/min, $497 setup) and Full Shop $789 a month (1,000 AI minutes, then $0.25/min, $997 setup). The demo line, (256) 952-4935, is a 256 number.',
     audience: 'Cullman County home-service shops',
     lede: 'This is the operator’s home county. You keep your number, forward the calls you can’t take, and get every lead by email. Setup is done by phone and email, and Cole writes the greeting from your services, hours, and service area.',
     pain: 'Most Cullman County shops are one to three trucks, and the owner is the one answering the phone between jobs. A no-cool call at 9 p.m. or a leak on a Sunday goes to voicemail, and the caller tries the next shop on the list.',
@@ -1644,7 +1644,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'What does it cost?',
-        a: 'The same five plans apply statewide: Overflow $25 (60 minutes, then $1/min after 60), Starter $79 a month (100 minutes, first month $1), Growth $197, Pro $397, Elite $789. Month to month, cancel anytime, no per-minute overage on Starter and up.',
+        a: 'The same plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. Month to month, cancel anytime. Extra minutes are billed on the next invoice.',
       },
       {
         q: 'Can I keep my number and only forward missed calls?',
@@ -1666,7 +1666,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     eyebrow: 'Huntsville, Alabama',
     h1: 'AI answering service for Huntsville shops',
     directAnswer:
-      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama, about an hour south of Huntsville. HVAC, plumbing, roofing, and electrical shops in Huntsville, Madison, Harvest, Hampton Cove, and the rest of Madison County keep their number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the details, and emails you the lead. Plans are the same statewide: Starter $79 a month (first month $1), Growth $197, Pro $397, Elite $789. Demo line: (256) 952-4935.',
+      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama, about an hour south of Huntsville. HVAC, plumbing, roofing, and electrical shops in Huntsville, Madison, Harvest, Hampton Cove, and the rest of Madison County keep their number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the details, and emails you the lead. Plans are the same statewide: Core $397 a month (300 AI minutes, then $0.35/min, $497 setup) and Full Shop $789 a month (1,000 AI minutes, then $0.25/min, $997 setup). Demo line: (256) 952-4935.',
     audience: 'Huntsville and Madison County home-service shops',
     lede: 'Keep your 256 number, forward what you can’t take, and get every lead by email. Setup is done by phone and email. We do not claim a Huntsville office or a list of local customers.',
     pain: 'Huntsville keeps growing, and so does the drive time between jobs. When every tech is on a call across town, the phone rolls to voicemail, and new-construction homeowners with no regular shop yet just call the next listing.',
@@ -1691,7 +1691,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'What does it cost?',
-        a: 'The same five plans apply statewide: Overflow $25 (60 minutes, then $1/min after 60), Starter $79 a month (100 minutes, first month $1), Growth $197, Pro $397, Elite $789. Month to month, cancel anytime.',
+        a: 'The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. Month to month, cancel anytime.',
       },
       {
         q: 'Can Ava book the visit?',
@@ -1708,11 +1708,11 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service in Decatur, AL',
     metaTitle: 'AI Receptionist & Answering Service in Decatur, AL',
     description:
-      'AI answering service for Decatur, Hartselle and Morgan County HVAC, plumbing, roofing and electrical shops. Ava emails you each lead. From $25/mo.',
+      'AI answering service for Decatur, Hartselle and Morgan County HVAC, plumbing, roofing and electrical shops. Ava emails you each lead. Core $397/mo.',
     eyebrow: 'Decatur, Alabama',
     h1: 'AI answering service for Decatur shops',
     directAnswer:
-      'Executive Receptionist is run by Cole Collins in Hanceville, in Cullman County, just south of Morgan County. HVAC, plumbing, roofing, and electrical shops in Decatur, Hartselle, Priceville, Trinity, and the rest of Morgan County keep their number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Overflow $25 a month, Starter $79 (first month $1), Growth $197, Pro $397, Elite $789. Demo line: (256) 952-4935.',
+      'Executive Receptionist is run by Cole Collins in Hanceville, in Cullman County, just south of Morgan County. HVAC, plumbing, roofing, and electrical shops in Decatur, Hartselle, Priceville, Trinity, and the rest of Morgan County keep their number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. Demo line: (256) 952-4935.',
     audience: 'Decatur and Morgan County home-service shops',
     lede: 'Keep your 256 number, forward the calls you can’t take, and get every lead by email. Setup is done by phone and email. We do not claim a Decatur office or a list of local customers.',
     pain: 'A lot of Morgan County shops are one to three trucks, and the owner answers the phone between jobs. When a call comes in while he is under a house in Hartselle or on a roof in Priceville, it goes to voicemail, and the caller tries the next listing.',
@@ -1733,7 +1733,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'Is there a local rate for Morgan County?',
-        a: 'No. The same five plans apply statewide: Overflow $25 (60 minutes, then $1/min after 60), Starter $79 a month (100 minutes, first month $1), Growth $197, Pro $397, Elite $789. Month to month.',
+        a: 'No. The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. Month to month.',
       },
       {
         q: 'Which Decatur trades is it set up for?',
@@ -1755,11 +1755,11 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service in Albertville and Guntersville, AL',
     metaTitle: 'AI Receptionist for Albertville & Guntersville, AL',
     description:
-      'AI answering service for Albertville, Guntersville, Boaz and Arab shops. Forward missed and after-hours calls; Ava emails you the lead. From $25/mo.',
+      'AI answering service for Albertville, Guntersville, Boaz and Arab shops. Forward missed and after-hours calls; Ava emails you the lead. Core $397/mo.',
     eyebrow: 'Marshall County, Alabama',
     h1: 'AI answering service for Albertville and Guntersville shops',
     directAnswer:
-      'Executive Receptionist is run by Cole Collins in Hanceville, in Cullman County, next door to Marshall County. Shops in Albertville, Guntersville, Boaz, Arab, and the rest of Marshall County keep their number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the details, and emails you the lead. Plans are the same statewide: Overflow $25 a month, Starter $79 (first month $1), Growth $197, Pro $397, Elite $789. Demo line: (256) 952-4935.',
+      'Executive Receptionist is run by Cole Collins in Hanceville, in Cullman County, next door to Marshall County. Shops in Albertville, Guntersville, Boaz, Arab, and the rest of Marshall County keep their number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the details, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. Demo line: (256) 952-4935.',
     audience: 'Marshall County home-service shops',
     lede: 'Same setup as anywhere in Alabama: keep your number, forward the calls you can’t take, and get every lead by email. No Marshall County office is claimed; setup is by phone and email.',
     pain: 'Sand Mountain and lake shops cover a lot of road. Between Boaz, Albertville, Arab, and the lake houses around Guntersville, the owner is often driving or on a job when the phone rings, and lake-house owners calling from out of town will not wait on voicemail.',
@@ -1784,7 +1784,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'What does it cost?',
-        a: 'The same five plans apply statewide: Overflow $25 (60 minutes, then $1/min after 60), Starter $79 a month (100 minutes, first month $1), Growth $197, Pro $397, Elite $789. Month to month, cancel anytime.',
+        a: 'The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. Month to month, cancel anytime.',
       },
       {
         q: 'Can I keep my number?',
@@ -1802,11 +1802,11 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service in Anniston and Oxford, AL',
     metaTitle: 'AI Receptionist for Anniston & Oxford, AL Shops',
     description:
-      'AI answering service for Anniston, Oxford, Jacksonville and Calhoun County HVAC, plumbing, roofing and electrical shops. Ava emails each lead. From $25/mo.',
+      'AI answering service for Anniston, Oxford, Jacksonville and Calhoun County HVAC, plumbing, roofing and electrical shops. Ava emails each lead.',
     eyebrow: 'Calhoun County, Alabama',
     h1: 'AI answering service for Anniston and Oxford shops',
     directAnswer:
-      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, and electrical shops in Anniston, Oxford, Jacksonville, Weaver, and the rest of Calhoun County keep their number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Overflow $25 a month, Starter $79 (first month $1), Growth $197, Pro $397, Elite $789. Demo line: (256) 952-4935.',
+      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, and electrical shops in Anniston, Oxford, Jacksonville, Weaver, and the rest of Calhoun County keep their number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. Demo line: (256) 952-4935.',
     audience: 'Calhoun County home-service shops',
     lede: 'Keep your number, forward the calls you can’t take, and get every lead by email. Setup is done by phone and email. We do not claim a Calhoun County office or local customers.',
     pain: 'Most Calhoun County shops run lean. When the crew is on a job in Oxford and the owner is quoting in Jacksonville, the shop line rolls to voicemail, and a caller with no heat calls the next name on the list.',
@@ -1831,7 +1831,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'What does it cost?',
-        a: 'The same five plans apply statewide: Overflow $25 (60 minutes, then $1/min after 60), Starter $79 a month (100 minutes, first month $1), Growth $197, Pro $397, Elite $789. Month to month.',
+        a: 'The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. Month to month.',
       },
       {
         q: 'Does Ava pretend to be a person?',
@@ -1849,11 +1849,11 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service in Tuscaloosa, AL',
     metaTitle: 'AI Receptionist & Answering Service in Tuscaloosa, AL',
     description:
-      'AI answering service for Tuscaloosa and Tuscaloosa County HVAC, plumbing, roofing and electrical shops. Ava emails you each lead. From $25/mo.',
+      'AI answering service for Tuscaloosa and Tuscaloosa County HVAC, plumbing, roofing and electrical shops. Ava emails you each lead. Core $397/mo.',
     eyebrow: 'Tuscaloosa, Alabama',
     h1: 'AI answering service for Tuscaloosa shops',
     directAnswer:
-      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, and electrical shops in Tuscaloosa, Northport, Cottondale, Coker, the rest of Tuscaloosa County keep their 205 number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Overflow $25 a month, Starter $79 (first month $1), Growth $197, Pro $397, Elite $789. Add Google Business Profile care in a bundle from $159 a month. Demo line: (256) 952-4935.',
+      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, and electrical shops in Tuscaloosa, Northport, Cottondale, Coker, the rest of Tuscaloosa County keep their 205 number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. Add Google Business Profile care in a bundle from $159 a month. Demo line: (256) 952-4935.',
     audience: 'Tuscaloosa and Tuscaloosa County home-service shops',
     lede: 'Keep your 205 number, forward the calls you can’t take, and get every lead by email. Setup is done by phone and email. We do not claim a Tuscaloosa office or a list of local customers.',
     pain: 'Plenty of Tuscaloosa County shops run one to three trucks, and the owner answers the phone between jobs. When a call comes in while he is in a crawlspace in Northport or on a roof in Cottondale, it goes to voicemail, and the caller tries the next listing.',
@@ -1874,7 +1874,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'Is there a local rate for Tuscaloosa County?',
-        a: 'No. The same five plans apply statewide: Overflow $25 (60 minutes, then $1/min after 60), Starter $79 a month (100 minutes, first month $1), Growth $197, Pro $397, Elite $789. Month to month.',
+        a: 'No. The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. Month to month.',
       },
       {
         q: 'Can you also keep my Google Business Profile up to date?',
@@ -1896,11 +1896,11 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service in Montgomery, AL',
     metaTitle: 'AI Receptionist & Answering Service in Montgomery, AL',
     description:
-      'AI answering service for Montgomery and the River Region HVAC, plumbing, roofing and electrical shops. Ava emails you each lead. From $25/mo.',
+      'AI answering service for Montgomery and the River Region HVAC, plumbing, roofing and electrical shops. Ava emails you each lead. Core $397/mo.',
     eyebrow: 'Montgomery, Alabama',
     h1: 'AI answering service for Montgomery shops',
     directAnswer:
-      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, and electrical shops in Montgomery, Prattville, Millbrook, Wetumpka, Pike Road keep their 334 number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Overflow $25 a month, Starter $79 (first month $1), Growth $197, Pro $397, Elite $789. Add Google Business Profile care in a bundle from $159 a month. Demo line: (256) 952-4935.',
+      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, and electrical shops in Montgomery, Prattville, Millbrook, Wetumpka, Pike Road keep their 334 number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. Add Google Business Profile care in a bundle from $159 a month. Demo line: (256) 952-4935.',
     audience: 'Montgomery and the River Region home-service shops',
     lede: 'Keep your 334 number, forward the calls you can’t take, and get every lead by email. Setup is done by phone and email. We do not claim a Montgomery office or a list of local customers.',
     pain: 'Many River Region shops are small crews where the owner runs the jobs and the phone. A call that comes in while he is on a service call in Prattville or Pike Road goes to voicemail, and the caller often dials the next shop on the map.',
@@ -1921,7 +1921,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'Is there a local rate for the River Region?',
-        a: 'No. The same five plans apply statewide: Overflow $25 (60 minutes, then $1/min after 60), Starter $79 a month (100 minutes, first month $1), Growth $197, Pro $397, Elite $789. Month to month.',
+        a: 'No. The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. Month to month.',
       },
       {
         q: 'Can you also keep my Google Business Profile up to date?',
@@ -1943,11 +1943,11 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service in Florence, AL',
     metaTitle: 'AI Receptionist & Answering Service in Florence, AL',
     description:
-      'AI answering service for Florence and the Shoals HVAC, plumbing, roofing and electrical shops. Ava emails you each lead. From $25/mo.',
+      'AI answering service for Florence and the Shoals HVAC, plumbing, roofing and electrical shops. Ava emails you each lead. Core $397/mo.',
     eyebrow: 'Florence, Alabama',
     h1: 'AI answering service for Florence shops',
     directAnswer:
-      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, and electrical shops in Florence, Muscle Shoals, Sheffield, Tuscumbia, the rest of Lauderdale and Colbert counties keep their 256 number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Overflow $25 a month, Starter $79 (first month $1), Growth $197, Pro $397, Elite $789. Add Google Business Profile care in a bundle from $159 a month. Demo line: (256) 952-4935.',
+      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, and electrical shops in Florence, Muscle Shoals, Sheffield, Tuscumbia, the rest of Lauderdale and Colbert counties keep their 256 number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. Add Google Business Profile care in a bundle from $159 a month. Demo line: (256) 952-4935.',
     audience: 'Florence and the Shoals home-service shops',
     lede: 'Keep your 256 number, forward the calls you can’t take, and get every lead by email. Setup is done by phone and email. We do not claim a Florence office or a list of local customers.',
     pain: 'A lot of Shoals shops are one to three trucks, and the owner answers the phone between jobs. When a call comes in while he is under a house in Sheffield or on a roof in Tuscumbia, it goes to voicemail, and the caller tries the next listing.',
@@ -1968,7 +1968,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'Is there a local rate for the Shoals?',
-        a: 'No. The same five plans apply statewide: Overflow $25 (60 minutes, then $1/min after 60), Starter $79 a month (100 minutes, first month $1), Growth $197, Pro $397, Elite $789. Month to month.',
+        a: 'No. The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. Month to month.',
       },
       {
         q: 'Can you also keep my Google Business Profile up to date?',
@@ -1990,11 +1990,11 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for Alabama Roofers',
     metaTitle: 'AI Receptionist for Alabama Roofing Companies',
     description:
-      'An AI answering service for Alabama roofers. Ava takes storm-day calls, asks about active leaks and insurance, and emails you each lead. From $25/mo.',
+      'An AI answering service for Alabama roofers. Ava takes storm-day calls, asks about active leaks and insurance, and emails you each lead. Core $397/mo.',
     eyebrow: 'Alabama roofing companies',
     h1: 'AI answering service for Alabama roofers',
     directAnswer:
-      'Executive Receptionist gives Alabama roofing companies an AI receptionist named Ava. After a storm, when every line is ringing, she answers the calls you forward, asks whether water is coming in right now, whether there is visible damage, and whether the homeowner has filed an insurance claim, then emails you the lead with the address. She does not promise inspections, quote prices you have not approved, or give insurance advice. Plans: Overflow $25 a month, Starter $79 (first month $1), Growth $197, Pro $397, Elite $789. It is run by Cole Collins in Hanceville, Alabama.',
+      'Executive Receptionist gives Alabama roofing companies an AI receptionist named Ava. After a storm, when every line is ringing, she answers the calls you forward, asks whether water is coming in right now, whether there is visible damage, and whether the homeowner has filed an insurance claim, then emails you the lead with the address. She does not promise inspections, quote prices you have not approved, or give insurance advice. Plans: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. It is run by Cole Collins in Hanceville, Alabama.',
     audience: 'Alabama roofing and storm-restoration companies',
     lede: 'Storm days are when roofers miss the most calls, because the whole crew is on roofs. Forward the overflow to Ava and sort the active leaks from the “can someone look at it next week” calls in your inbox.',
     pain: 'After a line of storms crosses North Alabama, a roofer can get more calls in an afternoon than in a normal week. The owner is on a ladder, the office line is a cell phone, and the homeowner who reaches a person first usually books that company.',
@@ -2043,11 +2043,11 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for Alabama Contractors',
     metaTitle: 'AI Receptionist for Alabama Contractors and Trades',
     description:
-      'An AI answering service for Alabama HVAC, plumbing, roofing, electrical and septic contractors. Keep your number; Ava emails you each lead. From $25/mo.',
+      'An AI answering service for Alabama HVAC, plumbing, roofing, electrical and septic contractors. Keep your number; Ava emails you each lead. Core $397/mo.',
     eyebrow: 'Alabama trades',
     h1: 'AI answering service for Alabama contractors',
     directAnswer:
-      'Executive Receptionist is an AI answering service for Alabama contractors, run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, electrical, septic, garage door, and other home-service shops keep their existing number and forward missed, busy, or after-hours calls to Ava. She says she is an AI receptionist, asks the questions you approve for your trade, and emails you the lead. Published plans, month to month: Overflow $25 (60 minutes, then $1 a minute), Starter $79 (100 minutes, first month $1), Growth $197 (300), Pro $397 (1,200), Elite $789 (2,000). Demo line: (256) 952-4935.',
+      'Executive Receptionist is an AI answering service for Alabama contractors, run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, electrical, septic, garage door, and other home-service shops keep their existing number and forward missed, busy, or after-hours calls to Ava. She says she is an AI receptionist, asks the questions you approve for your trade, and emails you the lead. Published plans, month to month: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. Demo line: (256) 952-4935.',
     audience: 'Alabama home-service contractors',
     lede: 'Most Alabama trade shops do not need a call center. They need the calls they miss while working to turn into leads instead of voicemails. That is the whole job.',
     pain: 'An Alabama contractor’s busiest hours are the hours nobody is at a desk: the first hot week of summer, the first freeze, and the day after a storm. Calls that roll to voicemail on those days often go to whoever picks up next.',
@@ -2097,11 +2097,11 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Receptionist vs Voicemail for a Small Shop',
     metaTitle: 'AI Receptionist vs Voicemail: What Changes for a Shop',
     description:
-      'Voicemail vs an AI receptionist for a small service business: what the caller hears, what you get back, and what it costs. Plans from $25/mo.',
+      'Voicemail vs an AI receptionist for a small service business: what the caller hears, what you get back, and what it costs. Core $397/mo.',
     eyebrow: 'AI receptionist vs. voicemail',
     h1: 'AI receptionist vs. voicemail: what changes for a small shop',
     directAnswer:
-      'Voicemail is already included in your phone plan, but it leaves the caller to decide whether to talk, and you get whatever they remember to say. An AI receptionist like Executive Receptionist’s Ava answers the call, asks the questions you approve (name, callback number, address, what they need, how urgent), and emails you a written lead. It costs money: Overflow is $25 a month and Starter is $79 a month (first month $1). Whether it is worth it depends on how many calls you miss and what a job is worth to you, so use your own numbers.',
+      'Voicemail is already included in your phone plan, but it leaves the caller to decide whether to talk, and you get whatever they remember to say. An AI receptionist like Executive Receptionist’s Ava answers the call, asks the questions you approve (name, callback number, address, what they need, how urgent), and emails you a written lead. It costs money: Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Whether it is worth it depends on how many calls you miss and what a job is worth to you, so use your own numbers.',
     audience: 'owners deciding whether voicemail is good enough',
     lede: 'Voicemail is not wrong. For a shop that misses a call or two a week, it may be enough. This page lays out the difference so you can decide with your own numbers.',
     pain: 'The problem with voicemail is not the message; it is the callers who hang up without leaving one and call the next shop. You never find out how many there were, because they never left a message.',

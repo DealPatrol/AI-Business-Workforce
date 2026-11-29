@@ -1,25 +1,23 @@
-import { AVA_OFFER, AVA_PLAN_KEYS, AVA_PLANS } from '@/lib/ava/pricing';
+import { AVA_OFFER, AVA_PLANS, AVA_PUBLIC_PLAN_KEYS } from '@/lib/ava/pricing';
 import { ownedOrganizationNodes } from '@/lib/seo/sister-sites';
 import { EXECUTIVE_RECEPTIONIST_ORIGIN, FRONT_PORCH_GROWTH_ORIGIN } from '@/lib/site-url';
 
 type Faq = { q: string; a: string };
 
-/** One Offer per monthly plan. Starter's $1 first month is a once-only discount, so the listed price is the monthly price. */
+/** One Offer per public plan. Text-Back is PreOrder because it is still a waitlist. */
 export function avaOfferNodes(pageUrl: string) {
-  return AVA_PLAN_KEYS.map((key) => {
+  return AVA_PUBLIC_PLAN_KEYS.map((key) => {
     const plan = AVA_PLANS[key];
     return {
       '@type': 'Offer',
       name: `Executive Receptionist - ${plan.label} (${plan.minutesLabel}/month)`,
       price: (plan.monthlyCents / 100).toFixed(2),
       priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      url: pageUrl,
-      description: plan.firstMonthLabel
-        ? `${plan.description} ${AVA_OFFER.starterIntro}`
-        : plan.overageLabel
-          ? `${plan.description} ${plan.minutesLabel} included, ${plan.overageLabel}.`
-          : plan.description,
+      availability: plan.purchasable ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+      url: plan.purchasable ? pageUrl : /^https?:\/\//.test(pageUrl) ? new URL('/missed-call', pageUrl).toString() : '/missed-call',
+      description: plan.setupLabel
+        ? `${plan.description} ${plan.setupLabel} one-time setup. ${plan.overageLabel ?? ''}`.trim()
+        : plan.description,
       priceSpecification: {
         '@type': 'UnitPriceSpecification',
         price: (plan.monthlyCents / 100).toFixed(2),
@@ -109,7 +107,7 @@ export function executiveReceptionistOrganization(extraAreaServed: Array<{ '@typ
     founder: FOUNDER,
     brand: BRANDS,
     description:
-      'Executive Receptionist is an AI phone receptionist, named Ava, for HVAC, plumbing, and other small businesses. Five monthly plans from $25 (Overflow, 60 minutes) to $789.',
+      'Executive Receptionist is an AI phone receptionist, named Ava, for HVAC, plumbing, and other small businesses. Core is $397 a month for 300 AI minutes. Full Shop is $789 a month for 1,000 AI minutes. Text-Back is a $97 waitlist with no AI voice.',
     areaServed: [
       ...extraAreaServed,
       { '@type': 'State', name: 'Alabama' },

@@ -89,14 +89,14 @@ export function BusinessLanding({ page, title, description }: { page: BusinessPa
           {page.hook} {DESK_CALENDAR_LINE(page.bookingNoun)}
         </p>
         <div className="hvac-cta-row">
-          <PlanCheckoutButton plan="starter" className="hvac-btn hvac-btn-primary">
-            Start for $1
+          <PlanCheckoutButton plan="core" className="hvac-btn hvac-btn-primary">
+            Get Core
           </PlanCheckoutButton>
           <a className="hvac-btn hvac-btn-ghost" href={demo.href} target="_blank" rel="noopener noreferrer">
             <PhoneCall size={18} /> {demo.label}
           </a>
         </div>
-        <p className="hvac-small">{AVA_OFFER.starterIntro}</p>
+        <p className="hvac-small">{AVA_OFFER.summary}</p>
         <p className="hvac-small">{demo.note}</p>
       </section>
 

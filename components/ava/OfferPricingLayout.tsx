@@ -22,10 +22,10 @@ const FEATURE_GROUPS: Array<{
   {
     heading: 'How you are billed',
     rows: [
-      { feature: 'Starter: 100 minutes a month', value: '$79/mo (first month $1)', included: true },
-      { feature: 'Growth: 300 minutes a month', value: '$197/mo', included: true },
-      { feature: 'Pro: 1,200 minutes a month (best value)', value: '$397/mo', included: true },
-      { feature: 'Elite: 2,000 minutes a month, priority setup', value: '$789/mo', included: true },
+      { feature: 'Text-Back: no AI voice', value: '$97/mo, waitlist, no setup', included: true },
+      { feature: 'Core: 300 AI minutes, then $0.35/min', value: '$397/mo + $497 setup', included: true },
+      { feature: 'Full Shop: 1,000 AI minutes, then $0.25/min', value: '$789/mo + $997 setup', included: true },
+      { feature: 'Promo code FOUNDING', value: 'Waives the setup fee only', included: true },
       { feature: 'Contract', value: 'Month to month', included: true },
     ],
   },
@@ -43,12 +43,12 @@ const FEATURE_GROUPS: Array<{
 const BILLING_STEPS = [
   {
     title: 'Pick a plan',
-    detail: `Choose your minutes. Overflow is ${AVA_PLANS.overflow.monthlyLabel}/month for ${AVA_PLANS.overflow.minutesLabel}, then ${AVA_PLANS.overflow.overageLabel}. Starter's first month is ${AVA_PLANS.starter.firstMonthLabel}, then ${AVA_PLANS.starter.monthlyLabel}/month. Overflow, Growth, Pro and Elite are billed at their monthly price from the first month.`,
+    detail: `Core is ${AVA_PLANS.core.monthlyLabel}/month for ${AVA_PLANS.core.minutesLabel}, then ${AVA_PLANS.core.overageLabel}, plus a ${AVA_PLANS.core.setupLabel} setup. Full Shop is ${AVA_PLANS.fullshop.monthlyLabel}/month for ${AVA_PLANS.fullshop.minutesLabel}, then ${AVA_PLANS.fullshop.overageLabel}, plus a ${AVA_PLANS.fullshop.setupLabel} setup. Promo code FOUNDING waives setup. Text-Back is ${AVA_PLANS.textback.monthlyLabel}/month with no AI voice and is on the waitlist.`,
   },
   {
     title: 'Set up your line',
     detail:
-      'Cole writes the greeting and questions for your shop, and you forward your calls to Ava. Setup is included on every plan.',
+      'Cole writes the greeting and questions for your shop, and you forward your calls to Ava. Core and Full Shop charge the setup fee once at checkout. Promo code FOUNDING waives that fee.',
   },
   {
     title: 'Ava answers',
@@ -64,15 +64,15 @@ const BILLING_STEPS = [
 const FAQS = [
   {
     q: 'What does each plan cost?',
-    a: 'Starter is $79/month with 100 minutes, and your first month is $1. Growth is $197/month with 300 minutes. Pro is $397/month with 1,200 minutes. Elite is $789/month with 2,000 minutes and priority setup.',
+    a: 'Text-Back is $97/month with no AI voice and no setup fee, and it is on the waitlist until carrier verification is approved. Core is $397/month with 300 AI minutes, then $0.35/min, plus a $497 one-time setup. Full Shop is $789/month with 1,000 AI minutes, then $0.25/min, plus a $997 one-time setup. Promo code FOUNDING waives the setup fee only.',
   },
   {
     q: 'Is there a free trial?',
-    a: 'No. Starter’s first month is $1, then $79/month. Growth, Pro and Elite are charged their full monthly price from the first month.',
+    a: 'No. Core and Full Shop are charged their monthly price and the one-time setup fee from the first invoice. Text-Back is not for sale yet.',
   },
   {
     q: 'What counts as a minute?',
-    a: 'Minutes are the time Ava spends on calls she answers for you. Plans differ by how many minutes are included each month. Overflow includes 60 minutes, then $1/min after 60.',
+    a: 'Minutes are the time Ava spends on AI voice calls she answers for you. Core includes 300 minutes, then $0.35/min. Full Shop includes 1,000 minutes, then $0.25/min. Extra minutes are billed on the next invoice. Text-Back has no AI voice minutes.',
   },
   {
     q: 'What if I run past my minutes?',
@@ -88,7 +88,7 @@ const FAQS = [
   },
   {
     q: 'Will it text me or text the caller?',
-    a: 'Not yet. Lead summaries go out by email. Texting is not part of the plans until messaging registration is finished.',
+    a: 'Lead summaries go out by email. Text-Back, the missed-call text plan, is on the waitlist until carrier verification is approved. It is not for sale, and no missed-call texts are sent from this site today.',
   },
   {
     q: 'How do I hear it before I buy?',
@@ -135,7 +135,7 @@ export function OfferPricingLayout({
 
       <section className={styles.hero} id={isPage ? 'top' : undefined}>
         <p className={styles.kicker}>For HVAC and plumbing shops that cannot miss the next repair call</p>
-        {isPage ? <h1>Your 24/7 front desk. Five simple monthly plans.</h1> : <h2>Five plans. Pick your minutes.</h2>}
+        {isPage ? <h1>Your 24/7 front desk. Three plans.</h1> : <h2>Three plans. Core answers the phone.</h2>}
         <p className={styles.lede}>
           Executive Receptionist answers the inbound calls you cannot pick up, 24 hours a day. It writes down the
           caller’s details and the job, then emails you the summary. If you turn on booking, it offers the open windows
@@ -143,10 +143,10 @@ export function OfferPricingLayout({
         </p>
         <div className={styles.heroActions}>
           <DemoLink className={styles.primary}>Try the live demo</DemoLink>
-          <PlanCheckoutButton plan="starter" className={styles.secondary}>Start Starter for $1</PlanCheckoutButton>
+          <PlanCheckoutButton plan="core" className={styles.secondary}>Get Core</PlanCheckoutButton>
         </div>
         <p className={styles.fine}>
-          {AVA_OFFER.starterIntro} Prefer to talk it through? Call{' '}
+          {AVA_OFFER.summary} Prefer to talk it through? Call{' '}
           <a href={AVA_OFFER.contactPhoneHref}>{AVA_OFFER.contactPhoneDisplay}</a>.
         </p>
       </section>
@@ -244,7 +244,7 @@ export function OfferPricingLayout({
             <h2>Try the demo, then pick your plan.</h2>
             <div className={styles.heroActions}>
               <DemoLink className={styles.primary}>Try the live demo</DemoLink>
-              <PlanCheckoutButton plan="pro" className={styles.secondary}>Get Pro, best value</PlanCheckoutButton>
+              <PlanCheckoutButton plan="core" className={styles.secondary}>Get Core</PlanCheckoutButton>
             </div>
           </section>
 

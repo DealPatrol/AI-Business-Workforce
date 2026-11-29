@@ -124,7 +124,7 @@ export const HOLIDAY_FAQS = [
   },
   {
     q: 'Does Executive Receptionist charge extra on holidays?',
-    a: 'No. Plans are a flat monthly price with included minutes, and holidays count the same as any other day. Overflow is $25 a month with 60 minutes and is the only plan with per-minute overage ($1.00 a minute after 60). Starter is $79 a month with 100 minutes, and its first month is $1.',
+    a: 'No. Holidays count the same as any other day. Core is $397 a month for 300 AI minutes, then $0.35 a minute. Full Shop is $789 a month for 1,000 AI minutes, then $0.25 a minute. Extra minutes are added to the next invoice. There is no holiday surcharge.',
   },
   {
     q: 'Can I use Ava only for the holidays?',

@@ -69,14 +69,14 @@ const ECOM_ESCALATES = [
 ];
 
 const COMPARE = [
-  ['How the bill is counted', 'Per minute, per call, or per caller, with overage fees', 'One flat monthly price for your plan’s minutes. No per-minute overage on Starter and up (Overflow: $1/min after 60)'],
-  ['Running past your minutes', 'Overage billed per minute or per call', 'Ava keeps answering. We reach out about moving you up a plan'],
+  ['How the bill is counted', 'Per minute, per call, or per caller, with overage fees', 'A monthly price plus included AI minutes. Core is $0.35/min after 300. Full Shop is $0.25/min after 1,000'],
+  ['Running past your minutes', 'Overage billed per minute or per call', 'Ava keeps answering. Extra minutes are added to the next invoice'],
   ['Booking during the call', 'Often through a connected calendar or scheduling app', 'Once you set your hours in the Desk and turn booking on, Ava books into your Desk calendar during the call. Optional'],
   ['Emergencies and “get me a person”', 'Varies by plan', 'Ava flags it urgent at the top of the emailed summary so you can call back first'],
   ['Spanish-speaking callers', 'Varies by plan', 'Ava switches to Spanish when the caller does'],
   ['Hear it before you pay', 'Often a sales demo first', 'Six sample calls, a call-in line, and a browser demo on this page'],
-  ['Getting started', 'Free trial, then a monthly plan', 'Starter’s first month is $1, then $79/month'],
-  ['Setup', 'Do it yourself', 'Done with you by Cole, included on every plan'],
+  ['Getting started', 'Free trial, then a monthly plan', 'Core is $397/month plus a $497 setup. FOUNDING waives setup'],
+  ['Setup', 'Do it yourself', 'Done with you by Cole. Core $497, Full Shop $997, once'],
 ] as const;
 
 /** Published plans, read from each company's own pricing page on the date below. */
@@ -98,11 +98,11 @@ const FAQS = [
   },
   {
     q: 'Is there a free trial?',
-    a: 'No free plan or trial. Starter’s first month is $1, then $79/month. Growth, Pro and Elite are billed at their monthly price from the first month.',
+    a: 'No free plan or trial. Core and Full Shop are billed at their monthly price plus the one-time setup fee from the first invoice. Promo code FOUNDING waives the setup fee. Text-Back is a waitlist.',
   },
   {
     q: 'Which plan is the best value?',
-    a: 'Pro: 1,200 minutes for $397 a month, about $0.33 a minute. That is 4x the minutes of Growth for about 2x the price.',
+    a: 'Full Shop is the lower rate per included minute: 1,000 minutes for $789 a month, about $0.79 a minute, then $0.25/min. Core is $397 a month for 300 minutes, then $0.35/min, and fits most shops.',
   },
   {
     q: 'Can I hear her first?',
@@ -164,18 +164,18 @@ export default function StartPage() {
           callers who need a person, with their name, number, and what they need.
         </p>
         <div className={styles.heroActions}>
-          <PlanCheckoutButton plan="starter" className={styles.cta}>Start for $1</PlanCheckoutButton>
+          <PlanCheckoutButton plan="core" className={styles.cta}>Get Core</PlanCheckoutButton>
           <a className={styles.callCta} href={AVA_DEMO_LINE.href}>
             Call Ava now: {AVA_DEMO_LINE.display}
           </a>
         </div>
         <ul className={styles.trust} aria-label="The offer">
-          <li>Starter: first month $1, then $79/mo</li>
-          <li>Pro: 1,200 minutes for $397/mo, best value</li>
-          <li>Month to month, cancel anytime</li>
+          <li>Core: $397/mo, 300 AI minutes, then $0.35/min</li>
+          <li>Full Shop: $789/mo, 1,000 AI minutes, then $0.25/min</li>
+          <li>$497 or $997 setup. FOUNDING waives it. Month to month</li>
         </ul>
         <p className={styles.fine}>
-          {AVA_OFFER.starterIntro} <a href="#pricing">See all five plans</a>.
+          {AVA_OFFER.summary} <a href="#pricing">See the plans</a>.
         </p>
         <div className={styles.picker}>
           <HeroDemoPicker label="Hear Ava for your business" />
@@ -227,8 +227,8 @@ export default function StartPage() {
             <tbody>
               <tr className={styles.usRow}>
                 <th scope="row">Ava</th>
-                <td>A flat monthly plan with included minutes; no per-minute overage on Starter and up</td>
-                <td>$79/mo for 100 minutes (first month $1). Pro $397/mo for 1,200 minutes</td>
+                <td>Monthly plan with included AI minutes, then a published per-minute rate on the next invoice</td>
+                <td>Core $397/mo for 300 minutes, then $0.35/min, plus $497 setup. Full Shop $789/mo for 1,000 minutes, then $0.25/min</td>
               </tr>
               {VENDOR_PLANS.map((vendor) => (
                 <tr key={vendor.name}>
@@ -364,7 +364,7 @@ export default function StartPage() {
 
       <div className={styles.stickyBar}>
         <a href={AVA_DEMO_LINE.href}>Call Ava</a>
-        <PlanCheckoutButton plan="starter" className={styles.stickyCta}>Start for $1</PlanCheckoutButton>
+        <PlanCheckoutButton plan="core" className={styles.stickyCta}>Get Core</PlanCheckoutButton>
       </div>
     </main>
   );

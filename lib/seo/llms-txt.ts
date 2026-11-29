@@ -14,7 +14,7 @@ const SHARED_FACTS = `Cole Collins, based in Hanceville, Alabama, operates Execu
 - Ava does not quote prices the owner has not approved, and does not give technical, legal, or medical advice. In-call booking is optional and only offers windows the owner has set.
 - For HVAC, plumbing, and other home-service shops, plus dentists, law firms, med spas, and similar offices.
 - Try it: call (256) 952-4935. She answers as Porchlight Heating & Air, a made-up HVAC company. Browser demo: https://executivereceptionist.com/receptionist-demo
-- Plans, month to month, no free pilot: Overflow $25/mo (60 minutes, then $1.00 per minute after 60; the only plan with per-minute overage; answers 24/7, takes caller details, emails a summary), Starter $79/mo (100 minutes; Starter is the only plan whose first month is $1), Growth $197/mo (300 minutes), Pro $397/mo (1,200 minutes, most popular), Elite $789/mo (2,000 minutes, priority setup). https://executivereceptionist.com/pricing
+- Plans, month to month, no free pilot: Text-Back $97/mo (no AI voice, no setup, waitlist until carrier verification, not for sale), Core $397/mo (300 AI minutes, then $0.35/min, $497 one-time setup), Full Shop $789/mo (1,000 AI minutes, then $0.25/min, $997 one-time setup). Promo code FOUNDING waives the setup fee only. Overage is a manual invoice item, not a Checkout line. https://executivereceptionist.com/pricing
 - Packages (Ava + Google Business Profile care): Profile Care $99/mo, Profile Care Plus $179/mo, bundles Answered & Found $159/mo (Starter + Care), Booked & Found $259/mo (Growth + Care), Front of the Map $499/mo (Pro + Care Plus); bundles include the $99 Google profile setup. https://executivereceptionist.com/receptionist/packages
 - Book a free 15-minute demo (package finder runs in the browser): https://executivereceptionist.com/receptionist/book-a-demo
 - HVAC page: https://executivereceptionist.com/hvac
@@ -84,8 +84,8 @@ export function llmsFullTxtForHost(hostHeader: string | null | undefined) {
 - Do not say there is a live handoff to a person on every call. After the lead arrives, the shop owner calls the customer back.
 - Do not invent review counts, close rates, or “number one” claims.
 - Only cite (256) 595-3354 as the public number. The demo line is (256) 952-4935.
-- Starter is the only plan with a $1 first month. Overflow, Growth, Pro, and Elite bill at their monthly price from month one.
-- Overflow ($25/mo) is the only plan with overage: $1.00 per minute after 60. Starter and up have no per-minute overage.
+- Core and Full Shop bill the monthly price plus a one-time setup fee from the first invoice. Promo code FOUNDING waives setup only.
+- Core is $0.35 per minute after 300. Full Shop is $0.25 per minute after 1,000. Those minutes are added to the next invoice. Text-Back is not for sale until carrier verification.
 - Front Porch Growth pages should not be described as the home of the receptionist product.
 `;
 }

@@ -3,68 +3,98 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { AVA_PLAN_KEYS, AVA_PLANS, isAvaPlanKey } from '@/lib/ava/pricing';
+import { AVA_PLAN_KEYS, AVA_PLANS, AVA_PUBLIC_PLAN_KEYS, isAvaPlanKey } from '@/lib/ava/pricing';
+import { avaPlanForPriceId } from '@/lib/ava/plan-checkout';
 import { buildAvaCheckoutParams } from '@/lib/stripe-checkout';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 describe('monthly plans', () => {
-  it('publishes five plans from $25 to $789, Overflow first', () => {
-    assert.deepEqual(AVA_PLAN_KEYS, ['overflow', 'starter', 'growth', 'pro', 'elite']);
+  it('publishes Text-Back, Core, and Full Shop, and keeps the old ladder grandfathered', () => {
+    assert.deepEqual(AVA_PUBLIC_PLAN_KEYS, ['textback', 'core', 'fullshop']);
+    assert.deepEqual(AVA_PLAN_KEYS, ['textback', 'core', 'fullshop', 'overflow', 'starter', 'growth', 'pro', 'elite']);
     assert.deepEqual(
-      AVA_PLAN_KEYS.map((k) => [AVA_PLANS[k].monthlyCents, AVA_PLANS[k].minutes]),
-      [[2500, 60], [7900, 100], [19700, 300], [39700, 1200], [78900, 2000]],
+      AVA_PUBLIC_PLAN_KEYS.map((k) => [AVA_PLANS[k].monthlyCents, AVA_PLANS[k].minutes, AVA_PLANS[k].setupCents]),
+      [
+        [9700, 0, null],
+        [39700, 300, 49700],
+        [78900, 1000, 99700],
+      ],
     );
-  });
-
-  it('Overflow is the only plan with overage: $1/min after 60', () => {
-    assert.equal(AVA_PLANS.overflow.overageCentsPerMinute, 100);
-    assert.equal(AVA_PLANS.overflow.overageLabel, '$1/min after 60');
-    for (const key of ['starter', 'growth', 'pro', 'elite'] as const) assert.equal(AVA_PLANS[key].overageCentsPerMinute, null);
-    const copy = AVA_PLANS.overflow.features.join(' ') + ' ' + AVA_PLANS.overflow.description;
-    for (const re of [/book/i, /\bsms\b/i, /text/i, /transfer/i, /calendar/i, /in-person/i, /\$59/]) {
-      assert.equal(re.test(copy), false, `Overflow copy matches ${re}`);
+    for (const key of ['overflow', 'starter', 'growth', 'pro', 'elite'] as const) {
+      assert.equal(AVA_PLANS[key].status, 'grandfathered');
+      assert.equal(AVA_PLANS[key].purchasable, true);
     }
   });
 
-  it('gives only Starter a $1 first month', () => {
+  it('keeps Text-Back off checkout until carrier verification, with no AI voice and no setup', () => {
+    assert.equal(AVA_PLANS.textback.purchasable, false);
+    assert.equal(AVA_PLANS.textback.voice, false);
+    assert.equal(AVA_PLANS.textback.setupCents, null);
+    assert.equal(AVA_PLANS.textback.overageCentsPerMinute, null);
+  });
+
+  it('bills Core and Full Shop overage after the included minutes', () => {
+    assert.equal(AVA_PLANS.core.overageCentsPerMinute, 35);
+    assert.equal(AVA_PLANS.core.overageLabel, '$0.35/min after 300');
+    assert.equal(AVA_PLANS.fullshop.overageCentsPerMinute, 25);
+    assert.equal(AVA_PLANS.fullshop.overageLabel, '$0.25/min after 1,000');
+    assert.equal(AVA_PLANS.overflow.overageCentsPerMinute, 100);
+  });
+
+  it('gives only grandfathered Starter a $1 first month', () => {
     assert.equal(AVA_PLANS.starter.firstMonthCents, 100);
-    for (const key of ['overflow', 'growth', 'pro', 'elite'] as const) assert.equal(AVA_PLANS[key].firstMonthCents, null);
+    for (const key of AVA_PUBLIC_PLAN_KEYS) assert.equal(AVA_PLANS[key].firstMonthCents, null);
   });
 
-  it('features Pro, with the lowest price per minute', () => {
-    const featured = AVA_PLAN_KEYS.filter((k) => AVA_PLANS[k].featured);
-    assert.deepEqual(featured, ['pro']);
-    const perMinute = (k: (typeof AVA_PLAN_KEYS)[number]) => AVA_PLANS[k].monthlyCents / AVA_PLANS[k].minutes;
-    for (const key of AVA_PLAN_KEYS) if (key !== 'pro') assert.ok(perMinute('pro') < perMinute(key), key);
-    assert.equal(AVA_PLANS.pro.minutes / AVA_PLANS.growth.minutes, 4);
+  it('features Core', () => {
+    const featured = AVA_PUBLIC_PLAN_KEYS.filter((k) => AVA_PLANS[k].featured);
+    assert.deepEqual(featured, ['core']);
   });
 
-  it('per-minute labels match the math', () => {
+  it('per-minute labels match the math on plans that include minutes', () => {
     for (const key of AVA_PLAN_KEYS) {
       const plan = AVA_PLANS[key];
+      if (plan.minutes === 0) continue;
       assert.equal(plan.perMinuteLabel, `$${(plan.monthlyCents / plan.minutes / 100).toFixed(2)}/min`);
     }
   });
 
-  it('no longer accepts the retired pilot or store keys as plans', () => {
+  it('still recognizes grandfathered keys and rejects retired pilot and store keys', () => {
     assert.equal(isAvaPlanKey('pilot'), false);
     assert.equal(isAvaPlanKey('store'), false);
     assert.equal(isAvaPlanKey('elite'), true);
+    assert.equal(isAvaPlanKey('textback'), true);
+    assert.equal(isAvaPlanKey('fullshop'), true);
+  });
+
+  it('maps new and grandfathered price ids without treating setup prices as the plan', () => {
+    const env = {
+      STRIPE_AVA_TEXTBACK_PRICE_ID: 'price_textback',
+      STRIPE_AVA_CORE_PRICE_ID: 'price_core',
+      STRIPE_AVA_CORE_SETUP_PRICE_ID: 'price_core_setup',
+      STRIPE_AVA_FULLSHOP_PRICE_ID: 'price_fullshop',
+      STRIPE_AVA_STARTER_PRICE_ID: 'price_starter',
+    } as unknown as NodeJS.ProcessEnv;
+    assert.equal(avaPlanForPriceId('price_core', env), 'core');
+    assert.equal(avaPlanForPriceId('price_textback', env), 'textback');
+    assert.equal(avaPlanForPriceId('price_fullshop', env), 'fullshop');
+    assert.equal(avaPlanForPriceId('price_starter', env), 'starter');
+    assert.equal(avaPlanForPriceId('price_core_setup', env), null);
   });
 });
 
 describe('plan checkout', () => {
   const origin = 'https://executivereceptionist.com';
 
-  it('Starter applies the first-month coupon, no trial, Executive Receptionist branding', () => {
+  it('Starter applies the first-month coupon and does not also allow a promo code', () => {
     const p = buildAvaCheckoutParams({ origin, planKey: 'starter', priceId: 'price_starter', firstMonthCouponId: 'coupon1' });
     assert.equal(p.get('mode'), 'subscription');
     assert.equal(p.get('line_items[0][price]'), 'price_starter');
     assert.equal(p.get('discounts[0][coupon]'), 'coupon1');
+    assert.equal(p.get('allow_promotion_codes'), null);
     assert.equal(p.get('subscription_data[trial_period_days]'), null);
     assert.equal(p.get('branding_settings[display_name]'), 'Executive Receptionist');
-    assert.equal(p.get('metadata[product]'), 'ava');
     assert.equal(p.get('metadata[plan]'), 'starter');
     assert.equal(p.get('subscription_data[metadata][included_minutes]'), '100');
     assert.match(p.get('success_url') || '', /onboarding\/ava\?session_id=\{CHECKOUT_SESSION_ID\}&plan=starter/);
@@ -74,30 +104,79 @@ describe('plan checkout', () => {
     assert.throws(() => buildAvaCheckoutParams({ origin, planKey: 'starter', priceId: 'price_starter' }));
   });
 
-  it('Overflow charges $25 today, no coupon, and discloses $1/min after 60', () => {
-    const p = buildAvaCheckoutParams({ origin, planKey: 'overflow', priceId: 'price_overflow', firstMonthCouponId: 'coupon1' });
+  it('Core adds the setup price, allows promo codes, and never adds overage as a line item', () => {
+    const p = buildAvaCheckoutParams({
+      origin,
+      planKey: 'core',
+      priceId: 'price_core',
+      setupPriceId: 'price_setup',
+      overagePriceId: 'price_overage',
+      firstMonthCouponId: 'coupon1',
+    });
+    assert.equal(p.get('line_items[0][price]'), 'price_core');
+    assert.equal(p.get('line_items[0][quantity]'), '1');
+    assert.equal(p.get('line_items[1][price]'), 'price_setup');
+    assert.equal(p.get('line_items[1][quantity]'), '1');
+    assert.equal(p.get('line_items[2][price]'), null);
+    assert.equal(p.get('allow_promotion_codes'), 'true');
     assert.equal(p.get('discounts[0][coupon]'), null);
+    assert.equal(p.get('metadata[plan]'), 'core');
+    assert.equal(p.get('metadata[included_minutes]'), '300');
+    assert.equal(p.get('metadata[setup_cents]'), '49700');
+    assert.equal(p.get('subscription_data[metadata][overage_cents]'), '35');
+    assert.match(p.get('custom_text[submit][message]') || '', /\$497/);
+    assert.match(p.get('custom_text[submit][message]') || '', /FOUNDING/);
+    assert.match(p.get('custom_text[submit][message]') || '', /\$0\.35\/min after 300/);
+  });
+
+  it('refuses Core without its setup price', () => {
+    assert.throws(() => buildAvaCheckoutParams({ origin, planKey: 'core', priceId: 'price_core' }));
+  });
+
+  it('Full Shop adds its own setup price and overage metadata', () => {
+    const p = buildAvaCheckoutParams({
+      origin,
+      planKey: 'fullshop',
+      priceId: 'price_full',
+      setupPriceId: 'price_setup',
+      overagePriceId: 'price_overage',
+    });
+    assert.equal(p.get('line_items[1][price]'), 'price_setup');
+    assert.equal(p.get('line_items[2][price]'), null);
+    assert.equal(p.get('metadata[setup_cents]'), '99700');
+    assert.equal(p.get('metadata[included_minutes]'), '1000');
+    assert.equal(p.get('subscription_data[metadata][overage_cents]'), '25');
+    assert.equal(p.get('allow_promotion_codes'), 'true');
+  });
+
+  it('Text-Back has no setup line and allows a promo code', () => {
+    const p = buildAvaCheckoutParams({ origin, planKey: 'textback', priceId: 'price_text', overagePriceId: 'price_overage' });
+    assert.equal(p.get('line_items[0][price]'), 'price_text');
+    assert.equal(p.get('line_items[1][price]'), null);
+    assert.equal(p.get('allow_promotion_codes'), 'true');
+    assert.equal(p.get('metadata[included_minutes]'), '0');
+    assert.equal(p.get('metadata[setup_cents]'), null);
+    assert.match(p.get('custom_text[submit][message]') || '', /No AI voice/);
+  });
+
+  it('Overflow discloses $1/min after 60 and does not add an overage line item', () => {
+    const p = buildAvaCheckoutParams({ origin, planKey: 'overflow', priceId: 'price_overflow', overagePriceId: 'price_meter', firstMonthCouponId: 'coupon1' });
+    assert.equal(p.get('discounts[0][coupon]'), null);
+    assert.equal(p.get('allow_promotion_codes'), 'true');
     assert.equal(p.get('line_items[0][price]'), 'price_overflow');
     assert.equal(p.get('line_items[1][price]'), null);
-    assert.equal(p.get('metadata[plan]'), 'overflow');
     assert.equal(p.get('metadata[included_minutes]'), '60');
     assert.equal(p.get('subscription_data[metadata][overage_cents]'), '100');
     assert.match(p.get('custom_text[submit][message]') || '', /\$1\/min after 60/);
   });
 
-  it('Overflow adds the metered overage price only when one is configured', () => {
-    const p = buildAvaCheckoutParams({ origin, planKey: 'overflow', priceId: 'price_overflow', overagePriceId: 'price_meter' });
-    assert.equal(p.get('line_items[1][price]'), 'price_meter');
-    assert.equal(p.get('line_items[1][quantity]'), null);
-    const s = buildAvaCheckoutParams({ origin, planKey: 'growth', priceId: 'price_growth', overagePriceId: 'price_meter' });
-    assert.equal(s.get('line_items[1][price]'), null);
-  });
-
-  for (const planKey of ['overflow', 'growth', 'pro', 'elite'] as const) {
+  for (const planKey of ['growth', 'pro', 'elite'] as const) {
     it(`${planKey} charges full price: never a coupon, even if one is passed`, () => {
       const p = buildAvaCheckoutParams({ origin, planKey, priceId: `price_${planKey}`, firstMonthCouponId: 'coupon1' });
       assert.equal(p.get('discounts[0][coupon]'), null);
+      assert.equal(p.get('allow_promotion_codes'), 'true');
       assert.equal(p.get('line_items[0][price]'), `price_${planKey}`);
+      assert.equal(p.get('line_items[1][price]'), null);
       assert.equal(p.get('metadata[plan]'), planKey);
       assert.equal(p.get('metadata[included_minutes]'), String(AVA_PLANS[planKey].minutes));
     });

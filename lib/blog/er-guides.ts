@@ -17,7 +17,7 @@ function post(input: Omit<BlogPost, 'words' | 'site' | 'published'>): BlogPost {
 }
 
 const AVA_PLANS_LINE =
-  'Executive Receptionist (Ava) is a flat monthly plan: Overflow $25 for 60 minutes (then $1 a minute after 60), Starter $79 for 100 minutes (the first month is $1), Growth $197 for 300 minutes, Pro $397 for 1,200 minutes, and Elite $789 for 2,000 minutes. Starter and up have no per-minute overage fees; if you run past your minutes, Ava keeps answering and we reach out about a bigger plan.';
+  'Executive Receptionist (Ava) public plans: Text-Back is $97 a month with no AI voice and is on the waitlist until carrier verification. Core is $397 a month for 300 AI minutes, then $0.35 a minute, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25 a minute, plus a $997 setup. Promo code FOUNDING waives the setup fee. Extra minutes are added to the next invoice.';
 
 export const ER_GUIDE_POSTS: BlogPost[] = [
   post({

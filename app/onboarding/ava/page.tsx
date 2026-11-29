@@ -794,11 +794,11 @@ function OnboardingFallback() {
           <span className={styles.eyebrow}>CHECKOUT STARTS YOUR PLAN</span>
           <h1>Start your plan in Stripe, then send setup notes.</h1>
           <p>
-            Starter&apos;s first month is $1, then $79 a month. Plans run up to $789 a month.
+            Core is $397 a month for 300 AI minutes, plus a $497 setup. Full Shop is $789 a month.
             The setup form loads on this page next.
           </p>
-          <CheckoutForm className={styles.checkout} href="/api/checkout?plan=starter">
-            Start for $1
+          <CheckoutForm className={styles.checkout} href="/api/checkout?plan=core">
+            Get Core
           </CheckoutForm>
         </header>
       </div>

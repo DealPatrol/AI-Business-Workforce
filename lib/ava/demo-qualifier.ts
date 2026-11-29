@@ -1,4 +1,4 @@
-import { AVA_PLANS, AVA_PLAN_KEYS, type AvaPlanKey } from '@/lib/ava/pricing';
+import { AVA_PLANS, avaVoicePlanForMinutes, type AvaPlanKey } from '@/lib/ava/pricing';
 import { GBP_BUNDLES, GBP_CARE, type GbpBundle } from '@/lib/ava/gbp-packages';
 import { formatUsd, missedCallExample } from '@/lib/ava/missed-call-math';
 
@@ -35,12 +35,9 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
 
-/** Smallest plan whose included minutes cover the estimate; Elite past 2,000. */
+/** Smallest public AI-voice plan whose included minutes cover the estimate; Full Shop past 1,000. */
 export function planForMinutes(minutes: number): AvaPlanKey {
-  for (const key of AVA_PLAN_KEYS) {
-    if (AVA_PLANS[key].minutes >= minutes) return key;
-  }
-  return 'elite';
+  return avaVoicePlanForMinutes(minutes);
 }
 
 export function bundleForPlan(plan: AvaPlanKey): GbpBundle | null {

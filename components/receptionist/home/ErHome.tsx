@@ -6,7 +6,7 @@ import { FaceToFaceWidget } from '@/components/receptionist/live/FaceToFaceWidge
 import { FeatureTabs } from '@/components/receptionist/home/FeatureTabs';
 import { RoiCalculator } from '@/components/receptionist/home/RoiCalculator';
 import { AVA_DEMO_LINE } from '@/lib/ava/demo-line';
-import { AVA_OFFER, AVA_PLAN_INCLUDES, AVA_PLAN_KEYS, AVA_PLANS } from '@/lib/ava/pricing';
+import { AVA_OFFER, AVA_PLAN_INCLUDES, AVA_PLANS, AVA_PUBLIC_PLAN_KEYS } from '@/lib/ava/pricing';
 import {
   ER_HOME_COMPARISON,
   ER_HOME_FAQS,
@@ -35,7 +35,7 @@ const INDUSTRY_LINKS = [
 ];
 
 export function ErHome({ niche }: { niche?: ErDemoNiche }) {
-  const starter = AVA_PLANS.starter;
+  const core = AVA_PLANS.core;
   return (
     <main className={styles.page}>
       <ErDemoBar />
@@ -53,8 +53,8 @@ export function ErHome({ niche }: { niche?: ErDemoNiche }) {
             ))}
             <Link href="/desk">Log in</Link>
           </nav>
-          <PlanCheckoutButton plan="starter" className={styles.pillDark}>
-            {`Start for ${starter.firstMonthLabel || starter.monthlyLabel}`}
+          <PlanCheckoutButton plan="core" className={styles.pillDark}>
+            {`Get Core · ${core.monthlyLabel}/mo`}
           </PlanCheckoutButton>
         </div>
       </header>
@@ -78,8 +78,8 @@ export function ErHome({ niche }: { niche?: ErDemoNiche }) {
             </a>
           </div>
           <p className={styles.fine}>
-            {starter.firstMonthLabel ? `Starter is ${starter.firstMonthLabel} for your first month. ` : ''}Month to month, cancel
-            anytime.
+            Core is {core.monthlyLabel}/month for {core.minutesLabel}, then {core.overageLabel}, plus a {core.setupLabel} setup.
+            Month to month, cancel anytime.
           </p>
         </div>
 
@@ -103,7 +103,7 @@ export function ErHome({ niche }: { niche?: ErDemoNiche }) {
       <section className={styles.section} id="how">
         <div className={styles.head}>
           <h2>Live on your line without learning new software.</h2>
-          <p>Three steps. Setup is included on every plan.</p>
+          <p>Three steps. Core and Full Shop include a one-time setup fee. Promo code FOUNDING waives it.</p>
         </div>
         <ol className={styles.steps}>
           {ER_HOME_STEPS.map((step, index) => (
@@ -181,12 +181,11 @@ export function ErHome({ niche }: { niche?: ErDemoNiche }) {
         <div className={styles.head}>
           <h2>Simple pricing that follows your call volume.</h2>
           <p>
-            Start at {AVA_PLANS.overflow.monthlyLabel}/mo on Overflow, or pick more minutes. Elite adds priority setup. Month to month, no setup
-            fee. Only Overflow has per-minute overage ({AVA_PLANS.overflow.overageLabel}).
+            Core is {AVA_PLANS.core.monthlyLabel}/mo for {AVA_PLANS.core.minutesLabel} of AI voice, then {AVA_PLANS.core.overageLabel}. Full Shop is {AVA_PLANS.fullshop.monthlyLabel}/mo for {AVA_PLANS.fullshop.minutesLabel}, then {AVA_PLANS.fullshop.overageLabel}. Setup is {AVA_PLANS.core.setupLabel} on Core and {AVA_PLANS.fullshop.setupLabel} on Full Shop. Promo code FOUNDING waives setup. Text-Back is {AVA_PLANS.textback.monthlyLabel}/mo with no AI voice and is on the waitlist.
           </p>
         </div>
         <div className={styles.plans}>
-          {AVA_PLAN_KEYS.map((key) => {
+          {AVA_PUBLIC_PLAN_KEYS.map((key) => {
             const plan = AVA_PLANS[key];
             return (
               <article key={key} className={plan.featured ? styles.planFeatured : styles.plan}>
@@ -194,40 +193,38 @@ export function ErHome({ niche }: { niche?: ErDemoNiche }) {
                   <h3>{plan.label}</h3>
                   {plan.featured ? <span className={styles.popular}>Most popular</span> : null}
                 </div>
-                <p className={styles.planMinutes}>{plan.minutesLabel} a month</p>
+                <p className={styles.planMinutes}>{plan.minutes > 0 ? `${plan.minutesLabel} a month` : plan.minutesLabel}</p>
                 <p className={styles.planPrice}>
                   <b>{plan.monthlyLabel}</b>/mo
                 </p>
-                <p className={styles.planPer}>about {plan.perMinuteLabel} included</p>
+                {plan.minutes > 0 ? <p className={styles.planPer}>about {plan.perMinuteLabel} included</p> : null}
                 {plan.firstMonthLabel ? (
                   <p className={styles.planIntro}>{plan.firstMonthLabel} for your first month</p>
                 ) : null}
+                {plan.setupLabel ? <p className={styles.planIntro}>{plan.setupLabel} one-time setup</p> : null}
                 {plan.overageLabel ? <p className={styles.planIntro}>{plan.overageLabel}</p> : null}
                 <p className={styles.planDesc}>{plan.description}</p>
-                {plan.overageLabel ? (
-                  <ul className={styles.planDesc}>
-                    {plan.features.slice(1).map((feature) => (
-                      <li key={feature}>{feature}</li>
-                    ))}
-                  </ul>
-                ) : null}
-                {key === 'elite' ? <p className={styles.planExtra}>Priority setup</p> : null}
+                <ul className={styles.planDesc}>
+                  {plan.features.map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
+                </ul>
+                {!plan.purchasable ? <p className={styles.planExtra}>Waitlist until carrier verification</p> : null}
                 <PlanCheckoutButton plan={key} className={plan.featured ? styles.pillDark : styles.pillLight} />
               </article>
             );
           })}
         </div>
         <div className={styles.includes}>
-          <h3>Starter, Growth, Pro and Elite include</h3>
+          <h3>Core and Full Shop include</h3>
           <ul>
             {PLAN_INCLUDES.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
           <p className={styles.fine}>
-            Overflow includes 24/7 answering, the caller&rsquo;s details, and an emailed summary of every call. {AVA_OFFER.overflowLine}
+            Text-Back does not include AI voice and is not for sale until carrier verification is approved. {AVA_OFFER.overageNote}
           </p>
-          <p className={styles.fine}>{AVA_OFFER.overageNote}</p>
           <p className={styles.fine}>
             <Link href="/pricing">Full plan details and billing FAQ →</Link>
           </p>
@@ -288,8 +285,8 @@ export function ErHome({ niche }: { niche?: ErDemoNiche }) {
           <a className={styles.pillCream} href="#demo">
             Talk to Ava
           </a>
-          <PlanCheckoutButton plan="starter" className={styles.pillOutline}>
-            {`Start for ${starter.firstMonthLabel || starter.monthlyLabel}`}
+          <PlanCheckoutButton plan="core" className={styles.pillOutline}>
+            {`Get Core · ${core.monthlyLabel}/mo`}
           </PlanCheckoutButton>
         </div>
       </section>

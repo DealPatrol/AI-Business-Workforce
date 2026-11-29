@@ -7,7 +7,7 @@
  * languages, compliance claims (HIPAA, bar rules), or pilot pricing to these pages.
  */
 
-import { AVA_OFFER, AVA_PLANS, AVA_PLAN_KEYS } from '@/lib/ava/pricing';
+import { AVA_PLANS } from '@/lib/ava/pricing';
 
 export type BusinessPageSlug = 'business' | 'dental' | 'law' | 'salon' | 'auto-repair' | 'med-spa' | 'real-estate';
 
@@ -345,7 +345,7 @@ export function businessPageDetails(page: BusinessPage) {
 export const COMMON_BUSINESS_FAQS: BusinessFaq[] = [
   {
     q: 'How much does Ava cost?',
-    a: `There are five monthly plans: ${AVA_PLAN_KEYS.map((key) => `${AVA_PLANS[key].label} ${AVA_PLANS[key].monthlyLabel} (${AVA_PLANS[key].minutesLabel})`).join(', ')}. ${AVA_OFFER.starterIntro} ${AVA_OFFER.overflowLine}`,
+    a: `Core is ${AVA_PLANS.core.monthlyLabel} a month (${AVA_PLANS.core.minutesLabel} of AI voice, then ${AVA_PLANS.core.overageLabel}) with a ${AVA_PLANS.core.setupLabel} one-time setup. Full Shop is ${AVA_PLANS.fullshop.monthlyLabel} a month (${AVA_PLANS.fullshop.minutesLabel}, then ${AVA_PLANS.fullshop.overageLabel}) with a ${AVA_PLANS.fullshop.setupLabel} one-time setup. Promo code FOUNDING waives the setup fee. Month to month. Cancel anytime.`,
   },
   {
     q: 'Do I keep my business number?',

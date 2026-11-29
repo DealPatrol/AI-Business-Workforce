@@ -1,7 +1,7 @@
 export const AVA_HOME_FAQS = [
   {
     q: 'How much does Executive Receptionist cost?',
-    a: 'Five monthly plans: Overflow $25 (60 minutes, then $1/min after 60), Starter $79 (100 minutes, first month $1), Growth $197 (300 minutes), Pro $397 (1,200 minutes, best value), Elite $789 (2,000 minutes). Month to month, cancel anytime. No free plan or trial.',
+    a: 'Text-Back is $97 a month with no AI voice and no setup fee, and it is on the waitlist until carrier verification is approved. Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 one-time setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 one-time setup. Promo code FOUNDING waives the setup fee. Month to month, cancel anytime. No free plan or trial.',
   },
   {
     q: 'Can I hear Executive Receptionist before I pay?',
@@ -13,7 +13,7 @@ export const AVA_HOME_FAQS = [
   },
   {
     q: 'How do I start?',
-    a: 'Pick a plan and check out. Starter charges $1 today for the first month, then $79 a month. Growth, Pro and Elite charge their monthly price today and each month after. Sending the setup form without checkout only emails Cole your notes. It does not start the subscription.',
+    a: 'Pick Core or Full Shop and check out. Core is $397 today plus a $497 setup. Full Shop is $789 today plus a $997 setup. Then the monthly price renews. Promo code FOUNDING waives the setup fee. Text-Back is a waitlist, not a checkout. Sending the setup form without checkout only emails Cole your notes. It does not start the subscription.',
   },
   {
     q: 'What does Executive Receptionist do on a call?',

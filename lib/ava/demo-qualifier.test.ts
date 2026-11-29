@@ -6,13 +6,13 @@ import { AVA_PLANS } from '@/lib/ava/pricing';
 
 describe('demo qualifier', () => {
   it('picks the smallest plan that covers the minutes', () => {
-    assert.equal(planForMinutes(0), 'overflow');
-    assert.equal(planForMinutes(60), 'overflow');
-    assert.equal(planForMinutes(61), 'starter');
-    assert.equal(planForMinutes(250), 'growth');
-    assert.equal(planForMinutes(1000), 'pro');
-    assert.equal(planForMinutes(1800), 'elite');
-    assert.equal(planForMinutes(9000), 'elite');
+    assert.equal(planForMinutes(0), 'core');
+    assert.equal(planForMinutes(60), 'core');
+    assert.equal(planForMinutes(300), 'core');
+    assert.equal(planForMinutes(301), 'fullshop');
+    assert.equal(planForMinutes(1000), 'fullshop');
+    assert.equal(planForMinutes(1800), 'fullshop');
+    assert.equal(planForMinutes(9000), 'fullshop');
   });
 
   it('maps plans to bundles and leaves Elite unbundled', () => {
@@ -26,8 +26,8 @@ describe('demo qualifier', () => {
     const hot = qualify({ callsPerWeek: 40, missedPercent: 25, minutesPerCall: 3, jobValue: 400, oneIn: 3, gbp: 'thin' });
     assert.equal(hot.missedPerWeek, 10);
     assert.equal(hot.minutesPerMonth, 130);
-    assert.equal(hot.plan, 'growth');
-    assert.equal(hot.bundle?.key, 'local-growth');
+    assert.equal(hot.plan, 'core');
+    assert.equal(hot.bundle, null);
     assert.equal(hot.heat, 'hot');
     assert.match(hot.summary, /not a forecast/);
     const noBundle = qualify({ callsPerWeek: 40, missedPercent: 25, minutesPerCall: 3, jobValue: 400, oneIn: 3, gbp: 'good' });

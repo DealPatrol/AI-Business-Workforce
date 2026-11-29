@@ -240,7 +240,7 @@ export default function GadsdenPage() {
         </div>
         <p className="hvac-small" style={{ marginTop: '1rem' }}>
           Spam, robocall and wrong-number minutes are credited back. Want to start smaller on your own? See the{' '}
-          <Link href="/pricing">self-serve plans</Link>, from $25/month, or Starter at $1 for the first month.
+          <Link href="/pricing">self-serve plans</Link>. Core is $397 a month for 300 AI minutes, plus a $497 setup.
         </p>
       </section>
 

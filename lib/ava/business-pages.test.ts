@@ -59,7 +59,7 @@ describe('all-business Ava pages', () => {
       assert.ok(faqs.length >= 3, slug);
       const cost = faqs.find((faq) => faq.q === 'How much does Ava cost?');
       assert.ok(cost, slug);
-      for (const label of ['Overflow $25', 'Starter $79', 'Growth $197', 'Pro $397', 'Elite $789']) assert.ok(cost.a.includes(label), `${slug}: ${label}`);
+      for (const label of ['Core is $397', 'Full Shop is $789', '$497', '$997']) assert.ok(cost.a.includes(label), `${slug}: ${label}`);
       assert.doesNotMatch(faqs.map((faq) => faq.a).join(' '), /663-?7007/);
     }
     assert.ok(BUSINESS_PAGES.law.faqs?.some((faq) => /after-hours answering service for law firms/i.test(faq.q)));

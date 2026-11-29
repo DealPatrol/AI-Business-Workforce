@@ -101,6 +101,9 @@ function buildPatch(input: AvaCustomerWrite, existing: AvaCustomerRecord | null)
 
   if (typeof input.overageCents === 'number' && Number.isFinite(input.overageCents)) {
     patch.overage_cents = Math.round(input.overageCents);
+  } else if (input.overageCents === null && input.plan) {
+    // A known plan with no per-minute rate clears a previous plan's overage.
+    patch.overage_cents = null;
   } else if (!existing) {
     patch.overage_cents = null;
   }
