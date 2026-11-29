@@ -8,6 +8,7 @@
  *    that never reached ava_call_leads (for example when every retry failed).
  */
 import type { ExtractedCallLead } from '@/lib/ava/post-call-lead';
+import { MIN_CALL_SECS } from '@/lib/ava/post-call-gate';
 
 export type ListedConversation = {
   conversation_id: string;
@@ -24,7 +25,7 @@ export function missingConversations(listed: ListedConversation[], savedIds: Set
     if (c.status && c.status !== 'done') return false;
     const ended = (c.start_time_unix_secs ?? 0) + (c.call_duration_secs ?? 0);
     if (!ended || nowSecs - ended < minAgeSecs) return false;
-    return (c.call_duration_secs ?? 0) >= 5;
+    return (c.call_duration_secs ?? 0) >= MIN_CALL_SECS;
   });
 }
 

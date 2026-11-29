@@ -55,10 +55,33 @@ export type PostCallEffects = {
  */
 export function planPostCallEffects(
   decision: PostCallGateDecision,
-  options: { smsAllowed?: boolean } = {},
+  options: { smsAllowed?: boolean; junk?: boolean; noContent?: boolean } = {},
 ): PostCallEffects {
   if (!decision.process) {
     return { saveLead: false, sendEmail: false, sendSms: false };
   }
-  return { saveLead: true, sendEmail: true, sendSms: options.smsAllowed === true };
+  // A pocket-dial or instant hangup with nothing collected is not a lead: no save, no email, no text.
+  if (options.noContent === true) {
+    return { saveLead: false, sendEmail: false, sendSms: false };
+  }
+  // Spam, sales, robocall and wrong-number calls still get saved (as "Not a fit") and emailed, so a
+  // mislabeled real customer is never lost, but they never cost the owner a text.
+  return { saveLead: true, sendEmail: true, sendSms: options.smsAllowed === true && options.junk !== true };
+}
+
+/** The reconcile job already ignores calls shorter than this; the live webhook now agrees. */
+export const MIN_CALL_SECS = 5;
+
+/**
+ * A call that ended in under MIN_CALL_SECS with no name, need or address collected.
+ * Unknown duration is never treated as empty.
+ */
+export function isNoContentCall(lead: {
+  callDurationSecs?: number | null;
+  callerName?: string;
+  need?: string;
+  address?: string;
+}): boolean {
+  if (typeof lead.callDurationSecs !== 'number' || lead.callDurationSecs >= MIN_CALL_SECS) return false;
+  return !(lead.callerName || '').trim() && !(lead.need || '').trim() && !(lead.address || '').trim();
 }
