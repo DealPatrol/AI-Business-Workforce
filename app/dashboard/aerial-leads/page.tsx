@@ -71,6 +71,7 @@ export default async function AerialLeadsPage() {
           areaName: CULLMAN_COUNTY_AL.name,
           bbox: [-86.8199, 34.1613, -86.8129, 34.1669],
           ratePerSqft: DEFAULT_PRICE_CONFIG.ratePerSqft,
+          minimumPrice: DEFAULT_PRICE_CONFIG.minimumPrice,
           minStainedPct: DEFAULT_THRESHOLDS.minStainedPct,
           minDarkerPct: DEFAULT_THRESHOLDS.minDarkerPct,
           imagery: `${CULLMAN_COUNTY_AL.current.label} vs ${CULLMAN_COUNTY_AL.prior.label}`,

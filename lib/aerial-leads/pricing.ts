@@ -1,15 +1,15 @@
-/** Driveway cleaning estimate: sq ft x rate, rounded, with an optional floor. */
+/** Driveway cleaning estimate: max(minimum, sq ft x rate rounded to the nearest $5). */
 
 export type PriceConfig = {
   /** Dollars per square foot. Default 0.30. */
   ratePerSqft: number;
-  /** Lowest price printed on a card. Default 0 (no floor). */
+  /** Lowest price printed on a card. Default 150. */
   minimumPrice: number;
   /** Round to the nearest N dollars. Default 5. */
   roundTo: number;
 };
 
-export const DEFAULT_PRICE_CONFIG: PriceConfig = { ratePerSqft: 0.3, minimumPrice: 0, roundTo: 5 };
+export const DEFAULT_PRICE_CONFIG: PriceConfig = { ratePerSqft: 0.3, minimumPrice: 150, roundTo: 5 };
 
 export function parsePriceConfig(input: Partial<Record<keyof PriceConfig, unknown>> | null | undefined): PriceConfig {
   const num = (v: unknown, fallback: number, min: number, max: number) => {

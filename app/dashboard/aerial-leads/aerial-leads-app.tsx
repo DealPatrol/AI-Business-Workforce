@@ -9,6 +9,7 @@ type Defaults = {
   areaName: string;
   bbox: [number, number, number, number];
   ratePerSqft: number;
+  minimumPrice: number;
   minStainedPct: number;
   minDarkerPct: number;
   imagery: string;
@@ -134,6 +135,7 @@ export default function AerialLeadsApp({
   const [bbox, setBbox] = useState(defaults.bbox.join(', '));
   const [business, setBusiness] = useState({ name: '', phone: '', qrUrl: '', website: '' });
   const [rate, setRate] = useState(String(defaults.ratePerSqft));
+  const [minimum, setMinimum] = useState(String(defaults.minimumPrice));
   const [minStained, setMinStained] = useState(String(defaults.minStainedPct));
   const [minDarker, setMinDarker] = useState(String(defaults.minDarkerPct));
   const [scanning, setScanning] = useState(false);
@@ -151,7 +153,7 @@ export default function AerialLeadsApp({
         areaId: defaults.areaId,
         bbox: parts,
         business,
-        price: { ratePerSqft: Number(rate) },
+        price: { ratePerSqft: Number(rate), minimumPrice: Number(minimum) },
         thresholds: { minStainedPct: Number(minStained), minDarkerPct: Number(minDarker) },
       }),
     });
@@ -195,6 +197,10 @@ export default function AerialLeadsApp({
             <input inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} />
           </label>
           <label>
+            Minimum quote ($)
+            <input inputMode="numeric" value={minimum} onChange={(e) => setMinimum(e.target.value)} />
+          </label>
+          <label>
             Flag when stained at least (%)
             <input inputMode="numeric" value={minStained} onChange={(e) => setMinStained(e.target.value)} />
           </label>
@@ -235,6 +241,9 @@ export default function AerialLeadsApp({
           <li>Pick one neighborhood (under 900 m a side). The scan compares the latest public aerial flight with the one about two years earlier.</li>
           <li>Each homeowner&apos;s driveway gets a stain score. A home is flagged when it is at least {defaults.minStainedPct}% stained and {defaults.minDarkerPct}% darker than the prior flight (both adjustable above).</li>
           <li>Owner name and mailing address come from public county parcel records; businesses and incomplete addresses are skipped.</li>
+          <li>
+            {`The quote is max($${defaults.minimumPrice}, driveway sq ft × $${defaults.ratePerSqft.toFixed(2)}, rounded to $5); both the rate and the floor are adjustable above.`}
+          </li>
           <li>
             Each card shows the real aerial on the front and a cleaned preview on the back
             {aiPreview ? ' (AI-cleaned, made once per card, then reused)' : ' (free digital preview)'}, with your price, phone, and QR code.
