@@ -1047,3 +1047,107 @@
     transition: background 0.15s ease, border-color 0.15s ease;
   }
 }
+
+.tiersFour {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.guarantee {
+  margin: 20px 0 0;
+  padding: 24px 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green-2);
+  border-radius: 0 16px 16px 0;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.guarantee p {
+  margin: 0;
+}
+
+.catchNote {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.sample {
+  margin-top: 8px;
+  padding: 16px;
+  border: 2px dashed var(--orange);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.sampleTag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #1d1205;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sample h3 {
+  margin: 0 0 6px;
+  font: 500 22px/1.2 Georgia, serif;
+}
+
+.sampleIntro,
+.sampleTally {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.scorecardWrap {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.scorecard {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.scorecard th,
+.scorecard td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.scorecard th {
+  background: #EEF2EE;
+  font-weight: 750;
+}
+
+.scorecard td:nth-child(n + 3) {
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .tiersFour {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+}
+
+.closingForm {
+  text-align: left;
+  max-width: 720px;
+  margin: 24px auto 0;
+}
