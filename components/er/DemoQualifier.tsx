@@ -12,7 +12,10 @@ const TRADES = ['HVAC', 'Plumbing', 'Roofing', 'Electrical', 'Landscaping / lawn
 function packageOptions() {
   return [
     ...GBP_BUNDLES.map((b) => `${b.label} bundle (${usd(b.monthlyCents)}/mo)`),
-    ...Object.values(AVA_PLANS).map((p) => `Ava ${p.label} only (${p.monthlyLabel}/mo)`),
+    // Only the public ladder (Text-Back, Core, Full Shop). Grandfathered plans stay billable but are not offered.
+    ...Object.values(AVA_PLANS)
+      .filter((p) => p.status === 'public')
+      .map((p) => `Ava ${p.label} only (${p.monthlyLabel}/mo)`),
     `${GBP_CARE.care.label} only (${GBP_CARE.care.monthlyLabel})`,
     'Not sure yet',
   ];
