@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { isAvaPlanKey } from '@/lib/ava/pricing';
+import { AVA_OFFER, AVA_PLANS, isAvaPlanKey } from '@/lib/ava/pricing';
 import { isPostcardSize, parsePostcardQuantity } from '@/lib/postcards/pricing';
 import { metadataTitle, pageSeo, renderedTitle } from '@/lib/seo/pages';
 
@@ -63,7 +63,11 @@ export default async function CheckoutPage({ searchParams }: CheckoutPageProps) 
   return (
     <main className="wrap" style={{ padding: '72px 0' }}>
       <h1>Continue to checkout</h1>
-      <p>Submitting this form opens Stripe. Starter is $1 today for the first month, then $79/month.</p>
+      <p>
+        Submitting this form opens Stripe. Nothing is charged until you pay there. {AVA_PLANS[plan].label}: {AVA_PLANS[plan].monthlyLabel}/month
+        {AVA_PLANS[plan].setupLabel ? `, plus a ${AVA_PLANS[plan].setupLabel} one-time setup` : ''}.
+      </p>
+      <p>{AVA_OFFER.guarantee}</p>
       <form className="checkout-form" method="POST" action="/api/checkout">
         <input type="hidden" name="plan" value={plan} />
         <button className="button" type="submit">

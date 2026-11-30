@@ -288,6 +288,10 @@ export const AVA_OFFER = {
     'Three plans: Text-Back $97 a month (no setup, no AI voice; waitlist until carrier verification, not for sale yet), Core $397 a month (300 AI minutes, then $0.35/min) with a $497 one-time setup, and Full Shop $789 a month (1,000 AI minutes, then $0.25/min) with a $997 one-time setup. Promo code FOUNDING waives the setup fee. Month to month. Cancel anytime.',
   starterIntro: 'Starter is grandfathered: first month $1, then $79/month, only on existing /buy/starter links.',
   renewalNote: 'Plans renew monthly at the listed price until you cancel. Cancel anytime.',
+  guarantee:
+    "30-day money-back guarantee: if you are not satisfied within 30 days of signing up for Core or Full Shop, email colecollins763@gmail.com and we refund your first month's subscription. The one-time setup fee is not refundable (promo code FOUNDING waives it), and extra minutes billed after the first month are not covered.",
+  guaranteeShort: "30-day money-back guarantee on your first month's subscription. The setup fee is not covered (promo code FOUNDING waives it).",
+  guaranteeDays: 30,
   overageNote:
     'Core includes 300 AI minutes, then $0.35 per minute. Full Shop includes 1,000 AI minutes, then $0.25 per minute. Those extra minutes are added to the next invoice. They are not a Checkout line item. Text-Back has no AI voice minutes and is not for sale until carrier verification is approved. Overflow, Starter, Growth, Pro, and Elite stay on the terms they were sold with. Overflow is the grandfathered plan that bills $1 per minute after 60.',
   overflowLine: 'Overflow is grandfathered at $25/month: 60 minutes included, then $1/min after 60, billed on the next invoice.',

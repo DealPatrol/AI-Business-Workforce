@@ -201,7 +201,8 @@ export function buildAvaCheckoutParams(input: AvaCheckoutInput) {
   const promo = plan.setupCents != null ? ' Promo code FOUNDING waives the setup fee.' : '';
   const overage = plan.overageLabel ? ` ${plan.overageLabel}, billed on your next invoice.` : '';
   const minutes = plan.minutes > 0 ? ` ${plan.minutesLabel} of AI voice included per month.` : ' No AI voice on this plan.';
-  const renewal = `${plan.monthlyLabel}/month, renews automatically each month.${minutes}${overage}${promo} Cancel anytime.`;
+  const guarantee = plan.voice && plan.status === 'public' ? " 30-day money-back guarantee on the first month's subscription; setup fee not covered." : '';
+  const renewal = `${plan.monthlyLabel}/month, renews automatically each month.${minutes}${overage}${promo} Cancel anytime.${guarantee}`;
   params.set(
     'custom_text[submit][message]',
     plan.firstMonthLabel

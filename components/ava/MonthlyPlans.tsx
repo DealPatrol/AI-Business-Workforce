@@ -13,7 +13,7 @@ function planTerms(plan: (typeof AVA_PLANS)[AvaPlanKey]) {
   if (plan.firstMonthLabel) {
     return `${plan.firstMonthLabel} today for your first month, then ${plan.monthlyLabel}/month. Renews automatically. Cancel anytime.`;
   }
-  return `${plan.monthlyLabel} today.${setup} Then ${plan.monthlyLabel}/month.${over} Cancel anytime.`;
+  return `${plan.monthlyLabel} today.${setup} Then ${plan.monthlyLabel}/month.${over} Cancel anytime. ${AVA_OFFER.guaranteeShort}`;
 }
 
 export function PlanCheckoutButton({
