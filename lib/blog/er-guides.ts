@@ -1,5 +1,7 @@
 import type { BlogBlock, BlogPost } from '@/lib/blog/posts';
 import { PRICES_CHECKED_LABEL } from '@/lib/er/competitors';
+import { rubyPriceRange } from '@/lib/blog/faqs';
+import { AVA_PLANS } from '@/lib/ava/pricing';
 
 const ER = 'https://executivereceptionist.com';
 const cta = (path: string, slug: string) => `${ER}${path}?utm_source=blog&utm_medium=article&utm_campaign=${slug}`;
@@ -23,7 +25,7 @@ export const ER_GUIDE_POSTS: BlogPost[] = [
   post({
     slug: 'smith-ai-pricing',
     title: `Smith.ai Pricing, Explained (Checked ${PRICES_CHECKED_LABEL})`,
-    metaTitle: 'Smith.ai Pricing: AI and Staffed Plans Explained',
+    metaTitle: 'Smith.ai Pricing: AI Plans From $0, Staffed From $300',
     description: `Smith.ai's AI receptionist and staffed receptionist prices, read from smith.ai on ${PRICES_CHECKED_LABEL}, with what a per-call plan costs a busy shop.`,
     tags: ['pricing', 'Smith.ai', 'AI receptionist', 'answering service'],
     ctaLabel: 'Compare Ava vs Smith.ai side by side',
@@ -46,7 +48,7 @@ export const ER_GUIDE_POSTS: BlogPost[] = [
       ] },
       { type: 'h2', text: 'What per-call pricing means for a busy shop' },
       { type: 'p', text: 'Per-call pricing is easy to understand when call volume is steady. It gets harder to predict in a heat wave or a storm week, when call count can jump. Short calls count the same as long ones.' },
-      { type: 'p', text: 'Example from published prices: a shop that sends 150 calls a month to the Smith.ai AI plan would sit on the $270 step. The same 150 calls averaging two minutes is 300 minutes, which is Ava Growth at $197. Your calls may be longer or shorter, so run your own numbers.' },
+      { type: 'p', text: `Example from published prices: a shop that sends 150 calls a month to the Smith.ai AI plan would sit on the $270 step. The same 150 calls averaging two minutes is 300 minutes, which Ava ${AVA_PLANS.core.label} includes at ${AVA_PLANS.core.monthlyLabel} a month plus a ${AVA_PLANS.core.setupLabel} one-time setup, so at that volume Smith.ai's AI plan costs less. Ava's flat plan matters more when call counts jump in a heat wave or storm week. Your calls may be longer or shorter, so run your own numbers.` },
       { type: 'h2', text: 'Where Smith.ai is the better fit' },
       { type: 'p', text: 'If you want live humans who can transfer a caller to you, Smith.ai offers that and Ava does not. Smith.ai also has a free AI tier for very low call volume.' },
       { type: 'h2', text: 'How Executive Receptionist prices it' },
@@ -57,8 +59,8 @@ export const ER_GUIDE_POSTS: BlogPost[] = [
   post({
     slug: 'ruby-receptionist-pricing',
     title: `Ruby Receptionist Pricing (Checked ${PRICES_CHECKED_LABEL})`,
-    metaTitle: 'Ruby Receptionist Pricing: Plans by Minutes',
-    description: `Ruby's live receptionist plans, read from ruby.com on ${PRICES_CHECKED_LABEL}, with what per-minute billing costs and when an AI receptionist fits.`,
+    metaTitle: 'Ruby Receptionist Pricing: Plans, Per-Minute Cost',
+    description: `Ruby Receptionist pricing from ruby.com (checked ${PRICES_CHECKED_LABEL}): ${rubyPriceRange()}, the cost per minute, and a cheaper AI option.`,
     tags: ['pricing', 'Ruby', 'answering service', 'virtual receptionist'],
     ctaLabel: 'Compare Ava vs Ruby side by side',
     ctaUrl: cta('/compare/ava-vs-ruby', 'ruby-receptionist-pricing'),

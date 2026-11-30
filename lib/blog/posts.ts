@@ -357,7 +357,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "On Starter and up, if you run past your minutes, Ava keeps answering and we reach out about moving up a plan, with no surprise per-minute charges. Overflow ($25 for 60 minutes) bills $1 a minute after 60, and you can cancel anytime."
+        "text": "If you run past your included minutes, Ava keeps answering. Extra minutes are billed on the next invoice: $0.35 a minute on Core and $0.25 a minute on Full Shop. You can cancel anytime."
       },
       {
         "type": "h2",
@@ -369,7 +369,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "You can do that with Ava right now. [Talk to the HVAC demo](https://elevenlabs.io/app/talk-to?agent_id=agent_0001m6k8pwnaebqver0sztwknn72) in your browser. It answers for a made-up shop called \"Demo Heating & Air,\" so try a no-heat call, a broken AC, or ask what a service call costs. If you like what you hear, the Starter plan lets you put her on your own line for $1 for the first month."
+        "text": "You can do that with Ava right now. [Talk to the HVAC demo](https://elevenlabs.io/app/talk-to?agent_id=agent_0001m6k8pwnaebqver0sztwknn72) in your browser. It answers for a made-up shop called \"Demo Heating & Air,\" so try a no-heat call, a broken AC, or ask what a service call costs. If you like what you hear, Core puts her on your own line for $397 a month (300 AI minutes)."
       }
     ]
   },
