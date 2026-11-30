@@ -68,10 +68,13 @@ describe('AI visibility question pages', () => {
 
   it('keeps the cost comparison factual and unsourced competitor prices out', () => {
     const guide = getAvaGuide('ai-receptionist-vs-answering-service');
-    assert.ok(guide?.costRows && guide.costRows.length >= 5);
+    assert.ok(guide?.costRows && guide.costRows.length >= 4);
     const text = guideText('ai-receptionist-vs-answering-service');
     assert.match(text, /Bureau of Labor Statistics|BLS/);
-    assert.match(text, /\$79/);
+    assert.match(text, /\$397/);
+    assert.match(text, /\$789/);
+    // Grandfathered plans (Starter $79, Growth $197) are not advertised.
+    assert.doesNotMatch(text, /Starter|\$1 the first month|\$197/);
     assert.doesNotMatch(text, /cheaper than all|lowest price in the industry/i);
   });
 

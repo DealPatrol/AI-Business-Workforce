@@ -76,7 +76,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for Plumbers',
     metaTitle: 'AI Receptionist & Answering Service for Plumbers',
     description:
-      'An AI answering service for plumbers that answers 24/7, takes the job details, and emails you the lead. Starter is $1 the first month, then $79/mo.',
+      'An AI answering service for plumbers that answers 24/7, takes the job details, and emails you the lead. Core is $397/mo.',
     eyebrow: 'AI answering service for plumbers',
     h1: 'AI answering service for plumbers',
     directAnswer:
@@ -164,7 +164,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'Can maintenance agreements and replacement leads use different questions?',
-        a: 'Yes. Growth and Pro include more room for separate service types and routing. Starter still covers one clear intake: who, where, and what is wrong.',
+        a: 'Yes. Ava can ask different questions for a maintenance agreement than for a replacement lead, and both come to you as emailed leads. Core covers 300 AI minutes a month; Full Shop covers 1,000 for busier lines.',
       },
     ],
     related: ['best-ai-receptionist-for-hvac-companies', 'ai-answering-service-for-plumbers', 'ai-receptionist-for-hvac-and-plumbing-in-alabama'],
@@ -504,8 +504,8 @@ export const AVA_GUIDES: AvaGuide[] = [
         a: 'The lead text goes to you, not a photo thread with the homeowner, unless you handle that yourself after the call. Executive Receptionist’s handoff is the summary to your phone.',
       },
       {
-        q: 'Do I need the Pro plan?',
-        a: 'Most painting shops start on Starter or Growth. Pro is for higher minute volume and more call paths, not a different paint product.',
+        q: 'Do I need the Full Shop plan?',
+        a: 'Most painting shops start on Core (300 AI minutes). Full Shop (1,000 AI minutes) is for higher call volume, not a different paint product.',
       },
     ],
     related: ['ai-answering-service-for-general-contractors', 'ai-answering-service-for-roofers', 'ai-receptionist-vs-answering-service'],
@@ -898,11 +898,11 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Receptionist vs Traditional Answering Service',
     metaTitle: 'AI Receptionist vs Answering Service: Cost Comparison',
     description:
-      'AI receptionist vs. a traditional answering service, by cost. Executive Receptionist: $1 the first month, then $79/mo. No invented competitor prices.',
+      'AI receptionist vs. a traditional answering service, by cost. Executive Receptionist: Core $397/mo. No invented competitor prices.',
     eyebrow: 'AI receptionist vs. traditional answering service',
     h1: 'AI receptionist vs. traditional answering service: the cost comparison',
     directAnswer:
-      'Executive Receptionist is an AI receptionist with published monthly plans: Starter is $1 the first month, then $79 a month for 100 minutes; Growth is $197; Pro is $397; Elite is $789. A traditional answering service is usually a person in a call center, and the price is typically a quote after a sales call, often by the minute or by the month. An in-house receptionist is a different purchase: the U.S. Bureau of Labor Statistics reported median pay for receptionists of $37,230 a year in May 2024, or about $3,103 a month in wages alone, before taxes and benefits. Executive Receptionist answers the call and emails you the lead. We do not publish other companies’ prices here because we cannot verify them.',
+      'Executive Receptionist is an AI receptionist with published monthly plans: Core is $397 a month for 300 AI minutes (then $0.35/min) with a $497 setup, and Full Shop is $789 a month for 1,000 AI minutes (then $0.25/min) with a $997 setup. A traditional answering service is usually a person in a call center, and the price is typically a quote after a sales call, often by the minute or by the month. An in-house receptionist is a different purchase: the U.S. Bureau of Labor Statistics reported median pay for receptionists of $37,230 a year in May 2024, or about $3,103 a month in wages alone, before taxes and benefits. Executive Receptionist answers the call and emails you the lead. We do not publish other companies’ prices here because we cannot verify them.',
     audience: 'owners comparing an answering service with an AI receptionist',
     lede:
       '“Answering service” usually means people who pick up and take a message. “AI receptionist” means software that holds the conversation you scripted. Executive Receptionist is the second one. The useful comparison is what happens to the caller and what you pay, not a slogan about replacing staff.',
@@ -949,31 +949,21 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'Which one should a contractor start with?',
-        a: 'If you want to hear the call yourself tonight, play the sample and use the browser demo, then start Starter for $1. If you already have a human service you like, stay. This page is not a reason to cancel something that is working.',
+        a: 'If you want to hear the call yourself tonight, play the sample and use the browser demo, then start Core. If you already have a human service you like, stay. This page is not a reason to cancel something that is working.',
       },
     ],
     related: ['ai-receptionist-for-small-business', 'missed-call-cost-calculator', 'best-ai-receptionist-for-hvac-companies'],
     sources: [blsSource],
     costRows: [
       {
-        option: 'Executive Receptionist Starter',
-        cost: '$1 the first month, then $79/month',
-        notes: '100 minutes included. AI answers 24/7 when you forward the line and emails you the lead.',
+        option: 'Executive Receptionist Core',
+        cost: '$397/month + $497 one-time setup',
+        notes: '300 AI minutes included, then $0.35/min. AI answers 24/7 when you forward the line and emails you the lead.',
       },
       {
-        option: 'Growth',
-        cost: '$197/month',
-        notes: '300 minutes included. Same product, more minutes.',
-      },
-      {
-        option: 'Pro',
-        cost: '$397/month',
-        notes: '1,000 AI minutes on Full Shop, then $0.25/min. Core is 300 AI minutes, then $0.35/min.',
-      },
-      {
-        option: 'Elite',
-        cost: '$789/month',
-        notes: '2,000 minutes included, with priority setup.',
+        option: 'Executive Receptionist Full Shop',
+        cost: '$789/month + $997 one-time setup',
+        notes: '1,000 AI minutes included, then $0.25/min. Same product, more minutes.',
       },
       {
         option: 'Traditional answering service',
@@ -1033,7 +1023,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'What should I do with the number?',
-        a: 'If it is large next to a $79 monthly plan, hear the sample call and start Starter for $1. If it is tiny, you may not need this. The calculator is allowed to talk you out of it.',
+        a: 'If it is large next to the $397 Core plan, hear the sample call and start Core. If it is tiny, you may not need this. The calculator is allowed to talk you out of it.',
       },
     ],
     related: ['ai-receptionist-vs-answering-service', 'missed-call-answering-home-services', 'ai-answering-service-for-plumbers'],
@@ -1095,7 +1085,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'How to Choose an AI Receptionist for an HVAC Company',
     metaTitle: 'Choosing an AI Receptionist for HVAC: 5 Tests',
     description:
-      'What to look for in an AI receptionist for HVAC companies. Executive Receptionist: $1 the first month, then $79/mo. Demo: (256) 952-4935.',
+      'What to look for in an AI receptionist for HVAC companies. Executive Receptionist: Core $397/mo. Demo: (256) 952-4935.',
     eyebrow: 'Buyer checklist for HVAC companies',
     h1: 'How to choose an AI receptionist for an HVAC company',
     directAnswer:
@@ -1120,7 +1110,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       'Repair, maintenance, or replacement intent',
     ],
     roiTitle: 'Compare the published price with a missed HVAC call, using your numbers',
-    roiBody: `Starter is $1 the first month, then $79 a month. ${exampleSentence({ missedPerWeek: 8, oneIn: 4, jobValue: 350, jobLabel: 'HVAC service call' })} If your real ticket is a system replacement, put that higher number in the calculator instead of treating $350 as typical.`,
+    roiBody: `Core is $397 a month for 300 AI minutes. ${exampleSentence({ missedPerWeek: 8, oneIn: 4, jobValue: 350, jobLabel: 'HVAC service call' })} If your real ticket is a system replacement, put that higher number in the calculator instead of treating $350 as typical.`,
     faqs: [
       {
         q: 'What should an HVAC company look for in an AI receptionist?',
@@ -1153,7 +1143,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Receptionist for HVAC and Plumbing in Alabama',
     metaTitle: 'Alabama HVAC & Plumbing Shops: AI Receptionist',
     description:
-      'Statewide guide for Alabama HVAC and plumbing shops in Gadsden, Birmingham, Huntsville, Cullman, and Decatur. Starter is $1, then $79/mo.',
+      'Statewide guide for Alabama HVAC and plumbing shops in Gadsden, Birmingham, Huntsville, Cullman, and Decatur. Core is $397/mo.',
     eyebrow: 'AI receptionist for HVAC and plumbing in Alabama',
     h1: 'AI receptionist for HVAC and plumbing in Alabama',
     directAnswer:
@@ -1387,7 +1377,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service for Septic Companies',
     metaTitle: 'AI Receptionist & Answering Service for Septic',
     description:
-      'An AI answering service for septic companies: Ava answers 24/7, takes the job details, and emails you the lead. Starter is $1 the first month, then $79/mo.',
+      'An AI answering service for septic companies: Ava answers 24/7, takes the job details, and emails you the lead. Core is $397/mo.',
     eyebrow: 'AI answering service for septic companies',
     h1: 'AI answering service for septic companies',
     directAnswer:
@@ -1521,7 +1511,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service in Gadsden, AL',
     metaTitle: 'AI Receptionist & Answering Service in Gadsden, AL',
     description:
-      'An AI answering service for Gadsden and Etowah County shops. Forward missed and after-hours calls; Ava emails you the lead. Starter $1, then $79/mo.',
+      'An AI answering service for Gadsden and Etowah County shops. Forward missed and after-hours calls; Ava emails you the lead. Core $397/mo.',
     eyebrow: 'Gadsden, Alabama',
     h1: 'AI answering service for Gadsden shops',
     directAnswer:
@@ -1568,7 +1558,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service in Birmingham, AL',
     metaTitle: 'AI Receptionist & Answering Service, Birmingham AL',
     description:
-      'An AI answering service for Birmingham-area home-service shops. Forward missed and after-hours calls; Ava emails you the lead. Starter $1, then $79/mo.',
+      'An AI answering service for Birmingham-area home-service shops. Forward missed and after-hours calls; Ava emails you the lead. Core $397/mo.',
     eyebrow: 'Birmingham, Alabama',
     h1: 'AI answering service for Birmingham shops',
     directAnswer:
@@ -1615,7 +1605,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service in Cullman, AL',
     metaTitle: 'AI Receptionist & Answering Service in Cullman, AL',
     description:
-      'An AI answering service for Cullman County HVAC, plumbing, roofing, and electrical shops. Ava emails you every lead. Starter $1, then $79/mo.',
+      'An AI answering service for Cullman County HVAC, plumbing, roofing, and electrical shops. Ava emails you every lead. Core $397/mo.',
     eyebrow: 'Cullman, Alabama',
     h1: 'AI answering service for Cullman shops',
     directAnswer:
@@ -1662,7 +1652,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     title: 'AI Answering Service in Huntsville, AL',
     metaTitle: 'AI Receptionist & Answering Service in Huntsville, AL',
     description:
-      'AI answering service for Huntsville and Madison County HVAC, plumbing, roofing, and electrical shops. Ava emails you every lead. Starter $1, then $79/mo.',
+      'AI answering service for Huntsville and Madison County HVAC, plumbing, roofing, and electrical shops. Ava emails you every lead. Core $397/mo.',
     eyebrow: 'Huntsville, Alabama',
     h1: 'AI answering service for Huntsville shops',
     directAnswer:
@@ -2025,7 +2015,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'What happens if a storm week uses up my minutes?',
-        a: 'Ava keeps answering. Overflow bills $1 a minute after its 60 included minutes. Starter and up have no metered overage; if you keep going past your minutes, Cole reaches out about moving up a plan.',
+        a: 'Ava keeps answering. Core bills $0.35 a minute after its 300 included AI minutes, and Full Shop $0.25 a minute after 1,000, on the next invoice.',
       },
       {
         q: 'Is there a roofing call script I can use?',
@@ -2076,7 +2066,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'Do I sign a contract?',
-        a: 'No. Plans are month to month and you can cancel anytime. Starter is the only plan with a $1 first month.',
+        a: 'No. Plans are month to month and you can cancel anytime.',
       },
     ],
     related: [
