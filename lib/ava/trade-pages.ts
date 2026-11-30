@@ -117,7 +117,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'How much does an AI answering service for plumbers cost?',
-        a: 'Text-Back is $97 a month (waitlist, no AI voice). Core is $397 a month (300 AI minutes, then $0.35/min) with a $497 setup. Full Shop is $789 a month (1,000 AI minutes, then $0.25/min) with a $997 setup. Month to month, cancel anytime. On Starter and up, if you run past your minutes, Ava keeps answering and we reach out about a bigger plan.',
+        a: 'Text-Back is $97 a month (waitlist, no AI voice). Core is $397 a month (300 AI minutes, then $0.35/min) with a $497 setup. Full Shop is $789 a month (1,000 AI minutes, then $0.25/min) with a $997 setup. Month to month, cancel anytime. If you run past your minutes, Ava keeps answering and the extra minutes are billed on the next invoice.',
       },
     ],
     related: ['ai-answering-service-for-hvac', 'ai-receptionist-for-hvac-and-plumbing-in-alabama', 'ai-receptionist-vs-answering-service'],
@@ -1118,7 +1118,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'How much does Executive Receptionist cost for an HVAC shop?',
-        a: 'Text-Back is $97 a month (waitlist, no AI voice). Core is $397 a month (300 AI minutes, then $0.35/min) with a $497 setup. Full Shop is $789 a month (1,000 AI minutes, then $0.25/min) with a $997 setup. Month to month, cancel anytime. There is no free plan. On Starter and up, if you run past your minutes, Ava keeps answering and we reach out about a bigger plan.',
+        a: 'Text-Back is $97 a month (waitlist, no AI voice). Core is $397 a month (300 AI minutes, then $0.35/min) with a $497 setup. Full Shop is $789 a month (1,000 AI minutes, then $0.25/min) with a $997 setup. Month to month, cancel anytime. There is no free plan. If you run past your minutes, Ava keeps answering and the extra minutes are billed on the next invoice.',
       },
       {
         q: 'Can I hear it before I buy?',
