@@ -33,6 +33,19 @@ const escapeHtml = (value: string) =>
       })[character] ?? character,
   );
 
+
+function requestSubject(interest: string) {
+  if (interest.startsWith('Google profile care')) return 'Google profile care request';
+  if (interest.includes('Are you the answer')) return 'Are you the answer? audit request';
+  return 'Gap Report request';
+}
+
+function requestHeading(interest: string) {
+  if (interest.startsWith('Google profile care')) return 'New Google profile care request';
+  if (interest.includes('Are you the answer')) return 'New Are you the answer? audit request';
+  return 'New AI Visibility Gap Report request';
+}
+
 export async function POST(request: NextRequest) {
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
   const decision = takeRequest(ip);
@@ -97,8 +110,8 @@ export async function POST(request: NextRequest) {
         from: 'Front Porch Growth <onboarding@resend.dev>',
         to: [NOTIFICATION_EMAIL],
         reply_to: fields.email,
-        subject: `${fields.interest.startsWith('Google profile care') ? 'Google profile care request' : 'Gap Report request'} — ${fields.business}`,
-        html: `<div style="font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#17211b"><h1>New AI Visibility Gap Report request</h1><table style="border-collapse:collapse;width:100%">${htmlRows}</table></div>`,
+        subject: `${requestSubject(fields.interest)} — ${fields.business}`,
+        html: `<div style="font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#17211b"><h1>${escapeHtml(requestHeading(fields.interest))}</h1><table style="border-collapse:collapse;width:100%">${htmlRows}</table></div>`,
       }),
     });
     const result = await response.json().catch(() => ({}));

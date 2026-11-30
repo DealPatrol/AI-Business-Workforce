@@ -23,6 +23,7 @@ const FRONT_PORCH_PATHS = [
   '/google-profile/management',
   '/ai-visibility',
   '/ai-search-visibility',
+  '/are-you-the-answer',
   '/ai-search-visibility/hvac',
   '/ai-search-visibility/plumbing',
   '/ai-search-visibility/roofing',

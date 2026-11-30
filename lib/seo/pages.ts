@@ -256,6 +256,13 @@ const PAGES = {
     titleMode: 'absolute',
     receptionist: false,
   },
+  '/are-you-the-answer': {
+    title: 'Are you the answer? Free audit | Front Porch Growth',
+    description:
+      'Free audit of whether ChatGPT, Perplexity, Google AI Overviews, and Gemini name your Alabama shop. AI Answer Guarantee from $297/mo.',
+    titleMode: 'absolute',
+    receptionist: false,
+  },
   '/google-profile/management': {
     title: 'Google Business Profile Management for Trades, $99/mo',
     description:

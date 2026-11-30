@@ -83,6 +83,7 @@ export const FPG_SERVICES: Array<FpgLink & { price: string }> = [
 ];
 
 export const FPG_FREE_TOOLS: FpgLink[] = [
+  { href: '/are-you-the-answer', label: 'Are you the answer? free audit', detail: 'We check whether ChatGPT, Perplexity, Google AI Overviews, and Gemini name your Alabama shop, then email a one-page report. Free.' },
   { href: '/ai-visibility', label: 'SEO & AI visibility grader', detail: 'Score what search engines and AI assistants can read on your site.' },
   { href: '/free-tools/ai-business-facts-generator', label: 'AI business facts generator', detail: 'One set of facts for AI search: a business-in-brief paragraph, LocalBusiness JSON-LD and a starter llms.txt.' },
   { href: '/free-tools/postcard-cost-calculator', label: 'Postcard campaign cost calculator', detail: 'Exact YardMailer cost for any quantity, next to the do-it-yourself postage line.' },

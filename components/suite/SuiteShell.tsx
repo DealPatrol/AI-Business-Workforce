@@ -7,7 +7,15 @@ import { FPG_NAV, FPG_PUBLIC_EMAIL, FPG_PUBLIC_PHONE, FPG_PUBLIC_PHONE_HREF, fpg
 
 const SIGN_IN = { href: '/login?next=/desk', label: 'Sign in' };
 
-export function SuiteShell({ children }: { children: ReactNode }) {
+export function SuiteShell({
+  children,
+  footerMeta,
+  showSisterSites = true,
+}: {
+  children: ReactNode;
+  footerMeta?: ReactNode;
+  showSisterSites?: boolean;
+}) {
   const columns = fpgFooterColumns();
   return (
     <div className={styles.page}>
@@ -51,9 +59,16 @@ export function SuiteShell({ children }: { children: ReactNode }) {
           ))}
         </div>
         <p className={fpg.footMeta}>
-          Front Porch Growth · Hanceville, Alabama · <a href={FPG_PUBLIC_PHONE_HREF}>{FPG_PUBLIC_PHONE}</a> · <a href={`mailto:${FPG_PUBLIC_EMAIL}`}>{FPG_PUBLIC_EMAIL}</a>
+          {footerMeta ?? (
+            <>
+              Front Porch Growth · Hanceville, Alabama · <a href={FPG_PUBLIC_PHONE_HREF}>{FPG_PUBLIC_PHONE}</a> ·{' '}
+              <a href={`mailto:${FPG_PUBLIC_EMAIL}`}>{FPG_PUBLIC_EMAIL}</a>
+            </>
+          )}
         </p>
-        <SisterSites selfUrl="https://frontporchgrowth.com" clusters={['home-services', 'reviews']} className={styles.sisterSites} />
+        {showSisterSites ? (
+          <SisterSites selfUrl="https://frontporchgrowth.com" clusters={['home-services', 'reviews']} className={styles.sisterSites} />
+        ) : null}
       </footer>
     </div>
   );
