@@ -23,6 +23,7 @@ import {
 import { TRADE_PAGES } from '@/lib/trades/pages';
 import { FPG_PAGE_SEO } from '@/lib/fpg/seo';
 import { FPG_AEO_PAGES } from '@/lib/fpg/aeo-pages';
+import { PROSPECT_SHOPS, prospectPageDescription, prospectPageTitle, prospectPath } from '@/lib/fpg/prospect-pages';
 import { ER_DEMO_NICHES } from '@/lib/er-demos';
 
 export type ResolvedSeo = {
@@ -78,6 +79,12 @@ export function resolveRouteSeo(route: string, companyNames: string[]): Resolved
 
   if (route === '/ava/[slug]') {
     return AVA_GUIDES.map((guide) => absolute(`/ava/${guide.slug}`, guide.metaTitle, guide.description, true));
+  }
+
+  if (route === '/for/[slug]') {
+    return PROSPECT_SHOPS.map((shop) =>
+      absolute(prospectPath(shop.slug), prospectPageTitle(shop), prospectPageDescription(shop), false),
+    );
   }
 
   if (route === '/ai-search-visibility/[slug]') {

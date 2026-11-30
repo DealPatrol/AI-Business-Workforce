@@ -1,0 +1,96 @@
+.callWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0.25rem;
+}
+
+.callButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.9rem 1.4rem;
+  border-radius: 999px;
+  background: #1f3a2e;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(31, 58, 46, 0.22);
+}
+
+.callButton:hover {
+  background: #163025;
+  color: #fff;
+}
+
+.callNote {
+  margin: 0;
+  color: #3f4a43;
+  font-size: 0.95rem;
+  max-width: 36rem;
+}
+
+.guarantee {
+  margin-top: 0.75rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid #d7d2c6;
+  border-radius: 12px;
+  background: #fbfaf6;
+}
+
+.guarantee p {
+  margin: 0.4rem 0 0;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: #1c241f;
+}
+
+.tierActions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.page {
+  min-height: 100vh;
+  background: #f7f5ef;
+  color: #1c241f;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid #e3ded3;
+  background: #fffcf7;
+}
+
+.brand img {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: 62vw;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.footer {
+  padding: 1.5rem 1.4rem 2.5rem;
+  border-top: 1px solid #e3ded3;
+  color: #3f4a43;
+  font-size: 0.92rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer a {
+  color: inherit;
+}

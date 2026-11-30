@@ -148,6 +148,7 @@ describe('host sitemaps', () => {
       return Array.isArray(value) ? value : [value];
     });
     assert.ok(disallows.includes('/api/'));
+    assert.ok(disallows.includes('/for/'));
     assert.deepEqual(robotsForHost('executivereceptionist.com').rules, robotsForHost('frontporchgrowth.com').rules);
   });
 
