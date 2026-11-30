@@ -23,9 +23,9 @@ export const ROOT_SEO: SeoSpec = {
 
 const PAGES = {
   '/': {
-    title: 'Review & Google Profile Plans $79-$149 | Front Porch Growth',
+    title: 'Free AI Visibility Gap Report for Local Shops | Front Porch Growth',
     description:
-      'Month-to-month plans for home-service shops: review requests and missed-call text-back $79, Google profile $99, both $149. No contract. Hanceville, AL.',
+      'Free AI Visibility Gap Report: see whether ChatGPT, Google AI Overviews and Perplexity name your shop, who they name instead, and the 5 biggest gaps. No card. Hanceville, AL.',
     titleMode: 'absolute',
     receptionist: false,
   },
