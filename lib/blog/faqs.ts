@@ -45,20 +45,26 @@ export function rubyPriceRange() {
   return `${usd(first.price)} for ${first.minutes} minutes to ${usd(last.price)} for ${last.minutes}`;
 }
 
-function avaStarterLine() {
-  const s = AVA_PLANS.starter;
-  const g = AVA_PLANS.growth;
-  return `Executive Receptionist's AI receptionist, Ava, is ${s.monthlyLabel} a month for ${s.minutesLabel} on Starter (${s.firstMonthLabel} for the first month) and ${g.monthlyLabel} for ${g.minutesLabel} on Growth.`;
+/** Public, purchasable AI-voice plans (Core, Full Shop today). Grandfathered plans never appear. */
+export function avaPublicVoicePlans() {
+  return Object.values(AVA_PLANS).filter((p) => p.status === 'public' && p.purchasable && p.voice && p.minutes > 0);
+}
+
+function avaPlansLine() {
+  const plans = avaPublicVoicePlans().map(
+    (p) =>
+      `${p.label} is ${p.monthlyLabel} a month for ${p.minutes.toLocaleString('en-US')} AI minutes (about ${perMinute(p.monthlyCents / 100, p.minutes)} a minute), then $${((p.overageCentsPerMinute ?? 0) / 100).toFixed(2)} a minute, plus a ${p.setupLabel} one-time setup`,
+  );
+  return `Executive Receptionist's AI receptionist, Ava: ${andList(plans)}. Promo code FOUNDING waives the setup fee.`;
 }
 
 function rubyFaqs(): BlogFaq[] {
   const plans = rubyPlans();
   const list = plans.map((p) => `${usd(p.price)} a month for ${p.minutes} minutes`);
   const rates = plans.map((p) => `${perMinute(p.price, p.minutes)} on the ${p.minutes}-minute plan`);
-  const hundred = plans.find((p) => p.minutes === AVA_PLANS.starter.minutes);
-  const sameMinutes = hundred
-    ? ` For the same ${hundred.minutes} minutes, Ruby lists ${usd(hundred.price)} and Ava Starter is ${AVA_PLANS.starter.monthlyLabel}.`
-    : '';
+  const core = AVA_PLANS.core;
+  const near = plans.reduce((a, b) => (Math.abs(b.price - core.monthlyCents / 100) < Math.abs(a.price - core.monthlyCents / 100) ? b : a));
+  const sameMoney = ` For about the same monthly price, Ruby's ${usd(near.price)} plan has ${near.minutes} receptionist minutes and Ava ${core.label} (${core.monthlyLabel}) has ${core.minutes} AI minutes.`;
   return [
     {
       q: 'How much does Ruby Receptionist cost?',
@@ -74,7 +80,7 @@ function rubyFaqs(): BlogFaq[] {
     },
     {
       q: 'Is there a cheaper alternative to Ruby?',
-      a: `If you need every call answered and the details emailed to you, but not a human voice, an AI receptionist costs less. ${avaStarterLine()}${sameMinutes} You can hear Ava first on the demo line, ${AVA_DEMO_LINE.display}.`,
+      a: `If you need every call answered and the details emailed to you, but not a human voice, an AI receptionist costs less per minute. ${avaPlansLine()}${sameMoney} You can hear Ava first on the demo line, ${AVA_DEMO_LINE.display}.`,
     },
   ];
 }
@@ -94,7 +100,7 @@ function smithAiFaqs(): BlogFaq[] {
     },
     {
       q: 'Is there a flat-priced alternative to Smith.ai?',
-      a: `${avaStarterLine()} Plans are priced by included minutes, not per call. Call the demo line at ${AVA_DEMO_LINE.display} to hear Ava.`,
+      a: `${avaPlansLine()} Plans are priced by included minutes, not per call. Call the demo line at ${AVA_DEMO_LINE.display} to hear Ava.`,
     },
   ];
 }
