@@ -1273,7 +1273,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'What does it cost?',
-        a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice. No per-minute overage on Starter and up.',
+        a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist with no AI voice.',
       },
     ],
     related: ['missed-call-answering-home-services', 'ai-receptionist-vs-answering-service', 'missed-call-cost-calculator'],
