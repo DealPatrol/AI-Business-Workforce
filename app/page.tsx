@@ -121,25 +121,26 @@ export default function SuiteHomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, '\\u003c') }} />
       <div className={fpg.wrap}>
         <section className={fpg.hero} id="start">
-          <span className={fpg.eyebrow}>Front Porch Growth · Marketing for home-service shops</span>
-          <h1>More Google reviews, a busier profile, and no missed calls.</h1>
+          <span className={fpg.eyebrow}>Front Porch Growth · Free AI Visibility Gap Report</span>
+          <h1>When someone asks AI who to call, is your shop one of the names?</h1>
           <p className={fpg.lede}>
-            Plans start at $79 a month, with no contract. We ask every customer for a review by text, keep your Google profile posting, draft your
-            review replies, and text back the callers you miss. Nothing goes out until you approve it.
+            Get a free AI Visibility Gap Report. We ask ChatGPT, Google AI Overviews and Perplexity the questions your customers ask in your town,
+            show you which shop they name instead, and list the 5 biggest gaps on one page. No card, no call required.
           </p>
           <div className={fpg.actions}>
-            <a className={fpg.primary} href={FPG_PLANS[0].href}>
-              Start with Reviews + Text-Back, $79/mo
-            </a>
-            <a className={fpg.secondary} href="#plans">
-              Compare the three plans
-            </a>
+            <Link className={fpg.primary} href="/ai-search-visibility#gap-report">
+              Get my free Gap Report
+            </Link>
+            <Link className={fpg.secondary} href="/are-you-the-answer">
+              See a sample audit
+            </Link>
             <Link className={fpg.secondary} href="/ai-visibility">
               Grade my site free
             </Link>
           </div>
           <p className={fpg.fine}>
-            Questions first? Call <a href={FPG_PUBLIC_PHONE_HREF}>{FPG_PUBLIC_PHONE}</a>. Need the phone answered instead? That is our sister brand,{' '}
+            Want reviews and a busier Google profile instead? <a href="#plans">See the three plans from $79/mo</a>. Questions first? Call{' '}
+            <a href={FPG_PUBLIC_PHONE_HREF}>{FPG_PUBLIC_PHONE}</a>. Need the phone answered? That is our sister brand,{' '}
             <a href={ER_HOME}>Executive Receptionist</a>.
           </p>
         </section>
