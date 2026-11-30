@@ -68,7 +68,11 @@ const FAQS = [
   },
   {
     q: 'Is there a free trial?',
-    a: 'No. Core and Full Shop are charged their monthly price and the one-time setup fee from the first invoice. Text-Back is not for sale yet.',
+    a: `No free trial. Core and Full Shop are charged their monthly price and the one-time setup fee from the first invoice, and the first month is covered by our money-back guarantee. Text-Back is not for sale yet.`,
+  },
+  {
+    q: 'Is there a money-back guarantee?',
+    a: AVA_OFFER.guarantee,
   },
   {
     q: 'What counts as a minute?',

@@ -79,7 +79,7 @@ export function ErHome({ niche }: { niche?: ErDemoNiche }) {
           </div>
           <p className={styles.fine}>
             Core is {core.monthlyLabel}/month for {core.minutesLabel}, then {core.overageLabel}, plus a {core.setupLabel} setup.
-            Month to month, cancel anytime.
+            Month to month, cancel anytime. {AVA_OFFER.guaranteeShort}
           </p>
         </div>
 

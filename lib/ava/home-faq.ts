@@ -1,7 +1,11 @@
 export const AVA_HOME_FAQS = [
   {
     q: 'How much does Executive Receptionist cost?',
-    a: 'Text-Back is $97 a month with no AI voice and no setup fee, and it is on the waitlist until carrier verification is approved. Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 one-time setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 one-time setup. Promo code FOUNDING waives the setup fee. Month to month, cancel anytime. No free plan or trial.',
+    a: 'Text-Back is $97 a month with no AI voice and no setup fee, and it is on the waitlist until carrier verification is approved. Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 one-time setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 one-time setup. Promo code FOUNDING waives the setup fee. Month to month, cancel anytime. No free plan or trial, but the first month\'s subscription has a 30-day money-back guarantee (setup fee excluded).',
+  },
+  {
+    q: 'Is there a money-back guarantee?',
+    a: "30-day money-back guarantee: if you are not satisfied within 30 days of signing up for Core or Full Shop, email colecollins763@gmail.com and we refund your first month's subscription. The one-time setup fee is not refundable (promo code FOUNDING waives it), and extra minutes billed after the first month are not covered.",
   },
   {
     q: 'Can I hear Executive Receptionist before I pay?',

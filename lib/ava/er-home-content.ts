@@ -198,7 +198,7 @@ export const ER_HOME_FAQS = [
   },
   {
     q: 'Is there a contract or a free trial?',
-    a: 'No contract and no free trial. Plans are month to month and you can cancel anytime.',
+    a: `No contract and no free trial. Plans are month to month and you can cancel anytime. ${AVA_OFFER.guarantee}`,
   },
   {
     q: 'Can I hear the call history?',
