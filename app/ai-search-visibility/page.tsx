@@ -20,7 +20,6 @@ import {
   RECOMMENDED_PAYMENT_URL,
   SETUP_WAIVERS,
   SPRINT_CREDIT_LINE,
-  SPRINT_SETUP_CREDIT_CODE,
 } from '@/lib/fpg/aeo-offer';
 
 const PATH = '/ai-search-visibility';
@@ -94,7 +93,7 @@ const TIERS: Tier[] = [
     who: 'One location, one metro plus nearby towns.',
     limits: ['60 questions incl. 10 money questions, checked every week', '4 answer-first pages a month, each turned into an FAQ, Google post, short video script and LinkedIn post', 'Up to 15 listing fixes a month'],
     features: ['Google Business Profile managed, weekly posts', 'Schema, entity and sameAs setup so AI knows exactly who you are', 'Review flow with a 6+ a month target', 'Plain-English report every Friday'],
-    setup: 'Plus $750 setup · 90-day first term, then month to month',
+    setup: 'No setup fee · 90-day first term, then month to month',
     guarantee: GUARANTEE_LINE_FOUND,
     cta: { label: 'Start Found — $1,997/mo', href: FOUND_PAYMENT_URL },
   },
@@ -385,8 +384,8 @@ export default async function AiSearchVisibilityPage({ searchParams }: PageProps
           </article>
           <p className={styles.fine}>
             {SETUP_WAIVERS} The Citation Sprint, Found and Recommended can be paid online. If you bought the
-            Citation Sprint in the last 30 days, enter promo code {SPRINT_SETUP_CREDIT_CODE} at Found or
-            Recommended checkout to take $497 off setup. Market Leader and Pay When Named are set up by email at{' '}
+            Citation Sprint in the last 30 days, email {CONTACT} when you upgrade and we credit the $497 toward
+            month 1. Market Leader and Pay When Named are set up by email at{' '}
             <a href={mailto('AI search visibility plans')}>{CONTACT}</a>, or start with a{' '}
             <a href="#gap-report">free Gap Report</a>.
           </p>

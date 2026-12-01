@@ -5,19 +5,17 @@
  */
 
 export const CITATION_SPRINT_PAYMENT_URL = 'https://buy.stripe.com/00wfZj2Vg68l05Hbus0Ba0k';
-export const FOUND_PAYMENT_URL = 'https://buy.stripe.com/aFaeVf2Vg1S5g4F4200Ba0l';
+/** Found is $1,997/mo with no setup fee (Cole, Dec 1, 2026). This link has only the $1,997/mo line item. */
+export const FOUND_PAYMENT_URL = 'https://buy.stripe.com/9B64gBanIfIVaKleGE0Ba0m';
 export const RECOMMENDED_PAYMENT_URL = 'https://buy.stripe.com/3cI14p2Vg8gt8CdgOM0Ba0n';
 /** Used when Cole agrees to waive setup (6-month term or prepay). Not a public button. */
-export const FOUND_SETUP_WAIVED_PAYMENT_URL = 'https://buy.stripe.com/9B64gBanIfIVaKleGE0Ba0m';
 export const RECOMMENDED_SETUP_WAIVED_PAYMENT_URL = 'https://buy.stripe.com/dRmfZj1RceER3hT6a80Ba0o';
-export const SPRINT_SETUP_CREDIT_CODE = 'SPRINT-SETUP-CREDIT';
 
 export const AEO_PRICES = {
   sprint: 497,
   found: 1997,
   recommended: 3497,
   marketLeader: 6997,
-  foundSetup: 750,
   recommendedSetup: 1250,
   marketLeaderSetup: 2500,
   pwnSetup: 497,
@@ -32,7 +30,6 @@ export const AEO_PRICE_LABELS = {
   found: '$1,997',
   recommended: '$3,497',
   marketLeader: '$6,997+',
-  foundSetup: '$750',
   recommendedSetup: '$1,250',
   marketLeaderSetup: '$2,500',
   pwnSetup: '$497',
@@ -70,19 +67,19 @@ export const GUARANTEE_REGULATED =
   'Visibility and deliverables only. No outcome promises. In week 1 we agree on your 10 money questions. By day 90 you’ll be named in at least 3 of them on Found, 4 on Recommended, or 5 on Market Leader in ChatGPT or Google AI Overviews, or we keep working free for up to 90 more days, then refund your last paid month. We also promise every listed monthly deliverable; miss one and that month is 50% off. We don’t promise patients, cases, treatments, case results or revenue, and every piece of content is approved by your designated compliance approver before it’s published. Full terms are in your agreement.';
 
 export const SETUP_WAIVERS =
-  'Setup is waived with a 6-month first term on Found or Recommended, a 12-month first term on Market Leader, if you prepay the first term, or $497 off if you bought the Citation Sprint in the last 30 days.';
+  'Found has no setup fee. Recommended setup is waived with a 6-month first term, Market Leader setup with a 12-month first term, or if you prepay the first term. If you bought the Citation Sprint in the last 30 days, its $497 is credited toward month 1 when you upgrade.';
 
 export const AEO_PRICES_SENTENCE =
-  'Front Porch Growth’s published prices: a free Competitor Gap Report, a $497 Citation Sprint (one time, credited to the setup fee if you start a monthly plan within 30 days), Found at $1,997 a month plus $750 setup (90-day first term), Recommended at $3,497 a month plus $1,250 setup (90-day first term), and Market Leader from $6,997 a month plus $2,500 setup (6-month first term), or Pay When Named ($497 setup, then $2,297 or $3,797 a month once named). Setup is waived with a 6-month term on Found or Recommended, a 12-month term on Market Leader, or if you prepay the first term.';
+  'Front Porch Growth’s published prices: a free Competitor Gap Report, a $497 Citation Sprint (one time, credited toward month 1 if you upgrade within 30 days), Found at $1,997 a month with no setup fee (90-day first term), Recommended at $3,497 a month plus $1,250 setup (90-day first term), and Market Leader from $6,997 a month plus $2,500 setup (6-month first term), or Pay When Named ($497 setup, then $2,297 or $3,797 a month once named). Recommended setup is waived with a 6-month term, Market Leader setup with a 12-month term, or if you prepay the first term.';
 
 export const AEO_PRICES_FOOTER =
-  'Published prices: free Gap Report, $497 Citation Sprint, Found $1,997/mo plus $750 setup (90-day first term), Recommended $3,497/mo plus $1,250 setup (90-day first term), Market Leader from $6,997/mo plus $2,500 setup (6-month first term), or Pay When Named. Monthly plans carry a visibility guarantee and a report every Friday.';
+  'Published prices: free Gap Report, $497 Citation Sprint, Found $1,997/mo with no setup fee (90-day first term), Recommended $3,497/mo plus $1,250 setup (90-day first term), Market Leader from $6,997/mo plus $2,500 setup (6-month first term), or Pay When Named. Monthly plans carry a visibility guarantee and a report every Friday.';
 
 export const PWN_BODY =
   'On Found or Recommended, pay the $497 setup, then nothing monthly until you are named on 3 of your 10 money questions in our logged checks for two consecutive weekly runs. Then Found is $2,297 a month and Recommended is $3,797, with a 3-month minimum. If it has not happened by day 90, you owe nothing more and keep everything we built. Limited spots each month.';
 
 export const SPRINT_CREDIT_LINE =
-  '100% credited toward your setup fee if you start a monthly plan within 30 days.';
+  '100% credited toward month 1 if you upgrade within 30 days.';
 
 export const NO_PROMISE_TRADES = {
   q: 'Can you guarantee AI will name my shop?',
@@ -109,9 +106,8 @@ export function paidThankYouMessage(
     return 'Thanks — your Citation Sprint payment went through. Cole will email you within one business day to collect access and start the 10-business-day work.';
   }
   if (plan === 'found') {
-    return waived
-      ? 'Thanks — your Found plan payment went through, with the setup fee waived. Cole will email you within one business day to start onboarding and agree on your 10 money questions.'
-      : 'Thanks — your Found plan payment went through, including the $750 setup fee. Cole will email you within one business day to start onboarding and agree on your 10 money questions.';
+    // Found has no setup fee, so ?setup=waived (set on the live Found link) reads the same as no param.
+    return 'Thanks — your Found plan payment went through. Cole will email you within one business day to start onboarding and agree on your 10 money questions.';
   }
   if (plan === 'recommended') {
     return waived

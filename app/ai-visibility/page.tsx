@@ -297,7 +297,7 @@ export default function AiVisibilityPage() {
               <h3 id="tier-found">Found</h3>
               <p className={styles.tierWho}>One location, weekly checks, Friday report, 90-day first term.</p>
               <p className={styles.price}>
-                <b>{AEO_PRICE_LABELS.found}</b>/mo <span>plus $750 setup</span>
+                <b>{AEO_PRICE_LABELS.found}</b>/mo <span>no setup fee</span>
               </p>
               <a className={styles.secondary} href={FOUND_PAYMENT_URL}>
                 Start Found — $1,997/mo
