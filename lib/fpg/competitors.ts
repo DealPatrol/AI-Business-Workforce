@@ -226,7 +226,7 @@ export const FPG_COMPETITORS: FpgCompetitor[] = [
     fit: 'AEO Engine runs high-volume content, PR and backlink programs for brands. Front Porch Growth’s AI Search Visibility is built for local and B2B service businesses (trades, dentists, med spas, law firms) town by town, and starts with a free Competitor Gap Report.',
     rows: [
       { label: 'First step', us: 'Free Competitor Gap Report; optional $497 Citation Sprint', them: '30-minute strategy call' },
-      { label: 'Monthly plans', us: '$1,997 · $3,497 · from $6,997 a month, plus setup', them: 'Growth $1,597 · Scale $2,997 · Enterprise from $10,000 a month' },
+      { label: 'Monthly plans', us: '$1,997 (no setup fee) · $3,497 · from $6,997 a month, the last two plus setup', them: 'Growth $1,597 · Scale $2,997 · Enterprise from $10,000 a month' },
       { label: 'Term', us: '90-day first term on Found and Recommended; 6 months on Market Leader, then month to month', them: '90-day initial term, billed monthly' },
       { label: 'Focus', us: 'Local and B2B service businesses by field and town; answer pages multiplied into Google posts, video scripts and LinkedIn posts', them: 'Brands; 30–60 articles a month, backlinks, PR campaigns' },
       { label: 'What is measured', us: 'Whether you are named on 60–200 questions run every week, with a Friday report showing every answer', them: 'Organic + AI traffic; AI visibility tracking for 150–300 prompts' },
@@ -235,7 +235,7 @@ export const FPG_COMPETITORS: FpgCompetitor[] = [
     costHeading: 'First 90 days, entry plan',
     costMath: [
       'AEO Engine Growth: $1,597 × 3 = $4,791 for the 90-day initial term.',
-      'Front Porch Growth Found: $1,997 × 3 = $5,991 for the 90-day first term, plus $750 setup (waived with a 6-month term or if you prepay). The $497 Sprint is credited to setup if you start a plan within 30 days.',
+      'Front Porch Growth Found: $1,997 × 3 = $5,991 for the 90-day first term, with no setup fee. The $497 Sprint is credited toward month 1 if you upgrade within 30 days.',
     ],
     theyAreBetter: [
       'Much larger content and PR volume, and a white-label program for agencies.',
