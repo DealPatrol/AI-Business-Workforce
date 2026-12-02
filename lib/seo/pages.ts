@@ -85,9 +85,9 @@ const PAGES = {
     receptionist: true,
   },
   '/gadsden': {
-    title: 'AI Receptionist + Google Profile for Gadsden Trades',
+    title: 'AI Receptionist for Gadsden Trades | Executive Receptionist',
     description:
-      'Ava answers your calls 24/7 and we run your Google profile: 3 posts a week, review replies, AI search checks. For Gadsden-area trades, month to month.',
+      'Ava answers Gadsden-area trade calls 24/7. Plans from $297/mo, no setup fee, month to month. Catch-5 on Ava: 5 missed calls in 30 days or next month free.',
     titleMode: 'absolute',
     receptionist: true,
   },

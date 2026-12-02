@@ -12,3 +12,9 @@
 .gf-hero-guarantee svg{flex-shrink:0;color:var(--hv-green);margin-top:.2rem}
 .gf-hero-guarantee h2{margin:0 0 .25rem;font-size:1.15rem}
 .gf-hero-guarantee p{margin:.2rem 0}
+
+.gf-plan-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.gf-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:1rem}
+.gf-compare div{background:#fff;border:1px solid var(--hv-line);border-radius:14px;padding:1.25rem 1.4rem}
+.gf-compare h3{margin:0 0 .5rem;font-size:1.15rem}
+.gf-compare p{margin:.4rem 0}
