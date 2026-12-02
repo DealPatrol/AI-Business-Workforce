@@ -17,6 +17,9 @@ const title = renderedTitle(seo);
 const PAGE_URL = `${EXECUTIVE_RECEPTIONIST_ORIGIN}/gadsden`;
 const DEMO_LINE_DISPLAY = '(256) 952-4935';
 const DEMO_LINE_HREF = 'tel:+12569524935';
+/** Catch-5 wording locked in /workspace/revenue-empire/offers/ai-answer-guarantee/spec.md (Nov 29, 2026). */
+const CATCH_FIVE_HERO =
+  'If Ava doesn’t catch at least 5 missed calls in your first 30 days, your next month is free. Spam, vendors, and wrong numbers don’t count, and spam is credited.';
 
 export const dynamic = 'force-dynamic';
 
@@ -171,6 +174,16 @@ export default function GadsdenPage() {
           The demo line answers as Porchlight Heating &amp; Air, a made-up shop. Try a no-heat call at 10 PM and see what
           she asks. Plans from $297/month, month to month.
         </p>
+        <aside className="gf-hero-guarantee" aria-labelledby="gf-catch5-title">
+          <ShieldCheck size={28} aria-hidden="true" />
+          <div>
+            <h2 id="gf-catch5-title">The Catch-5 guarantee</h2>
+            <p>{CATCH_FIVE_HERO}</p>
+            <p className="hvac-small">
+              <a href="#guarantee">Read the full terms</a> · Month to month · Cancel anytime
+            </p>
+          </div>
+        </aside>
       </section>
 
       <section className="hvac-how" id="what">
