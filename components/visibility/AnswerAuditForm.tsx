@@ -2,6 +2,7 @@
 
 import { useId, useState, type FormEvent } from 'react';
 import styles from './visibility.module.css';
+import { SprintNextStep } from './SprintNextStep';
 
 const CONTACT = 'hello@frontporchgrowth.com';
 
@@ -53,6 +54,7 @@ export function AnswerAuditForm({ source }: { source: string }) {
       <div className={styles.form} role="status">
         <p style={{ margin: 0, fontWeight: 700 }}>Got it. We&apos;ll email the one-page report to the address you gave.</p>
         <p className={styles.formNote}>The audit stays free either way. You get the scorecard and the three fixes whether or not you hire us.</p>
+        <SprintNextStep />
       </div>
     );
   }

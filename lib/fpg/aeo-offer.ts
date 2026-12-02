@@ -122,3 +122,27 @@ export const MONTHLY_OFFERS: Array<{ name: string; price: number }> = [
   { name: 'Recommended', price: AEO_PRICES.recommended },
   { name: 'Market Leader', price: AEO_PRICES.marketLeader },
 ];
+
+/**
+ * Optional paid next step shown after someone requests the free Gap Report.
+ * Scope comes from the Citation Sprint tier on /ai-search-visibility; the price and link are the
+ * live ones above. Nothing here changes a price. Keep the "optional" and "free either way" wording.
+ */
+export const SPRINT_NEXT_STEP = {
+  heading: 'Want the fixes started now? (optional)',
+  intro: 'The report stays free either way. If you would rather skip the wait and have us start on the fixes, the Citation Sprint is a one-time paid first step.',
+  price: AEO_PRICE_LABELS.sprint,
+  priceNote: 'one time · delivered in 10 business days',
+  includes: [
+    '25 customer questions checked on 4 AI tools, 2 runs each, with the full log',
+    'Schema on your homepage and 1 service page',
+    '1 answer-first page for your biggest gap',
+    'Google Business Profile and listings fix list',
+    '30-minute walkthrough',
+  ],
+  credit: SPRINT_CREDIT_LINE,
+  ctaLabel: `Pay ${AEO_PRICE_LABELS.sprint} for the Sprint`,
+  ctaHref: CITATION_SPRINT_PAYMENT_URL,
+  detailsLabel: 'See exactly what is included',
+  detailsHref: '/ai-search-visibility',
+} as const;

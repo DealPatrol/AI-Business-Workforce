@@ -6,6 +6,7 @@ import {
   paidThankYouMessage,
   RECOMMENDED_PAYMENT_URL,
   RECOMMENDED_SETUP_WAIVED_PAYMENT_URL,
+  SPRINT_NEXT_STEP,
 } from '@/lib/fpg/aeo-offer';
 
 describe('AEO payment links and thank-you copy', () => {
@@ -37,5 +38,20 @@ describe('AEO payment links and thank-you copy', () => {
     assert.match(recommendedWaived ?? '', /setup fee waived/);
     assert.equal(paidThankYouMessage('unknown'), null);
     assert.equal(paidThankYouMessage(undefined), null);
+  });
+});
+
+describe('Gap Report confirmation: optional Citation Sprint next step', () => {
+  it('points at the live Sprint link at the published $497 price and says it is optional', () => {
+    assert.equal(SPRINT_NEXT_STEP.ctaHref, CITATION_SPRINT_PAYMENT_URL);
+    assert.equal(SPRINT_NEXT_STEP.price, '$497');
+    assert.match(SPRINT_NEXT_STEP.heading, /optional/i);
+    assert.match(SPRINT_NEXT_STEP.intro, /free either way/);
+    assert.match(SPRINT_NEXT_STEP.credit, /credited toward month 1/);
+  });
+
+  it('makes no result, ranking or revenue promise', () => {
+    const text = JSON.stringify(SPRINT_NEXT_STEP);
+    assert.equal(/guarantee|#1|rank|more calls|more jobs|revenue|ChatGPT/i.test(text), false);
   });
 });
