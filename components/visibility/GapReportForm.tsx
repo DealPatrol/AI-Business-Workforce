@@ -2,6 +2,7 @@
 
 import { useId, useState, type FormEvent } from 'react';
 import styles from './visibility.module.css';
+import { SprintNextStep } from './SprintNextStep';
 
 const CONTACT = 'hello@frontporchgrowth.com';
 
@@ -51,6 +52,7 @@ export function GapReportForm({ source }: { source: string }) {
       <div className={styles.form} role="status">
         <p style={{ margin: 0, fontWeight: 700 }}>Got it. Cole will email your Gap Report to the address you gave.</p>
         <p className={styles.formNote}>Nothing is billed. The report is yours to keep whether or not you hire us.</p>
+        <SprintNextStep />
       </div>
     );
   }
