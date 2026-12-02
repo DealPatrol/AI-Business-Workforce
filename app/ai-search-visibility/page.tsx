@@ -226,6 +226,30 @@ function jsonLd() {
 
 type PageProps = { searchParams: Promise<{ paid?: string | string[]; setup?: string | string[] }> };
 
+const FREE_REPORT_HREF = '/are-you-the-answer';
+
+const HOW_WE_CHECK = [
+  { title: 'We ask the real tools', body: 'We ask ChatGPT and Google’s AI Overview the questions your customers ask.' },
+  { title: 'In your towns', body: 'Each question is asked for the towns you serve and your trade, not as a generic national search.' },
+  { title: 'You see who gets named', body: 'The report shows which businesses the answers name, so you can see where you stand and rerun the check yourself.' },
+];
+
+function FreeReportCta({ id, eyebrow, heading, body }: { id: string; eyebrow: string; heading: string; body: string }) {
+  return (
+    <section className={styles.closing} aria-labelledby={id}>
+      <span className={styles.eyebrow}>{eyebrow}</span>
+      <h2 id={id}>{heading}</h2>
+      <p>{body}</p>
+      <div className={styles.actions}>
+        <Link className={styles.primary} href={FREE_REPORT_HREF}>
+          Get my free “Are You the Answer?” report
+        </Link>
+      </div>
+      <p className={styles.fine}>Free, one page, no card. You’ll enter your business name, contact, website, towns served and trade.</p>
+    </section>
+  );
+}
+
 export default async function AiSearchVisibilityPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const thankYou = paidThankYouMessage(params.paid, params.setup);
@@ -258,6 +282,26 @@ export default async function AiSearchVisibilityPage({ searchParams }: PageProps
             <p className={styles.fine}>
               Free report, no card. Monthly plans: named in your money questions by day 90, or we work free, then refund. A plain report every Friday.
             </p>
+          </div>
+        </section>
+
+        <FreeReportCta
+          id="free-report-title"
+          eyebrow="FREE ONE-PAGE REPORT"
+          heading="Are You the Answer? See whether AI search tools recommend your business."
+          body="A free one-page report on whether AI search tools name your business when customers ask who to call in your town."
+        />
+
+        <section className={styles.section} aria-labelledby="how-we-check-title">
+          <span className={styles.eyebrow}>HOW WE CHECK</span>
+          <h2 id="how-we-check-title">How we check what AI search tools say about you</h2>
+          <div className={styles.cards}>
+            {HOW_WE_CHECK.map((item) => (
+              <article key={item.title} className={styles.card}>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -337,6 +381,13 @@ export default async function AiSearchVisibilityPage({ searchParams }: PageProps
             ))}
           </ul>
         </section>
+
+        <FreeReportCta
+          id="free-report-pricing-title"
+          eyebrow="NOT SURE WHICH PLAN FITS?"
+          heading="Start with the free report before you pick a plan."
+          body="See whether AI search tools recommend your business today, and which businesses they name instead, then decide."
+        />
 
         <section id="pricing" className={styles.section} aria-labelledby="pricing-title">
           <span className={styles.eyebrow}>PLANS</span>
