@@ -53,10 +53,115 @@ export const ER_HOME_FEATURES: ErFeature[] = [
       ],
     },
   },
-  // ... (rest of features unchanged for brevity in this example; full content would include all)
+  {
+    key: 'honest',
+    tab: 'Says it’s AI',
+    title: 'Honest from the first hello',
+    body: 'Owners told us they want callers to know up front. Ava’s greeting says she is an AI receptionist for your business, in a natural voice you pick, then gets straight to helping.',
+    mock: {
+      label: 'Greeting you approve',
+      lines: [
+        { who: 'ava', text: 'Thanks for calling Porchlight Heating & Air. I’m Ava, the AI receptionist. How can I help?' },
+      ],
+    },
+  },
+  {
+    key: 'intake',
+    tab: 'Call summaries',
+    title: 'A summary you can act on, every call',
+    body: 'Ava asks the questions you would ask: name, callback number, address, and what is going on. She repeats the number back, then emails you a clean summary instead of a garbled voicemail.',
+    mock: {
+      label: 'Emailed to you',
+      lines: [
+        { who: 'note', text: 'Mark E. · 256-555-0148 · 412 Walnut St' },
+        { who: 'note', text: 'AC blowing warm since this afternoon. Wants a morning visit.' },
+      ],
+    },
+  },
+  {
+    key: 'booking',
+    tab: 'Books the visit',
+    title: 'Books into your calendar while the caller is on the line',
+    body: 'Once your hours are set in your Desk, Ava checks what is actually open, offers a couple of windows, and reads the time back only after the booking is saved. If nothing fits, she takes the details for a callback.',
+    mock: {
+      label: 'Visit booked · saved to your Desk',
+      lines: [
+        { who: 'ava', text: 'I have Tuesday 8 to 10 or Tuesday 1 to 3. Which works?' },
+        { who: 'caller', text: 'Morning, please.' },
+        { who: 'ava', text: 'You’re booked for Tuesday, 8 to 10 AM.' },
+      ],
+    },
+  },
+  {
+    key: 'urgent',
+    tab: 'Urgent rules',
+    title: 'You decide what counts as urgent',
+    body: 'No heat in January, water running, a gas smell: write the rules once and Ava flags those calls at the top of the summary so they never wait in the pile. Critical for Alabama emergency HVAC and plumbing jobs.',
+    mock: {
+      label: 'Flagged urgent',
+      lines: [
+        { who: 'caller', text: 'Water is coming through the ceiling.' },
+        { who: 'note', text: 'URGENT · active leak · 1912 Ridgeview' },
+      ],
+    },
+  },
+  {
+    key: 'spanish',
+    tab: 'English + Spanish',
+    title: 'Answers in Spanish when the caller does',
+    body: 'If a caller starts in Spanish, Ava switches and keeps going.',
+    mock: {
+      label: 'Switched to Spanish',
+      lines: [
+        { who: 'caller', text: 'Hola, ¿pueden venir mañana?' },
+        { who: 'ava', text: 'Claro. ¿Me da su nombre y un número para llamarle?' },
+      ],
+    },
+  },
+  {
+    key: 'desk',
+    tab: 'Simple call log',
+    title: 'Every call in one plain list',
+    body: 'Your Desk shows each call Ava took with her summary, the transcript, and the recording, plus your leads and bookings. No dashboard to learn.',
+    mock: {
+      label: 'Your Desk',
+      lines: [
+        { who: 'note', text: '9:14 PM · No-cool · Mark E. · booked Tue 8–10' },
+        { who: 'note', text: '7:02 PM · Price question · Dana R. · callback' },
+      ],
+    },
+  },
+  {
+    key: 'texts',
+    tab: 'Text confirmations',
+    status: 'coming',
+    title: 'Text confirmations after carrier approval',
+    body: 'Booking confirmations by text are built and waiting on phone-carrier registration. Until that is approved, confirmations and lead alerts go out by email. We will tell you the day texts turn on.',
+    mock: {
+      label: 'Coming soon',
+      lines: [{ who: 'note', text: 'You’re booked for Tue 8–10 AM. The team will confirm before the visit.' }],
+    },
+  },
 ];
 
-// Note: In practice, the full original content plus additions would be used. For this response, key updates are applied.
+export const ER_HOME_COMPARISON = {
+  columns: ['Voicemail', 'Typical answering service', 'Executive Receptionist'],
+  rows: [
+    { label: 'Picks up 24/7, every time', values: ['No', 'Usually', 'Yes'] },
+    { label: 'Asks your intake questions', values: ['No', 'A script', 'Yes, written for your shop'] },
+    { label: 'Books the visit on the call', values: ['No', 'Sometimes', 'Yes, once your hours are set'] },
+    { label: 'Tells callers it is AI', values: ['—', '—', 'Yes, in the greeting'] },
+    { label: 'Summary of every call', values: ['A recording', 'A message', 'Email summary + transcript'] },
+    { label: 'Pricing', values: ['Free', 'Varies by provider', 'Flat monthly plan, no overage fees'] },
+  ],
+} as const;
+
+export const ER_HOME_TRY_LINES = [
+  'My AC quit and it’s 88 in here',
+  'Can someone come out tomorrow?',
+  'How much is a service call?',
+  '¿Hablan español?',
+] as const;
 
 export const ER_HOME_FAQS = [
   {
