@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Are you the answer? store preview</title>
+    <style>
+      html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; background: #f7f5ef; color: #1e2620; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+      .stage { box-sizing: border-box; width: 1280px; height: 800px; display: grid; grid-template-columns: 1fr 420px; }
+      .page { padding: 36px 28px 28px 48px; }
+      .eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; color: #4e5e52; }
+      h1 { margin: 0 0 8px; font-family: Georgia, serif; font-weight: 500; font-size: 40px; letter-spacing: -0.03em; }
+      .sub { margin: 0 0 22px; color: #4e5e52; font-size: 16px; max-width: 46ch; line-height: 1.45; }
+      .card { background: #fff; border: 1px solid #e6e2d6; border-radius: 16px; padding: 22px 24px; max-width: 640px; }
+      .card h2 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+      .meta { margin: 0 0 16px; color: #4e5e52; }
+      .rows { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .rows li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid #e6e2d6; font-size: 15px; }
+      .rows span { color: #4e5e52; }
+      .sample { margin: 18px 0 0; font-size: 13px; color: #4e5e52; }
+      .popup { display: flex; align-items: center; justify-content: center; padding-right: 36px; }
+      iframe { width: 380px; height: 580px; border: 0; background: #f7f5ef; border-radius: 16px; box-shadow: 0 18px 50px rgba(30, 38, 32, 0.16); }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <section class="page">
+        <p class="eyebrow">Sample · not a live result</p>
+        <h1 id="title">Google Maps listing</h1>
+        <p class="sub" id="sub">The extension reads the listing that is already open. It does not ask ChatGPT.</p>
+        <article class="card">
+          <h2 id="name">Porchlight Heating &amp; Air</h2>
+          <p class="meta" id="meta">HVAC contractor · Cullman, AL</p>
+          <ul class="rows" id="rows"></ul>
+          <p class="sample">Fictional shop, used to show the popup. Not a real audit.</p>
+        </article>
+      </section>
+      <div class="popup">
+        <iframe id="popup" title="Are you the answer? popup"></iframe>
+      </div>
+    </div>
+    <script>
+      const which = new URLSearchParams(location.search).get('which') || 'maps';
+      const popup = document.getElementById('popup');
+      const rows = document.getElementById('rows');
+      const sets = {
+        maps: {
+          title: 'Google Maps listing',
+          sub: 'The extension reads the listing that is already open. It does not ask ChatGPT.',
+          name: 'Porchlight Heating & Air',
+          meta: 'HVAC contractor · Cullman, AL',
+          preview: 'maps',
+          facts: [
+            ['Category', 'HVAC contractor'],
+            ['Address', '2100 Main Ave SW, Cullman, AL'],
+            ['Phone', '(256) 555-0100'],
+            ['Website', 'porchlightair.example'],
+            ['Reviews', '4.8 · 214'],
+          ],
+        },
+        website: {
+          title: 'Business website',
+          sub: 'A thin page, with the shop name and little else. The audit button still opens the form.',
+          name: "Bob's Heat & Air",
+          meta: 'bobs-heat.example',
+          preview: 'thin',
+          facts: [
+            ['Page title', "Bob's Heat & Air"],
+            ['Structured data', 'None on this page'],
+            ['Google listing', 'No link'],
+            ['Phone', 'Not on this page'],
+            ['Town', 'Not on this page'],
+          ],
+        },
+      };
+      const data = sets[which] || sets.maps;
+      document.getElementById('title').textContent = data.title;
+      document.getElementById('sub').textContent = data.sub;
+      document.getElementById('name').textContent = data.name;
+      document.getElementById('meta').textContent = data.meta;
+      for (const [label, value] of data.facts) {
+        const li = document.createElement('li');
+        const strong = document.createElement('strong');
+        strong.textContent = label;
+        const span = document.createElement('span');
+        span.textContent = value;
+        li.append(strong, span);
+        rows.append(li);
+      }
+      popup.src = '../popup.html?preview=' + data.preview;
+    </script>
+  </body>
+</html>
