@@ -21,7 +21,7 @@ export function avaPlanForPriceId(priceId: string | null | undefined, env: NodeJ
   return null;
 }
 
-/** One-time setup price for Core and Full Shop. Empty on plans with no setup fee. */
+/** One-time setup price for Core and Elite. Empty on plans with no setup fee. */
 export function avaSetupPriceId(planKey: AvaPlanKey, env: NodeJS.ProcessEnv = process.env) {
   const name = AVA_PLANS[planKey].setupPriceEnv;
   return name ? readStripePriceId(env[name]) : '';
@@ -29,7 +29,7 @@ export function avaSetupPriceId(planKey: AvaPlanKey, env: NodeJS.ProcessEnv = pr
 
 /**
  * Overage price id for manual invoice items. Checkout never adds this as a line item.
- * Overflow reads STRIPE_AVA_OVERFLOW_MINUTE_PRICE_ID. Core and Full Shop read their
+ * Overflow reads STRIPE_AVA_OVERFLOW_MINUTE_PRICE_ID. Core and Elite read their
  * STRIPE_AVA_*_OVERAGE_PRICE_ID vars.
  */
 export function avaOveragePriceId(planKey: AvaPlanKey, env: NodeJS.ProcessEnv = process.env) {

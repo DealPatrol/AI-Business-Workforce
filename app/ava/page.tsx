@@ -148,7 +148,7 @@ export default async function AvaPage({ searchParams }: AvaPageProps) {
           <p className="hero-prices">
             <a href="#pricing">Core $397/mo, 300 AI minutes</a>
             <span aria-hidden="true">·</span>
-            Full Shop 1,000 minutes $789/mo
+            Elite 1,000 minutes $789/mo
             <span aria-hidden="true">·</span>
             Month to month
           </p>
@@ -300,13 +300,13 @@ export default async function AvaPage({ searchParams }: AvaPageProps) {
 
       {/* ── Final CTA ────────────────────────────────────────── */}
       <section className="finale">
-        <p className="stamp stamp-light">Core $397/mo · $497 setup · FOUNDING waives setup</p>
+        <p className="stamp stamp-light">Core $397/mo · no setup fee</p>
         <h2>
           Put Executive Receptionist on the <em>phones.</em>
         </h2>
         <p>
           Talk to her above, then pick a plan. Core is $397 a month for 300 AI minutes, then $0.35 a minute, plus a $497
-          setup. Full Shop is $789 a month for 1,000 minutes, then $0.25 a minute. Tomorrow&apos;s after-hours calls answer themselves.
+          setup. Elite is $789 a month for 1,000 minutes, then $0.25 a minute. Tomorrow&apos;s after-hours calls answer themselves.
         </p>
         <div className="hero-ctas">
           <TrackedCheckoutLink className="btn btn-paper" href="/api/checkout?plan=core" plan="core">

@@ -138,7 +138,7 @@ export const EXECUTIVE_FAQS = [
   },
   {
     q: 'What does it cost?',
-    a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month. Setup is done by phone and email. Promo code FOUNDING waives the setup fee.',
+    a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month and includes the AI Answer Guarantee. Setup is done by phone and email. ',
   },
   {
     q: 'Can I hear a demo for my kind of shop?',

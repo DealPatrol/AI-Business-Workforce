@@ -35,7 +35,7 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
 
-/** Smallest public AI-voice plan whose included minutes cover the estimate; Full Shop past 1,000. */
+/** Smallest public AI-voice plan whose included minutes cover the estimate; Elite past 1,000. */
 export function planForMinutes(minutes: number): AvaPlanKey {
   return avaVoicePlanForMinutes(minutes);
 }

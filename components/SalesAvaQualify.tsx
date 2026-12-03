@@ -269,7 +269,7 @@ function SalesAvaQualifyContent() {
               : interest.includes('pro')
                 ? 'pro'
                 : 'core';
-  const checkoutLabel = planKey === 'textback' ? 'Join the Text-Back waitlist' : planKey === 'fullshop' ? 'Get Full Shop' : `Get ${planKey[0].toUpperCase()}${planKey.slice(1)}`;
+  const checkoutLabel = planKey === 'textback' ? 'Join the Text-Back waitlist' : planKey === 'fullshop' ? 'Get Elite' : `Get ${planKey[0].toUpperCase()}${planKey.slice(1)}`;
   const prefillQs = qualification
     ? [
         `qualificationId=${encodeURIComponent(qualification.id)}`,

@@ -149,7 +149,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "Once your calendar is set up in the Desk, she books routine visits into your Desk calendar during the call."
+        "text": "Ava takes the details and emails you the summary. She does not book appointments or put visits on a calendar."
       },
       {
         "type": "p",
@@ -159,8 +159,8 @@ export const BLOG_POSTS: BlogPost[] = [
         "type": "ul",
         "items": [
           "**Text-Back:** $97/month, no AI voice, waitlist until carrier verification.",
-          "**Core:** $397/month for 300 AI minutes, then $0.35/min, plus a $497 setup.",
-          "**Full Shop:** $789/month for 1,000 AI minutes, then $0.25/min, plus a $997 setup."
+          "**Core:** $397/month for 300 AI minutes, then $0.35/min, with no setup fee.",
+          "**Elite:** $789/month for 1,000 AI minutes, then $0.25/min, with no setup fee."
         ]
       },
       {
@@ -340,7 +340,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "On a gas smell, tells everyone to leave and call 911 or the gas company from outside, before anything else.",
           "Gives only the service-call fee you set. She never makes up a price and never promises an arrival time.",
           "Emails you every lead right after the call: name, number, address, the problem, and how urgent it is.",
-          "Once your calendar is set up in the Desk, she books routine visits into your Desk calendar during the call."
+          "Ava takes the details and emails you the summary. She does not book appointments or put visits on a calendar."
         ]
       },
       {
@@ -351,8 +351,8 @@ export const BLOG_POSTS: BlogPost[] = [
         "type": "ul",
         "items": [
           "**Text-Back:** $97/month, no AI voice, waitlist until carrier verification.",
-          "**Core:** $397/month for 300 AI minutes, then $0.35/min, plus a $497 setup.",
-          "**Full Shop:** $789/month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives setup."
+          "**Core:** $397/month for 300 AI minutes, then $0.35/min, with no setup fee.",
+          "**Elite:** $789/month for 1,000 AI minutes, then $0.25/min, with no setup fee. "
         ]
       },
       {
@@ -448,7 +448,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "items": [
           "**Forward missed calls to the owner or the on-call tech.** This is the most common setup. It works until the person on call is already under a house, asleep, or out of signal.",
           "**A traditional answering service.** A person takes a message on a script. Ask what they do with an active leak, what they cost after midnight, and how the lead reaches you.",
-          "**An AI receptionist.** Executive Receptionist’s Ava answers the forwarded line, tells the caller she is AI, asks the questions you approve (is the water still running, where is the shutoff, name, callback number, address), and emails you the lead. [Ava for plumbing shops](https://executivereceptionist.com/ava/ai-answering-service-for-plumbers?utm_source=blog&utm_medium=article&utm_campaign=after-hours-plumbing-calls) explains the setup. Core is $397 a month for 300 AI minutes, then $0.35 a minute, plus a $497 setup. She does not quote a price you have not approved, and she does not roll a truck.",
+          "**An AI receptionist.** Executive Receptionist’s Ava answers the forwarded line, tells the caller she is AI, asks the questions you approve (is the water still running, where is the shutoff, name, callback number, address), and emails you the lead. [Ava for plumbing shops](https://executivereceptionist.com/ava/ai-answering-service-for-plumbers?utm_source=blog&utm_medium=article&utm_campaign=after-hours-plumbing-calls) explains the setup. Core is $397 a month for 300 AI minutes, then $0.35 a minute, with no setup fee. She does not quote a price you have not approved, and she does not roll a truck.",
           "**A mix.** Many shops keep the phone ringing to the truck during the day and forward nights and overflow."
         ]
       },

@@ -161,7 +161,7 @@ export function AvaGuidePage({ guide, homeHref }: { guide: AvaGuide; homeHref: s
           <h1>{guide.h1}</h1>
           {guide.directAnswer ? <p className="direct-answer">{guide.directAnswer}</p> : null}
           <p>{guide.lede}</p>
-          <p className="trial-line">Core: $397/month for 300 AI minutes, then $0.35/min, plus a $497 setup. Cancel anytime.</p>
+          <p className="trial-line">Core: $397/month for 300 AI minutes, then $0.35/min, with no setup fee. Cancel anytime.</p>
           <p className="demo-line">
             Hear her now: call <a href={AVA_DEMO_LINE.href}>{AVA_DEMO_LINE.display}</a>. She answers as {AVA_DEMO_LINE.answersAs}.
           </p>
@@ -221,7 +221,7 @@ export function AvaGuidePage({ guide, homeHref }: { guide: AvaGuide; homeHref: s
             <article>
               <small>01</small>
               <h3>One flat monthly price</h3>
-              <p>Core includes 300 AI minutes, then $0.35/min. Full Shop includes 1,000 AI minutes, then $0.25/min. Extra minutes are added to the next invoice. Text-Back has no AI voice and is on the waitlist.</p>
+              <p>Core includes 300 AI minutes, then $0.35/min. Elite includes 1,000 AI minutes, then $0.25/min. Extra minutes are added to the next invoice. There is no setup fee.</p>
             </article>
             <article>
               <small>02</small>
@@ -284,7 +284,7 @@ export function AvaGuidePage({ guide, homeHref }: { guide: AvaGuide; homeHref: s
         <div className="section-title">
           <span className="kicker">SETUP</span>
           <h2>Live on your line in three steps.</h2>
-          <p>Keep your number. Core and Full Shop include a one-time setup fee. Promo code FOUNDING waives it.</p>
+          <p>Keep your number. Core and Elite have no setup fee.</p>
         </div>
         <div className="steps-grid">
           {AVA_SETUP_STEPS.map((step, index) => (
@@ -300,9 +300,9 @@ export function AvaGuidePage({ guide, homeHref }: { guide: AvaGuide; homeHref: s
       <section className="pricing" id="pricing">
         <div className="section-title">
           <span className="kicker">PRICING</span>
-          <h2>Core and Full Shop. Setup is charged once.</h2>
+          <h2>Core and Elite. No setup fee.</h2>
           <p>
-            Checkout is Stripe. Core is $397 plus a $497 setup; Full Shop is $789 plus a $997 setup. Promo code FOUNDING waives setup. Plans bill monthly from the first
+            Checkout is Stripe. Core is $397 with no setup fee; Elite is $789 with no setup fee. Plans bill monthly from the first
             month. Included minutes reset each month. Past those minutes, Ava keeps answering and the extra minutes go on the next invoice.
           </p>
         </div>
@@ -363,7 +363,7 @@ export function AvaGuidePage({ guide, homeHref }: { guide: AvaGuide; homeHref: s
         <p>
           The sample call is a landscaping estimate. You can also call the demo line at {AVA_DEMO_LINE.display},
           where she answers as {AVA_DEMO_LINE.answersAs}. Checkout opens Stripe for the plan you pick. Plans run
-          Core at $397 a month and Full Shop at $789 a month.
+          Core at $397 a month and Elite at $789 a month.
         </p>
         <div>
           <Link className="sales-btn light" href={liveHref}>

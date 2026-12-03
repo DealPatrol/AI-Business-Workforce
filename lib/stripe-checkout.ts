@@ -56,7 +56,7 @@ type AvaCheckoutInput = {
   origin: string;
   planKey: AvaPlanKey;
   priceId?: string;
-  /** One-time setup price for Core and Full Shop. Not an overage price. */
+  /** One-time setup price for Core and Elite. Not an overage price. */
   setupPriceId?: string;
   /**
    * Ignored. Overage prices are manual invoice items, never Checkout line items.
@@ -161,7 +161,7 @@ export function readStripeCouponId(value: string | undefined) {
 
 /**
  * Monthly plan checkout.
- * Core and Full Shop add a one-time setup price as a second line item.
+ * Public Core and Elite (key `fullshop`) have no setup fee, so no setup line item is added.
  * Promo codes are allowed unless a coupon is already applied (Stripe rejects both).
  * Starter still applies its once-only first-month coupon, so that session has no promo field.
  * Overage prices are never Checkout line items. They are manual invoice items.
@@ -198,10 +198,10 @@ export function buildAvaCheckoutParams(input: AvaCheckoutInput) {
   if (introCoupon) params.set('discounts[0][coupon]', introCoupon);
   else params.set('allow_promotion_codes', 'true');
   const setup = plan.setupLabel ? ` plus ${plan.setupLabel} one-time setup` : '';
-  const promo = plan.setupCents != null ? ' Promo code FOUNDING waives the setup fee.' : '';
+  const promo = plan.setupCents != null ? ' ' : '';
   const overage = plan.overageLabel ? ` ${plan.overageLabel}, billed on your next invoice.` : '';
   const minutes = plan.minutes > 0 ? ` ${plan.minutesLabel} of AI voice included per month.` : ' No AI voice on this plan.';
-  const guarantee = plan.voice && plan.status === 'public' ? " 30-day money-back guarantee on the first month's subscription; setup fee not covered." : '';
+  const guarantee = plan.voice && plan.status === 'public' ? " 30-day money-back guarantee on the first month's subscription." : '';
   const renewal = `${plan.monthlyLabel}/month, renews automatically each month.${minutes}${overage}${promo} Cancel anytime.${guarantee}`;
   params.set(
     'custom_text[submit][message]',

@@ -10,7 +10,7 @@ const QUESTION_SLUGS = [
   'ai-receptionist-for-hvac-and-plumbing-in-alabama',
 ] as const;
 
-const PRICING_HINT = /\$397|\$789|Core|Full Shop/;
+const PRICING_HINT = /\$397|\$789|Core|Elite/;
 
 function guideText(slug: (typeof QUESTION_SLUGS)[number]) {
   const guide = getAvaGuide(slug);

@@ -80,15 +80,15 @@ export const ER_HOME_FEATURES: ErFeature[] = [
   },
   {
     key: 'booking',
-    tab: 'Books the visit',
-    title: 'Books into your calendar while the caller is on the line',
-    body: 'Once your hours are set in your Desk, Ava checks what is actually open, offers a couple of windows, and reads the time back only after the booking is saved. If nothing fits, she takes the details for a callback.',
+    tab: 'Emails the lead',
+    title: 'Emails you the caller’s details right after the call',
+    body: 'Ava takes the caller’s name, callback number, address, and what the job is, then emails you the summary. She does not book appointments or put visits on a calendar. You call the customer back and schedule the job.',
     mock: {
-      label: 'Visit booked · saved to your Desk',
+      label: 'Lead emailed · after the call',
       lines: [
-        { who: 'ava', text: 'I have Tuesday 8 to 10 or Tuesday 1 to 3. Which works?' },
-        { who: 'caller', text: 'Morning, please.' },
-        { who: 'ava', text: 'You’re booked for Tuesday, 8 to 10 AM.' },
+        { who: 'ava', text: 'I have your name, callback number, and the address. What’s going on with the heat?' },
+        { who: 'caller', text: 'The furnace stopped last night and the house is getting cold.' },
+        { who: 'ava', text: 'Thanks. I’m emailing that to the shop now so they can call you back.' },
       ],
     },
   },
@@ -122,24 +122,23 @@ export const ER_HOME_FEATURES: ErFeature[] = [
     key: 'desk',
     tab: 'Simple call log',
     title: 'Every call in one plain list',
-    body: 'Your Desk shows each call Ava took with her summary, the transcript, and the recording, plus your leads and bookings. No dashboard to learn.',
+    body: 'Your Desk shows each call Ava took with her summary, the transcript, and the recording, plus your leads. No dashboard to learn.',
     mock: {
       label: 'Your Desk',
       lines: [
-        { who: 'note', text: '9:14 PM · No-cool · Mark E. · booked Tue 8–10' },
+        { who: 'note', text: '9:14 PM · No-cool · Mark E. · emailed lead' },
         { who: 'note', text: '7:02 PM · Price question · Dana R. · callback' },
       ],
     },
   },
   {
     key: 'texts',
-    tab: 'Text confirmations',
-    status: 'coming',
-    title: 'Text confirmations after carrier approval',
-    body: 'Booking confirmations by text are built and waiting on phone-carrier registration. Until that is approved, confirmations and lead alerts go out by email. We will tell you the day texts turn on.',
+    tab: 'Email summaries',
+    title: 'Lead summaries go out by email',
+    body: 'After every call, Ava emails you the caller’s name, callback number, address, and what the job is. She does not text you or the caller, and she does not book appointments.',
     mock: {
-      label: 'Coming soon',
-      lines: [{ who: 'note', text: 'You’re booked for Tue 8–10 AM. The team will confirm before the visit.' }],
+      label: 'Email summary',
+      lines: [{ who: 'note', text: 'Lead emailed: no-heat at the caller’s address, callback number included.' }],
     },
   },
 ];
@@ -149,10 +148,10 @@ export const ER_HOME_COMPARISON = {
   rows: [
     { label: 'Picks up 24/7, every time', values: ['No', 'Usually', 'Yes'] },
     { label: 'Asks your intake questions', values: ['No', 'A script', 'Yes, written for your shop'] },
-    { label: 'Books the visit on the call', values: ['No', 'Sometimes', 'Yes, once your hours are set'] },
+    { label: 'Books the visit on the call', values: ['No', 'Sometimes', 'No. She emails you the lead'] },
     { label: 'Tells callers it is AI', values: ['—', '—', 'Yes, in the greeting'] },
     { label: 'Summary of every call', values: ['A recording', 'A message', 'Email summary + transcript'] },
-    { label: 'Pricing', values: ['Free', 'Varies by provider', 'Flat monthly plan, no overage fees'] },
+    { label: 'Pricing', values: ['Free', 'Varies by provider', 'Month to month, no setup fee'] },
   ],
 } as const;
 
@@ -174,7 +173,7 @@ export const ER_HOME_FAQS = [
   },
   {
     q: 'What does Ava do on a call?',
-    a: 'She answers questions from the information you approve, takes the caller’s name, callback number, address, and what they need, flags anything that matches your urgent rules, and emails you a summary. Once your hours are set in your Desk, she can book the visit during the call.',
+    a: 'She answers questions from the information you approve, takes the caller’s name, callback number, address, and what they need, flags anything that matches your urgent rules, and emails you a summary. She does not book appointments or put visits on a calendar.',
   },
   {
     q: 'How does booking work?',
@@ -210,7 +209,7 @@ export const ER_HOME_FAQS = [
   },
   {
     q: 'Is Executive Receptionist good for HVAC and plumbing shops in Alabama?',
-    a: 'Yes. Ava is built for home-service contractors including HVAC and plumbing in North Alabama (Hanceville, Gadsden, and surrounding areas). She handles after-hours emergency calls for no-heat, AC outages, leaks, and books routine service visits into your calendar so you never lose a high-intent job to voicemail.',
+    a: 'Yes. Ava is built for home-service contractors including HVAC and plumbing in North Alabama (Hanceville, Gadsden, and surrounding areas). She handles after-hours emergency calls for no-heat, AC outages, and leaks, then emails you the summary so you can call the customer back.',
   },
   {
     q: 'How does an AI receptionist help Alabama HVAC contractors miss fewer calls?',

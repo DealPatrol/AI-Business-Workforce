@@ -80,8 +80,7 @@ export function FpgPricingTop() {
         <h2 className={fpg.h2}>Executive Receptionist plans</h2>
         <p className={fpg.body}>
           The AI receptionist is a separate product with its own site, <a href={ER_HOME}>executivereceptionist.com</a>. Its plans are also listed
-          below: Text-Back $97/mo (waitlist, no AI voice), Core $397/mo (300 AI minutes, then $0.35/min, $497 setup),
-          and Full Shop $789/mo (1,000 AI minutes, then $0.25/min, $997 setup).
+          below: Core $397/mo (300 AI minutes, then $0.35/min, no setup fee), Core + Answer $594/mo, Elite $789/mo (1,000 AI minutes, then $0.25/min, includes AI Answer Guarantee, no setup fee), and standalone AI Answer Guarantee $297/mo.
         </p>
       </section>
     </div>

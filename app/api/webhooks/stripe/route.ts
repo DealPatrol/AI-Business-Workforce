@@ -116,7 +116,7 @@ async function notifyCheckout(customer: AvaCustomerRecord, sessionId: string) {
   const minutes = customer.included_minutes ?? plan?.minutes;
   const setupSentence = plan?.setupLabel
     ? `Listed setup fee is ${plan.setupLabel} once. Promo code FOUNDING waives that setup fee when it is applied at checkout.`
-    : 'Setup fee is $0.';
+    : 'There is no setup fee.';
 
   if (customer.email && !customer.buyer_onboarding_email_sent_at) {
     await sendResendEmail({

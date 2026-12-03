@@ -87,10 +87,11 @@ export default function HvacContactForm() {
       </label>
       <label>
         Plan you&apos;re interested in
-        <select name="interest" defaultValue="Executive Receptionist Core ($397/mo, 300 AI minutes, $497 setup)" required>
-          <option value="Executive Receptionist Text-Back waitlist ($97/mo, no AI voice)">Text-Back waitlist: $97/mo, no AI voice</option>
-          <option value="Executive Receptionist Core ($397/mo, 300 AI minutes, $497 setup)">Core: $397/mo, 300 AI minutes, $497 setup</option>
-          <option value="Executive Receptionist Full Shop ($789/mo, 1,000 AI minutes, $997 setup)">Full Shop: $789/mo, 1,000 AI minutes, $997 setup</option>
+        <select name="interest" defaultValue="Executive Receptionist Core ($397/mo, 300 AI minutes, no setup fee)" required>
+          <option value="Executive Receptionist Core ($397/mo, no setup fee)">Core: $397/mo, no setup fee</option>
+          <option value="Core + Answer ($594/mo, no setup fee)">Core + Answer: $594/mo, no setup fee</option>
+          <option value="Executive Receptionist Elite ($789/mo, includes AI Answer Guarantee, no setup fee)">Elite: $789/mo, no setup fee</option>
+          <option value="AI Answer Guarantee ($297/mo, no receptionist)">AI Answer Guarantee: $297/mo</option>
           <option value="Not sure yet">Not sure yet</option>
         </select>
       </label>

@@ -66,10 +66,10 @@ export function AnsweringCostCalculator() {
         {plan.overageLabel ? `. Then ${plan.overageLabel}` : ''}.
       </p>
       {minutes > AVA_PLANS.fullshop.minutes ? (
-        <p className={styles.note}>That is more than Full Shop’s 1,000 included minutes. Extra minutes are $0.25 each on the next invoice. Call (256) 595-3354 to talk it through.</p>
+        <p className={styles.note}>That is more than Elite’s 1,000 included minutes. Extra minutes are $0.25 each on the next invoice. Call (256) 595-3354 to talk it through.</p>
       ) : null}
       <p className={styles.note}>
-        Your inputs, not an industry average. Core is $0.35/min after 300. Full Shop is $0.25/min after 1,000. Those minutes are billed on the next invoice.
+        Your inputs, not an industry average. Core is $0.35/min after 300. Elite is $0.25/min after 1,000. Those minutes are billed on the next invoice.
       </p>
     </div>
   );

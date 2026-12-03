@@ -75,8 +75,8 @@ export default function MissedCallPage() {
         <p>
           Want the call answered, not just a later callback text? <Link href="https://executivereceptionist.com/">Executive Receptionist</Link>{' '}
           answers with a voice receptionist and emails you the summary. Voice plans are Core at $397 a month (300 AI
-          minutes, then $0.35/min, $497 setup) and Full Shop at $789 a month (1,000 AI minutes, then $0.25/min, $997
-          setup). Promo code FOUNDING waives setup. This text-back page is not that checkout.
+          minutes, then $0.35/min, no setup fee) and Elite at $789 a month (1,000 AI minutes, then $0.25/min, no setup
+          fee). This page is not that checkout.
         </p>
         <section className={styles.faq}>
           {FAQS.map((faq) => (

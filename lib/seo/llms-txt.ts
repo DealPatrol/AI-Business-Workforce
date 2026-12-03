@@ -11,10 +11,10 @@ const SHARED_FACTS = `Cole Collins, based in Hanceville, Alabama, operates Execu
 - Ava answers forwarded business calls 24/7, asks the questions the owner approves (name, callback number, address, what they need, how urgent), and emails the lead.
 - The shop keeps its existing number and forwards missed or after-hours calls.
 - Channels today: inbound phone calls and a website chat box from one agent. When a client opts in, Ava can send booking-confirmation texts, on-call paging texts, and operator lead-alert texts from the approved toll-free number. The missed-call text-back product is still a waitlist.
-- Ava does not quote prices the owner has not approved, and does not give technical, legal, or medical advice. In-call booking is optional and only offers windows the owner has set.
+- Ava does not quote prices the owner has not approved, and does not give technical, legal, or medical advice. She captures the caller’s details and emails the summary. She does not book appointments or put visits on a calendar.
 - For HVAC, plumbing, and other home-service shops, plus dentists, law firms, med spas, and similar offices.
 - Try it: call (256) 952-4935. She answers as Porchlight Heating & Air, a made-up HVAC company. Browser demo: https://executivereceptionist.com/receptionist-demo
-- Plans, month to month, no free pilot: Text-Back $97/mo (no AI voice, no setup, waitlist until carrier verification, not for sale), Core $397/mo (300 AI minutes, then $0.35/min, $497 one-time setup), Full Shop $789/mo (1,000 AI minutes, then $0.25/min, $997 one-time setup). Promo code FOUNDING waives the setup fee only. Overage is a manual invoice item, not a Checkout line. https://executivereceptionist.com/pricing
+- Plans, month to month, no free pilot, no setup fee: Core $397/mo (300 AI minutes, then $0.35/min), Core + Answer $594/mo, Elite $789/mo (1,000 AI minutes, then $0.25/min, includes AI Answer Guarantee), and standalone AI Answer Guarantee $297/mo. Overage on Core and Elite is a manual invoice item, not a Checkout line. https://executivereceptionist.com/pricing
 - Packages (Ava + Google Business Profile care): Profile Care $99/mo, Profile Care Plus $179/mo, bundles Answered & Found $159/mo (Starter + Care), Booked & Found $259/mo (Growth + Care), Front of the Map $499/mo (Pro + Care Plus); bundles include the $99 Google profile setup. https://executivereceptionist.com/receptionist/packages
 - Book a free 15-minute demo (package finder runs in the browser): https://executivereceptionist.com/receptionist/book-a-demo
 - HVAC page: https://executivereceptionist.com/hvac
@@ -84,8 +84,8 @@ export function llmsFullTxtForHost(hostHeader: string | null | undefined) {
 - Do not say there is a live handoff to a person on every call. After the lead arrives, the shop owner calls the customer back.
 - Do not invent review counts, close rates, or “number one” claims.
 - Only cite (256) 595-3354 as the public number. The demo line is (256) 952-4935.
-- Core and Full Shop bill the monthly price plus a one-time setup fee from the first invoice. Promo code FOUNDING waives setup only.
-- Core is $0.35 per minute after 300. Full Shop is $0.25 per minute after 1,000. Those minutes are added to the next invoice. Text-Back is not for sale until carrier verification.
+- Core and Elite bill the monthly price from the first invoice, with no setup fee.
+- Core is $0.35 per minute after 300. Elite is $0.25 per minute after 1,000. Those minutes are added to the next invoice.
 - Front Porch Growth pages should not be described as the home of the receptionist product.
 `;
 }

@@ -67,7 +67,7 @@ export function ErHome({ niche }: { niche?: ErDemoNiche }) {
           <h1>Never send another caller to voicemail.</h1>
           <p className={styles.lede}>
             Ava is the AI receptionist that answers your business line 24/7. She tells callers she’s AI, takes the
-            details, can book the visit into your calendar, and emails you a summary of every call.
+            details, and emails you a summary of every call.
           </p>
           <div className={styles.heroActions}>
             <a className={styles.pillDark} href="#demo">
@@ -78,8 +78,7 @@ export function ErHome({ niche }: { niche?: ErDemoNiche }) {
             </a>
           </div>
           <p className={styles.fine}>
-            Core is {core.monthlyLabel}/month for {core.minutesLabel}, then {core.overageLabel}, plus a {core.setupLabel} setup.
-            Month to month, cancel anytime. {AVA_OFFER.guaranteeShort}
+            {AVA_OFFER.voiceSummary} {AVA_OFFER.catchFive} {AVA_OFFER.guaranteeShort}
           </p>
         </div>
 
@@ -103,7 +102,7 @@ export function ErHome({ niche }: { niche?: ErDemoNiche }) {
       <section className={styles.section} id="how">
         <div className={styles.head}>
           <h2>Live on your line without learning new software.</h2>
-          <p>Three steps. Core and Full Shop include a one-time setup fee. Promo code FOUNDING waives it.</p>
+          <p>Three steps. Core and Elite have no setup fee.</p>
         </div>
         <ol className={styles.steps}>
           {ER_HOME_STEPS.map((step, index) => (
@@ -181,7 +180,7 @@ export function ErHome({ niche }: { niche?: ErDemoNiche }) {
         <div className={styles.head}>
           <h2>Simple pricing that follows your call volume.</h2>
           <p>
-            Core is {AVA_PLANS.core.monthlyLabel}/mo for {AVA_PLANS.core.minutesLabel} of AI voice, then {AVA_PLANS.core.overageLabel}. Full Shop is {AVA_PLANS.fullshop.monthlyLabel}/mo for {AVA_PLANS.fullshop.minutesLabel}, then {AVA_PLANS.fullshop.overageLabel}. Setup is {AVA_PLANS.core.setupLabel} on Core and {AVA_PLANS.fullshop.setupLabel} on Full Shop. Promo code FOUNDING waives setup. Text-Back is {AVA_PLANS.textback.monthlyLabel}/mo with no AI voice and is on the waitlist.
+            {AVA_OFFER.voiceSummary}
           </p>
         </div>
         <div className={styles.plans}>
@@ -216,14 +215,14 @@ export function ErHome({ niche }: { niche?: ErDemoNiche }) {
           })}
         </div>
         <div className={styles.includes}>
-          <h3>Core and Full Shop include</h3>
+          <h3>Core and Elite include</h3>
           <ul>
             {PLAN_INCLUDES.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
           <p className={styles.fine}>
-            Text-Back does not include AI voice and is not for sale until carrier verification is approved. {AVA_OFFER.overageNote}
+            {AVA_OFFER.overageNote}
           </p>
           <p className={styles.fine}>
             <Link href="/pricing">Full plan details and billing FAQ →</Link>

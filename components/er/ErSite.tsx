@@ -131,11 +131,11 @@ export function ErCloser({ heading = 'Hear her, then put her on your line.' }: {
           </a>
           <Link className={styles.closerCard} href="/pricing">
             <strong>See pricing</strong>
-            Core $397/mo and Full Shop $789/mo.
+            Core $397/mo and Elite $789/mo.
           </Link>
           <Link className={styles.closerCard} href="/start">
             <strong>Get Core</strong>
-            300 AI minutes, then $0.35/min. $497 setup.
+            300 AI minutes, then $0.35/min. no setup fee.
           </Link>
         </div>
       </div>

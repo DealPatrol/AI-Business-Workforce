@@ -10,15 +10,18 @@ import { buildAvaCheckoutParams } from '@/lib/stripe-checkout';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 describe('monthly plans', () => {
-  it('publishes Text-Back, Core, and Full Shop, and keeps the old ladder grandfathered', () => {
-    assert.deepEqual(AVA_PUBLIC_PLAN_KEYS, ['textback', 'core', 'fullshop']);
+  it('publishes Core and Elite (fullshop key), with no setup fee, and keeps the old ladder grandfathered', () => {
+    assert.deepEqual(AVA_PUBLIC_PLAN_KEYS, ['core', 'fullshop']);
+    assert.equal(AVA_PLANS.fullshop.label, 'Elite');
+    assert.equal(AVA_PLANS.core.setupCents, null);
+    assert.equal(AVA_PLANS.fullshop.setupCents, null);
+    assert.equal(AVA_PLANS.textback.status, 'waitlist');
     assert.deepEqual(AVA_PLAN_KEYS, ['textback', 'core', 'fullshop', 'overflow', 'starter', 'growth', 'pro', 'elite']);
     assert.deepEqual(
       AVA_PUBLIC_PLAN_KEYS.map((k) => [AVA_PLANS[k].monthlyCents, AVA_PLANS[k].minutes, AVA_PLANS[k].setupCents]),
       [
-        [9700, 0, null],
-        [39700, 300, 49700],
-        [78900, 1000, 99700],
+        [39700, 300, null],
+        [78900, 1000, null],
       ],
     );
     for (const key of ['overflow', 'starter', 'growth', 'pro', 'elite'] as const) {
@@ -34,7 +37,7 @@ describe('monthly plans', () => {
     assert.equal(AVA_PLANS.textback.overageCentsPerMinute, null);
   });
 
-  it('bills Core and Full Shop overage after the included minutes', () => {
+  it('bills Core and Elite overage after the included minutes', () => {
     assert.equal(AVA_PLANS.core.overageCentsPerMinute, 35);
     assert.equal(AVA_PLANS.core.overageLabel, '$0.35/min after 300');
     assert.equal(AVA_PLANS.fullshop.overageCentsPerMinute, 25);
@@ -104,7 +107,7 @@ describe('plan checkout', () => {
     assert.throws(() => buildAvaCheckoutParams({ origin, planKey: 'starter', priceId: 'price_starter' }));
   });
 
-  it('Core adds the setup price, allows promo codes, and never adds overage as a line item', () => {
+  it('Core has no setup line, allows promo codes, and never adds overage as a line item', () => {
     const p = buildAvaCheckoutParams({
       origin,
       planKey: 'core',
@@ -115,25 +118,26 @@ describe('plan checkout', () => {
     });
     assert.equal(p.get('line_items[0][price]'), 'price_core');
     assert.equal(p.get('line_items[0][quantity]'), '1');
-    assert.equal(p.get('line_items[1][price]'), 'price_setup');
-    assert.equal(p.get('line_items[1][quantity]'), '1');
-    assert.equal(p.get('line_items[2][price]'), null);
+    assert.equal(p.get('line_items[1][price]'), null);
     assert.equal(p.get('allow_promotion_codes'), 'true');
     assert.equal(p.get('discounts[0][coupon]'), null);
     assert.equal(p.get('metadata[plan]'), 'core');
     assert.equal(p.get('metadata[included_minutes]'), '300');
-    assert.equal(p.get('metadata[setup_cents]'), '49700');
+    assert.equal(p.get('metadata[setup_cents]'), null);
     assert.equal(p.get('subscription_data[metadata][overage_cents]'), '35');
-    assert.match(p.get('custom_text[submit][message]') || '', /\$497/);
-    assert.match(p.get('custom_text[submit][message]') || '', /FOUNDING/);
+    assert.doesNotMatch(p.get('custom_text[submit][message]') || '', /\$497/);
+    assert.doesNotMatch(p.get('custom_text[submit][message]') || '', /FOUNDING/);
+    assert.doesNotMatch(p.get('custom_text[submit][message]') || '', /setup fee/);
     assert.match(p.get('custom_text[submit][message]') || '', /\$0\.35\/min after 300/);
   });
 
-  it('refuses Core without its setup price', () => {
-    assert.throws(() => buildAvaCheckoutParams({ origin, planKey: 'core', priceId: 'price_core' }));
+  it('builds Core checkout without a setup price id', () => {
+    const p = buildAvaCheckoutParams({ origin, planKey: 'core', priceId: 'price_core' });
+    assert.equal(p.get('line_items[0][price]'), 'price_core');
+    assert.equal(p.get('line_items[1][price]'), null);
   });
 
-  it('Full Shop adds its own setup price and overage metadata', () => {
+  it('Elite (fullshop) has no setup line and keeps overage metadata', () => {
     const p = buildAvaCheckoutParams({
       origin,
       planKey: 'fullshop',
@@ -141,12 +145,12 @@ describe('plan checkout', () => {
       setupPriceId: 'price_setup',
       overagePriceId: 'price_overage',
     });
-    assert.equal(p.get('line_items[1][price]'), 'price_setup');
-    assert.equal(p.get('line_items[2][price]'), null);
-    assert.equal(p.get('metadata[setup_cents]'), '99700');
+    assert.equal(p.get('line_items[1][price]'), null);
+    assert.equal(p.get('metadata[setup_cents]'), null);
     assert.equal(p.get('metadata[included_minutes]'), '1000');
     assert.equal(p.get('subscription_data[metadata][overage_cents]'), '25');
     assert.equal(p.get('allow_promotion_codes'), 'true');
+    assert.doesNotMatch(p.get('custom_text[submit][message]') || '', /FOUNDING/);
   });
 
   it('Text-Back has no setup line and allows a promo code', () => {
@@ -196,7 +200,7 @@ describe('public copy', () => {
     ];
     for (const rel of files) {
       const source = readFileSync(path.join(root, rel), 'utf8');
-      for (const re of [/14-day pilot/i, /per booked job/i, /\$297/, /first booked job/i, /\$119/]) {
+      for (const re of [/14-day pilot/i, /per booked job/i, /first booked job/i, /\$119/, /FOUNDING/, /Full Shop/, /\$497 one-time setup/, /\$997 setup/, /\+ \$497 setup/, /plus a \$497 setup/]) {
         assert.equal(re.test(source), false, `${rel} matches ${re}`);
       }
     }
