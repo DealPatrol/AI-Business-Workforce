@@ -1,28 +1,37 @@
 # Sales Week — Outreach Templates
 
+> **Updated 2026-12-03.** Cold links must be public and the price must match the live checkout.
+>
+> - Do **not** send `https://frontporchgrowth.com/demo/*`. Those pages bounce strangers to a login wall.
+> - Do **not** quote **$77/mo**, a free 14-day pilot, or "cancel anytime after trial." That offer is retired.
+> - Live product: [Executive Receptionist](https://executivereceptionist.com). Core is **$397/mo** (300 minutes, then $0.35/min). Code **FOUNDING** waives the $497 setup. Month to month. 30-day money-back on the first month's subscription only (setup is not refunded). No free trial.
+> - Checkout: https://executivereceptionist.com/pricing
+> - Hear it: https://executivereceptionist.com
+> - Lead with the demo, not the price.
+
 ## Daily cadence
 - **5 personalized messages per day** (Mon–Fri = 25/week toward 100 total)
-- Lead with the **demo link**, not pricing
-- Log every send in the [sales tracker](/sales)
+- Lead with the **public demo**, not pricing
+- Log every send in the [sales tracker](/sales) and in Till
 
 ---
 
 ## Primary opening message
 
-Use for prospects with a personalized demo (Week 1: 5 businesses):
+Use for the five named shops. Text or call. Do not attach a login link.
 
 ```
-Hi [First Name] — I built a quick AI receptionist demo using [Company Name] so you can hear how it would handle a missed customer call. Want me to send it over?
+Hi [First Name] — when [Company Name] misses a call, that homeowner usually calls the next shop. I set up a receptionist that picks up, takes the job details, and sends you the lead. You can hear it here, no signup:
 
-https://[your-domain]/demo/[slug]
+https://executivereceptionist.com
 ```
 
 ### Example — ACExperts
 
 ```
-Hi Landon — I built a quick AI receptionist demo using ACExperts so you can hear how it would handle a missed customer call. Want me to send it over?
+Hi Landon — when ACExperts misses a call, that homeowner usually calls the next shop. I set up a receptionist that picks up, takes the job details, and sends you the lead. You can hear it here, no signup:
 
-https://[your-domain]/demo/acexperts
+https://executivereceptionist.com
 ```
 
 ---
@@ -30,25 +39,19 @@ https://[your-domain]/demo/acexperts
 ## Follow-up (48 hours, no reply)
 
 ```
-Hi [First Name] — quick bump on the Executive Receptionist demo I built for [Company Name]. Takes 30 seconds: tap "Call Executive Receptionist" and pretend you're a customer with an emergency. No signup needed.
+Hi [First Name] — quick bump. The receptionist demo for [Company Name] takes about 30 seconds and does not ask you to create an account.
 
-[demo link]
+https://executivereceptionist.com
 ```
 
 ---
 
-## Follow-up (they opened demo but didn't call)
+## Follow-up (they listened, no reply)
 
 ```
-Hi [First Name] — saw you checked out the demo. The "Call Executive Receptionist" button lets you hear exactly how a missed after-hours call would go for [Company Name]. Worth 30 seconds if you're losing calls on jobs.
-```
+Hi [First Name] — glad you heard it. If you want it on the [Company Name] line: Core is $397/month for 300 minutes, then $0.35 a minute. Code FOUNDING waives the $497 setup. Month to month, and the first month has a 30-day money-back guarantee.
 
----
-
-## Follow-up (they called Executive Receptionist, no reply)
-
-```
-Hi [First Name] — glad you tried the demo. If you want to run a 14-day pilot on your actual number: Executive Receptionist plans start at $77/month, 300 minutes included, cancel anytime. Happy to walk through it on a 10-minute call.
+https://executivereceptionist.com/pricing
 ```
 
 ---
@@ -57,17 +60,20 @@ Hi [First Name] — glad you tried the demo. If you want to run a 14-day pilot o
 
 - Don't lead with "AI-powered conversational agent"
 - Don't explain ElevenLabs, LLMs, or voice synthesis
-- Don't send a feature list or pricing deck as the first message
-- Don't link to the generic homepage — always use the personalized demo
+- Don't send a feature list or a pricing deck as the first message
+- Don't link to `frontporchgrowth.com/demo/*` or a generic login page
+- Don't quote $77, Starter, or a 14-day free pilot
 
 ---
 
-## Week 1 personalized demo slugs
+## Week 1 call list
 
-| Company | Slug | Owner |
-|---------|------|-------|
-| ACExperts | `acexperts` | Landon Jahnke |
-| Family Comfort HVAC | `family-comfort-hvac` | Aneil Panjwani |
-| After Hours HVACR | `after-hours-hvacr` | John M. King |
-| Underwood Heating & Air | `underwood-hvac` | Joseph Underwood |
-| Posey Family Plumbing | `posey-family-plumbing` | Brian Posey |
+Personalized Front Porch demo slugs are retired for outreach. Use the public site above. Phones are still the way in.
+
+| Company | Owner | Phone |
+|---------|-------|-------|
+| ACExperts | Landon Jahnke | (251) 383-4822 |
+| Family Comfort HVAC | Aneil Panjwani | (205) 937-0088 |
+| After Hours HVACR | John M. King | (205) 994-6402 |
+| Underwood Heating & Air | Joseph Underwood | verify on their site before calling |
+| Posey Family Plumbing | Brian Posey | (314) 620-4809 |
