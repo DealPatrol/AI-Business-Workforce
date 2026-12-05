@@ -31,6 +31,16 @@ export const FPG_PAGE_SEO: Record<string, FpgPageSeo> = {
     description:
       'How many jobs does a postcard mailing need to win to pay for itself? Enter your card count, job value and margin.',
   },
+  '/chrome-extension': {
+    title: 'Are you the answer? extension | Front Porch Growth',
+    description:
+      'Free Chrome extension that checks a Google Maps listing or a business website for the public signals AI answer engines use.',
+  },
+  '/chrome-extension/privacy': {
+    title: 'Extension privacy policy | Front Porch Growth',
+    description:
+      'What the free Are you the answer? Chrome extension reads on a page, what stays on your device, and how the audit link works.',
+  },
   ...Object.fromEntries(FPG_COMPETITORS.map((c) => [`/compare/${c.slug}`, { title: c.title, description: c.description }])),
 };
 
@@ -72,5 +82,7 @@ export const FPG_EXTRA_INDEX_PATHS: string[] = [
   '/free-tools/ai-business-facts-generator',
   '/free-tools/postcard-cost-calculator',
   '/free-tools/postcard-roi-calculator',
+  '/chrome-extension',
+  '/chrome-extension/privacy',
   ...FPG_COMPETITORS.map((c) => `/compare/${c.slug}`),
 ];

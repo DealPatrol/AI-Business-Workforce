@@ -1,8 +1,10 @@
 'use client';
 
 import { useId, useState, type FormEvent } from 'react';
+import { useSearchParams } from 'next/navigation';
 import styles from './visibility.module.css';
 import { SprintNextStep } from './SprintNextStep';
+import { auditPrefillFromSearch } from '@/lib/fpg/audit-prefill';
 
 const CONTACT = 'hello@frontporchgrowth.com';
 
@@ -13,8 +15,10 @@ const CONTACT = 'hello@frontporchgrowth.com';
  */
 export function AnswerAuditForm({ source }: { source: string }) {
   const id = useId();
+  const prefill = auditPrefillFromSearch(useSearchParams());
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [fallback, setFallback] = useState('');
+  const prefilled = Boolean(prefill.business || prefill.website || prefill.town || prefill.trade);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -27,7 +31,7 @@ export function AnswerAuditForm({ source }: { source: string }) {
       phone: value('phone'),
       industry: value('trade'),
       serviceArea: value('towns'),
-      interest: `Are you the answer? free audit (${source})`,
+      interest: `Are you the answer? free audit (${prefill.source || source})`,
       notes: `Website: ${value('site') || 'not given'}`,
       website: value('company_site'),
     };
@@ -61,24 +65,25 @@ export function AnswerAuditForm({ source }: { source: string }) {
 
   return (
     <form className={styles.form} onSubmit={onSubmit}>
+      {prefilled ? <p className={styles.formNote}>These fields came from the link you opened. Change anything that&apos;s off.</p> : null}
       <div className={styles.fieldRow}>
         <div className={styles.field}>
           <label htmlFor={`${id}-business`}>Shop name</label>
-          <input id={`${id}-business`} name="business" required maxLength={120} autoComplete="organization" />
+          <input id={`${id}-business`} name="business" required maxLength={120} autoComplete="organization" defaultValue={prefill.business} />
         </div>
         <div className={styles.field}>
           <label htmlFor={`${id}-site`}>Website (if you have one)</label>
-          <input id={`${id}-site`} name="site" maxLength={300} inputMode="url" placeholder="yourbusiness.com" />
+          <input id={`${id}-site`} name="site" maxLength={300} inputMode="url" placeholder="yourbusiness.com" defaultValue={prefill.website} />
         </div>
       </div>
       <div className={styles.fieldRow}>
         <div className={styles.field}>
           <label htmlFor={`${id}-trade`}>Trade</label>
-          <input id={`${id}-trade`} name="trade" maxLength={60} placeholder="HVAC, plumbing, electrical, septic…" />
+          <input id={`${id}-trade`} name="trade" maxLength={60} placeholder="HVAC, plumbing, electrical, septic…" defaultValue={prefill.trade} />
         </div>
         <div className={styles.field}>
           <label htmlFor={`${id}-towns`}>Towns you serve</label>
-          <input id={`${id}-towns`} name="towns" required maxLength={160} placeholder="Cullman, Hanceville" />
+          <input id={`${id}-towns`} name="towns" required maxLength={160} placeholder="Cullman, Hanceville" defaultValue={prefill.town} />
         </div>
       </div>
       <div className={styles.fieldRow}>

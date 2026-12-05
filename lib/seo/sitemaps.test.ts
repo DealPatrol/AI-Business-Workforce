@@ -69,6 +69,8 @@ const FRONT_PORCH_PATHS = [
   '/free-tools/ai-business-facts-generator',
   '/free-tools/postcard-cost-calculator',
   '/free-tools/postcard-roi-calculator',
+  '/chrome-extension',
+  '/chrome-extension/privacy',
   '/compare/front-porch-growth-vs-local-seo-bot',
   '/compare/front-porch-growth-vs-brightlocal',
   '/compare/yardmailer-vs-postcardmania',

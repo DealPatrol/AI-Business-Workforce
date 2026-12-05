@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { SuiteShell } from '@/components/suite/SuiteShell';
 import { AnswerAuditForm } from '@/components/visibility/AnswerAuditForm';
 import styles from '@/components/visibility/visibility.module.css';
@@ -310,7 +311,9 @@ export default function AreYouTheAnswerPage() {
             <a href={mailtoAudit}>{FPG_PUBLIC_EMAIL}</a>, or use the form below. We&apos;ll send the one-page report.
           </p>
           <div className={styles.closingForm}>
-            <AnswerAuditForm source="/are-you-the-answer" />
+            <Suspense fallback={<p className={styles.formNote}>The form is loading.</p>}>
+              <AnswerAuditForm source="/are-you-the-answer" />
+            </Suspense>
           </div>
         </section>
       </main>

@@ -36,7 +36,7 @@ export default function FreeToolsPage() {
         <section className={styles.hero}>
           <span className={styles.eyebrow}>Free tools</span>
           <h1>Free tools for the shop that markets itself.</h1>
-          <p className={styles.lede}>Check what Google and AI can read about you, price a mailing, find local businesses, or draft the writing nobody has time for. No card needed.</p>
+          <p className={styles.lede}>Check what Google and AI can read about you, run the Chrome check on a listing, price a mailing, find local businesses, or draft the writing nobody has time for. No card needed.</p>
         </section>
         <section className={styles.section}>
           <ul className={styles.grid3}>
