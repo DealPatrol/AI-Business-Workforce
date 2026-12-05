@@ -1,0 +1,26 @@
+.wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+.hero { padding: 72px 0 40px; }
+.eyebrow { font-size: 12px; font-weight: 850; letter-spacing: .13em; color: #4E5E52; }
+.hero h1 { font-family: Georgia, serif; font-size: clamp(38px, 5.5vw, 62px); line-height: 1.02; letter-spacing: -.03em; font-weight: 500; margin: 16px 0 20px; }
+.lede { color: #4E5E52; font-size: 18px; line-height: 1.6; max-width: 760px; }
+.pending { display: inline-block; margin-top: 18px; padding: 8px 12px; border-radius: 8px; background: #FFF4E5; border: 1px solid #F2C88B; font-size: 13px; color: #6B4A12; }
+.section { padding: 48px 0; }
+.section h2 { font-family: Georgia, serif; font-size: 34px; font-weight: 500; margin: 0 0 18px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { background: #fff; border: 1px solid #E6E2D6; border-radius: 13px; padding: 24px; }
+.card h3 { margin: 0 0 6px; font-size: 18px; }
+.price { font-family: Georgia, serif; font-size: 34px; margin: 6px 0 10px; }
+.price small { font: 600 14px Inter, system-ui, sans-serif; color: #4E5E52; }
+.card p, .card li { color: #4E5E52; font-size: 14px; line-height: 1.55; }
+.card ul { padding-left: 18px; margin: 8px 0 0; }
+.featured { border: 2px solid #1E2620; }
+.guarantee { background: #1E2620; color: #fff; border-radius: 14px; padding: 32px; }
+.guarantee h2 { color: #fff; }
+.guarantee p, .guarantee li { color: #DCE5DE; line-height: 1.6; }
+.table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #E6E2D6; border-radius: 12px; overflow: hidden; font-size: 14px; }
+.table th, .table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #E6E2D6; vertical-align: top; }
+.table th { background: #EEF2EE; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #4E5E52; }
+.cta { display: inline-flex; align-items: center; justify-content: center; background: #E84630; color: #fff; text-decoration: none; font-weight: 750; border-radius: 9px; padding: 15px 22px; margin-top: 18px; }
+.cta:hover { background: #D13823; }
+.fine { font-size: 12px; color: #4E5E52; line-height: 1.6; }
+@media (max-width: 820px) { .grid { grid-template-columns: 1fr; } .table { font-size: 13px; } }
