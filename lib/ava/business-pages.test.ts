@@ -30,12 +30,9 @@ describe('all-business Ava pages', () => {
     for (const slug of BUSINESS_PAGE_SLUGS) assert.equal(BUSINESS_PAGES[slug].path, `/${slug}`);
   });
 
-  it('uses only the approved Desk calendar sentence', () => {
-    assert.equal(
-      DESK_CALENDAR_LINE('visits'),
-      'Once your calendar is set up in the Desk, she books routine visits into your Desk calendar during the call.',
-    );
-    for (const slug of BUSINESS_PAGE_SLUGS) assert.doesNotMatch(pageText(slug), /calendar/i, slug);
+  it('does not claim calendar booking', () => {
+    assert.match(DESK_CALENDAR_LINE('visits'), /does not book/);
+    for (const slug of BUSINESS_PAGE_SLUGS) assert.doesNotMatch(pageText(slug), /books routine|Desk calendar during the call/i, slug);
   });
 
   it('never mentions texting, transfers, other languages, pilots, or compliance claims', () => {
@@ -59,7 +56,7 @@ describe('all-business Ava pages', () => {
       assert.ok(faqs.length >= 3, slug);
       const cost = faqs.find((faq) => faq.q === 'How much does Ava cost?');
       assert.ok(cost, slug);
-      for (const label of ['Core is $397', 'Full Shop is $789', '$497', '$997']) assert.ok(cost.a.includes(label), `${slug}: ${label}`);
+      for (const label of ['Core is $397', 'Elite is $789', 'no setup fee']) assert.ok(cost.a.includes(label), `${slug}: ${label}`);
       assert.doesNotMatch(faqs.map((faq) => faq.a).join(' '), /663-?7007/);
     }
     assert.ok(BUSINESS_PAGES.law.faqs?.some((faq) => /after-hours answering service for law firms/i.test(faq.q)));

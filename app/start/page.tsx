@@ -69,14 +69,14 @@ const ECOM_ESCALATES = [
 ];
 
 const COMPARE = [
-  ['How the bill is counted', 'Per minute, per call, or per caller, with overage fees', 'A monthly price plus included AI minutes. Core is $0.35/min after 300. Full Shop is $0.25/min after 1,000'],
+  ['How the bill is counted', 'Per minute, per call, or per caller, with overage fees', 'A monthly price plus included AI minutes. Core is $0.35/min after 300. Elite is $0.25/min after 1,000'],
   ['Running past your minutes', 'Overage billed per minute or per call', 'Ava keeps answering. Extra minutes are added to the next invoice'],
-  ['Booking during the call', 'Often through a connected calendar or scheduling app', 'Once you set your hours in the Desk and turn booking on, Ava books into your Desk calendar during the call. Optional'],
+  ['Booking during the call', 'Often through a connected calendar or scheduling app', 'No. Ava emails you the summary. You call the customer back and schedule the job.'],
   ['Emergencies and “get me a person”', 'Varies by plan', 'Ava flags it urgent at the top of the emailed summary so you can call back first'],
   ['Spanish-speaking callers', 'Varies by plan', 'Ava switches to Spanish when the caller does'],
   ['Hear it before you pay', 'Often a sales demo first', 'Six sample calls, a call-in line, and a browser demo on this page'],
-  ['Getting started', 'Free trial, then a monthly plan', 'Core is $397/month plus a $497 setup. FOUNDING waives setup'],
-  ['Setup', 'Do it yourself', 'Done with you by Cole. Core $497, Full Shop $997, once'],
+  ['Getting started', 'Free trial, then a monthly plan', 'Core is $397/month with no setup fee'],
+  ['Setup', 'Do it yourself', 'Done with you by Cole, remotely. No setup fee'],
 ] as const;
 
 /** Published plans, read from each company's own pricing page on the date below. */
@@ -98,11 +98,11 @@ const FAQS = [
   },
   {
     q: 'Is there a free trial?',
-    a: 'No free plan or trial. Core and Full Shop are billed at their monthly price plus the one-time setup fee from the first invoice. Promo code FOUNDING waives the setup fee. Text-Back is a waitlist.',
+    a: 'No free plan or trial. Core and Elite are billed at their monthly price from the first invoice, with no setup fee.',
   },
   {
     q: 'Which plan is the best value?',
-    a: 'Full Shop is the lower rate per included minute: 1,000 minutes for $789 a month, about $0.79 a minute, then $0.25/min. Core is $397 a month for 300 minutes, then $0.35/min, and fits most shops.',
+    a: 'Elite is the lower rate per included minute: 1,000 minutes for $789 a month, about $0.79 a minute, then $0.25/min. Core is $397 a month for 300 minutes, then $0.35/min, and fits most shops.',
   },
   {
     q: 'Can I hear her first?',
@@ -171,8 +171,8 @@ export default function StartPage() {
         </div>
         <ul className={styles.trust} aria-label="The offer">
           <li>Core: $397/mo, 300 AI minutes, then $0.35/min</li>
-          <li>Full Shop: $789/mo, 1,000 AI minutes, then $0.25/min</li>
-          <li>$497 or $997 setup. FOUNDING waives it. Month to month</li>
+          <li>Elite: $789/mo, 1,000 AI minutes, then $0.25/min</li>
+          <li>No setup fee. Month to month</li>
         </ul>
         <p className={styles.fine}>
           {AVA_OFFER.summary} <a href="#pricing">See the plans</a>.
@@ -228,7 +228,7 @@ export default function StartPage() {
               <tr className={styles.usRow}>
                 <th scope="row">Ava</th>
                 <td>Monthly plan with included AI minutes, then a published per-minute rate on the next invoice</td>
-                <td>Core $397/mo for 300 minutes, then $0.35/min, plus $497 setup. Full Shop $789/mo for 1,000 minutes, then $0.25/min</td>
+                <td>Core $397/mo for 300 minutes, then $0.35/min, with no setup fee. Elite $789/mo for 1,000 minutes, then $0.25/min</td>
               </tr>
               {VENDOR_PLANS.map((vendor) => (
                 <tr key={vendor.name}>
@@ -244,9 +244,8 @@ export default function StartPage() {
         </div>
         <p className={styles.note}>
           Read from each company’s own pricing page on {VENDOR_PLANS_CHECKED}. Prices change, so check the linked page.
-          Several of these services also book appointments during the call. Ava does too, into your Desk calendar on the
-          hours you set there, once booking is turned on. Google Calendar sync is not switched on yet, and field-service
-          apps are not supported. Names are trademarks of their
+          Several of these services also book appointments during the call. Ava does not. She emails you the summary, and
+          you call the customer back. Names are trademarks of their
           owners; no endorsement implied.
         </p>
       </section>

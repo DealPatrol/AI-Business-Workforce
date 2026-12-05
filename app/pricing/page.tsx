@@ -62,7 +62,7 @@ const rows = [
     `4×6 ${row.fourBySixLabel} · 6×9 ${row.sixByNineLabel}`,
   ]),
   ['Custom quantity', 'Minimum 100 cards, computed on the postcards page', 'Setup plus per card'],
-  ['Executive Receptionist', 'Text-Back $97 (waitlist, no AI voice). Core $397 for 300 AI minutes then $0.35/min, plus $497 setup. Full Shop $789 for 1,000 AI minutes then $0.25/min, plus $997 setup. FOUNDING waives setup.', '$97 to $789/month'],
+  ['Executive Receptionist', 'Core $397/mo (300 AI minutes, then $0.35/min, no setup fee). Core + Answer $594/mo. Elite $789/mo (1,000 AI minutes, then $0.25/min, includes AI Answer Guarantee, no setup fee). Standalone AI Answer Guarantee $297/mo.', '$297 to $789/month'],
   ['Lead Finder', 'Signed-in Maps search and approved drafts', 'No separate public price'],
   ['Lead Scout', 'Public listing search. Does not contact anyone.', 'No separate public price'],
   ['Writing agents', 'Drafts on the page. Nothing is sent.', 'No separate public price'],

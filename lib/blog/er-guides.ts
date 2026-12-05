@@ -17,7 +17,7 @@ function post(input: Omit<BlogPost, 'words' | 'site' | 'published'>): BlogPost {
 }
 
 const AVA_PLANS_LINE =
-  'Executive Receptionist (Ava) public plans: Text-Back is $97 a month with no AI voice and is on the waitlist until carrier verification. Core is $397 a month for 300 AI minutes, then $0.35 a minute, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25 a minute, plus a $997 setup. Promo code FOUNDING waives the setup fee. Extra minutes are added to the next invoice.';
+  'Executive Receptionist (Ava) public plans: Text-Back is $97 a month with no AI voice and is on the waitlist until carrier verification. Core is $397 a month for 300 AI minutes, then $0.35 a minute, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25 a minute, with no setup fee. Extra minutes are added to the next invoice.';
 
 export const ER_GUIDE_POSTS: BlogPost[] = [
   post({
@@ -127,7 +127,7 @@ export const ER_GUIDE_POSTS: BlogPost[] = [
       { type: 'h2', text: 'My AI Front Desk' },
       { type: 'p', text: '$99 a month ($79 billed yearly) for 200 voice minutes, with credits for extra use. Lots of settings for owners who like to tinker.' },
       { type: 'h2', text: 'Executive Receptionist (Ava)' },
-      { type: 'p', text: AVA_PLANS_LINE + ' Ava is built around trade calls: she asks your no-heat, leak and storm questions, flags urgent calls at the top of the emailed summary, answers in Spanish when the caller does, and can book into your Desk calendar once your hours are set. Setup is done for you. She does not transfer calls live, and text alerts are not on yet.' },
+      { type: 'p', text: AVA_PLANS_LINE + ' Ava is built around trade calls: she asks your no-heat, leak and storm questions, flags urgent calls at the top of the emailed summary, answers in Spanish when the caller does, and emails you the summary. Setup is done remotely. She does not book appointments, transfer calls live, or send texts.' },
       { type: 'p', text: 'Call the demo line at (256) 952-4935 and try a no-heat call.' },
     ],
   }),

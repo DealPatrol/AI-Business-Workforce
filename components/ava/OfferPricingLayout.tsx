@@ -1,7 +1,7 @@
 import { ErDemoBar } from '@/components/er/ErSite';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { AVA_OFFER, AVA_PLANS } from '@/lib/ava/pricing';
+import { AVA_OFFER } from '@/lib/ava/pricing';
 import { MonthlyPlans, PlanCheckoutButton } from '@/components/ava/MonthlyPlans';
 import styles from './offer-pricing.module.css';
 
@@ -22,20 +22,20 @@ const FEATURE_GROUPS: Array<{
   {
     heading: 'How you are billed',
     rows: [
-      { feature: 'Text-Back: no AI voice', value: '$97/mo, waitlist, no setup', included: true },
-      { feature: 'Core: 300 AI minutes, then $0.35/min', value: '$397/mo + $497 setup', included: true },
-      { feature: 'Full Shop: 1,000 AI minutes, then $0.25/min', value: '$789/mo + $997 setup', included: true },
-      { feature: 'Promo code FOUNDING', value: 'Waives the setup fee only', included: true },
-      { feature: 'Contract', value: 'Month to month', included: true },
+      { feature: 'Core: 300 AI minutes, then $0.35/min', value: '$397/mo, no setup fee', included: true },
+      { feature: 'Core + Answer', value: '$594/mo, no setup fee', included: true },
+      { feature: 'Elite: 1,000 AI minutes, then $0.25/min, includes AI Answer Guarantee', value: '$789/mo, no setup fee', included: true },
+      { feature: 'AI Answer Guarantee (standalone)', value: '$297/mo, no setup fee', included: true },
+      { feature: 'Contract', value: 'Month to month, no setup fee', included: true },
     ],
   },
   {
-    heading: 'What this does not do yet',
+    heading: 'What this does not do',
     rows: [
-      { feature: 'Booking without your hours set up in the Desk', value: 'Not until set up', included: false },
-      { feature: 'CRM sync', value: 'Not included', included: false },
-      { feature: 'Text messages to you or the caller', value: 'Not included yet', included: false },
-      { feature: 'Outbound calling', value: 'Not included', included: false },
+      { feature: 'Book appointments or put visits on a calendar', value: 'Not included', included: false },
+      { feature: 'Live-transfer calls', value: 'Not included', included: false },
+      { feature: 'Text messages to you or the caller', value: 'Not included', included: false },
+      { feature: 'CRM sync or outbound calling', value: 'Not included', included: false },
     ],
   },
 ];
@@ -43,12 +43,12 @@ const FEATURE_GROUPS: Array<{
 const BILLING_STEPS = [
   {
     title: 'Pick a plan',
-    detail: `Core is ${AVA_PLANS.core.monthlyLabel}/month for ${AVA_PLANS.core.minutesLabel}, then ${AVA_PLANS.core.overageLabel}, plus a ${AVA_PLANS.core.setupLabel} setup. Full Shop is ${AVA_PLANS.fullshop.monthlyLabel}/month for ${AVA_PLANS.fullshop.minutesLabel}, then ${AVA_PLANS.fullshop.overageLabel}, plus a ${AVA_PLANS.fullshop.setupLabel} setup. Promo code FOUNDING waives setup. Text-Back is ${AVA_PLANS.textback.monthlyLabel}/month with no AI voice and is on the waitlist.`,
+    detail: AVA_OFFER.voiceSummary,
   },
   {
     title: 'Set up your line',
     detail:
-      'Cole writes the greeting and questions for your shop, and you forward your calls to Ava. Core and Full Shop charge the setup fee once at checkout. Promo code FOUNDING waives that fee.',
+      'Cole writes the greeting and questions for your shop, and you forward your calls to Ava. Setup is done remotely by phone and email. There is no setup fee and no in-person visit.',
   },
   {
     title: 'Ava answers',
@@ -64,11 +64,11 @@ const BILLING_STEPS = [
 const FAQS = [
   {
     q: 'What does each plan cost?',
-    a: 'Text-Back is $97/month with no AI voice and no setup fee, and it is on the waitlist until carrier verification is approved. Core is $397/month with 300 AI minutes, then $0.35/min, plus a $497 one-time setup. Full Shop is $789/month with 1,000 AI minutes, then $0.25/min, plus a $997 one-time setup. Promo code FOUNDING waives the setup fee only.',
+    a: AVA_OFFER.summary + ' ' + AVA_OFFER.voiceSummary,
   },
   {
     q: 'Is there a free trial?',
-    a: `No free trial. Core and Full Shop are charged their monthly price and the one-time setup fee from the first invoice, and the first month is covered by our money-back guarantee. Text-Back is not for sale yet.`,
+    a: 'No free trial. Core and Elite are charged their monthly price from the first invoice, with no setup fee, and the first month is covered by our money-back guarantee.',
   },
   {
     q: 'Is there a money-back guarantee?',
@@ -76,7 +76,7 @@ const FAQS = [
   },
   {
     q: 'What counts as a minute?',
-    a: 'Minutes are the time Ava spends on AI voice calls she answers for you. Core includes 300 minutes, then $0.35/min. Full Shop includes 1,000 minutes, then $0.25/min. Extra minutes are billed on the next invoice. Text-Back has no AI voice minutes.',
+    a: 'Minutes are the time Ava spends on AI voice calls she answers for you. Core includes 300 minutes, then $0.35/min. Elite includes 1,000 minutes, then $0.25/min. Extra minutes are billed on the next invoice. The standalone AI Answer Guarantee has no AI voice minutes.',
   },
   {
     q: 'What if I run past my minutes?',
@@ -88,11 +88,15 @@ const FAQS = [
   },
   {
     q: 'Does it book the appointment on my calendar?',
-    a: 'Once your hours are set up in your Desk, Ava can offer open times and put the visit on your Desk calendar. Until then, she captures the lead and emails you the summary, and you call the customer back. It does not sync to a CRM.',
+    a: 'No. Ava captures the caller’s details and the job, then emails you the summary. You call the customer back and schedule the job. It does not book appointments, put visits on a calendar, or sync to a CRM.',
   },
   {
     q: 'Will it text me or text the caller?',
-    a: 'Lead summaries go out by email. Text-Back, the missed-call text plan, is on the waitlist until carrier verification is approved. It is not for sale, and no missed-call texts are sent from this site today.',
+    a: 'No. Lead summaries go out by email. Ava does not text you or the caller.',
+  },
+  {
+    q: 'What is the Catch-5 guarantee?',
+    a: AVA_OFFER.catchFive,
   },
   {
     q: 'How do I hear it before I buy?',
@@ -139,11 +143,11 @@ export function OfferPricingLayout({
 
       <section className={styles.hero} id={isPage ? 'top' : undefined}>
         <p className={styles.kicker}>For HVAC and plumbing shops that cannot miss the next repair call</p>
-        {isPage ? <h1>Your 24/7 front desk. Three plans.</h1> : <h2>Three plans. Core answers the phone.</h2>}
+        {isPage ? <h1>Your 24/7 front desk. No setup fee.</h1> : <h2>Core or Elite. No setup fee.</h2>}
         <p className={styles.lede}>
           Executive Receptionist answers the inbound calls you cannot pick up, 24 hours a day. It writes down the
-          caller’s details and the job, then emails you the summary. If you turn on booking, it offers the open windows
-          from the hours you set and puts the visit on your desk calendar. It does not pretend to be a person.
+          caller’s details and the job, then emails you the summary. It does not book appointments, text anyone, or
+          pretend to be a person.
         </p>
         <div className={styles.heroActions}>
           <DemoLink className={styles.primary}>Try the live demo</DemoLink>

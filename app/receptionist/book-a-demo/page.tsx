@@ -27,11 +27,11 @@ const FAQS = [
   },
   {
     q: 'Do I need a card to book?',
-    a: 'No. Booking a demo is free. If you want to start right away, Core is $397 a month plus a $497 one-time setup (promo code FOUNDING waives setup).',
+    a: 'No. Booking a demo is free. If you want to start right away, Core is $397 a month with no setup fee.',
   },
   {
     q: 'What if it is not a fit after I sign up?',
-    a: "30-day money-back guarantee: if you are not satisfied within 30 days of signing up for Core or Full Shop, email colecollins763@gmail.com and we refund your first month's subscription. The one-time setup fee is not refundable (promo code FOUNDING waives it), and extra minutes billed after the first month are not covered.",
+    a: "30-day money-back guarantee: if you are not satisfied within 30 days of signing up for Core or Elite, email colecollins763@gmail.com and we refund your first month's subscription. Extra minutes billed after the first month are not covered.",
   },
   {
     q: 'What does the package finder do with my numbers?',

@@ -23,12 +23,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description: seo.description, images: ['/og-default.png'] },
 };
 
-const DIRECT_ANSWER = `Executive Receptionist publishes every price. Ava, the AI receptionist, is ${AVA_PUBLIC_PLAN_KEYS.map((k) => `${AVA_PLANS[k].label} ${AVA_PLANS[k].monthlyLabel}`).join(', ')} a month. Core and Full Shop add a one-time setup fee. Promo code FOUNDING waives that fee. Text-Back is a waitlist. Google Business Profile care is ${GBP_CARE.care.monthlyLabel} or ${GBP_CARE.carePlus.monthlyLabel}, and the three Ava + Google profile bundles run ${GBP_BUNDLES.map((b) => `${usd(b.monthlyCents)}`).join(', ')} a month with the ${usd(GBP_SETUP.priceCents)} profile setup included. Those bundles still use the grandfathered receptionist prices. Month to month, cancel anytime. Run by Cole Collins in Hanceville, Alabama.`;
+const DIRECT_ANSWER = `Executive Receptionist publishes every price. Ava, the AI receptionist, is ${AVA_PUBLIC_PLAN_KEYS.map((k) => `${AVA_PLANS[k].label} ${AVA_PLANS[k].monthlyLabel}`).join(', ')} a month, with no setup fee. Google Business Profile care is ${GBP_CARE.care.monthlyLabel} or ${GBP_CARE.carePlus.monthlyLabel}, and the three Ava + Google profile bundles run ${GBP_BUNDLES.map((b) => `${usd(b.monthlyCents)}`).join(', ')} a month with the ${usd(GBP_SETUP.priceCents)} profile setup included. Those bundles still use the grandfathered receptionist prices. Month to month, cancel anytime. Run by Cole Collins in Hanceville, Alabama.`;
 
 const FAQS = [
   {
     q: 'How much does an AI receptionist cost for a small trade business?',
-    a: `${AVA_OFFER.summary} Core and Full Shop charge a one-time setup fee. There is no annual contract.`,
+    a: `${AVA_OFFER.summary} There is no setup fee and no annual contract.`,
   },
   {
     q: 'What is Google Business Profile management, and what does it cost here?',
@@ -158,7 +158,7 @@ export default function PackagesPage() {
         <section className={styles.section} id="ava">
           <div className={styles.wrap}>
             <p className={styles.kicker}>Ava alone · AI receptionist</p>
-            <h2>Three plans. Core and Full Shop are sold by AI minutes.</h2>
+            <h2>Three plans. Core and Elite are sold by AI minutes.</h2>
             <p>{AVA_OFFER.overageNote}</p>
             <div className={styles.tableScroll}>
               <table className={styles.table}>

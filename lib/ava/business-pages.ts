@@ -1,10 +1,9 @@
 /**
  * All-business landing pages for Executive Receptionist (Ava).
  *
- * Copy rules (Nov 18, 2026): Ava answers 24/7, takes the caller's name, number and reason, flags urgent calls,
- * and emails the details. The only calendar line allowed is the Desk calendar sentence below. Do not add texting,
- * outside-calendar sync, practice-software or field-service app claims, live transfer or handoff to a person, other
- * languages, compliance claims (HIPAA, bar rules), or pilot pricing to these pages.
+ * Copy rules (Dec 3, 2026): Ava answers 24/7, takes the caller's name, number and reason, flags urgent calls,
+ * and emails the details. Do not claim calendar booking, texting, live transfer or handoff to a person, other
+ * languages, compliance (HIPAA, bar rules), booked jobs or revenue, or pilot pricing on these pages.
  */
 
 import { AVA_PLANS } from '@/lib/ava/pricing';
@@ -25,7 +24,7 @@ export type BusinessPage = {
   eyebrow: string;
   headline: string;
   hook: string;
-  /** "visits" or "appointments", used in the Desk calendar sentence. */
+  /** "visits" or "appointments". Kept for page data; public copy does not claim booking. */
   bookingNoun: 'visits' | 'appointments';
   calls: BusinessCall[];
   details: string[];
@@ -35,7 +34,7 @@ export type BusinessPage = {
 };
 
 export const DESK_CALENDAR_LINE = (noun: 'visits' | 'appointments') =>
-  `Once your calendar is set up in the Desk, she books routine ${noun} into your Desk calendar during the call.`;
+  `Ava takes the details and emails you the summary. She does not book ${noun} or put them on a calendar. You call the customer back and schedule the job.`;
 
 const COMMON_DETAILS = [
   'Answers your business line 24/7, nights, weekends and holidays, with a greeting written for your business.',
@@ -345,7 +344,7 @@ export function businessPageDetails(page: BusinessPage) {
 export const COMMON_BUSINESS_FAQS: BusinessFaq[] = [
   {
     q: 'How much does Ava cost?',
-    a: `Core is ${AVA_PLANS.core.monthlyLabel} a month (${AVA_PLANS.core.minutesLabel} of AI voice, then ${AVA_PLANS.core.overageLabel}) with a ${AVA_PLANS.core.setupLabel} one-time setup. Full Shop is ${AVA_PLANS.fullshop.monthlyLabel} a month (${AVA_PLANS.fullshop.minutesLabel}, then ${AVA_PLANS.fullshop.overageLabel}) with a ${AVA_PLANS.fullshop.setupLabel} one-time setup. Promo code FOUNDING waives the setup fee. Month to month. Cancel anytime.`,
+    a: `Core is ${AVA_PLANS.core.monthlyLabel} a month (${AVA_PLANS.core.minutesLabel} of AI voice, then ${AVA_PLANS.core.overageLabel}) with no setup fee. Elite is ${AVA_PLANS.fullshop.monthlyLabel} a month (${AVA_PLANS.fullshop.minutesLabel}, then ${AVA_PLANS.fullshop.overageLabel}) with no setup fee. Month to month. Cancel anytime.`,
   },
   {
     q: 'Do I keep my business number?',

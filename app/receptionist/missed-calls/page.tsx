@@ -12,7 +12,7 @@ import styles from './missed.module.css';
 const FAQS = [
   {
     q: 'What does Executive Receptionist actually do on the call?',
-    a: 'It answers calls that reach it, including after-hours and unanswered calls you forward. It asks for the caller’s name, number, and what they need, then emails that lead to you. Once your hours are set in the Desk and booking is on, it offers open windows and books the visit into your Desk calendar during the call. Until then you call back and book it.',
+    a: 'It answers calls that reach it, including after-hours and unanswered calls you forward. It asks for the caller’s name, number, and what they need, then emails that lead to you. It does not book appointments or put visits on a calendar. You call the customer back and schedule the job.',
   },
   {
     q: 'What does it cost to start?',
@@ -101,7 +101,7 @@ export default async function MissedCallsPage({ searchParams }: PageProps) {
             <li>It answers the calls you send it, including nights and weekends.</li>
             <li>It takes the name, the number, and what is wrong.</li>
             <li>It emails you that lead right after the call.</li>
-            <li>Once your hours are set in the Desk, it offers open windows and books the visit into your Desk calendar.</li>
+            <li>It does not book appointments or put visits on a calendar. You call the customer back.</li>
           </ul>
           <p>
             It never promises an arrival time or a price you did not approve, and this page does not claim a pickup in under a

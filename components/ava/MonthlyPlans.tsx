@@ -42,16 +42,16 @@ export function PlanCheckoutButton({
   );
 }
 
-/** The public ladder: Text-Back (waitlist), Core, Full Shop. */
+/** The public voice ladder: Core and Elite (checkout key `fullshop`). */
 export function MonthlyPlans({ heading = true, includes = true }: { heading?: boolean; includes?: boolean }) {
   return (
     <div className={styles.wrap} id="plans">
       {heading ? (
         <div className={styles.head}>
           <p className={styles.kicker}>Pricing · month to month</p>
-          <h2>Text-Back, Core, or Full Shop.</h2>
+          <h2>Core or Elite. No setup fee.</h2>
           <p>
-            Core is {AVA_PLANS.core.monthlyLabel}/month for {AVA_PLANS.core.minutesLabel} of AI voice, then {AVA_PLANS.core.overageLabel}, plus a {AVA_PLANS.core.setupLabel} setup. Full Shop is {AVA_PLANS.fullshop.monthlyLabel}/month for {AVA_PLANS.fullshop.minutesLabel}, then {AVA_PLANS.fullshop.overageLabel}, plus a {AVA_PLANS.fullshop.setupLabel} setup. Promo code FOUNDING waives the setup fee. Text-Back is {AVA_PLANS.textback.monthlyLabel}/month with no AI voice and is on the waitlist.
+            {AVA_OFFER.voiceSummary} {AVA_OFFER.catchFive}
           </p>
         </div>
       ) : null}
@@ -92,7 +92,7 @@ export function MonthlyPlans({ heading = true, includes = true }: { heading?: bo
       </div>
       {includes ? (
         <div className={styles.includes}>
-          <h3>Core and Full Shop include</h3>
+          <h3>Core and Elite include</h3>
           <ul>
             {AVA_PLAN_INCLUDES.map((item) => (
               <li key={item}>{item}</li>
@@ -101,6 +101,11 @@ export function MonthlyPlans({ heading = true, includes = true }: { heading?: bo
           <p className={styles.note}>{AVA_OFFER.overageNote}</p>
           <p className={styles.note}>
             Ava takes the details and emails them to you right after the call, so you can call the customer back and schedule the job.
+          </p>
+          <p className={styles.note}>
+            Want the AI Answer work too? Core + Answer is $594 a month, and Elite already includes the AI Answer
+            Guarantee. The standalone AI Answer Guarantee is $297 a month, with no receptionist.{' '}
+            <Link href="/are-you-the-answer">Get the free “Are you the answer?” audit</Link>.
           </p>
         </div>
       ) : null}

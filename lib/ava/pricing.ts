@@ -1,26 +1,38 @@
 /**
- * Executive Receptionist pricing.
+ * Executive Receptionist / Front Porch Growth pricing.
  *
- * Public ladder (approved by Cole, Nov 2026):
- * - Text-Back $97/month, no setup, no AI voice. Not for sale until carrier/A2P
- *   verification is approved (docs/MISSED_CALL_TEXT_BACK.md). The Stripe price exists;
- *   the site keeps it on the waitlist.
- * - Core $397/month, 300 AI minutes then $0.35/min, $497 one-time setup.
- * - Full Shop $789/month, 1,000 AI minutes then $0.25/min, $997 one-time setup.
- * Promo code FOUNDING (coupon STRIPE_AVA_FOUNDING_COUPON_ID) waives setup only.
+ * Public offer ladder (locked Dec 2026; offers/ai-answer-guarantee/spec.md):
+ * - Core $397/mo, no setup fee, no contract. 300 AI minutes, then $0.35/min.
+ * - Core + Answer $594/mo (Core plus AI Answer Guarantee at $197/mo). Invoiced;
+ *   not a Stripe Checkout plan in this map.
+ * - Elite $789/mo, includes the AI Answer Guarantee. 1,000 AI minutes, then $0.25/min.
+ *   This is the plan previously published as "Full Shop". The checkout key stays
+ *   `fullshop` (STRIPE_AVA_FULLSHOP_PRICE_ID) so existing /buy/fullshop links and
+ *   subscriptions keep resolving. Do not rename the key.
+ * - Standalone AI Answer Guarantee $297/mo. Invoiced; not a Stripe Checkout plan
+ *   in this map.
+ * No setup fee on any public plan. Month to month. Cancel anytime. Do not show
+ * FOUNDING, a setup waiver, or the retired $79 / $99 / $149 / $59 prices.
+ *
+ * Text-Back stays in this map as a waitlist SKU (not a public sold plan). The
+ * Stripe price may exist; checkout stays blocked until carrier verification.
+ *
+ * Overflow, Starter, Growth, Pro, and the original Elite (2,000 minutes, no
+ * overage, key `elite`, STRIPE_AVA_ELITE_PRICE_ID) stay as grandfathered plans.
+ * avaPlanForPriceId and /buy/{plan} still resolve them. Do not deactivate those
+ * Stripe prices and do not change existing subscriptions.
+ *
  * Overage prices are manual invoice items, never Checkout line items
  * (docs/AVA_OVERFLOW_BILLING.md).
  *
- * Overflow, Starter, Growth, Pro, and Elite stay in this map as grandfathered plans.
- * avaPlanForPriceId and /buy/{plan} still resolve them. Do not deactivate those Stripe
- * prices and do not change existing subscriptions.
+ * Do not change the phone numbers in AVA_OFFER.
  */
 export const AVA_PLANS = {
   textback: {
     key: 'textback',
     label: 'Text-Back',
     productName: 'Executive Receptionist - Text-Back',
-    status: 'public',
+    status: 'waitlist',
     purchasable: false,
     voice: false,
     monthlyCents: 9700,
@@ -66,17 +78,18 @@ export const AVA_PLANS = {
     firstMonthLabel: null,
     overageCentsPerMinute: 35,
     overageLabel: '$0.35/min after 300',
-    setupCents: 49700,
-    setupLabel: '$497',
+    setupCents: null,
+    setupLabel: null,
     priceEnv: 'STRIPE_AVA_CORE_PRICE_ID',
     setupPriceEnv: 'STRIPE_AVA_CORE_SETUP_PRICE_ID',
     overagePriceEnv: 'STRIPE_AVA_CORE_OVERAGE_PRICE_ID',
     couponEnv: null,
-    description: 'Ava answers the line. 300 AI minutes a month, then $0.35 a minute on the next invoice. $497 one-time setup.',
+    description: 'Ava answers the line. 300 AI minutes a month, then $0.35 a minute on the next invoice. No setup fee.',
     features: [
       '300 AI minutes, then $0.35/min on the next invoice',
-      '$497 one-time setup (promo code FOUNDING waives setup)',
+      'No setup fee, month to month, no contract',
       'AI voice answers the calls you forward',
+      'Catch-5 applies to Ava',
       'Everything listed below',
     ],
     valueNote: '300 AI minutes, then $0.35/min.',
@@ -85,7 +98,7 @@ export const AVA_PLANS = {
   },
   fullshop: {
     key: 'fullshop',
-    label: 'Full Shop',
+    label: 'Elite',
     productName: 'Executive Receptionist - Full Shop',
     status: 'public',
     purchasable: true,
@@ -99,17 +112,19 @@ export const AVA_PLANS = {
     firstMonthLabel: null,
     overageCentsPerMinute: 25,
     overageLabel: '$0.25/min after 1,000',
-    setupCents: 99700,
-    setupLabel: '$997',
+    setupCents: null,
+    setupLabel: null,
     priceEnv: 'STRIPE_AVA_FULLSHOP_PRICE_ID',
     setupPriceEnv: 'STRIPE_AVA_FULLSHOP_SETUP_PRICE_ID',
     overagePriceEnv: 'STRIPE_AVA_FULLSHOP_OVERAGE_PRICE_ID',
     couponEnv: null,
-    description: 'For the busiest lines. 1,000 AI minutes a month, then $0.25 a minute on the next invoice. $997 one-time setup.',
+    description: 'Elite is $789 a month and includes the AI Answer Guarantee. 1,000 AI minutes a month, then $0.25 a minute on the next invoice. No setup fee.',
     features: [
       '1,000 AI minutes, then $0.25/min on the next invoice',
-      '$997 one-time setup (promo code FOUNDING waives setup)',
+      'No setup fee, month to month, no contract',
+      'AI Answer Guarantee included at no extra charge',
       'AI voice answers the calls you forward',
+      'Catch-5 applies to Ava',
       'Everything listed below',
     ],
     valueNote: '1,000 AI minutes, then $0.25/min.',
@@ -255,7 +270,7 @@ export const AVA_PLANS = {
     setupPriceEnv: null,
     overagePriceEnv: null,
     couponEnv: null,
-    description: 'Grandfathered. 2,000 minutes at the price this plan was sold at.',
+    description: 'Grandfathered original Elite. 2,000 minutes at the price this plan was sold at. Not the public Elite plan.',
     features: ['2,000 minutes of Ava answering each month', 'Everything listed below'],
     valueNote: '',
     badge: '',
@@ -282,18 +297,30 @@ export const AVA_PLAN_INCLUDES = [
   'Month to month. Cancel anytime.',
 ] as const;
 
+/** Catch-5 wording, verbatim from offers/ai-answer-guarantee/spec.md. */
+export const CATCH_FIVE =
+  "If Ava doesn't catch at least 5 missed calls in your first 30 days, your next month is free. Spam, vendors, and wrong numbers don't count, and spam is credited.";
+
+/** AI Answer Guarantee wording, verbatim from offers/ai-answer-guarantee/spec.md. */
+export const AI_ANSWER_GUARANTEE =
+  "If your shop isn't named in the answer for at least 3 of 10 tracked local queries within 60 days, your next month is free. A query counts when at least two of these four — ChatGPT, Perplexity, Google AI Overviews, and Gemini — name your business in the answer. We lock the 10 queries with you at kickoff and score them on the same day each month. Paid ads and wrong-business matches don't count.";
+
 /** Shared offer facts used across the site. */
 export const AVA_OFFER = {
   summary:
-    'Three plans: Text-Back $97 a month (no setup, no AI voice; waitlist until carrier verification, not for sale yet), Core $397 a month (300 AI minutes, then $0.35/min) with a $497 one-time setup, and Full Shop $789 a month (1,000 AI minutes, then $0.25/min) with a $997 one-time setup. Promo code FOUNDING waives the setup fee. Month to month. Cancel anytime.',
+    'Core is $397 a month, no setup fee, no contract. Core + Answer is $594 a month. Elite is $789 a month and includes the AI Answer Guarantee. AI Answer Guarantee is $297 a month on its own. Month to month. Cancel anytime.',
+  voiceSummary:
+    'Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, and includes the AI Answer Guarantee at no extra charge. Month to month. Cancel anytime.',
   starterIntro: 'Starter is grandfathered: first month $1, then $79/month, only on existing /buy/starter links.',
-  renewalNote: 'Plans renew monthly at the listed price until you cancel. Cancel anytime.',
+  renewalNote: 'Plans renew monthly at the listed price until you cancel. Cancel anytime. No setup fee.',
   guarantee:
-    "30-day money-back guarantee: if you are not satisfied within 30 days of signing up for Core or Full Shop, email colecollins763@gmail.com and we refund your first month's subscription. The one-time setup fee is not refundable (promo code FOUNDING waives it), and extra minutes billed after the first month are not covered.",
-  guaranteeShort: "30-day money-back guarantee on your first month's subscription. The setup fee is not covered (promo code FOUNDING waives it).",
+    "30-day money-back guarantee: if you are not satisfied within 30 days of signing up for Core or Elite, email colecollins763@gmail.com and we refund your first month's subscription. Extra minutes billed after the first month are not covered.",
+  guaranteeShort: "30-day money-back guarantee on your first month's subscription.",
+  catchFive: CATCH_FIVE,
+  aiAnswer: AI_ANSWER_GUARANTEE,
   guaranteeDays: 30,
   overageNote:
-    'Core includes 300 AI minutes, then $0.35 per minute. Full Shop includes 1,000 AI minutes, then $0.25 per minute. Those extra minutes are added to the next invoice. They are not a Checkout line item. Text-Back has no AI voice minutes and is not for sale until carrier verification is approved. Overflow, Starter, Growth, Pro, and Elite stay on the terms they were sold with. Overflow is the grandfathered plan that bills $1 per minute after 60.',
+    'Core includes 300 AI minutes, then $0.35 per minute. Elite includes 1,000 AI minutes, then $0.25 per minute. Those extra minutes are added to the next invoice. They are not a Checkout line item. Overflow, Starter, Growth, Pro, and the original Elite (2,000 minutes, no overage) stay on the terms they were sold with. Overflow is the grandfathered plan that bills $1 per minute after 60.',
   overflowLine: 'Overflow is grandfathered at $25/month: 60 minutes included, then $1/min after 60, billed on the next invoice.',
   demoUrl: 'https://elevenlabs.io/app/talk-to?agent_id=agent_0001m6k8pwnaebqver0sztwknn72',
   contactPhoneDisplay: '(256) 595-3354',
@@ -307,7 +334,7 @@ export function isAvaPlanKey(value: string): value is AvaPlanKey {
   return Object.prototype.hasOwnProperty.call(AVA_PLANS, value);
 }
 
-/** Smallest public AI-voice plan whose included minutes cover the estimate. Past Full Shop, Full Shop. */
+/** Smallest public AI-voice plan whose included minutes cover the estimate. Past Elite, Elite (key `fullshop`). */
 export function avaVoicePlanForMinutes(minutes: number): AvaPlanKey {
   const voice = AVA_PUBLIC_PLAN_KEYS.filter((key) => AVA_PLANS[key].voice && AVA_PLANS[key].minutes > 0);
   for (const key of voice) {

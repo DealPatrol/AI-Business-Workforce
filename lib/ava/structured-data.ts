@@ -107,7 +107,7 @@ export function executiveReceptionistOrganization(extraAreaServed: Array<{ '@typ
     founder: FOUNDER,
     brand: BRANDS,
     description:
-      'Executive Receptionist is an AI phone receptionist, named Ava, for HVAC, plumbing, and other small businesses. Core is $397 a month for 300 AI minutes. Full Shop is $789 a month for 1,000 AI minutes. Text-Back is a $97 waitlist with no AI voice.',
+      'Executive Receptionist is an AI phone receptionist, named Ava, for HVAC, plumbing, and other small businesses. Core is $397 a month for 300 AI minutes. Elite is $789 a month for 1,000 AI minutes. Text-Back is a $97 waitlist with no AI voice.',
     areaServed: [
       ...extraAreaServed,
       { '@type': 'State', name: 'Alabama' },

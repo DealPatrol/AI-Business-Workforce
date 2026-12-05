@@ -124,7 +124,7 @@ export const HOLIDAY_FAQS = [
   },
   {
     q: 'Does Executive Receptionist charge extra on holidays?',
-    a: 'No. Holidays count the same as any other day. Core is $397 a month for 300 AI minutes, then $0.35 a minute. Full Shop is $789 a month for 1,000 AI minutes, then $0.25 a minute. Extra minutes are added to the next invoice. There is no holiday surcharge.',
+    a: 'No. Holidays count the same as any other day. Core is $397 a month for 300 AI minutes, then $0.35 a minute. Elite is $789 a month for 1,000 AI minutes, then $0.25 a minute. Extra minutes are added to the next invoice. There is no holiday surcharge.',
   },
   {
     q: 'Can I use Ava only for the holidays?',

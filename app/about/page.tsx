@@ -55,9 +55,8 @@ function AboutBody({ er }: { er: boolean }) {
           <p>
             Executive Receptionist is an AI phone receptionist named Ava. She answers the calls a shop forwards to her,
             asks the questions the owner approves, and emails the lead. Plans are month to month: Core is $397 a month
-            for 300 AI minutes, then $0.35 a minute, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes,
-            then $0.25 a minute, plus a $997 setup. Promo code FOUNDING waives the setup fee. Text-Back is a $97 waitlist
-            with no AI voice. There is no free pilot.
+            for 300 AI minutes, then $0.35 a minute, with no setup fee. Core + Answer is $594 a month. Elite is $789 a month for 1,000 AI minutes,
+            then $0.25 a minute, includes the AI Answer Guarantee, and has no setup fee. The standalone AI Answer Guarantee is $297 a month. There is no free pilot.
           </p>
           <p>
             Cole Collins operates the business from Hanceville, Alabama. Public number:{' '}

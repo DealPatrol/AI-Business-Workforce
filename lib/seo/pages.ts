@@ -143,7 +143,7 @@ const PAGES = {
   '/pricing': {
     title: 'AI Receptionist & Postcard Pricing | Front Porch Growth',
     description:
-      'AI receptionist Core $397 to Full Shop $789 a month, plus a one-time setup fee, plus YardMailer postcards: $127 setup, then $3.54 a card.',
+      'AI receptionist Core $397 to Elite $789 a month, no setup fee, plus YardMailer postcards: $127 setup, then $3.54 a card.',
     titleMode: 'absolute',
     receptionist: false,
   },

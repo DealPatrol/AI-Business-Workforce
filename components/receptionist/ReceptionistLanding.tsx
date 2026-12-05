@@ -16,7 +16,7 @@ import styles from '@/app/receptionist/receptionist.module.css';
 const trustPoints = [
   'Prices published below',
   'Core: $397/mo, 300 AI minutes, then $0.35/min',
-  'Full Shop: $789/mo, 1,000 minutes, then $0.25/min',
+  'Elite: $789/mo, 1,000 minutes, then $0.25/min',
   'Try the live demo before you pay',
 ];
 

@@ -37,7 +37,7 @@ export default async function CompetitorPage({ params }: { params: Promise<{ slu
     },
     {
       q: 'What does Ava cost?',
-      a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, plus a $497 setup. Full Shop is $789 a month for 1,000 AI minutes, then $0.25/min, plus a $997 setup. Promo code FOUNDING waives setup. Text-Back is a $97 waitlist with no AI voice. Month to month.',
+      a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Text-Back is a $97 waitlist with no AI voice. Month to month.',
     },
   ];
   const jsonLd = jsonLdGraph([
