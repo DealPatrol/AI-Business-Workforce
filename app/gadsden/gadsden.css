@@ -7,3 +7,14 @@
 .gf-steps{counter-reset:gf;list-style:none;padding:0;margin:0}
 .gf-steps li{counter-increment:gf;display:block!important;padding:.6rem 0 .6rem 2.4rem!important;position:relative}
 .gf-steps li::before{content:counter(gf);position:absolute;left:0;top:.55rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--hv-green);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+.gf-hero-guarantee{display:flex;gap:1rem;align-items:flex-start;max-width:680px;margin-top:1.25rem;background:#fff;border:2px solid var(--hv-green);border-radius:14px;padding:1rem 1.2rem}
+.gf-hero-guarantee svg{flex-shrink:0;color:var(--hv-green);margin-top:.2rem}
+.gf-hero-guarantee h2{margin:0 0 .25rem;font-size:1.15rem}
+.gf-hero-guarantee p{margin:.2rem 0}
+
+.gf-plan-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.gf-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:1rem}
+.gf-compare div{background:#fff;border:1px solid var(--hv-line);border-radius:14px;padding:1.25rem 1.4rem}
+.gf-compare h3{margin:0 0 .5rem;font-size:1.15rem}
+.gf-compare p{margin:.4rem 0}

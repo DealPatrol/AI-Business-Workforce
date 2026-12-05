@@ -7,7 +7,7 @@ const CONTACT_EMAIL = 'colecollins763@gmail.com';
 const CALL_LINE = 'Could not send. Call Cole at (256) 595-3354.';
 
 function mailtoFallback(data: FormData) {
-  const subject = encodeURIComponent(`Never Miss + Get Found: ${String(data.get('business') || 'New shop')}`);
+  const subject = encodeURIComponent(`Gadsden inquiry: ${String(data.get('business') || 'New shop')}`);
   const body = encodeURIComponent(
     [
       `Shop: ${data.get('business') || ''}`,
@@ -61,7 +61,7 @@ export default function GadsdenContactForm() {
     return (
       <div className="hvac-form hvac-form-done">
         <h3>Got it, thank you.</h3>
-        <p>Cole will call you back, usually the same day, and send your free Google profile before-and-after.</p>
+        <p>Cole will call you back, usually the same day, and send your free “Are you the answer?” audit.</p>
       </div>
     );
   }
@@ -106,7 +106,7 @@ export default function GadsdenContactForm() {
               {tier.name}: {tier.monthlyLabel}/mo, {tier.setupLabel.toLowerCase()}
             </option>
           ))}
-          <option value="Free Google profile before-and-after only">Just the free before-and-after for now</option>
+          <option value="Free Are you the answer? audit only">Just the free “Are you the answer?” audit for now</option>
         </select>
       </label>
       <label>
@@ -116,7 +116,7 @@ export default function GadsdenContactForm() {
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hvac-hp" aria-hidden="true" />
       {error && <p className="hvac-error">{error}</p>}
       <button className="hvac-btn hvac-btn-primary" type="submit" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending...' : 'Get my free before-and-after'}
+        {status === 'sending' ? 'Sending...' : 'Get my free audit'}
       </button>
     </form>
   );

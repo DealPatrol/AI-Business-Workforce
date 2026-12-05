@@ -46,25 +46,25 @@ const AVA_POINTS = [
   'You keep your number. You forward it to Ava after hours, when busy, or all the time.',
 ];
 
-const GOOGLE_POINTS = [
-  'Three Google posts a week, written from your real jobs and photos. You approve them first.',
-  'A reply to every new review. Anything under 4 stars comes to you before it goes up.',
-  'A tune-up at the start: categories, services, hours, holiday hours, service area, photos.',
-  'A check of what Google, ChatGPT and other AI assistants say when someone asks for your kind of job in your town.',
-  'A one-page report each month with your call count straight from Google.',
+const ANSWER_POINTS = [
+  'We check whether ChatGPT, Perplexity, Google AI Overviews, and Gemini name your shop when someone asks for your kind of job in your town.',
+  'We lock 10 real local questions with you and score them on the same day each month.',
+  'A query counts when at least two of those four name your business in the answer.',
+  'If you aren’t named in at least 3 of 10 within 60 days, your next month is free.',
+  'The “Are you the answer?” audit is free, whether or not you hire us.',
 ];
 
 const STEPS = [
-  'Add us as a Manager on your Google profile. It takes two minutes, you stay the owner, and you can remove us anytime.',
-  'We screenshot your Google call numbers for the baseline and send them to you before we change anything.',
-  'Send 5 to 10 photos from real jobs, your hours, the towns you serve, and what counts as an emergency.',
-  'Ava goes on your line after a test call passes, and your first week of posts goes out once you approve it.',
+  'Tell us the shop, the towns you serve, and how you want after-hours and emergency calls handled.',
+  'Call the demo line to hear Ava, then we put her on your forwarded number after a test call passes. You keep your number.',
+  'If you want the AI Answer work, we lock 10 real questions a customer would ask and start the 60-day clock.',
+  'Or start with the free “Are you the answer?” audit. You get the one-page report whether or not you hire us.',
 ];
 
 const FAQS = [
   {
     q: 'Do you guarantee I’ll rank first on Google Maps?',
-    a: 'No. Nobody can honestly promise a ranking. What we guarantee is in writing and measured in Google’s own report: calls from your profile, against your baseline.',
+    a: 'No. Nobody can honestly promise a ranking. The AI Answer Guarantee is about being named in AI answers for 10 locked local questions, not a Maps ranking, booked jobs, or revenue.',
   },
   {
     q: 'Does Ava book the appointment or text the customer?',
@@ -75,24 +75,20 @@ const FAQS = [
     a: 'Not in this package. Emergencies are flagged at the top of the email so you see them first.',
   },
   {
-    q: 'Will you ask my customers for 5-star reviews?',
-    a: 'We give you a short, neutral way to ask every customer for an honest review, good or bad. We never offer anything for a review, never filter out unhappy customers, and never write reviews.',
-  },
-  {
-    q: 'Do you need my Google password?',
-    a: 'No. You add us as a Manager from your profile settings. You stay the owner and can remove us at any time.',
+    q: 'Do I have to buy the phone receptionist?',
+    a: 'No. AI Answer Guarantee is $297/month on its own. You can add it to Core for $197/month, and it is already included in Elite.',
   },
   {
     q: 'How is setup done?',
-    a: 'Remotely, by phone and email. Most shops are live within a few business days of sending photos and accepting the Manager invite. Google sometimes holds profile edits for review.',
+    a: 'Remotely, by phone and email. Most shops are live within a few business days of a test call. There is no in-person setup and no setup fee.',
   },
   {
     q: 'Is there a contract?',
-    a: 'No. Every plan is month to month and you can cancel anytime. The setup fee is one time.',
+    a: 'No. Every plan is month to month, with no setup fee, and you can cancel anytime.',
   },
   {
     q: 'What if I just want Ava on my phone?',
-    a: `You can start yourself: ${AVA_OFFER.summary}`,
+    a: 'That’s Executive Receptionist Core: $397 a month, no setup fee, month to month. Catch-5 applies to Ava.',
   },
 ];
 
@@ -105,7 +101,7 @@ const structured = {
       name: title,
       description: seo.description,
       url: PAGE_URL,
-      serviceType: 'AI phone receptionist and Google Business Profile management for home-service trades',
+      serviceType: 'AI phone receptionist and AI search visibility for home-service trades',
       audience: { '@type': 'BusinessAudience', name: 'HVAC, plumbing, electrical, roofing and septic companies' },
       areaServed: GET_FOUND_AREA.map((city) => ({ '@type': 'City', name: `${city}, AL` })),
       provider: avaOrganization(),
@@ -153,15 +149,15 @@ export default function GadsdenPage() {
         <p className="hvac-eyebrow">
           <MapPin size={14} /> For Gadsden-area HVAC, plumbing, electrical, roofing and septic shops
         </p>
-        <h1>Answer every call. Get found on Google.</h1>
+        <h1>Answer every call. Get named in the answer.</h1>
         <p className="hvac-lede">
           Homeowners in {GET_FOUND_AREA.slice(0, 4).join(', ')} and nearby search Google, call the first shop they see,
-          and move on if nobody picks up. Ava, your AI receptionist, answers your line 24/7, and we keep your Google
-          profile active every week, done for you.
+          and move on if nobody picks up. Ava, your AI receptionist, answers your line 24/7. On Core + Answer or Elite,
+          we also work to get your shop named when people ask AI tools for a local trade like yours.
         </p>
         <div className="hvac-cta-row">
           <a className="hvac-btn hvac-btn-primary" href="#contact">
-            Get a free Google profile before-and-after
+            Get your free “Are you the answer?” audit
           </a>
           <a className="hvac-btn hvac-btn-ghost" href={DEMO_LINE_HREF}>
             <PhoneCall size={18} /> Call the demo line: {DEMO_LINE_DISPLAY}
@@ -169,8 +165,19 @@ export default function GadsdenPage() {
         </div>
         <p className="hvac-small">
           The demo line answers as Porchlight Heating &amp; Air, a made-up shop. Try a no-heat call at 10 PM and see what
-          she asks. Plans from $297/month, month to month.
+          she asks. Plans from $297/month, no setup fee, month to month.
         </p>
+        <aside className="gf-hero-guarantee" aria-labelledby="gf-catch5-title">
+          <ShieldCheck size={28} aria-hidden="true" />
+          <div>
+            <h2 id="gf-catch5-title">The Catch-5 guarantee</h2>
+            <p>{GET_FOUND_GUARANTEES.catchFive}</p>
+            <p className="hvac-small">
+              Catch-5 applies to Core, Core + Answer, and Elite.{' '}
+              <a href="#guarantee">Read the full terms</a> · Month to month · Cancel anytime
+            </p>
+          </div>
+        </aside>
       </section>
 
       <section className="hvac-how" id="what">
@@ -190,10 +197,10 @@ export default function GadsdenPage() {
           </article>
           <article className="gf-card">
             <h3>
-              <MapPin size={20} /> We run your Google profile
+              <MapPin size={20} /> Get named in AI answers
             </h3>
             <ul>
-              {GOOGLE_POINTS.map((point) => (
+              {ANSWER_POINTS.map((point) => (
                 <li key={point}>
                   <Check size={18} /> <span>{point}</span>
                 </li>
@@ -203,9 +210,31 @@ export default function GadsdenPage() {
         </div>
       </section>
 
+      <section className="hvac-how" id="compare">
+        <h2>No setup fee. No contract.</h2>
+        <div className="gf-compare">
+          <div>
+            <h3>What some agencies charge</h3>
+            <p>
+              Some agencies that sell a missed-call or AI receptionist package to trades charge $1,500 to $3,000 to set
+              up, then $300 to $800 a month.
+            </p>
+          </div>
+          <div>
+            <h3>What you pay here</h3>
+            <p>
+              Core is $397 a month, with no setup fee, month to month. Cancel anytime. If Ava doesn&apos;t catch at least 5
+              missed calls in your first 30 days, your next month is free. Spam, vendors, and wrong numbers don&apos;t
+              count, and spam is credited.
+            </p>
+            <p>Elite is $789 a month and includes AI Answer Guarantee at no extra charge.</p>
+          </div>
+        </div>
+      </section>
+
       <section className="hvac-plans" id="plans">
-        <h2>Three plans, month to month</h2>
-        <div className="hvac-plan-grid">
+        <h2>Four plans, month to month. No setup fee.</h2>
+        <div className="hvac-plan-grid gf-plan-grid">
           {GET_FOUND_TIERS.map((tier) => (
             <article key={tier.key} className={`hvac-plan${tier.featured ? ' featured' : ''}`}>
               {tier.badge ? <span className="hvac-badge">{tier.badge}</span> : null}
@@ -239,32 +268,22 @@ export default function GadsdenPage() {
           ))}
         </div>
         <p className="hvac-small" style={{ marginTop: '1rem' }}>
-          Spam, robocall and wrong-number minutes are credited back. Want to start smaller on your own? See the{' '}
-          <Link href="/pricing">self-serve plans</Link>. Core is $397 a month for 300 AI minutes, plus a $497 setup.
+          No setup fee on any plan. Month to month. Cancel anytime. Catch-5 applies to Core, Core + Answer, and Elite.
+          The AI Answer Guarantee applies to standalone, Core + Answer, and Elite.
         </p>
       </section>
 
       <section className="hvac-how" id="guarantee">
         <h2>The guarantees, in plain words</h2>
         <div className="gf-guarantee">
-          <h3>Catch 5 (every plan)</h3>
+          <h3>Catch-5 (Core, Core + Answer, and Elite)</h3>
           <p>{GET_FOUND_GUARANTEES.catchFive}</p>
         </div>
         <div className="gf-guarantee">
-          <h3>20% more Google calls in 90 days ($497 and $997 plans)</h3>
-          <p>{GET_FOUND_GUARANTEES.twentyPercent}</p>
-          <p>
-            <b>Conditions:</b>
-          </p>
-          <ul>
-            {GET_FOUND_GUARANTEES.conditions.map((condition) => (
-              <li key={condition}>
-                <Check size={18} /> <span>{condition}</span>
-              </li>
-            ))}
-          </ul>
+          <h3>AI Answer Guarantee (standalone, Core + Answer, and Elite)</h3>
+          <p>{GET_FOUND_GUARANTEES.aiAnswer}</p>
         </div>
-        <p className="hvac-small">We don’t promise a map ranking, a mention in ChatGPT, booked jobs or revenue.</p>
+        <p className="hvac-small">We don’t promise a map ranking, booked jobs, or revenue.</p>
       </section>
 
       <section className="hvac-how" id="start">
@@ -290,11 +309,11 @@ export default function GadsdenPage() {
 
       <section className="hvac-contact" id="contact">
         <div>
-          <h2>Get your free before-and-after</h2>
+          <h2>Get your free “Are you the answer?” audit</h2>
           <p>
-            I&apos;m Cole Collins. Tell me about your shop and I&apos;ll send you what your Google profile shows now, three
-            example posts and review replies written from your own jobs, and what Ava would do with your after-hours
-            calls. Nothing gets posted or changed without you.
+            I&apos;m Cole Collins. Tell me about your shop and I&apos;ll send a one-page report: 10 local questions across
+            ChatGPT, Perplexity, Google AI Overviews, and Gemini, who got named instead, and the three fixes we&apos;d
+            start with. Nothing gets posted or changed without you.
           </p>
           <p>
             Or call me at <a href={AVA_OFFER.contactPhoneHref}>{AVA_OFFER.contactPhoneDisplay}</a>.
