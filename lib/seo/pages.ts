@@ -23,9 +23,9 @@ export const ROOT_SEO: SeoSpec = {
 
 const PAGES = {
   '/': {
-    title: 'Free AI Visibility Gap Report for Local Shops | Front Porch Growth',
+    title: 'Free AI Visibility Gap Report | Front Porch Growth',
     description:
-      'Free AI Visibility Gap Report: see whether ChatGPT, Google AI Overviews and Perplexity name your shop, who they name instead, and the 5 biggest gaps. No card. Hanceville, AL.',
+      'Free report: does ChatGPT, Google AI Overviews or Perplexity name your shop? See who they name instead and your 5 biggest gaps. No card needed.',
     titleMode: 'absolute',
     receptionist: false,
   },

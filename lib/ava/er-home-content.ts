@@ -44,7 +44,7 @@ export const ER_HOME_FEATURES: ErFeature[] = [
     key: 'always-on',
     tab: '24/7 answering',
     title: 'Nights, weekends, and the middle of a repair',
-    body: 'Ava answers the calls nobody in the shop can get to: after hours, on Sundays, and when you are already on another call. No voicemail box filling up while the next shop picks up. Ideal for HVAC and plumbing contractors in Alabama who lose after-hours emergency calls.',
+    body: 'Ava answers the calls nobody in the shop can get to: after hours, on Sundays, and when you are already on another call. No voicemail box filling up while the next shop picks up.',
     mock: {
       label: 'Answered 11:42 PM · Sunday',
       lines: [
@@ -96,7 +96,7 @@ export const ER_HOME_FEATURES: ErFeature[] = [
     key: 'urgent',
     tab: 'Urgent rules',
     title: 'You decide what counts as urgent',
-    body: 'No heat in January, water running, a gas smell: write the rules once and Ava flags those calls at the top of the summary so they never wait in the pile. Critical for Alabama emergency HVAC and plumbing jobs.',
+    body: 'No heat in January, water running, a gas smell: write the rules once and Ava flags those calls at the top of the summary so they never wait in the pile.',
     mock: {
       label: 'Flagged urgent',
       lines: [
@@ -213,6 +213,6 @@ export const ER_HOME_FAQS = [
   },
   {
     q: 'How does an AI receptionist help Alabama HVAC contractors miss fewer calls?',
-    a: 'Most HVAC and plumbing shops lose 20-40% of calls to voicemail, especially evenings and weekends. Ava answers every call 24/7, captures name, number, address, and problem details, flags urgencies, and emails a clear summary. This turns missed calls into booked jobs for contractors serving Cullman, Blount, and Etowah counties.',
+    a: 'Calls that would ring out or go to voicemail (evenings, weekends, or while the crew is on a job) get answered. Ava answers the calls you forward 24/7, takes the name, callback number, address and problem, flags urgent calls, and emails you the summary so you can call back. Use the missed-call calculator with your own numbers to see what that is worth.',
   },
 ] as const;

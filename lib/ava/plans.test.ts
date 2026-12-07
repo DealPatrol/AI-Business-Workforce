@@ -206,3 +206,25 @@ describe('public copy', () => {
     }
   });
 });
+
+describe('public receptionist copy (SEO daily 2026-12-07)', () => {
+  const files = [
+    'lib/ava/trade-pages.ts',
+    'app/blog/[slug]/page.tsx',
+    'app/receptionist/missed-calls/page.tsx',
+    'lib/blog/er-guides.ts',
+    'lib/ava/er-home-content.ts',
+  ];
+  it('does not advertise retired Starter / Growth / Pro prices or unsourced call-loss stats', () => {
+    for (const file of files) {
+      const text = readFileSync(path.join(root, file), 'utf8');
+      for (const banned of ['Starter is $1', 'Starter $1', 'then $79', 'Growth at $197', 'Bigger plans are $197', 'start Starter', '20-40% of calls']) {
+        assert.ok(!text.includes(banned), `${file} still contains "${banned}"`);
+      }
+    }
+  });
+  it('redirects the duplicate /ai-receptionist-alabama page to the maintained Alabama guide', () => {
+    const config = readFileSync(path.join(root, 'next.config.ts'), 'utf8');
+    assert.match(config, /source: '\/ai-receptionist-alabama'/);
+  });
+});

@@ -16,7 +16,7 @@ const FAQS = [
   },
   {
     q: 'What does it cost to start?',
-    a: `${AVA_OFFER.starterIntro} Bigger plans are $197, $397 and $789 a month and are billed at full price from the first month. Setup is done with you by Cole.`
+    a: 'Core is $397 a month for 300 AI minutes, then $0.35/min. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, and includes the AI Answer Guarantee. Neither has a setup fee. Month to month. Setup is done with you by Cole.'
   },
   {
     q: 'Does the browser demo become my business line?',

@@ -46,7 +46,7 @@ export const ER_GUIDE_POSTS: BlogPost[] = [
       ] },
       { type: 'h2', text: 'What per-call pricing means for a busy shop' },
       { type: 'p', text: 'Per-call pricing is easy to understand when call volume is steady. It gets harder to predict in a heat wave or a storm week, when call count can jump. Short calls count the same as long ones.' },
-      { type: 'p', text: 'Example from published prices: a shop that sends 150 calls a month to the Smith.ai AI plan would sit on the $270 step. The same 150 calls averaging two minutes is 300 minutes, which is Ava Growth at $197. Your calls may be longer or shorter, so run your own numbers.' },
+      { type: 'p', text: 'Example from published prices: a shop that sends 150 calls a month to the Smith.ai AI plan would sit on the $270 step. The same 150 calls averaging two minutes is 300 minutes, which fits Ava Core at $397 with no setup fee. At that volume Smith.ai’s AI plan is cheaper; Ava’s price is flat until you pass 300 minutes. Your calls may be longer or shorter, so run your own numbers.' },
       { type: 'h2', text: 'Where Smith.ai is the better fit' },
       { type: 'p', text: 'If you want live humans who can transfer a caller to you, Smith.ai offers that and Ava does not. Smith.ai also has a free AI tier for very low call volume.' },
       { type: 'h2', text: 'How Executive Receptionist prices it' },
