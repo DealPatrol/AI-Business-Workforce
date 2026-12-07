@@ -93,7 +93,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <h2>{post.site === 'er' ? 'Hear Ava answer a no-heat call' : 'See where your business stands'}</h2>
           <p>
             {post.site === 'er'
-              ? 'Starter is $1 for the first month, then $79/month for 100 minutes. Month to month, cancel anytime.'
+              ? 'Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Month to month, cancel anytime. Demo line: (256) 952-4935.'
               : 'Free, about 15 seconds, no card. Real checks only, and no ranking promises.'}
           </p>
           <a className="blog-cta-btn" href={post.ctaUrl}>

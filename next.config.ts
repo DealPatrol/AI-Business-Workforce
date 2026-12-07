@@ -35,6 +35,8 @@ const nextConfig: NextConfig = {
       { source: '/dispatch/missed-calls', destination: `${er}/receptionist/missed-calls`, permanent: true },
       { source: '/dispatch', destination: `${er}/`, permanent: true },
       { source: '/dispatch/:slug', destination: `${er}/ava/:slug`, permanent: true },
+      // Duplicate Alabama page pushed Dec 4 (stale pricing); the maintained guide lives under /ava.
+      { source: '/ai-receptionist-alabama', destination: `${er}${avaGuidePath('ai-receptionist-for-hvac-and-plumbing-in-alabama')}`, permanent: true },
       { source: '/reviews', destination: '/reputation', permanent: true },
       { source: '/lead-finder', destination: '/dashboard/prospector', permanent: true },
     ];
