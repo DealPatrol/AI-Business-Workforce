@@ -163,6 +163,7 @@ export function readStripeCouponId(value: string | undefined) {
  * Monthly plan checkout.
  * Public Core and Elite (key `fullshop`) have no setup fee, so no setup line item is added.
  * Promo codes are allowed unless a coupon is already applied (Stripe rejects both).
+ * Core and Elite turn promo codes off.
  * Starter still applies its once-only first-month coupon, so that session has no promo field.
  * Overage prices are never Checkout line items. They are manual invoice items.
  */
@@ -195,7 +196,9 @@ export function buildAvaCheckoutParams(input: AvaCheckoutInput) {
     params.set('line_items[1][quantity]', '1');
   }
   // Stripe rejects allow_promotion_codes together with discounts.
+  // Public Core and Elite (key `fullshop`) never show a promo-code field, so FOUNDING cannot be applied (Cole, Dec 8, 2026).
   if (introCoupon) params.set('discounts[0][coupon]', introCoupon);
+  else if (plan.key === 'core' || plan.key === 'fullshop') params.set('allow_promotion_codes', 'false');
   else params.set('allow_promotion_codes', 'true');
   const setup = plan.setupLabel ? ` plus ${plan.setupLabel} one-time setup` : '';
   const promo = plan.setupCents != null ? ' ' : '';
