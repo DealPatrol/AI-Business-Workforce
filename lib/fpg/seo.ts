@@ -31,6 +31,12 @@ export const FPG_PAGE_SEO: Record<string, FpgPageSeo> = {
     description:
       'How many jobs does a postcard mailing need to win to pay for itself? Enter your card count, job value and margin.',
   },
+  // DRAFT page: ships noindex and is not in the sitemap until Cole confirms who answers the hotline.
+  '/emergency-hvac-birmingham-cullman': {
+    title: 'Emergency HVAC Birmingham to Cullman | (855) 360-3990',
+    description:
+      'No heat or no cooling in Birmingham, Cullman or nearby? Safe checks to try first, what counts as an emergency, and the number to call: (855) 360-3990.',
+  },
   '/chrome-extension': {
     title: 'Are you the answer? extension | Front Porch Growth',
     description:
