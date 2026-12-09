@@ -64,6 +64,10 @@ The app records page-open activity for valid recipient pages and deduplicates re
 - Mail: every card needs **Approve** first, then **Send Lob test** creates a Lob TEST postcard (free, never printed). Live Lob keys are refused in code.
 - Operator CLI for a pilot run (writes private `leads.json` with owner names, plus card PNGs): `node --experimental-strip-types --experimental-loader ./scripts/ava-security-test-loader.mjs scripts/aerial-leads/cullman-pilot.ts --bbox='[-86.8485,34.1672,-86.8415,34.1728]' --out=/tmp/aerial-pilot`. `--fixture` also writes a masked, web-sized sample to `<out>/fixture/`. Keep pilot output out of the repo (it has real house numbers and parcel IDs; `.gitignore` blocks the old sample paths).
 
+### Personal QR page per card, and the crew service (built, not live)
+
+Every card can carry a QR to `/c/<token>`, a private noindex page for that home (aerial crop, cleaned preview, quote, Book), unlocked by a short code printed on the card. See `docs/POSTCARD_QR_LANDING.md`. The monthly crew scan-and-postcard offer, its cost math and the `/crews` signup are in `docs/CREW_SCAN_SERVICE_OFFER.md`. Apply `supabase/migrations/20261209120000_aerial_lead_pages_and_crew_signups.sql` and set `AERIAL_PAGE_SECRET` first.
+
 ## Lead Finder
 
 Lead Finder is Cole's operator tool for finding local buyers, drafting cold email, and sending it from his own domain. It lives at `/dashboard/prospector` (sign in with the same Supabase user as the campaign inbox). `/leads` is the public lead-list sales page (1,000 leads for $20), with `/leads/thanks` and `/leads/more` as post-checkout offer pages.

@@ -2,6 +2,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { AerialLead, ScanResult } from './pipeline';
+import { isPageToken, newPageToken } from './landing';
 import type { PostcardBusiness } from './postcard';
 
 export type AerialLeadRow = {
@@ -38,10 +39,12 @@ export type AerialLeadRow = {
   lob_test_url: string | null;
   test_mailed_at: string | null;
   created_at: string;
+  /** Unguessable token for the personal QR page. Null until the first card/page is issued. */
+  page_token?: string | null;
 };
 
 export const LEAD_COLUMNS =
-  'id, scan_id, area_id, parcel_id, pin, owner_name, mailing, situs_address, stain_score, darker_pct, driveway_sqft, price_dollars, flagged, metrics, status, approved_at, approved_by, lob_postcard_id, lob_test_url, test_mailed_at, created_at';
+  'id, scan_id, area_id, parcel_id, pin, owner_name, mailing, situs_address, stain_score, darker_pct, driveway_sqft, price_dollars, flagged, metrics, status, approved_at, approved_by, lob_postcard_id, lob_test_url, test_mailed_at, created_at, page_token';
 
 /** Rebuild the pipeline's lead shape from a stored row (for rendering). */
 export function rowToLead(row: AerialLeadRow): AerialLead {
@@ -166,4 +169,29 @@ export async function saveCachedPreview(db: SupabaseClient, ownerId: string, id:
     .eq('id', id)
     .eq('owner_id', ownerId);
   if (error) console.error('aerial-leads could not cache AI preview', error.message);
+}
+
+/**
+ * Issue (once) the unguessable token for a lead's personal QR page.
+ * Safe to call repeatedly: an existing token is kept so printed QR codes stay valid.
+ */
+export async function ensurePageToken(db: SupabaseClient, ownerId: string, row: AerialLeadRow): Promise<string> {
+  if (row.page_token && isPageToken(row.page_token)) return row.page_token;
+  const token = newPageToken();
+  const { data, error } = await db
+    .from('aerial_leads')
+    .update({ page_token: token, page_issued_at: new Date().toISOString() })
+    .eq('id', row.id)
+    .eq('owner_id', ownerId)
+    .is('page_token', null)
+    .select('page_token')
+    .maybeSingle();
+  if (error) throw new Error(`Could not issue a page token: ${error.message}`);
+  const issued = (data as { page_token: string | null } | null)?.page_token;
+  if (issued) return issued;
+  // Lost a race with another render: read the winner.
+  const { data: again } = await db.from('aerial_leads').select('page_token').eq('id', row.id).eq('owner_id', ownerId).maybeSingle();
+  const existing = (again as { page_token: string | null } | null)?.page_token;
+  if (!existing) throw new Error('Could not issue a page token.');
+  return existing;
 }

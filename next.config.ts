@@ -17,6 +17,20 @@ const nextConfig: NextConfig = {
       fallback: [],
     };
   },
+  async headers() {
+    // Private per-home postcard pages and the not-yet-launched crew offer: never indexed, never cached by shared caches.
+    return [
+      {
+        source: '/c/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, noimageindex' },
+          { key: 'Cache-Control', value: 'private, no-store' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+        ],
+      },
+      { source: '/crews', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    ];
+  },
   async redirects() {
     // Receptionist pages live on executivereceptionist.com, so old receptionist URLs go straight there.
     const er = EXECUTIVE_RECEPTIONIST_ORIGIN;
