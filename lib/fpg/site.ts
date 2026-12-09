@@ -80,6 +80,12 @@ export const FPG_SERVICES: Array<FpgLink & { price: string }> = [
     price: 'Free Gap Report · $497 Sprint · from $1,997/mo',
     detail: 'Done-for-you work so ChatGPT, Google AI Overviews and Perplexity can find and cite your shop. For HVAC, plumbing, electrical, roofing, dental, med spa, law and B2B.',
   },
+  {
+    href: '/ai-search-for-saas',
+    label: 'AI Search Visibility for Software & SaaS',
+    price: '$1,000 report or $2,000/mo',
+    detail: 'Done-for-you SEO and AI search visibility for software companies. A one-time report, or monthly fixes shipped as GitHub pull requests.',
+  },
 ];
 
 export const FPG_FREE_TOOLS: FpgLink[] = [

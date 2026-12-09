@@ -91,6 +91,7 @@ export function frontPorchGrowthSitemap(origin: string, now: Date): MetadataRout
     entry(origin, '/google-profile/management', now, 'weekly', 0.85),
     entry(origin, '/ai-visibility', now, 'weekly', 0.85),
     entry(origin, '/ai-search-visibility', now, 'weekly', 0.85),
+    entry(origin, '/ai-search-for-saas', now, 'weekly', 0.85),
     entry(origin, '/are-you-the-answer', now, 'weekly', 0.9),
     ...FPG_AEO_PAGES.map((page) => entry(origin, `/ai-search-visibility/${page.slug}`, now, 'monthly', 0.8)),
     entry(origin, '/privacy', now, 'yearly', 0.3),
@@ -129,7 +130,7 @@ export function executiveReceptionistSitemap(origin: string, now: Date = ER_CONT
  * changed on every crawl and search engines learn to ignore lastmod that always moves.
  * Bump this date when Front Porch Growth pages change.
  */
-export const FPG_CONTENT_UPDATED = new Date('2026-11-29T14:30:00.000Z');
+export const FPG_CONTENT_UPDATED = new Date('2026-12-09T21:30:00.000Z');
 
 export function sitemapForHost(hostHeader: string | null | undefined): MetadataRoute.Sitemap {
   const origin = publicIndexOrigin(hostHeader);
