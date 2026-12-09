@@ -81,6 +81,12 @@ const FRONT_PORCH_PATHS = [
   '/blog',
   '/blog/is-my-business-in-chatgpt',
   '/blog/ai-search-checklist-home-services',
+  '/blog/how-to-get-more-hvac-leads',
+  '/blog/how-to-get-more-plumbing-leads',
+  '/blog/hvac-lead-generation',
+  '/blog/hvac-website',
+  '/blog/crm-for-contractors',
+  '/blog/ai-answering-service-for-contractors',
 ];
 
 function urls(host: string | null) {
