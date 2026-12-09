@@ -23,6 +23,9 @@ ${tools}
 - Hub with plans and guarantee: ${ORIGIN}/ai-search-visibility
 ${aeo}
 
+### AI search visibility for software and SaaS
+- [AI Search Visibility for Software & SaaS](${ORIGIN}/ai-search-for-saas): display prices only, no checkout on the page. $1,000 one-time AI Visibility Report, or $2,000/mo AI Search Engineering (SEO and AEO fixes ship as GitHub pull requests: schema, llms.txt, comparison and alternatives pages, FAQ content, internal links, metadata, sitemap). Free sample report checks on-site signals and does not query ChatGPT. Markdown: ${ORIGIN}/fpg-md/ai-search-for-saas.md
+
 ### Comparisons
 ${vs}
 - AI receptionist comparisons are on Executive Receptionist, not this site.

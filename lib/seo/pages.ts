@@ -256,6 +256,13 @@ const PAGES = {
     titleMode: 'absolute',
     receptionist: false,
   },
+  '/ai-search-for-saas': {
+    title: 'AI Search Visibility for SaaS | Front Porch Growth',
+    description:
+      'Buyers ask ChatGPT, Perplexity, Claude, and Google which SaaS to use. A $1,000 visibility report, or $2,000/mo fixes shipped as GitHub pull requests.',
+    titleMode: 'absolute',
+    receptionist: false,
+  },
   '/are-you-the-answer': {
     title: 'Are you the answer? Free audit | Front Porch Growth',
     description:
