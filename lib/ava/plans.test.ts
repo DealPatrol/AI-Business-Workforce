@@ -107,7 +107,7 @@ describe('plan checkout', () => {
     assert.throws(() => buildAvaCheckoutParams({ origin, planKey: 'starter', priceId: 'price_starter' }));
   });
 
-  it('Core has no setup line, allows promo codes, and never adds overage as a line item', () => {
+  it('Core has no setup line, does not allow promo codes, and never adds overage as a line item', () => {
     const p = buildAvaCheckoutParams({
       origin,
       planKey: 'core',
@@ -119,7 +119,7 @@ describe('plan checkout', () => {
     assert.equal(p.get('line_items[0][price]'), 'price_core');
     assert.equal(p.get('line_items[0][quantity]'), '1');
     assert.equal(p.get('line_items[1][price]'), null);
-    assert.equal(p.get('allow_promotion_codes'), 'true');
+    assert.equal(p.get('allow_promotion_codes'), 'false');
     assert.equal(p.get('discounts[0][coupon]'), null);
     assert.equal(p.get('metadata[plan]'), 'core');
     assert.equal(p.get('metadata[included_minutes]'), '300');
@@ -149,7 +149,7 @@ describe('plan checkout', () => {
     assert.equal(p.get('metadata[setup_cents]'), null);
     assert.equal(p.get('metadata[included_minutes]'), '1000');
     assert.equal(p.get('subscription_data[metadata][overage_cents]'), '25');
-    assert.equal(p.get('allow_promotion_codes'), 'true');
+    assert.equal(p.get('allow_promotion_codes'), 'false');
     assert.doesNotMatch(p.get('custom_text[submit][message]') || '', /FOUNDING/);
   });
 
