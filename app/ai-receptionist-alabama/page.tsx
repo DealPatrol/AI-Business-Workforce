@@ -22,7 +22,7 @@ const FAQS = [
   },
   {
     question: 'What is the pricing for Executive Receptionist in Alabama?',
-    answer: 'Text-Back $97/mo (waitlist), Core $397/mo + $497 setup (300 AI minutes then $0.35/min), Full Shop $789/mo + $997 setup (1,000 minutes then $0.25/min). Month to month. Promo FOUNDING may waive setup. No long-term contracts.'
+    answer: 'Text-Back $97/mo (waitlist), Core $397/mo, no setup fee (300 AI minutes then $0.35/min), Elite $789/mo, no setup fee (1,000 minutes then $0.25/min). Month to month. No long-term contracts.'
   },
   {
     question: 'Is the content voice-ready for ElevenLabs demos?',

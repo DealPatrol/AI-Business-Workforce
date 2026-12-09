@@ -305,8 +305,8 @@ export default async function AvaPage({ searchParams }: AvaPageProps) {
           Put Executive Receptionist on the <em>phones.</em>
         </h2>
         <p>
-          Talk to her above, then pick a plan. Core is $397 a month for 300 AI minutes, then $0.35 a minute, plus a $497
-          setup. Elite is $789 a month for 1,000 minutes, then $0.25 a minute. Tomorrow&apos;s after-hours calls answer themselves.
+          Talk to her above, then pick a plan. Core is $397 a month for 300 AI minutes, then $0.35 a minute, with no setup fee. Elite is $789 a month for 1,000 minutes, then $0.25 a minute, with no
+          setup fee. Month to month. Tomorrow&apos;s after-hours calls answer themselves.
         </p>
         <div className="hero-ctas">
           <TrackedCheckoutLink className="btn btn-paper" href="/api/checkout?plan=core" plan="core">
