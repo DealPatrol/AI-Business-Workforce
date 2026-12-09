@@ -39,6 +39,8 @@ export type PostcardInput = {
   previewBadge: string;
   /** QR code as an SVG string (from the `qrcode` package). */
   qrSvg: string;
+  /** Short code printed under the QR (already formatted, e.g. "K7M-4QP"). Unlocks the personal landing page. */
+  pageCode?: string;
   headline?: string;
 };
 
@@ -113,7 +115,12 @@ export function postcardBackSvg(input: PostcardInput): string {
   <text x="${x0}" y="${imgY + imgH + 246}" font-family="${FONT}" font-size="21" fill="#4b6355">Final price confirmed before we start.</text>
   <image x="${qrX}" y="${qrY}" width="${qrSize}" height="${qrSize}" xlink:href="${qr}" href="${qr}"/>
   <text x="${qrX + qrSize / 2}" y="${qrY + qrSize + 34}" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="700" fill="#1f3b2b">Scan to book</text>
-  <text x="${x0}" y="${H - 150}" font-family="${FONT}" font-size="28" fill="#1f3b2b">Call or text</text>
+${
+    input.pageCode
+      ? `  <text x="${qrX + qrSize}" y="${qrY + qrSize + 78}" text-anchor="end" font-family="${FONT}" font-size="24" fill="#4b6355">Your code</text>
+  <text x="${qrX + qrSize}" y="${qrY + qrSize + 122}" text-anchor="end" font-family="${FONT}" font-size="48" font-weight="800" letter-spacing="4" fill="#1f3b2b">${esc(input.pageCode)}</text>\n`
+      : ''
+  }  <text x="${x0}" y="${H - 150}" font-family="${FONT}" font-size="28" fill="#1f3b2b">Call or text</text>
   <text x="${x0}" y="${H - 96}" font-family="${FONT}" font-size="54" font-weight="800" fill="#1f3b2b">${esc(business.phone)}</text>
   <text x="${x0}" y="${H - 56}" font-family="${FONT}" font-size="24" fill="#4b6355">${esc(business.name)}${business.website ? ` &#183; ${esc(business.website)}` : ''}</text>
   <text x="${BACK_ADDRESS_ZONE.x + 40}" y="130" font-family="${FONT}" font-size="40" font-weight="800" fill="#1f3b2b">${esc(business.name)}</text>

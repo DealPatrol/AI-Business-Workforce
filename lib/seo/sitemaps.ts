@@ -138,7 +138,7 @@ export function sitemapForHost(hostHeader: string | null | undefined): MetadataR
 }
 
 const ROBOT_ALLOW = ['/', '/prospector/unsubscribe'];
-const ROBOT_DISALLOW = ['/api/', '/onboarding/', '/dashboard/', '/login', '/sales', '/demo', '/audit'];
+const ROBOT_DISALLOW = ['/api/', '/onboarding/', '/dashboard/', '/login', '/sales', '/demo', '/audit', '/c/', '/crews'];
 
 /**
  * Search and AI answer-engine crawlers, named so it is explicit that they may read public pages.
