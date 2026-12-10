@@ -1151,3 +1151,62 @@
   max-width: 720px;
   margin: 24px auto 0;
 }
+
+.field textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1.5px solid #9aa79d;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.draftField {
+  margin-top: 8px;
+}
+
+.citationTable {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.citationTable th,
+.citationTable td {
+  border: 1px solid var(--line);
+  padding: 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.citationTable th {
+  background: #eef2ee;
+  font-weight: 750;
+}
+
+.pill {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pill_checked {
+  background: #eef2ee;
+  color: var(--green-2);
+}
+
+.pill_suggested {
+  background: #fff4e5;
+  color: var(--orange-ink);
+}
