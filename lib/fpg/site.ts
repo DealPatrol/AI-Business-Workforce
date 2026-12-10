@@ -90,6 +90,7 @@ export const FPG_SERVICES: Array<FpgLink & { price: string }> = [
 
 export const FPG_FREE_TOOLS: FpgLink[] = [
   { href: '/are-you-the-answer', label: 'Are you the answer? free audit', detail: 'We check whether ChatGPT, Perplexity, Google AI Overviews, and Gemini name your Alabama shop, then email a one-page report. Free.' },
+  { href: '/who-does-ai-cite', label: 'Who does AI cite?', detail: 'Directories, chambers, local lists, and trade sites AI answers often cite for a trade in a town. Checked pages are labeled checked. The rest are suggestions. Does not query ChatGPT, Perplexity, or Google AI. Drafts only; nothing is sent.' },
   { href: '/chrome-extension', label: 'Are you the answer? Chrome extension', detail: 'On a Google Maps listing or a shop website, see whether the public signals AI answer engines use are in place. Free, and the check stays on your device.' },
   { href: '/ai-visibility', label: 'SEO & AI visibility grader', detail: 'Score what search engines and AI assistants can read on your site.' },
   { href: '/free-tools/ai-business-facts-generator', label: 'AI business facts generator', detail: 'One set of facts for AI search: a business-in-brief paragraph, LocalBusiness JSON-LD and a starter llms.txt.' },
