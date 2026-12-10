@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createRateLimiter } from '@/lib/rate-limit';
+import { MISSED_CALL_AUDIT_SOURCE, validateMissedCallAudit } from '@/lib/er/missed-call-audit';
 
 /** 5 requests per 10 minutes per IP keeps the inbox from being flooded. */
 const takeRequest = createRateLimiter(5, 10 * 60_000);
@@ -50,6 +51,11 @@ export async function POST(request: NextRequest) {
 
     if (body.website) {
       return NextResponse.json({ sent: true });
+    }
+
+    // "Get your missed-call audit" lead form: same inbox and same Resend sender, own validation and subject line.
+    if (body.source === MISSED_CALL_AUDIT_SOURCE) {
+      return await handleMissedCallAudit(body);
     }
 
     const fields = Object.fromEntries(
@@ -123,4 +129,60 @@ export async function POST(request: NextRequest) {
       { status: 500 },
     );
   }
+}
+
+async function handleMissedCallAudit(body: Record<string, unknown>) {
+  const checked = validateMissedCallAudit(body);
+  if (!checked.ok) {
+    return NextResponse.json(
+      { error: Object.values(checked.errors)[0] ?? 'Check the form and try again.', fieldErrors: checked.errors },
+      { status: 400 },
+    );
+  }
+  const audit = checked.value;
+
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return NextResponse.json(
+      { error: 'Online delivery is not configured yet.', emailFallback: NOTIFICATION_EMAIL },
+      { status: 503 },
+    );
+  }
+
+  const rows: Array<[string, string]> = [
+    ['Name', audit.name],
+    ['Business', audit.business],
+    ['Phone', audit.phone],
+    ['Email', audit.email],
+    ['Trade', audit.trade],
+    ['Calls missed per week', audit.callsMissedPerWeek || 'Not provided'],
+    ['Page', String(body.page ?? '').trim().slice(0, 100) || 'Not provided'],
+  ];
+  const htmlRows = rows
+    .map(
+      ([label, value]) =>
+        `<tr><td style="padding:8px;border-bottom:1px solid #e5e7eb"><b>${label}</b></td><td style="padding:8px;border-bottom:1px solid #e5e7eb;white-space:pre-wrap">${escapeHtml(value)}</td></tr>`,
+    )
+    .join('');
+
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: 'Executive Receptionist <onboarding@resend.dev>',
+      to: [NOTIFICATION_EMAIL],
+      reply_to: audit.email,
+      subject: `Missed-call audit request — ${audit.business}`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#17211b"><h1>New missed-call audit request</h1><table style="border-collapse:collapse;width:100%">${htmlRows}</table></div>`,
+    }),
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    console.error('Missed-call audit email error', result);
+    return NextResponse.json(
+      { error: 'Online delivery is temporarily unavailable.', emailFallback: NOTIFICATION_EMAIL },
+      { status: 502 },
+    );
+  }
+  return NextResponse.json({ sent: true });
 }

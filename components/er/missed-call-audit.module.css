@@ -1,0 +1,21 @@
+/* Works inside both ER layouts (ErShell and the ER home), so every token has a fallback. */
+.card { border: 1px solid var(--line, #e6ded3); border-radius: 16px; padding: 24px; background: var(--card, #fbf8f4); color: var(--ink, #1c140e); }
+.card h2, .card h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; margin: 0 0 8px; font-size: clamp(24px, 3.4vw, 32px); line-height: 1.15; }
+.intro { margin: 0 0 16px; color: var(--ink-soft, #5b4f45); max-width: 640px; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 16px; }
+.field { display: grid; gap: 6px; margin: 0 0 14px; font-size: 15px; font-weight: 600; }
+.field input, .field select { font: inherit; font-weight: 400; padding: 10px 12px; min-height: 44px; border: 1px solid var(--line, #e6ded3); border-radius: 10px; background: #fff; color: var(--ink, #1c140e); }
+.field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--copper, #b8642f); outline-offset: 1px; }
+.field input[aria-invalid='true'], .field select[aria-invalid='true'] { border-color: #b3261e; }
+.hint { font-weight: 400; font-size: 13px; color: var(--ink-soft, #5b4f45); }
+.fieldError { font-weight: 500; font-size: 13px; color: #b3261e; }
+.error { margin: 0 0 12px; color: #b3261e; font-weight: 500; }
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.submit { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--ink, #1c140e); background: var(--ink, #1c140e); color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.submit:disabled { opacity: 0.6; cursor: wait; }
+.demoLine { margin: 16px 0 0; font-size: 15px; color: var(--ink-soft, #5b4f45); }
+.demoLine a { color: var(--copper-dark, #8a4b1f); font-weight: 600; }
+.fine { margin: 10px 0 0; font-size: 13px; color: var(--ink-soft, #5b4f45); }
+.done { border: 1px solid var(--green, #2f8a4e); border-radius: 16px; padding: 24px; background: #f2faf5; color: var(--ink, #1c140e); }
+.done h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; margin: 0 0 8px; font-size: 26px; }
+.done p { margin: 0 0 8px; }
