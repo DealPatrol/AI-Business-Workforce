@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ErShell, erStyles as s } from '@/components/er/ErSite';
+import { MissedCallAuditForm } from '@/components/er/MissedCallAuditForm';
 
 export const metadata: Metadata = {
   title: 'AI Receptionist for HVAC & Plumbing in Alabama | Gadsden Hanceville | Executive Receptionist',
@@ -94,6 +95,11 @@ export default function AIReceptionistAlabamaPage() {
         <div className={s.wrap}>
           <h2>Why Alabama HVAC and Plumbing Shops Choose Ava</h2>
           <p>Local contractors in Gadsden and Hanceville lose jobs every time a call goes to voicemail. Ava uses a natural Southern voice, follows your exact scripts, and integrates with your calendar and email so you stay focused on the job instead of the phone.</p>
+        </div>
+      </section>
+      <section className={s.section} id="missed-call-audit">
+        <div className={s.wrap}>
+          <MissedCallAuditForm page="ai-receptionist-alabama" />
         </div>
       </section>
       <section className={`${s.section} ${s.faq}`}>
