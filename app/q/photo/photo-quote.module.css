@@ -1,0 +1,274 @@
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 420px at 100% -10%, rgba(140, 174, 147, 0.35), transparent 60%),
+    #f7f5ef;
+  color: #1e2620;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  padding: 14px max(20px, calc((100vw - 1080px) / 2));
+  border-bottom: 1px solid #e6e2d6;
+  background: rgba(247, 245, 239, 0.92);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 750;
+}
+
+.mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #1e2620;
+  color: white;
+  font-family: Georgia, serif;
+}
+
+.nav span:last-child {
+  color: #4e5e52;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.wrap {
+  width: min(1080px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: 48px 0 72px;
+}
+
+.eyebrow {
+  color: #4e5e52;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.page h1 {
+  margin: 10px 0 12px;
+  font: 500 clamp(36px, 5vw, 58px) / 1.02 Georgia, serif;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  max-width: 640px;
+  color: #4e5e52;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e6e2d6;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 16px 40px rgba(30, 38, 32, 0.05);
+}
+
+.card h2 {
+  margin: 0 0 6px;
+  font: 500 28px/1.15 Georgia, serif;
+}
+
+.scope {
+  color: #4e5e52;
+  line-height: 1.55;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.meta span {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #eef2ee;
+  color: #4e5e52;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lines {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr 0.8fr auto;
+  gap: 10px;
+  align-items: end;
+  padding-top: 12px;
+  border-top: 1px solid #eef2ee;
+}
+
+.line strong {
+  display: block;
+  font-size: 14px;
+}
+
+.kind {
+  color: #4e5e52;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.page input,
+.page textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #d6ddd7;
+  border-radius: 8px;
+  background: white;
+  color: #1e2620;
+  font: inherit;
+  font-weight: 500;
+}
+
+.page textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.lineTotal {
+  min-width: 88px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
+
+.needs {
+  color: #9a3412;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.summary {
+  display: grid;
+  gap: 10px;
+}
+
+.summary p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: #4e5e52;
+}
+
+.total {
+  padding-top: 10px;
+  border-top: 1px solid #e6e2d6;
+  color: #1e2620 !important;
+  font: 500 28px Georgia, serif;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.actions button, .primary {
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 16px;
+  background: #1e2620;
+  color: white;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.actions button:disabled, .primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.secondary {
+  background: transparent !important;
+  color: #1e2620 !important;
+  border: 1px solid #d6ddd7 !important;
+}
+
+.note, .assumptions {
+  color: #4e5e52;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.assumptions {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.error {
+  color: #9a3412;
+  font-weight: 700;
+}
+
+.success h2 {
+  margin-top: 8px;
+}
+
+.link {
+  display: block;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #eef2ee;
+  word-break: break-all;
+  font-size: 14px;
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.file {
+  padding: 18px;
+  border: 1px dashed #8cae93;
+  border-radius: 12px;
+  background: #f7f5ef;
+}
+
+@media (max-width: 800px) {
+  .layout, .line {
+    grid-template-columns: 1fr;
+  }
+  .lineTotal {
+    text-align: left;
+  }
+}
