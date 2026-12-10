@@ -1124,7 +1124,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     faqs: [
       {
         q: 'What should an HVAC company look for in an AI receptionist?',
-        a: 'A greeting that says it is an AI receptionist, questions you approve for no-heat and no-cool calls, a lead sent to you by email, a way to hear the product before you pay, and a published price. Booking is optional and only uses hours you set up. It should not invent a price or promise an arrival time.',
+        a: 'A greeting that says it is an AI receptionist, questions you approve for no-heat and no-cool calls, a lead sent to you by email, a way to hear the product before you pay, and a published price. It should not invent a price or promise an arrival time.',
       },
       {
         q: 'How much does Executive Receptionist cost for an HVAC shop?',
@@ -1198,7 +1198,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'Can she book a visit on the call?',
-        a: 'Once your hours are set up in your Desk, she can offer open times and put the visit on your Desk calendar. Until then she captures the lead and emails it to you. She never invents a price or promises an arrival time you have not offered.',
+        a: 'No. She takes the caller’s name, number, and problem and emails it to you. You call back and schedule the visit. She never invents a price or promises an arrival time.',
       },
     ],
     related: ['ai-answering-service-for-hvac', 'ai-answering-service-for-plumbers', 'best-ai-receptionist-for-hvac-companies', 'ai-answering-service-cullman-al', 'ai-answering-service-huntsville-al', 'ai-answering-service-gadsden-al', 'ai-answering-service-birmingham-al', 'ai-answering-service-tuscaloosa-al', 'ai-answering-service-montgomery-al', 'ai-answering-service-florence-muscle-shoals-al'],

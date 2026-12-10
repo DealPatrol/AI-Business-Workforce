@@ -58,7 +58,7 @@ export const EXECUTIVE_FOCUS_INDUSTRIES = [
     slug: 'roofing',
     name: 'Roofing',
     line: 'Storm-damage and active-leak calls taken while the crew is on a roof — name, number, and whether water is coming inside.',
-    sample: 'The receptionist asks about missing shingles, interior dripping, and a time for an inspection.',
+    sample: 'The receptionist asks about missing shingles and interior dripping, then takes a callback number so the office can follow up.',
   },
   {
     slug: 'electrical',
@@ -70,7 +70,7 @@ export const EXECUTIVE_FOCUS_INDUSTRIES = [
     slug: 'auto-repair',
     name: 'Auto repair',
     line: 'No-start, breakdown, and drop-off calls taken while both hands are under a hood.',
-    sample: 'The receptionist asks for the vehicle, whether it will start, and a drop-off window.',
+    sample: 'The receptionist asks for the vehicle, whether it will start, and a callback number.',
   },
 ] as const;
 
@@ -79,43 +79,43 @@ export const EXECUTIVE_INDUSTRIES = [
     slug: 'dental',
     name: 'Dentists',
     line: 'New-patient calls, hours, and what to bring — taken while the front desk is with someone in the chair.',
-    sample: 'The receptionist asks about swelling or severe pain, offers two times, and confirms the visit.',
+    sample: 'The receptionist asks about swelling or severe pain and takes the caller’s name and number so the office can call back.',
   },
   {
     slug: 'law',
     name: 'Law firms',
     line: 'A name, a number, and the kind of matter, in the words you approve. No advice and no conflict check.',
-    sample: 'The receptionist asks whether the caller is safe and whether a police report was filed, then offers consultation times.',
+    sample: 'The receptionist asks whether the caller is safe and whether a police report was filed, then takes the caller’s name and number for the firm to return.',
   },
   {
     slug: 'med-spa',
     name: 'Med spas',
     line: 'Consult requests and treatment questions answered from the menu you write, not from a guess.',
-    sample: 'The receptionist offers a complimentary consultation and two Saturday times.',
+    sample: 'The receptionist takes the caller’s name and number and notes they asked about a consultation.',
   },
   {
     slug: 'cpa',
     name: 'CPAs',
     line: 'Tax-season overflow: who is calling, what they need, and when someone at the firm should return it.',
-    sample: 'The receptionist schedules a notice review and asks the caller to have the letter ready.',
+    sample: 'The receptionist takes the caller’s name and number and asks them to have the letter ready for the callback.',
   },
   {
     slug: 'financial',
     name: 'Financial advisors',
     line: 'A polished greeting and a callback request. No recommendations and no account numbers.',
-    sample: 'The receptionist offers an introductory meeting, in person or by video.',
+    sample: 'The receptionist takes the caller’s name and number and notes they want an introductory meeting.',
   },
   {
     slug: 'real-estate',
     name: 'Real estate',
     line: 'Showing requests and new inquiries captured while you are in a house with another client.',
-    sample: 'The receptionist confirms the listing is available and offers two showing times.',
+    sample: 'The receptionist asks which listing the caller means and takes their name and number for a showing request.',
   },
   {
     slug: 'chiropractic',
     name: 'Chiropractors',
     line: 'New-patient calls and schedule questions, without collecting a clinical history on the phone.',
-    sample: 'The receptionist asks about numbness and offers a new-patient visit the same day.',
+    sample: 'The receptionist asks about numbness and takes the caller’s name and number so the office can call back.',
   },
 ] as const;
 

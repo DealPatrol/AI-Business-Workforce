@@ -476,7 +476,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "Ava uses the questions you approve. You can make the water-shutoff question required. You can also leave booking off until your hours and calendar are set in the desk."
+        "text": "Ava uses the questions you approve. You can make the water-shutoff question required. Ava takes the details and emails you the lead, and you call the customer back to schedule."
       },
       {
         "type": "h2",
