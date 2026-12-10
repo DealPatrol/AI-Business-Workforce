@@ -36,7 +36,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         <LoginForm returnTo={returnTo} />
         <p className={styles.after}>
           Not a customer yet? You do not need an account to buy.{' '}
-          <Link href="/#pricing">See plans</Link> (Starter is $1 for the first month).
+          <Link href="/#pricing">See plans</Link> (Core is $397 a month, no setup fee).
         </p>
       </section>
     </main>

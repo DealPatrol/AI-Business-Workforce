@@ -357,7 +357,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "On Starter and up, if you run past your minutes, Ava keeps answering and we reach out about moving up a plan, with no surprise per-minute charges. Overflow ($25 for 60 minutes) bills $1 a minute after 60, and you can cancel anytime."
+        "text": "If you run past your included minutes, Ava keeps answering. Extra minutes are $0.35 each on Core and $0.25 each on Elite, added to your next invoice, and you can cancel anytime."
       },
       {
         "type": "h2",
