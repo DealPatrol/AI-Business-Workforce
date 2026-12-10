@@ -176,10 +176,6 @@ export const ER_HOME_FAQS = [
     a: 'She answers questions from the information you approve, takes the caller’s name, callback number, address, and what they need, flags anything that matches your urgent rules, and emails you a summary. She does not book appointments or put visits on a calendar.',
   },
   {
-    q: 'How does booking work?',
-    a: 'You set your hours and appointment windows in your Desk. Ava checks what is open during the call, offers a couple of windows, and reads the time back only after the booking saves. If the calendar cannot be reached or nothing fits, she takes the details so you can call back.',
-  },
-  {
     q: 'Can I keep my phone number?',
     a: 'Yes. Your carrier forwards calls to Ava. Forward every call, or only the ones you miss or can’t take while busy, so Ava covers overflow and after hours.',
   },
@@ -213,6 +209,6 @@ export const ER_HOME_FAQS = [
   },
   {
     q: 'How does an AI receptionist help Alabama HVAC contractors miss fewer calls?',
-    a: 'Most HVAC and plumbing shops lose 20-40% of calls to voicemail, especially evenings and weekends. Ava answers every call 24/7, captures name, number, address, and problem details, flags urgencies, and emails a clear summary. This turns missed calls into booked jobs for contractors serving Cullman, Blount, and Etowah counties.',
+    a: 'Ava answers every call 24/7, including evenings and weekends, captures name, number, address, and problem details, flags urgencies, and emails you a clear summary. That way an after-hours call reaches you as a lead you can return, not a voicemail. Built for contractors serving Cullman, Blount, and Etowah counties.',
   },
 ] as const;

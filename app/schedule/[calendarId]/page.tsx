@@ -23,7 +23,7 @@ export default async function SchedulePage({ params, searchParams }: Props) {
     <main className={styles.page}>
       <div className={styles.wrap}>
         <h1>Book with {business || 'us'}</h1>
-        <p className={styles.lede}>Pick an open window. Same calendar our phone receptionist books from, so nothing gets double-booked.</p>
+        <p className={styles.lede}>Pick an open window.</p>
         <Scheduler calendarId={calendarId} token={t} slots={slots.map((s) => ({ start: s.start, label: s.label, localDate: s.localDate }))} />
         <p className={styles.fine}>Online booking by Executive Receptionist.</p>
       </div>

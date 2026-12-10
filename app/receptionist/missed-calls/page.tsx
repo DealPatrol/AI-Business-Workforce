@@ -58,7 +58,7 @@ export default async function MissedCallsPage({ searchParams }: PageProps) {
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       url: executiveReceptionistUrl('/receptionist/missed-calls'),
-      description: 'AI receptionist that answers missed calls, emails the lead summary, and books visits once hours are set in the Desk.',
+      description: 'AI receptionist that answers missed calls, and emails the lead summary so you can call back and schedule the job.',
       provider: avaOrganization(),
       offers: avaPlanOfferNodes(executiveReceptionistUrl('/receptionist/missed-calls')),
     },

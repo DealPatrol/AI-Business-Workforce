@@ -26,7 +26,7 @@ const structured = {
       '@type': 'Product',
       name: 'Executive Receptionist',
       description:
-        'Ava, the Executive Receptionist AI phone receptionist, answers calls 24/7, takes the caller name, number and reason, and emails the lead to the business. Once hours are set in the Desk, she books visits into the Desk calendar during the call.',
+        'Ava, the Executive Receptionist AI phone receptionist, answers calls 24/7, takes the caller name, number and reason, and emails the lead to the business so the owner can call back and schedule the job.',
       image: `${EXECUTIVE_RECEPTIONIST_ORIGIN}/er/og-default.png`,
       brand: { '@type': 'Brand', name: 'Executive Receptionist' },
       url: canonical,

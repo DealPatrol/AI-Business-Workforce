@@ -19,7 +19,7 @@ export const ER_DEMO_NICHES = [
       { speaker: 'Caller', text: "Mark Ellison. Best number is 256-555-0148, and we're at 412 Walnut Street in Gadsden." },
       { speaker: 'Receptionist', text: "Thanks, Mark. That's two five six, five five five, zero one four eight, on Walnut Street. Is anyone elderly or a baby at home, or is it just uncomfortable?" },
       { speaker: 'Caller', text: 'Just uncomfortable. Tomorrow morning would help if you have an opening.' },
-      { speaker: 'Receptionist', text: "I'll pass this to the office, and they would call or text to confirm a time. For this sample, that would be tomorrow morning. This is a demo shop, so no real technician will be sent. Anything else I can help with?" },
+      { speaker: 'Receptionist', text: "I'll pass this to the office, and they would call to confirm a time. For this sample, that would be tomorrow morning. This is a demo shop, so no real technician will be sent. Anything else I can help with?" },
       { speaker: 'Caller', text: "No, that's all. Thank you." },
       { speaker: 'Receptionist', text: 'Thanks for calling Demo Heating & Air, y’all have a good one.' },
     ],
