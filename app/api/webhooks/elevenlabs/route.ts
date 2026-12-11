@@ -3,6 +3,7 @@ import { verifyElevenLabsSignature } from '@/lib/ava/elevenlabs-signature';
 import { extractPostCallLead, savePostCallLead } from '@/lib/ava/post-call-lead';
 import { fallbackLeadHtml, fallbackLeadSubject } from '@/lib/ava/lead-safety';
 import { avaOwnerEmail, escapeHtml, sendResendEmail } from '@/lib/ava/mail';
+import { isDemoAgent, runDemoAfterCallSms, type DemoAfterCallEnv } from '@/lib/ava/demo-aftercall-sms';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -47,7 +48,9 @@ export async function POST(req: NextRequest) {
     // Unknown agent ids (public demo, Executive Receptionist, canceled shops) return
     // { skipped: true, reason: 'ignored_agent' } with no lead, email, or SMS.
     const result = await savePostCallLead(lead);
-    return NextResponse.json({ received: true, ...result });
+    // Public demo line only: optional after-call texts (off unless AVA_DEMO_AFTERCALL_SMS_ENABLED). Statuses only.
+    const demoSms = isDemoAgent(lead.agentId) ? await runDemoAfterCallSms({ lead, event }, process.env as DemoAfterCallEnv) : undefined;
+    return NextResponse.json({ received: true, ...result, ...(demoSms ? { demo_sms: demoSms } : {}) });
   } catch (error) {
     console.error('ElevenLabs post-call webhook failed', error);
     // Keep the lead safe even if every retry fails: email the operator the details now.
