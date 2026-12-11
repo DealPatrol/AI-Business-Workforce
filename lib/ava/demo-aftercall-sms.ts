@@ -123,6 +123,7 @@ export async function runDemoAfterCallSms(
     handled.add(lead.conversationId);
     const send = transport ?? twilioTransport(env);
     const status: DemoAfterCallStatus = { caller: 'skipped:no_consent', owner: 'skipped:operator_consent_off' };
+    const sids: { caller?: string; owner?: string } = {};
 
     // (a) caller text: needs a recorded verbal yes and a safe number (caller-given or caller ID).
     const to = phoneSafeToText(lead);
@@ -133,6 +134,7 @@ export async function runDemoAfterCallSms(
     else {
       const r = await send({ to, from, body: DEMO_CALLER_TEXT });
       status.caller = r.error ? 'failed' : 'sent';
+      if (r.sid) sids.caller = r.sid;
       if (r.error) console.error('Demo after-call caller text failed', r.error);
     }
 
@@ -144,8 +146,11 @@ export async function runDemoAfterCallSms(
     else {
       const r = await send({ to: owner, from, body: demoOwnerSummaryText(lead) });
       status.owner = r.error ? 'failed' : 'sent';
+      if (r.sid) sids.owner = r.sid;
       if (r.error) console.error('Demo after-call owner text failed', r.error);
     }
+    // Runtime-log line for verification: statuses and Twilio message SIDs only (no phone numbers, no secrets).
+    console.info('Demo after-call texts', JSON.stringify({ conversation: lead.conversationId, ...status, sids }));
     return status;
   } catch (error) {
     console.error('Demo after-call text failed', error instanceof Error ? error.message : error);
