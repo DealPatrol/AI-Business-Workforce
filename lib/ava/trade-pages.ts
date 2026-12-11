@@ -1273,7 +1273,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'What does it cost?',
-        a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Text-Back is a $97 waitlist with no AI voice. No per-minute overage on Starter and up.',
+        a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. No per-minute overage on Starter and up.',
       },
     ],
     related: ['missed-call-answering-home-services', 'ai-receptionist-vs-answering-service', 'missed-call-cost-calculator'],
@@ -1412,7 +1412,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'How much does it cost?',
-        a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Text-Back is a $97 waitlist with no AI voice. Month to month.',
+        a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Month to month.',
       },
     ],
     related: ['ai-answering-service-for-plumbers', 'emergency-call-answering', 'missed-call-cost-calculator'],
@@ -1455,7 +1455,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'How much does it cost?',
-        a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Text-Back is a $97 waitlist with no AI voice.',
+        a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee.',
       },
     ],
     related: ['emergency-call-answering', 'ai-answering-service-for-plumbers', 'after-hours-answering-service'],
@@ -1498,7 +1498,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'How much does it cost?',
-        a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Text-Back is a $97 waitlist with no AI voice.',
+        a: 'Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee.',
       },
     ],
     related: ['ai-answering-service-for-garage-door', 'after-hours-answering-service', 'missed-call-cost-calculator'],
@@ -1536,7 +1536,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'Is there a local rate?',
-        a: 'No. The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Text-Back is a $97 waitlist with no AI voice.',
+        a: 'No. The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee.',
       },
       {
         q: 'Which Gadsden trades is it set up for?',
@@ -1634,7 +1634,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'What does it cost?',
-        a: 'The same plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Text-Back is a $97 waitlist with no AI voice. Month to month, cancel anytime. Extra minutes are billed on the next invoice.',
+        a: 'The same plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Month to month, cancel anytime. Extra minutes are billed on the next invoice.',
       },
       {
         q: 'Can I keep my number and only forward missed calls?',
@@ -1681,7 +1681,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'What does it cost?',
-        a: 'The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Text-Back is a $97 waitlist with no AI voice. Month to month, cancel anytime.',
+        a: 'The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Month to month, cancel anytime.',
       },
       {
         q: 'Can Ava book the visit?',
@@ -1702,7 +1702,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     eyebrow: 'Decatur, Alabama',
     h1: 'AI answering service for Decatur shops',
     directAnswer:
-      'Executive Receptionist is run by Cole Collins in Hanceville, in Cullman County, just south of Morgan County. HVAC, plumbing, roofing, and electrical shops in Decatur, Hartselle, Priceville, Trinity, and the rest of Morgan County keep their number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Text-Back is a $97 waitlist with no AI voice. Demo line: (256) 952-4935.',
+      'Executive Receptionist is run by Cole Collins in Hanceville, in Cullman County, just south of Morgan County. HVAC, plumbing, roofing, and electrical shops in Decatur, Hartselle, Priceville, Trinity, and the rest of Morgan County keep their number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Demo line: (256) 952-4935.',
     audience: 'Decatur and Morgan County home-service shops',
     lede: 'Keep your 256 number, forward the calls you can’t take, and get every lead by email. Setup is done by phone and email. We do not claim a Decatur office or a list of local customers.',
     pain: 'A lot of Morgan County shops are one to three trucks, and the owner answers the phone between jobs. When a call comes in while he is under a house in Hartselle or on a roof in Priceville, it goes to voicemail, and the caller tries the next listing.',
@@ -1749,7 +1749,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     eyebrow: 'Marshall County, Alabama',
     h1: 'AI answering service for Albertville and Guntersville shops',
     directAnswer:
-      'Executive Receptionist is run by Cole Collins in Hanceville, in Cullman County, next door to Marshall County. Shops in Albertville, Guntersville, Boaz, Arab, and the rest of Marshall County keep their number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the details, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Text-Back is a $97 waitlist with no AI voice. Demo line: (256) 952-4935.',
+      'Executive Receptionist is run by Cole Collins in Hanceville, in Cullman County, next door to Marshall County. Shops in Albertville, Guntersville, Boaz, Arab, and the rest of Marshall County keep their number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the details, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Demo line: (256) 952-4935.',
     audience: 'Marshall County home-service shops',
     lede: 'Same setup as anywhere in Alabama: keep your number, forward the calls you can’t take, and get every lead by email. No Marshall County office is claimed; setup is by phone and email.',
     pain: 'Sand Mountain and lake shops cover a lot of road. Between Boaz, Albertville, Arab, and the lake houses around Guntersville, the owner is often driving or on a job when the phone rings, and lake-house owners calling from out of town will not wait on voicemail.',
@@ -1774,7 +1774,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'What does it cost?',
-        a: 'The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Text-Back is a $97 waitlist with no AI voice. Month to month, cancel anytime.',
+        a: 'The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Month to month, cancel anytime.',
       },
       {
         q: 'Can I keep my number?',
@@ -1796,7 +1796,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     eyebrow: 'Calhoun County, Alabama',
     h1: 'AI answering service for Anniston and Oxford shops',
     directAnswer:
-      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, and electrical shops in Anniston, Oxford, Jacksonville, Weaver, and the rest of Calhoun County keep their number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Text-Back is a $97 waitlist with no AI voice. Demo line: (256) 952-4935.',
+      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, and electrical shops in Anniston, Oxford, Jacksonville, Weaver, and the rest of Calhoun County keep their number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Demo line: (256) 952-4935.',
     audience: 'Calhoun County home-service shops',
     lede: 'Keep your number, forward the calls you can’t take, and get every lead by email. Setup is done by phone and email. We do not claim a Calhoun County office or local customers.',
     pain: 'Most Calhoun County shops run lean. When the crew is on a job in Oxford and the owner is quoting in Jacksonville, the shop line rolls to voicemail, and a caller with no heat calls the next name on the list.',
@@ -1843,7 +1843,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     eyebrow: 'Tuscaloosa, Alabama',
     h1: 'AI answering service for Tuscaloosa shops',
     directAnswer:
-      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, and electrical shops in Tuscaloosa, Northport, Cottondale, Coker, the rest of Tuscaloosa County keep their 205 number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Text-Back is a $97 waitlist with no AI voice. Add Google Business Profile care in a bundle from $159 a month. Demo line: (256) 952-4935.',
+      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, and electrical shops in Tuscaloosa, Northport, Cottondale, Coker, the rest of Tuscaloosa County keep their 205 number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Add Google Business Profile care in a bundle from $159 a month. Demo line: (256) 952-4935.',
     audience: 'Tuscaloosa and Tuscaloosa County home-service shops',
     lede: 'Keep your 205 number, forward the calls you can’t take, and get every lead by email. Setup is done by phone and email. We do not claim a Tuscaloosa office or a list of local customers.',
     pain: 'Plenty of Tuscaloosa County shops run one to three trucks, and the owner answers the phone between jobs. When a call comes in while he is in a crawlspace in Northport or on a roof in Cottondale, it goes to voicemail, and the caller tries the next listing.',
@@ -1890,7 +1890,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     eyebrow: 'Montgomery, Alabama',
     h1: 'AI answering service for Montgomery shops',
     directAnswer:
-      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, and electrical shops in Montgomery, Prattville, Millbrook, Wetumpka, Pike Road keep their 334 number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Text-Back is a $97 waitlist with no AI voice. Add Google Business Profile care in a bundle from $159 a month. Demo line: (256) 952-4935.',
+      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, and electrical shops in Montgomery, Prattville, Millbrook, Wetumpka, Pike Road keep their 334 number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Add Google Business Profile care in a bundle from $159 a month. Demo line: (256) 952-4935.',
     audience: 'Montgomery and the River Region home-service shops',
     lede: 'Keep your 334 number, forward the calls you can’t take, and get every lead by email. Setup is done by phone and email. We do not claim a Montgomery office or a list of local customers.',
     pain: 'Many River Region shops are small crews where the owner runs the jobs and the phone. A call that comes in while he is on a service call in Prattville or Pike Road goes to voicemail, and the caller often dials the next shop on the map.',
@@ -1937,7 +1937,7 @@ export const AVA_GUIDES: AvaGuide[] = [
     eyebrow: 'Florence, Alabama',
     h1: 'AI answering service for Florence shops',
     directAnswer:
-      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, and electrical shops in Florence, Muscle Shoals, Sheffield, Tuscumbia, the rest of Lauderdale and Colbert counties keep their 256 number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Text-Back is a $97 waitlist with no AI voice. Add Google Business Profile care in a bundle from $159 a month. Demo line: (256) 952-4935.',
+      'Executive Receptionist is run by Cole Collins in Hanceville, Alabama. HVAC, plumbing, roofing, and electrical shops in Florence, Muscle Shoals, Sheffield, Tuscumbia, the rest of Lauderdale and Colbert counties keep their 256 number and forward missed or after-hours calls to Ava. She says she is an AI receptionist, takes the name, callback number, address, and what is wrong, and emails you the lead. Plans are the same statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Add Google Business Profile care in a bundle from $159 a month. Demo line: (256) 952-4935.',
     audience: 'Florence and the Shoals home-service shops',
     lede: 'Keep your 256 number, forward the calls you can’t take, and get every lead by email. Setup is done by phone and email. We do not claim a Florence office or a list of local customers.',
     pain: 'A lot of Shoals shops are one to three trucks, and the owner answers the phone between jobs. When a call comes in while he is under a house in Sheffield or on a roof in Tuscumbia, it goes to voicemail, and the caller tries the next listing.',
