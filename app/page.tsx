@@ -247,6 +247,11 @@ export default function SuiteHomePage() {
               </li>
             ))}
           </ul>
+          <p className={fpg.fine}>
+            Want the sites AI answers tend to cite for your trade and town?{' '}
+            <Link href="/who-does-ai-cite">Open the free Who does AI cite? checker</Link>. It reads public pages, it does not query
+            ChatGPT, and it does not send the drafts.
+          </p>
         </section>
 
         <section className={fpg.section} id="compare">

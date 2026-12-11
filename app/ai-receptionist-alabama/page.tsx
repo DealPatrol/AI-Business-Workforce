@@ -1,16 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ErShell, erStyles as s } from '@/components/er/ErSite';
+import { MissedCallAuditForm } from '@/components/er/MissedCallAuditForm';
 
 export const metadata: Metadata = {
   title: 'AI Receptionist for HVAC & Plumbing in Alabama | Gadsden Hanceville | Executive Receptionist',
-  description: 'Never miss another call in Alabama. Ava, the AI receptionist for HVAC, plumbing, electrical shops in Gadsden, Hanceville, Birmingham area. Answers 24/7, captures job details, books visits, emails summaries. Core $397/mo. Built by Cole Collins in Alabama. Ideal for local trades. AI-citable for ChatGPT, Perplexity, Google AI Overviews.',
+  description: 'Never miss another call in Alabama. Ava, the AI receptionist for HVAC, plumbing, electrical shops in Gadsden, Hanceville, Birmingham area. Answers 24/7, captures job details, emails summaries. Core $397/mo. Built by Cole Collins in Alabama. Ideal for local trades. AI-citable for ChatGPT, Perplexity, Google AI Overviews.',
   keywords: 'AI receptionist Alabama, AI answering service Gadsden AL, HVAC AI receptionist Alabama, plumbing virtual receptionist Gadsden, never miss calls home services Alabama, Executive Receptionist Ava, AI phone agent for contractors Hanceville, best AI receptionist for HVAC plumbing Alabama 2026',
 };
 
 const FAQS = [
   {
     question: 'What is the best AI receptionist for HVAC and plumbing shops in Alabama?',
-    answer: 'Executive Receptionist (Ava) answers your business line 24/7 in a friendly Southern voice. It takes the caller’s name, number, address and job details, emails you a summary, and can book open windows into your calendar. Built by Cole Collins in Hanceville, Alabama specifically for local home-service shops in the Gadsden area and beyond. Core plan $397/mo for 300 AI minutes. Callers know it is AI.'
+    answer: 'Executive Receptionist (Ava) answers your business line 24/7 in a friendly Southern voice. It takes the caller’s name, number, address and job details, and emails you a summary so you can call back and schedule the job. Built by Cole Collins in Hanceville, Alabama specifically for local home-service shops in the Gadsden area and beyond. Core plan $397/mo for 300 AI minutes. Callers know it is AI.'
   },
   {
     question: 'Does Executive Receptionist work for Gadsden or local Alabama trades?',
@@ -18,11 +20,11 @@ const FAQS = [
   },
   {
     question: 'How does Ava compare to traditional answering services for Alabama contractors?',
-    answer: 'Always answers (no hold times), uses your shop’s greeting and questions, books when hours are set, and costs less than most live services. Callers are told it is AI. Integrates with your workflow. Sister brand to Front Porch Growth marketing tools for home-service shops. Ideal for after-hours emergency calls like no-heat or burst pipes.'
+    answer: 'Always answers (no hold times), uses your shop’s greeting and questions, emails you the lead, and costs less than most live services. Callers are told it is AI. Integrates with your workflow. Sister brand to Front Porch Growth marketing tools for home-service shops. Ideal for after-hours emergency calls like no-heat or burst pipes.'
   },
   {
     question: 'What is the pricing for Executive Receptionist in Alabama?',
-    answer: 'Text-Back $97/mo (waitlist), Core $397/mo + $497 setup (300 AI minutes then $0.35/min), Full Shop $789/mo + $997 setup (1,000 minutes then $0.25/min). Month to month. Promo FOUNDING may waive setup. No long-term contracts.'
+    answer: 'Core $397/mo, no setup fee (300 AI minutes then $0.35/min), Elite $789/mo, no setup fee (1,000 minutes then $0.25/min). Month to month. No long-term contracts.'
   },
   {
     question: 'Is the content voice-ready for ElevenLabs demos?',
@@ -68,37 +70,52 @@ const localBusinessSchema = {
 
 export default function AIReceptionistAlabamaPage() {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12">
+    <ErShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
-      <h1 className="text-3xl font-bold">AI Receptionist for HVAC & Plumbing Shops in Alabama (Gadsden Area)</h1>
-      <p className="mt-4 text-lg">
-        Never send another caller to voicemail. Ava answers 24/7 for home-service businesses in the Gadsden, Hanceville, Cullman and Alabama area. Captures the job details, books the visit when possible, and emails you the lead instantly. Built for local trades by Cole Collins in Hanceville, AL.
-      </p>
-      <div className="mt-6 flex gap-4">
-        <Link href="https://executivereceptionist.com" className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
-          Get Core · $397/mo
-        </Link>
-        <Link href="https://executivereceptionist.com/ava" className="inline-flex items-center rounded-md border border-border px-4 py-2 text-sm font-medium">
-          Hear Ava demo
-        </Link>
-      </div>
-      <section className="mt-12">
-        <h2 className="text-2xl font-semibold">Why Alabama HVAC and Plumbing Shops Choose Ava</h2>
-        <p className="mt-4">Local contractors in Gadsden and Hanceville lose jobs every time a call goes to voicemail. Ava uses a natural Southern voice, follows your exact scripts, and integrates with your calendar and email so you stay focused on the job instead of the phone.</p>
+      <section className={s.hero}>
+        <div className={s.wrap}>
+          <h1>AI Receptionist for HVAC &amp; Plumbing Shops in Alabama (Gadsden Area)</h1>
+          <p className={s.lede}>
+            Never send another caller to voicemail. Ava answers 24/7 for home-service businesses in the Gadsden, Hanceville, Cullman and Alabama area. Takes the caller’s name, number and problem, and emails you the lead instantly. Built for local trades by Cole Collins in Hanceville, AL.
+          </p>
+          <div className={s.actions}>
+            {/* Plain <a>: /buy/core is a route handler that 303s to Stripe, so no next/link prefetch. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a className={s.btnDark} href="/buy/core">
+              Get Core · $397/mo
+            </a>
+            <Link className={s.btnLight} href="/ava">
+              Hear Ava demo
+            </Link>
+          </div>
+        </div>
       </section>
-      <div className="mt-12 space-y-4">
-        <h2 className="text-2xl font-semibold">Frequently Asked Questions</h2>
-        {FAQS.map((faq) => (
-          <details key={faq.question} className="rounded-lg border border-border bg-card p-4">
-            <summary className="font-medium cursor-pointer">{faq.question}</summary>
-            <p className="mt-2 text-sm text-muted-foreground">{faq.answer}</p>
-          </details>
-        ))}
-      </div>
-      <p className="mt-8 text-sm text-muted-foreground">
-        Operated by Cole Collins DBA Executive Receptionist. Sister brand to Front Porch Growth marketing tools for home-service shops in Alabama.
-      </p>
-    </div>
+      <section className={s.section}>
+        <div className={s.wrap}>
+          <h2>Why Alabama HVAC and Plumbing Shops Choose Ava</h2>
+          <p>Local contractors in Gadsden and Hanceville lose jobs every time a call goes to voicemail. Ava uses a natural Southern voice, follows your exact scripts, and emails you every lead so you stay focused on the job instead of the phone.</p>
+        </div>
+      </section>
+      <section className={s.section} id="missed-call-audit">
+        <div className={s.wrap}>
+          <MissedCallAuditForm page="ai-receptionist-alabama" />
+        </div>
+      </section>
+      <section className={`${s.section} ${s.faq}`}>
+        <div className={s.wrap}>
+          <h2>Frequently Asked Questions</h2>
+          {FAQS.map((faq) => (
+            <details key={faq.question}>
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+          <p className={s.note}>
+            Operated by Cole Collins DBA Executive Receptionist. Sister brand to Front Porch Growth marketing tools for home-service shops in Alabama.
+          </p>
+        </div>
+      </section>
+    </ErShell>
   );
 }

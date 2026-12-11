@@ -5,6 +5,7 @@
 import { FPG_COMPARE_CHECKED_LABEL, FPG_COMPETITORS } from '@/lib/fpg/competitors';
 import { fpgPriceRowsData } from '@/lib/fpg/prices';
 import { ER_HOME, FPG_FREE_TOOLS, FPG_PUBLIC_PHONE, FPG_SERVICES, fpgIndustries } from '@/lib/fpg/site';
+import { SAAS_FAQS, SAAS_FIXES_SHIPPED, SAAS_MONTHLY_PRICE_LABEL, SAAS_PATH, SAAS_REPORT_PRICE_LABEL } from '@/lib/saas/offer';
 
 const ORIGIN = 'https://frontporchgrowth.com';
 const abs = (href: string) => (href.startsWith('http') ? href : `${ORIGIN}${href}`);
@@ -95,6 +96,31 @@ ${fpgIndustries().map((i) => `- [${i.label}](${abs(i.href)})`).join('\n')}
 `;
 }
 
+function saas() {
+  return `# AI Search Visibility for Software & SaaS
+
+Canonical page: ${ORIGIN}${SAAS_PATH}
+
+Buyers ask ChatGPT, Perplexity, Claude, and Google AI Overviews which tool to use. Most SaaS sites are not cited because the on-site files and pages those systems can quote are missing.
+
+Prices below are display prices. This page has no checkout.
+
+- AI Visibility Report: ${SAAS_REPORT_PRICE_LABEL} one time. A written review and a prioritized fix list.
+- AI Search Engineering: ${SAAS_MONTHLY_PRICE_LABEL}. SEO and AEO fixes ship as GitHub pull requests you review. Daily cadence while the plan is active.
+
+## What the monthly plan ships
+${SAAS_FIXES_SHIPPED.map((item) => `- ${item}`).join('\n')}
+
+## Free sample
+Enter a SaaS URL and an email on ${ORIGIN}${SAAS_PATH}#sample. The checker reads the homepage, /robots.txt, /sitemap.xml, and /llms.txt. It scores on-site signals only. It does not query ChatGPT.
+
+## FAQ
+${SAAS_FAQS.map((faq) => `**${faq.q}** ${faq.a}`).join('\n\n')}
+
+Local shops: ${ORIGIN}/ai-search-visibility and ${ORIGIN}/are-you-the-answer. Those prices are unchanged.
+`;
+}
+
 function tools() {
   return `# Free tools
 
@@ -113,6 +139,7 @@ export const FPG_MARKDOWN_PAGES: Record<string, () => string | null> = {
   compare: compareHub,
   trades: industries,
   'free-tools': tools,
+  'ai-search-for-saas': saas,
   ...Object.fromEntries(FPG_COMPETITORS.map((c) => [c.slug, () => vs(c.slug)])),
 };
 

@@ -41,7 +41,7 @@ export const AVA_FACTS = {
     ['Says it is AI', 'Yes, in the greeting'],
     ['Spanish', 'Switches when the caller does'],
     ['Call summary', 'Emailed after every call, plus your Desk call log'],
-    ['Booking', 'Into your Desk calendar once your hours are set there'],
+    ['Booking', 'Not included. She emails you the lead and you schedule the job'],
     ['Setup', 'Done remotely by phone and email. No setup fee.'],
   ] as [string, string][],
 };

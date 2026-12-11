@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { FPG_COMPETITORS } from '@/lib/fpg/competitors';
+import { CITATION_PAGE_DESCRIPTION, CITATION_PAGE_TITLE, CITATION_PATH } from '@/lib/citations/offer';
 import { FRONT_PORCH_GROWTH_ORIGIN, absoluteUrl } from '@/lib/site-url';
 
 export type FpgPageSeo = { title: string; description: string };
@@ -10,6 +11,10 @@ export const FPG_PAGE_SEO: Record<string, FpgPageSeo> = {
     title: 'Marketing for Home-Service Trades | Front Porch Growth',
     description:
       'Postcards, Google profile setup, AI search visibility and review requests for landscapers, roofers, plumbers, cleaners and more trades.',
+  },
+  [CITATION_PATH]: {
+    title: CITATION_PAGE_TITLE,
+    description: CITATION_PAGE_DESCRIPTION,
   },
   '/free-tools': {
     title: 'Free Marketing Tools for Local Shops | Front Porch Growth',

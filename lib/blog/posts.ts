@@ -357,7 +357,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "On Starter and up, if you run past your minutes, Ava keeps answering and we reach out about moving up a plan, with no surprise per-minute charges. Overflow ($25 for 60 minutes) bills $1 a minute after 60, and you can cancel anytime."
+        "text": "If you run past your included minutes, Ava keeps answering. Extra minutes are $0.35 each on Core and $0.25 each on Elite, added to your next invoice, and you can cancel anytime."
       },
       {
         "type": "h2",
@@ -476,7 +476,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "Ava uses the questions you approve. You can make the water-shutoff question required. You can also leave booking off until your hours and calendar are set in the desk."
+        "text": "Ava uses the questions you approve. You can make the water-shutoff question required. Ava takes the details and emails you the lead, and you call the customer back to schedule."
       },
       {
         "type": "h2",

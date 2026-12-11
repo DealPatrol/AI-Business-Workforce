@@ -20,6 +20,7 @@ import styles from './er-home.module.css';
 import { SisterSites } from '@/components/seo/SisterSites';
 import { ErDemoBar, ErFooterColumns } from '@/components/er/ErSite';
 import { ErLogoMark } from '@/components/er/ErLogoMark';
+import { MissedCallAuditForm } from '@/components/er/MissedCallAuditForm';
 import { ER_NAV } from '@/lib/er/site-links';
 
 // Transfers are left off the home page list: no live-handoff claims in marketing copy.
@@ -69,15 +70,31 @@ export function ErHome({ niche }: { niche?: ErDemoNiche }) {
             Ava is the AI receptionist that answers your business line 24/7. She tells callers she’s AI, takes the
             details, and emails you a summary of every call.
           </p>
-          <div className={styles.heroActions}>
+          {/* Mobile above-the-fold offer: demo line, Core checkout, Catch-5. Hidden on desktop. */}
+          <div className={styles.mobileOffer}>
+            <a className={styles.mobileDemoLink} href={AVA_DEMO_LINE.href}>
+              Call the demo line: {AVA_DEMO_LINE.display}
+            </a>
+            {/* Plain <a>: /buy/core is a route handler that 303s to Stripe, so no next/link prefetch. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a className={`${styles.pillDark} ${styles.mobileCoreCta}`} href="/buy/core">
+              {`Core ${core.monthlyLabel}/mo`}
+            </a>
+            <p className={styles.mobileOfferTerms}>No setup fee · month to month</p>
+            <p className={styles.mobileGuarantee}>{AVA_OFFER.catchFive}</p>
+          </div>
+          <div className={`${styles.heroActions} ${styles.heroActionsDesktop}`}>
             <a className={styles.pillDark} href="#demo">
               Talk to Ava now
             </a>
             <a className={styles.pillLight} href="#pricing">
               See pricing
             </a>
+            <a className={styles.pillLight} href="#missed-call-audit">
+              Get your missed-call audit
+            </a>
           </div>
-          <p className={styles.fine}>
+          <p className={`${styles.fine} ${styles.heroFineDesktop}`}>
             {AVA_OFFER.voiceSummary} {AVA_OFFER.catchFive} {AVA_OFFER.guaranteeShort}
           </p>
         </div>
@@ -236,6 +253,10 @@ export function ErHome({ niche }: { niche?: ErDemoNiche }) {
           <p>Move the sliders to match your shop. It is your math, not ours.</p>
         </div>
         <RoiCalculator />
+      </section>
+
+      <section className={styles.section} id="missed-call-audit">
+        <MissedCallAuditForm page="home" />
       </section>
 
       <section className={styles.section} id="industries">

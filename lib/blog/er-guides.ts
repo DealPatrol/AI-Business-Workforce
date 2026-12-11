@@ -137,7 +137,7 @@ export const ER_GUIDE_POSTS: BlogPost[] = [
     metaTitle: 'Missed-Call Text Back vs AI Receptionist',
     description: 'A missed-call text back sends a message after the caller is gone. An AI receptionist answers while they are still on the line. Here is when each fits.',
     tags: ['missed calls', 'text back', 'AI receptionist', 'home services'],
-    ctaLabel: 'Hear Ava answer, from $1 the first month',
+    ctaLabel: 'Hear Ava answer a call',
     ctaUrl: cta('/', 'missed-call-text-back-vs-ai-receptionist'),
     blocks: [
       { type: 'p', text: 'Missed-call text back is a simple idea: when you miss a call, the caller gets an automatic text saying you will get back to them. An AI receptionist picks up the call itself.' },

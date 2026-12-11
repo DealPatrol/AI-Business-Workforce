@@ -1,6 +1,6 @@
 # Sales Week — 20 Qualified Prospects
 
-> **2026-12-03.** Do not send the demo links in this file. `frontporchgrowth.com/demo/*` sends a stranger to a login page. Cold outreach uses https://executivereceptionist.com and checkout is https://executivereceptionist.com/pricing. Core is **$397/mo**. Code **FOUNDING** waives the $497 setup. The $77 price is retired. Copy is in `sales/outreach-templates.md`.
+> **2026-12-10.** Pricing changed. Core is **$397/mo, no setup fee, no contract**. Do **not** quote FOUNDING or a $497 setup — both were removed 2026-12-09. Checkout: https://executivereceptionist.com/pricing and https://executivereceptionist.com/buy/core. Demo line: (256) 952-4935. Today's calls: `sales/2026-12-10-thursday-desk.md`. Do not send `frontporchgrowth.com/demo/*`. The $77 price stays retired.
 
 **Criteria:** 3–20 employees · phone-first local business · emergency/after-hours service · no professional call-center coverage
 
@@ -16,9 +16,11 @@ Track progress in [/sales](/sales).
 |---|---------|-------|----------|------|-------|
 | 1 | ACExperts | Landon Jahnke | HVAC | Baldwin County, AL | (251) 383-4822 |
 | 2 | Family Comfort HVAC | Aneil Panjwani | HVAC | Birmingham, AL | (205) 937-0088 |
-| 3 | After Hours HVACR | John M. King | HVAC | Birmingham metro | (205) 994-6402 |
+| 3 | Birmingham Heating & Air | John M. King | HVAC | Birmingham metro | (205) 649-4480 |
 | 4 | Underwood Heating & Air | Joseph Underwood | HVAC | Phenix City, AL | verify before calling |
 | 5 | Posey Family Plumbing | Brian Posey | Plumbing | Washington, MO | (314) 620-4809 |
+
+Row 3 used to say After Hours HVACR at (205) 994-6402. That number was not on his site on 2026-12-10. The published line is (205) 649-4480.
 
 ---
 
@@ -42,16 +44,21 @@ Track progress in [/sales](/sales).
 | 19 | Quick Flow Plumbing | Owner | Plumbing | Mobile, AL | 5–12 | Yes |
 | 20 | Elite Climate Control | Owner | HVAC | Dothan, AL | 4–12 | Yes |
 
+Prospects 6–20 were not re-verified on 2026-12-10. Do not dial them until the number is on their site.
+
+Added for today, already verified: Alabama Comfort Controls, Guntersville, (256) 293-8049. See the Thursday desk.
+
 ---
 
 ## Qualification notes
 
 **Strong fits (owner-operated, emergency service, no call center):**
-- ACExperts — Landon answers live himself
-- Family Comfort HVAC — 2-person team, explicit 24/7 emergency
-- After Hours HVACR — licensed contractor handles calls, not a call center
-- Posey Family Plumbing — "Call Brian directly" positioning
-- KCD Plumbing — "No call center and no runaround"
+- ACExperts — Landon answers 8am–8pm, not overnight
+- Alabama Comfort Controls — weekday hours, after-hours only if a tech is free
+- Family Comfort HVAC — owner on the site, advertises 24/7
+- Birmingham Heating & Air — John King does his own phone triage
+- Posey Family Plumbing — "Call Brian directly", weekdays 7am–7pm
+- KCD Plumbing — "No call center and no runaround" (phone not re-checked today)
 
 **Research before contacting:**
 - Underwood HVAC — verify the current phone number on their website

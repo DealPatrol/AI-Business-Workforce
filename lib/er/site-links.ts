@@ -22,9 +22,9 @@ export const ER_VERTICAL_PAGES: ErLink[] = [
   { href: '/gadsden', label: 'Gadsden trades + Google profile', blurb: 'Ava plus done-for-you Google profile work for Gadsden-area shops.' },
   { href: '/dental', label: 'Dental offices', blurb: 'New-patient and appointment calls while the front desk is busy.' },
   { href: '/law', label: 'Law firms', blurb: 'Intake calls that come in while you are in court or with a client.' },
-  { href: '/salon', label: 'Salons', blurb: 'Booking and hours questions while your hands are full.' },
+  { href: '/salon', label: 'Salons', blurb: 'Calls about services and hours while your hands are full.' },
   { href: '/auto-repair', label: 'Auto repair', blurb: 'No-start, drop-off and estimate calls from the bay.' },
-  { href: '/med-spa', label: 'Med spas', blurb: 'Consult and booking questions after hours.' },
+  { href: '/med-spa', label: 'Med spas', blurb: 'Consult questions answered after hours.' },
   { href: '/real-estate', label: 'Real estate', blurb: 'Showing and listing calls while you are out with clients.' },
   { href: '/business', label: 'Any small business', blurb: 'Offices and service companies that miss calls while the owner works.' },
 ];

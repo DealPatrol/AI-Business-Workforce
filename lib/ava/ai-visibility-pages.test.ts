@@ -68,10 +68,11 @@ describe('AI visibility question pages', () => {
 
   it('keeps the cost comparison factual and unsourced competitor prices out', () => {
     const guide = getAvaGuide('ai-receptionist-vs-answering-service');
-    assert.ok(guide?.costRows && guide.costRows.length >= 5);
+    assert.ok(guide?.costRows && guide.costRows.length >= 4);
     const text = guideText('ai-receptionist-vs-answering-service');
     assert.match(text, /Bureau of Labor Statistics|BLS/);
-    assert.match(text, /\$79/);
+    assert.match(text, /\$397/);
+    assert.doesNotMatch(text, /Starter is \$1|then \$79/);
     assert.doesNotMatch(text, /cheaper than all|lowest price in the industry/i);
   });
 

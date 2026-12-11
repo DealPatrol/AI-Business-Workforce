@@ -4,7 +4,7 @@ import { EXECUTIVE_RECEPTIONIST_ORIGIN, FRONT_PORCH_GROWTH_ORIGIN } from '@/lib/
 
 type Faq = { q: string; a: string };
 
-/** One Offer per public plan. Text-Back is PreOrder because it is still a waitlist. */
+/** One Offer per public plan (Core and Elite). The Text-Back waitlist is left out because it is not verified live. */
 export function avaOfferNodes(pageUrl: string) {
   return AVA_PUBLIC_PLAN_KEYS.map((key) => {
     const plan = AVA_PLANS[key];
@@ -107,7 +107,7 @@ export function executiveReceptionistOrganization(extraAreaServed: Array<{ '@typ
     founder: FOUNDER,
     brand: BRANDS,
     description:
-      'Executive Receptionist is an AI phone receptionist, named Ava, for HVAC, plumbing, and other small businesses. Core is $397 a month for 300 AI minutes. Elite is $789 a month for 1,000 AI minutes. Text-Back is a $97 waitlist with no AI voice.',
+      'Executive Receptionist is an AI phone receptionist, named Ava, for HVAC, plumbing, and other small businesses. Core is $397 a month for 300 AI minutes. Elite is $789 a month for 1,000 AI minutes.',
     areaServed: [
       ...extraAreaServed,
       { '@type': 'State', name: 'Alabama' },

@@ -223,3 +223,27 @@
 .footerCols li { margin: 4px 0; }
 .footerCols a { text-decoration: none; }
 .footerCols a:hover { color: var(--copper); text-decoration: underline; }
+
+/* Mobile above-the-fold offer: demo line, Core $397/mo button, Catch-5 guarantee. */
+.mobileOffer { display: none; }
+@media (max-width: 700px) {
+  .mobileOffer { display: flex; flex-direction: column; align-items: stretch; margin-top: 16px; }
+  .mobileDemoLink {
+    align-self: flex-start; display: inline-flex; align-items: center; min-height: 32px;
+    font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .page .mobileCoreCta { width: 100%; min-height: 52px; margin-top: 10px; font-size: 18px; font-weight: 600; }
+  .mobileOfferTerms { margin: 6px 0 0; text-align: center; font-size: 14px; color: var(--ink-soft); }
+  .mobileGuarantee {
+    margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--cream); font-size: 14px; line-height: 1.45; color: var(--ink);
+  }
+  .heroActionsDesktop, .heroFineDesktop { display: none; }
+  .hero { padding-top: 22px; }
+  .heroCopy { display: flex; flex-direction: column; }
+  .mobileOffer { order: 1; margin-top: 14px; }
+  .lede { order: 2; }
+  .hero .eyebrow { margin-bottom: 10px; }
+  .hero h1 { font-size: 38px; }
+  .lede { margin-top: 12px; font-size: 17px; }
+}

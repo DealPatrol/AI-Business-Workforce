@@ -23,9 +23,9 @@ export const ROOT_SEO: SeoSpec = {
 
 const PAGES = {
   '/': {
-    title: 'Free AI Visibility Gap Report for Local Shops | Front Porch Growth',
+    title: 'Free AI Visibility Gap Report | Front Porch Growth',
     description:
-      'Free AI Visibility Gap Report: see whether ChatGPT, Google AI Overviews and Perplexity name your shop, who they name instead, and the 5 biggest gaps. No card. Hanceville, AL.',
+      'See whether ChatGPT, Google AI Overviews and Perplexity name your shop, who they name instead, and the 5 biggest gaps. Free, no card. Hanceville, AL.',
     titleMode: 'absolute',
     receptionist: false,
   },
@@ -45,7 +45,7 @@ const PAGES = {
   '/ava': {
     title: 'AI Receptionist for Home Services, Core $397/mo',
     description:
-      'AI Receptionist for HVAC and plumbing. It takes the job details and emails you a summary. Core $397/mo.',
+      'AI Receptionist for HVAC and plumbing. It takes the job details and emails you a summary. Core $397/mo. 24/7 answering for Gadsden and Alabama trades.',
     titleMode: 'absolute',
     receptionist: true,
   },
@@ -66,14 +66,14 @@ const PAGES = {
   '/receptionist/book-a-demo': {
     title: 'Book an AI Receptionist Demo | Executive Receptionist',
     description:
-      'Find your Ava plan in 30 seconds with your own call numbers, then book a free 15-minute demo with Cole Collins. No card needed.',
+      'Find your Ava plan in 30 seconds with your own call numbers, then book a free 15-minute demo with Cole Collins. No card needed. Alabama and Southern US.',
     titleMode: 'absolute',
     receptionist: true,
   },
   '/receptionist-demo': {
     title: 'Try the AI Receptionist Demo',
     description:
-      'Hear a prerecorded AI Receptionist call or talk in the browser, then pick a plan. Core is $397 a month for 300 AI minutes.',
+      'Hear a prerecorded AI Receptionist call or talk in the browser, then pick a plan. Core is $397 a month for 300 AI minutes. Voice-ready for ElevenLabs.',
     titleMode: 'absolute',
     receptionist: true,
   },
@@ -94,7 +94,7 @@ const PAGES = {
   '/business': {
     title: 'AI Receptionist for Any Business | Executive Receptionist',
     description:
-      'Ava answers every call 24/7, takes the name, number and reason, flags urgent calls, and emails you. Core $397/mo.',
+      'Ava answers every call 24/7, takes the name, number and reason, flags urgent calls, and emails you. Core $397/mo. Perfect for busy service businesses.',
     titleMode: 'absolute',
     receptionist: true,
   },
@@ -253,6 +253,13 @@ const PAGES = {
     title: 'AI Search Visibility Agency | Front Porch Growth',
     description:
       'Get named in ChatGPT, Google AI Overviews and Perplexity: trades, dental, med spa, law, B2B. Free Gap Report. Plans from $1,997/mo.',
+    titleMode: 'absolute',
+    receptionist: false,
+  },
+  '/ai-search-for-saas': {
+    title: 'AI Search Visibility for SaaS | Front Porch Growth',
+    description:
+      'Buyers ask ChatGPT, Perplexity, Claude, and Google which SaaS to use. A $1,000 visibility report, or $2,000/mo fixes shipped as GitHub pull requests.',
     titleMode: 'absolute',
     receptionist: false,
   },
