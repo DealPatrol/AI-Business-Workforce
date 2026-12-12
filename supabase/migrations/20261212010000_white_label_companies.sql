@@ -76,13 +76,8 @@ create policy "owners manage white label companies"
   using (auth.uid() = owner_id)
   with check (auth.uid() = owner_id);
 
--- Public read of active brand profiles by slug or domain (login + product portals).
--- Does not expose owner_id beyond needing it for joins; clients use selected columns.
-drop policy if exists "public read white label brands" on public.white_label_companies;
-create policy "public read white label brands"
-  on public.white_label_companies
-  for select
-  using (company_name <> '' and slug <> '');
+-- No anon/public SELECT policy: owner_id, address, and private fields must not leak.
+-- Public portals load branding through the server (service role) selecting PUBLIC_BRAND_COLUMNS only.
 
 comment on table public.white_label_companies is
   'Agency/company white-label branding so owners can rebrand products under their own logo, colors, and domains.';

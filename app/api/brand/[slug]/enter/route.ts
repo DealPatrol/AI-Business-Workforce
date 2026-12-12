@@ -2,15 +2,14 @@ import { NextRequest, NextResponse } from 'next/server';
 import { loadBrandBySlug } from '@/lib/white-label/load-brand';
 import { WHITE_LABEL_COOKIE, WHITE_LABEL_COOKIE_MAX_AGE } from '@/lib/white-label/cookie';
 import { whiteLabelProduct } from '@/lib/white-label/products';
-import { absoluteSiteUrl } from '@/lib/site-url';
 
 export const dynamic = 'force-dynamic';
 
 type Params = { params: Promise<{ slug: string }> };
 
 /**
- * Sets the wl_brand cookie and redirects into the product path so login/desk
- * shells can apply the agency brand.
+ * Sets the wl_brand cookie and redirects into the product path on the same host
+ * so custom white-label domains keep the brand cookie.
  */
 export async function GET(request: NextRequest, { params }: Params) {
   const { slug } = await params;
@@ -22,7 +21,8 @@ export async function GET(request: NextRequest, { params }: Params) {
     return NextResponse.redirect(new URL(`/brand/${encodeURIComponent(slug)}`, request.url), 303);
   }
 
-  const destination = new URL(product.sourcePath, absoluteSiteUrl('/'));
+  // Same-origin redirect so the brand cookie stays on this host (including custom domains).
+  const destination = new URL(product.sourcePath, request.url);
   destination.searchParams.set('wl', brand.slug);
 
   const response = NextResponse.redirect(destination, 303);

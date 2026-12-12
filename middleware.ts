@@ -136,12 +136,25 @@ function executiveReceptionistAssetRewrite(request: NextRequest) {
   return NextResponse.rewrite(url);
 }
 
+function setBrandCookie(response: NextResponse, slug: string) {
+  response.cookies.set(WHITE_LABEL_COOKIE, slug, {
+    path: '/',
+    maxAge: WHITE_LABEL_COOKIE_MAX_AGE,
+    sameSite: 'lax',
+  });
+}
+
+type WhiteLabelAction =
+  | { kind: 'respond'; response: NextResponse }
+  | { kind: 'continue'; slug: string }
+  | null;
+
 /**
  * Agency white-label login domains (Company → Whitelabel).
- * Apex of a verified login domain serves the branded portal; other paths keep
- * working with a brand cookie for login/desk chrome.
+ * Root rewrites to the portal; other paths continue so /login /desk /dashboard
+ * still get Supabase session refresh, with the brand cookie applied afterward.
  */
-async function whiteLabelHostResponse(request: NextRequest) {
+async function whiteLabelHostAction(request: NextRequest): Promise<WhiteLabelAction> {
   const host = requestHost(request);
   if (isPlatformOrLocalHost(host)) return null;
   const { pathname } = request.nextUrl;
@@ -150,25 +163,23 @@ async function whiteLabelHostResponse(request: NextRequest) {
   const brand = await loadBrandByHost(hostnameOf(host)).catch(() => null);
   if (!brand?.slug) return null;
 
-  let response: NextResponse;
   if (pathname === '/' || pathname === '') {
     const url = request.nextUrl.clone();
     url.pathname = `/brand/${brand.slug}`;
-    response = NextResponse.rewrite(url);
-  } else if (pathname === '/login' && !request.nextUrl.searchParams.get('wl')) {
-    const url = request.nextUrl.clone();
-    url.searchParams.set('wl', brand.slug);
-    response = NextResponse.redirect(url);
-  } else {
-    response = NextResponse.next();
+    const response = NextResponse.rewrite(url);
+    setBrandCookie(response, brand.slug);
+    return { kind: 'respond', response };
   }
 
-  response.cookies.set(WHITE_LABEL_COOKIE, brand.slug, {
-    path: '/',
-    maxAge: WHITE_LABEL_COOKIE_MAX_AGE,
-    sameSite: 'lax',
-  });
-  return response;
+  if (pathname === '/login' && !request.nextUrl.searchParams.get('wl')) {
+    const url = request.nextUrl.clone();
+    url.searchParams.set('wl', brand.slug);
+    const response = NextResponse.redirect(url);
+    setBrandCookie(response, brand.slug);
+    return { kind: 'respond', response };
+  }
+
+  return { kind: 'continue', slug: brand.slug };
 }
 
 export async function middleware(request: NextRequest) {
@@ -193,8 +204,9 @@ export async function middleware(request: NextRequest) {
   const standalone = standaloneAvaResponse(request);
   if (standalone) return standalone;
 
-  const whiteLabel = await whiteLabelHostResponse(request);
-  if (whiteLabel) return whiteLabel;
+  const whiteLabel = await whiteLabelHostAction(request);
+  if (whiteLabel?.kind === 'respond') return whiteLabel.response;
+  const brandSlug = whiteLabel?.kind === 'continue' ? whiteLabel.slug : null;
 
   const { pathname } = request.nextUrl;
   if (pathname === '/prospector/unsubscribe' && request.method === 'POST') {
@@ -203,15 +215,23 @@ export async function middleware(request: NextRequest) {
     return NextResponse.rewrite(url);
   }
 
-  if (!pathname.startsWith('/dashboard') && pathname !== '/login' && pathname !== '/desk') {
-    return NextResponse.next();
+  const needsAuthRefresh =
+    pathname.startsWith('/dashboard') || pathname === '/login' || pathname === '/desk';
+
+  if (!needsAuthRefresh) {
+    const response = NextResponse.next();
+    if (brandSlug) setBrandCookie(response, brandSlug);
+    return response;
   }
 
   let response = NextResponse.next({ request });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
-  if (!url || !key) return response;
+  if (!url || !key) {
+    if (brandSlug) setBrandCookie(response, brandSlug);
+    return response;
+  }
 
   const supabase = createServerClient(url, key, {
     cookies: {
@@ -229,6 +249,7 @@ export async function middleware(request: NextRequest) {
   });
 
   await supabase.auth.getUser();
+  if (brandSlug) setBrandCookie(response, brandSlug);
   return response;
 }
 

@@ -65,6 +65,8 @@ describe('white-label validation', () => {
   it('sanitizes dangerous custom CSS', () => {
     const bad = sanitizeCustomCss('@import url("https://x.test"); body{}');
     assert.equal(typeof bad, 'object');
+    const escaped = sanitizeCustomCss('\\40import url("https://x.test"); body{}');
+    assert.equal(typeof escaped, 'object');
     const ok = sanitizeCustomCss('.x { color: red; background: url(javascript:alert(1)); }');
     assert.equal(typeof ok, 'string');
     assert.match(String(ok), /url removed/);
@@ -115,9 +117,10 @@ describe('white-label store helpers', () => {
     assert.equal(toBrand(company).slug, 'agency');
     assert.equal(brandPortalPath('agency'), '/brand/agency');
     assert.equal(brandPortalPath('agency', 'postcards'), '/brand/agency/p/postcards');
-    const dns = dnsInstructions('app.agency.test', '', 'cname.vercel-dns.com');
+    const dns = dnsInstructions('portal.eu.agency.test', '', 'cname.vercel-dns.com');
     assert.equal(dns.length, 1);
-    assert.match(dns[0].detail, /CNAME/);
+    assert.match(dns[0].detail, /CNAME for portal\.eu/);
+    assert.match(dns[0].detail, /full host portal\.eu\.agency\.test/);
   });
 });
 

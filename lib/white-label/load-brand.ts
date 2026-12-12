@@ -1,21 +1,22 @@
-import { createClient as createBrowserless } from '@supabase/supabase-js';
 import { createAdminClient, isSupabaseConfigured } from '@/lib/supabase/admin';
 import { getBrandByHost, getBrandByOwnerId, getBrandBySlug } from '@/lib/white-label/store';
 import type { WhiteLabelBrand } from '@/lib/white-label/types';
 
-/** Public brand lookup (anon key + RLS public read). */
-function publicClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) return null;
-  return createBrowserless(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
+/**
+ * Public brand lookups use the service role and select only PUBLIC_BRAND_COLUMNS.
+ * There is no anon SELECT policy on white_label_companies (owner PII stays private).
+ */
+function adminOrNull() {
+  if (!isSupabaseConfigured()) return null;
+  try {
+    return createAdminClient();
+  } catch {
+    return null;
+  }
 }
 
 export async function loadBrandBySlug(slug: string): Promise<WhiteLabelBrand | null> {
-  if (!isSupabaseConfigured()) return null;
-  const client = publicClient();
+  const client = adminOrNull();
   if (!client) return null;
   try {
     return await getBrandBySlug(client, slug);
@@ -25,8 +26,7 @@ export async function loadBrandBySlug(slug: string): Promise<WhiteLabelBrand | n
 }
 
 export async function loadBrandByHost(host: string): Promise<WhiteLabelBrand | null> {
-  if (!isSupabaseConfigured()) return null;
-  const client = publicClient();
+  const client = adminOrNull();
   if (!client) return null;
   try {
     return await getBrandByHost(client, host);
@@ -35,11 +35,11 @@ export async function loadBrandByHost(host: string): Promise<WhiteLabelBrand | n
   }
 }
 
-/** Owner-scoped lookup for product pages (uses service role; owner_id is not public). */
 export async function loadBrandByOwnerId(ownerId: string): Promise<WhiteLabelBrand | null> {
-  if (!isSupabaseConfigured()) return null;
+  const client = adminOrNull();
+  if (!client) return null;
   try {
-    return await getBrandByOwnerId(createAdminClient(), ownerId);
+    return await getBrandByOwnerId(client, ownerId);
   } catch {
     return null;
   }

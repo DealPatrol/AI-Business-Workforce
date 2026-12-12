@@ -149,6 +149,18 @@ function inputToRow(input: WhiteLabelCompanyInput): Record<string, unknown> {
 
 const SELECT = '*';
 
+/** Columns safe to expose on public brand portals (no owner_id, address, or private contact extras beyond display). */
+export const PUBLIC_BRAND_COLUMNS =
+  'slug, company_name, company_email, company_phone, website_url, logo_url, icon_url, favicon_url, primary_color, accent_color, login_domain, link_domain, privacy_policy_url, terms_url, custom_css, theme, hide_powered_by, enabled_products';
+
+const SLUG_FORMAT = /^[a-z0-9]([a-z0-9-]{0,46}[a-z0-9])?$/;
+
+function cnameHostLabel(hostname: string) {
+  const parts = hostname.split('.').filter(Boolean);
+  if (parts.length <= 2) return hostname;
+  return parts.slice(0, -2).join('.');
+}
+
 export async function getCompanyForOwner(supabase: SupabaseClient, ownerId: string) {
   const { data, error } = await supabase
     .from('white_label_companies')
@@ -159,16 +171,55 @@ export async function getCompanyForOwner(supabase: SupabaseClient, ownerId: stri
   return data ? mapCompany(data as DbRow) : null;
 }
 
+function brandFromPublicRow(row: Record<string, unknown>): WhiteLabelBrand {
+  return toBrand(
+    mapCompany({
+      id: '',
+      owner_id: '',
+      company_name: String(row.company_name || ''),
+      company_email: String(row.company_email || ''),
+      company_phone: String(row.company_phone || ''),
+      website_url: String(row.website_url || ''),
+      business_category: '',
+      usage_type: 'agency',
+      address_line1: '',
+      address_city: '',
+      address_state: '',
+      address_postal: '',
+      address_country: 'US',
+      timezone: 'America/Chicago',
+      slug: String(row.slug || ''),
+      logo_url: String(row.logo_url || ''),
+      icon_url: String(row.icon_url || ''),
+      favicon_url: String(row.favicon_url || ''),
+      primary_color: String(row.primary_color || '#1E2620'),
+      accent_color: String(row.accent_color || '#E84630'),
+      login_domain: (row.login_domain as string | null) || null,
+      link_domain: (row.link_domain as string | null) || null,
+      privacy_policy_url: String(row.privacy_policy_url || ''),
+      terms_url: String(row.terms_url || ''),
+      custom_css: String(row.custom_css || ''),
+      theme: String(row.theme || 'light'),
+      hide_powered_by: Boolean(row.hide_powered_by),
+      enabled_products: Array.isArray(row.enabled_products) ? (row.enabled_products as string[]) : [],
+      login_domain_status: 'none',
+      link_domain_status: 'none',
+      created_at: '',
+      updated_at: '',
+    }),
+  );
+}
+
 export async function getBrandBySlug(supabase: SupabaseClient, slug: string) {
   const clean = slug.trim().toLowerCase();
-  if (!clean) return null;
+  if (!SLUG_FORMAT.test(clean)) return null;
   const { data, error } = await supabase
     .from('white_label_companies')
-    .select(SELECT)
-    .ilike('slug', clean)
+    .select(PUBLIC_BRAND_COLUMNS)
+    .eq('slug', clean)
     .maybeSingle();
   if (error) throw new Error(error.message);
-  return data ? toBrand(mapCompany(data as DbRow)) : null;
+  return data ? brandFromPublicRow(data as Record<string, unknown>) : null;
 }
 
 export async function getBrandByOwnerId(supabase: SupabaseClient, ownerId: string) {
@@ -176,11 +227,11 @@ export async function getBrandByOwnerId(supabase: SupabaseClient, ownerId: strin
   if (!id) return null;
   const { data, error } = await supabase
     .from('white_label_companies')
-    .select(SELECT)
+    .select(PUBLIC_BRAND_COLUMNS)
     .eq('owner_id', id)
     .maybeSingle();
   if (error) throw new Error(error.message);
-  return data ? toBrand(mapCompany(data as DbRow)) : null;
+  return data ? brandFromPublicRow(data as Record<string, unknown>) : null;
 }
 
 export async function getBrandByHost(supabase: SupabaseClient, host: string) {
@@ -189,19 +240,19 @@ export async function getBrandByHost(supabase: SupabaseClient, host: string) {
 
   const byLogin = await supabase
     .from('white_label_companies')
-    .select(SELECT)
+    .select(PUBLIC_BRAND_COLUMNS)
     .eq('login_domain', hostname)
     .maybeSingle();
   if (byLogin.error) throw new Error(byLogin.error.message);
-  if (byLogin.data) return toBrand(mapCompany(byLogin.data as DbRow));
+  if (byLogin.data) return brandFromPublicRow(byLogin.data as Record<string, unknown>);
 
   const byLink = await supabase
     .from('white_label_companies')
-    .select(SELECT)
+    .select(PUBLIC_BRAND_COLUMNS)
     .eq('link_domain', hostname)
     .maybeSingle();
   if (byLink.error) throw new Error(byLink.error.message);
-  return byLink.data ? toBrand(mapCompany(byLink.data as DbRow)) : null;
+  return byLink.data ? brandFromPublicRow(byLink.data as Record<string, unknown>) : null;
 }
 
 export async function upsertCompanyForOwner(
@@ -258,15 +309,17 @@ export function brandPortalPath(slug: string, productKey = '') {
 export function dnsInstructions(loginDomain: string, linkDomain: string, platformHost: string) {
   const steps: Array<{ title: string; detail: string }> = [];
   if (loginDomain) {
+    const host = cnameHostLabel(loginDomain);
     steps.push({
       title: `White-label login domain: ${loginDomain}`,
-      detail: `Add a CNAME for ${loginDomain.split('.')[0]} pointing to ${platformHost}. In Vercel → Project → Domains, add ${loginDomain}. SSL is issued after DNS resolves.`,
+      detail: `Add a CNAME for ${host} (full host ${loginDomain}) pointing to ${platformHost}. In Vercel → Project → Domains, add ${loginDomain}. SSL is issued after DNS resolves.`,
     });
   }
   if (linkDomain) {
+    const host = cnameHostLabel(linkDomain);
     steps.push({
       title: `Branded link domain: ${linkDomain}`,
-      detail: `Add a CNAME for ${linkDomain.split('.')[0]} pointing to ${platformHost}. Add the same host in Vercel Domains. System links (forms, booking, QR) can use this host once active.`,
+      detail: `Add a CNAME for ${host} (full host ${linkDomain}) pointing to ${platformHost}. Add the same host in Vercel Domains. System links (forms, booking, QR) can use this host once active.`,
     });
   }
   if (!steps.length) {

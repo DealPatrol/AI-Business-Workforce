@@ -5,43 +5,46 @@ import type { WhiteLabelBrand } from '@/lib/white-label/types';
 
 /**
  * Resolve agency branding for a customer-facing product page.
- * Preference: explicit ?wl= slug → cookie → product owner_id white-label row
- * (only when that product key is enabled, if productKey is passed).
+ * When the page has an owner, that owner's brand wins. Cookie / ?wl= only apply
+ * when they match that owner, or when there is no owner (e.g. schedule links).
  */
 export async function resolveProductBrand(options: {
   wl?: string | null;
   ownerId?: string | null;
   productKey?: string | null;
 }): Promise<WhiteLabelBrand | null> {
+  const ownerId = (options.ownerId || '').trim();
   const fromQuery = (options.wl || '').trim().toLowerCase();
-  if (fromQuery) {
-    const brand = await loadBrandBySlug(fromQuery);
-    if (brand && brand.companyName) return filterProduct(brand, options.productKey);
-  }
-
+  let fromCookie = '';
   try {
     const jar = await cookies();
-    const fromCookie = (jar.get(WHITE_LABEL_COOKIE)?.value || '').trim().toLowerCase();
-    if (fromCookie) {
-      const brand = await loadBrandBySlug(fromCookie);
-      if (brand && brand.companyName) return filterProduct(brand, options.productKey);
-    }
+    fromCookie = (jar.get(WHITE_LABEL_COOKIE)?.value || '').trim().toLowerCase();
   } catch {
-    /* cookies() can throw outside a request — treat as no brand */
+    /* cookies() can throw outside a request */
   }
 
-  const ownerId = (options.ownerId || '').trim();
   if (ownerId) {
-    const brand = await loadBrandByOwnerId(ownerId);
-    if (brand && brand.companyName) return filterProduct(brand, options.productKey);
+    const ownerBrand = await loadBrandByOwnerId(ownerId);
+    if (!ownerBrand?.companyName) return null;
+    const filtered = filterProduct(ownerBrand, options.productKey);
+    if (!filtered) return null;
+
+    // Explicit ?wl= or cookie may only restyle this page when they name the same agency.
+    const hint = fromQuery || fromCookie;
+    if (hint && hint !== ownerBrand.slug) return null;
+    return filtered;
   }
 
-  return null;
+  const slug = fromQuery || fromCookie;
+  if (!slug) return null;
+  const brand = await loadBrandBySlug(slug);
+  if (!brand?.companyName) return null;
+  return filterProduct(brand, options.productKey);
 }
 
 function filterProduct(brand: WhiteLabelBrand, productKey: string | null | undefined) {
   if (!productKey) return brand;
-  if (!brand.enabledProducts.length) return brand;
+  // Empty list means nothing is white-labeled (matches the portal).
   if (!brand.enabledProducts.includes(productKey)) return null;
   return brand;
 }

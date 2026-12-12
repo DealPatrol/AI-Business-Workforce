@@ -83,6 +83,21 @@ export function cleanHostname(value: unknown, field: string): string | { error: 
   return raw;
 }
 
+/** Decode CSS escapes so filters cannot be bypassed with e.g. `\40import`. */
+function decodeCssEscapes(css: string) {
+  return css
+    .replace(/\\([0-9a-fA-F]{1,6})[ \t\n\r\f]?/g, (_full, hex: string) => {
+      const code = Number.parseInt(hex, 16);
+      if (!Number.isFinite(code) || code === 0) return '';
+      try {
+        return String.fromCodePoint(code);
+      } catch {
+        return '';
+      }
+    })
+    .replace(/\\(.)/g, '$1');
+}
+
 /**
  * Strip anything that could break out of a style tag or run code.
  * Custom CSS is unsupported and owner-controlled; keep it display-only safe.
@@ -91,12 +106,15 @@ export function sanitizeCustomCss(value: unknown, max = 8000): string | { error:
   let css = cleanMultiline(value);
   if (!css) return '';
   if (css.length > max) return { error: `Keep custom CSS under ${max} characters.` };
-  if (/<\/?style/i.test(css) || /<\/?script/i.test(css) || /@import/i.test(css)) {
+  const decoded = decodeCssEscapes(css);
+  if (/<\/?style/i.test(decoded) || /<\/?script/i.test(decoded) || /@import/i.test(decoded)) {
     return { error: 'Custom CSS cannot include style/script tags or @import.' };
   }
-  if (/expression\s*\(|behavior\s*:|binding\s*:|-moz-binding/i.test(css)) {
+  if (/expression\s*\(|behavior\s*:|binding\s*:|-moz-binding/i.test(decoded)) {
     return { error: 'Custom CSS uses a blocked pattern.' };
   }
+  // Work from the decoded form so escapes cannot hide blocked patterns.
+  css = decoded;
   // Drop url() that is not https or a site-relative path (strips javascript:/data:).
   css = css.replace(/url\s*\(\s*(['"]?)([^)'"]+)\1\s*\)/gi, (_full, _q, inner: string) => {
     const target = inner.trim();

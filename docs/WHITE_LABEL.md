@@ -27,5 +27,6 @@ Domains must be **subdomains** (for example `app.youragency.com`), not the agenc
 ## Security notes
 
 - Logo and policy fields accept **https** URLs only.
-- Custom CSS is sanitized (no `@import`, no `javascript:` / `expression()`, no style/script tags). Custom JavaScript is not supported.
-- Public brand reads use RLS (`company_name` and `slug` non-empty). Owners manage their own row.
+- Custom CSS is sanitized after CSS-escape decoding (no `@import`, no `javascript:` / `expression()`, no style/script tags). Custom JavaScript is not supported.
+- There is **no** anon SELECT policy on `white_label_companies`. Public portals load branding through the server (service role) with a public column allowlist. Owners manage their own row via RLS.
+- Product branding prefers the page owner’s company. A leftover `wl_brand` cookie from another agency cannot restyle someone else’s booking/QR page.
