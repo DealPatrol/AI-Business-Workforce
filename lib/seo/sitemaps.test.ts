@@ -18,7 +18,6 @@ const FRONT_PORCH_PATHS = [
   '/leads/hot',
   '/agents',
   '/terms',
-  '/missed-call',
   '/google-profile',
   '/google-profile/management',
   '/ai-visibility',

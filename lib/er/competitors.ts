@@ -29,7 +29,6 @@ export type Competitor = {
 
 export const AVA_FACTS = {
   plans: [
-    { name: 'Text-Back', price: '$97/month, waitlist', includes: 'No AI voice. Not for sale until carrier verification' },
     { name: 'Core', price: '$397/month + no setup fee', includes: '300 AI minutes, then $0.35/min' },
     { name: 'Elite', price: '$789/month + no setup fee', includes: '1,000 AI minutes, then $0.25/min' },
   ],

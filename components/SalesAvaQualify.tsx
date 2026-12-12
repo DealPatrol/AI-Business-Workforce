@@ -256,8 +256,6 @@ function SalesAvaQualifyContent() {
   const interest = (qualification?.planInterest || '').toLowerCase();
   const planKey = interest.includes('full')
     ? 'fullshop'
-    : interest.includes('text')
-      ? 'textback'
       : interest.includes('elite')
         ? 'elite'
         : interest.includes('starter')
@@ -269,7 +267,7 @@ function SalesAvaQualifyContent() {
               : interest.includes('pro')
                 ? 'pro'
                 : 'core';
-  const checkoutLabel = planKey === 'textback' ? 'Join the Text-Back waitlist' : planKey === 'fullshop' ? 'Get Elite' : `Get ${planKey[0].toUpperCase()}${planKey.slice(1)}`;
+  const checkoutLabel = planKey === 'fullshop' ? 'Get Elite' : `Get ${planKey[0].toUpperCase()}${planKey.slice(1)}`;
   const prefillQs = qualification
     ? [
         `qualificationId=${encodeURIComponent(qualification.id)}`,
