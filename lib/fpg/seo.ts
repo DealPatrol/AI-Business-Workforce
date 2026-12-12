@@ -26,6 +26,11 @@ export const FPG_PAGE_SEO: Record<string, FpgPageSeo> = {
     description:
       'Type your business facts once and copy a business-in-brief paragraph, LocalBusiness JSON-LD and a starter llms.txt for AI search. Free, in your browser.',
   },
+  '/free-tools/reddit-citation-planner': {
+    title: 'Reddit Citation Planner: Get Named by ChatGPT (Free) | Front Porch Growth',
+    description:
+      'Test the questions customers ask ChatGPT and Perplexity, find the local Reddit threads AI quotes, and write a helpful, disclosed owner reply. Free, in your browser.',
+  },
   '/free-tools/postcard-cost-calculator': {
     title: 'Postcard Mailing Cost Calculator | Front Porch Growth',
     description:
@@ -85,6 +90,7 @@ export const FPG_EXTRA_INDEX_PATHS: string[] = [
   '/trades',
   '/free-tools',
   '/free-tools/ai-business-facts-generator',
+  '/free-tools/reddit-citation-planner',
   '/free-tools/postcard-cost-calculator',
   '/free-tools/postcard-roi-calculator',
   '/chrome-extension',

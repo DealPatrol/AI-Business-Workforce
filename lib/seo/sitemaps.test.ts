@@ -69,6 +69,7 @@ const FRONT_PORCH_PATHS = [
   '/trades',
   '/free-tools',
   '/free-tools/ai-business-facts-generator',
+  '/free-tools/reddit-citation-planner',
   '/free-tools/postcard-cost-calculator',
   '/free-tools/postcard-roi-calculator',
   '/chrome-extension',
