@@ -1,7 +1,13 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { isWhiteLabelProductKey, WHITE_LABEL_PRODUCTS } from '@/lib/white-label/products';
-import { brandPortalPath, dnsInstructions, toBrand, mapCompany } from '@/lib/white-label/store';
+import {
+  brandPortalPath,
+  dnsInstructions,
+  nextDomainStatus,
+  toBrand,
+  mapCompany,
+} from '@/lib/white-label/store';
 import { brandCssVariables, brandCustomCss } from '@/lib/white-label/theme';
 import {
   cleanHostname,
@@ -142,5 +148,16 @@ describe('white-label product filter', () => {
     const { resolveProductBrand } = await import('@/lib/white-label/resolve-request');
     // No supabase in unit tests — empty inputs stay null.
     assert.equal(await resolveProductBrand({ wl: '', ownerId: '', productKey: 'bookings' }), null);
+  });
+});
+
+describe('white-label domain status on save', () => {
+  it('keeps active domains when the host is unchanged', () => {
+    assert.equal(nextDomainStatus('app.agency.test', 'app.agency.test'), undefined);
+    assert.equal(nextDomainStatus('app.agency.test', 'APP.agency.test'), undefined);
+    assert.equal(nextDomainStatus('app.agency.test', 'portal.agency.test'), 'pending');
+    assert.equal(nextDomainStatus('app.agency.test', ''), 'none');
+    assert.equal(nextDomainStatus('', 'app.agency.test'), 'pending');
+    assert.equal(nextDomainStatus(null, null), 'none');
   });
 });

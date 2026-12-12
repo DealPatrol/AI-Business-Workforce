@@ -110,16 +110,17 @@ begin
     return NEW;
   end if;
 
-  -- UPDATE: hostname change always demotes; never promote to active as authenticated.
+  -- UPDATE: hostname change sets pending/none; in-place status edits are ignored
+  -- so owners cannot activate or accidentally demote a live domain on save.
   if NEW.login_domain is distinct from OLD.login_domain then
     NEW.login_domain_status := case when login_has_host then 'pending' else 'none' end;
-  elsif NEW.login_domain_status = 'active' and OLD.login_domain_status is distinct from 'active' then
+  else
     NEW.login_domain_status := OLD.login_domain_status;
   end if;
 
   if NEW.link_domain is distinct from OLD.link_domain then
     NEW.link_domain_status := case when link_has_host then 'pending' else 'none' end;
-  elsif NEW.link_domain_status = 'active' and OLD.link_domain_status is distinct from 'active' then
+  else
     NEW.link_domain_status := OLD.link_domain_status;
   end if;
 

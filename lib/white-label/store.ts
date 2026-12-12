@@ -131,11 +131,9 @@ function inputToRow(input: WhiteLabelCompanyInput): Record<string, unknown> {
   if (input.accentColor !== undefined) row.accent_color = input.accentColor;
   if (input.loginDomain !== undefined) {
     row.login_domain = input.loginDomain || null;
-    row.login_domain_status = input.loginDomain ? 'pending' : 'none';
   }
   if (input.linkDomain !== undefined) {
     row.link_domain = input.linkDomain || null;
-    row.link_domain_status = input.linkDomain ? 'pending' : 'none';
   }
   if (input.privacyPolicyUrl !== undefined) row.privacy_policy_url = input.privacyPolicyUrl;
   if (input.termsUrl !== undefined) row.terms_url = input.termsUrl;
@@ -258,6 +256,21 @@ export async function getBrandByHost(supabase: SupabaseClient, host: string) {
   return byLink.data ? brandFromPublicRow(byLink.data as Record<string, unknown>) : null;
 }
 
+/**
+ * Domain status for a save. Returns undefined when the host is unchanged so
+ * an operator-activated (`active`) domain is not demoted on unrelated saves.
+ */
+export function nextDomainStatus(
+  previousHost: string | null | undefined,
+  nextHost: string | null | undefined,
+): WhiteLabelDomainStatus | undefined {
+  const prev = (previousHost || '').trim().toLowerCase();
+  const next = (nextHost || '').trim().toLowerCase();
+  if (!next) return 'none';
+  if (prev !== next) return 'pending';
+  return undefined;
+}
+
 export async function upsertCompanyForOwner(
   supabase: SupabaseClient,
   ownerId: string,
@@ -265,6 +278,15 @@ export async function upsertCompanyForOwner(
 ) {
   const existing = await getCompanyForOwner(supabase, ownerId);
   const patch = inputToRow(input);
+
+  if (input.loginDomain !== undefined) {
+    const status = nextDomainStatus(existing?.loginDomain, input.loginDomain);
+    if (status !== undefined) patch.login_domain_status = status;
+  }
+  if (input.linkDomain !== undefined) {
+    const status = nextDomainStatus(existing?.linkDomain, input.linkDomain);
+    if (status !== undefined) patch.link_domain_status = status;
+  }
 
   if (!existing) {
     const companyName = input.companyName || 'My Agency';
@@ -277,6 +299,8 @@ export async function upsertCompanyForOwner(
       company_name: companyName,
       slug,
       ...patch,
+      login_domain_status: (patch.login_domain_status as string) || 'none',
+      link_domain_status: (patch.link_domain_status as string) || 'none',
     };
     const { data, error } = await supabase
       .from('white_label_companies')

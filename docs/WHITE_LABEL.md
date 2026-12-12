@@ -37,5 +37,5 @@ DNS: CNAME to your Vercel project host (often `cname.vercel-dns.com`). SSL is is
 
 - Logo and policy fields accept **https** URLs only.
 - Custom CSS is sanitized after CSS-escape decoding (no `@import`, no `javascript:` / `expression()`, no style/script tags). Custom JavaScript is not supported.
-- There is **no** anon SELECT policy on `white_label_companies`. Public portals load branding through the server (service role) with a public column allowlist. Owners manage their own row via RLS, but **cannot** set domain status to `active` (trigger + app always write `pending`/`none`).
-- Product branding requires a real page owner id. A leftover `wl_brand` cookie from another agency cannot restyle someone else’s booking/QR page.
+- There is **no** anon SELECT policy on `white_label_companies`. Public portals load branding through the server (service role) with a public column allowlist. Owners manage their own row via RLS, but **cannot** set domain status to `active` (trigger locks status unless the hostname changes; app only writes `pending`/`none` when the host changes).
+- Product branding requires a real page owner id and uses that owner’s company. A leftover `wl_brand` cookie from another agency cannot restyle or strip someone else’s booking/QR page.
