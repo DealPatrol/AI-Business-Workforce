@@ -19,6 +19,7 @@ export type PublicRecipient = {
   review_status: string | null;
   concept_json: Record<string, unknown> | null;
   campaigns: {
+    owner_id?: string | null;
     business_name: string;
     business_phone: string | null;
     business_email: string | null;

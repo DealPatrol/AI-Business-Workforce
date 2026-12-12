@@ -277,6 +277,7 @@ export default async function DeskPage({
         {onboarding && !isStore ? <a href="#calendar">Calendar</a> : null}
         <a href="#billing">Plan &amp; billing</a>
         <a href="#settings">Settings</a>
+        <Link href="/dashboard/company">White-label</Link>
         {onboarding && !isStore ? <a href="#transfers">Transfers</a> : null}
         <a href="#texts">Texts</a>
       </nav>
@@ -811,6 +812,11 @@ export default async function DeskPage({
         <div className={styles.panelHead}>
           <h2 id="settings-title">Settings</h2>
         </div>
+        <p className={styles.help}>
+          Agency branding lives under{' '}
+          <Link href="/dashboard/company">Company → White-label</Link>: logo, colors, login domain, and which products
+          your clients see under your brand.
+        </p>
         {onboarding ? (
           <>
             <DeskSettings
