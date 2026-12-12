@@ -79,5 +79,65 @@ create policy "owners manage white label companies"
 -- No anon/public SELECT policy: owner_id, address, and private fields must not leak.
 -- Public portals load branding through the server (service role) selecting PUBLIC_BRAND_COLUMNS only.
 
+-- Domain activation is operator-only. Owner RLS would otherwise allow setting
+-- login_domain_status / link_domain_status to 'active' via the user-scoped client.
+create or replace function public.white_label_guard_domain_status()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  login_has_host boolean;
+  link_has_host boolean;
+begin
+  -- Only authenticated user JWTs are blocked. service_role and SQL-editor
+  -- sessions typically have auth.uid() null and may activate domains.
+  if auth.uid() is null then
+    return NEW;
+  end if;
+
+  login_has_host := NEW.login_domain is not null and btrim(NEW.login_domain) <> '';
+  link_has_host := NEW.link_domain is not null and btrim(NEW.link_domain) <> '';
+
+  if TG_OP = 'INSERT' then
+    if NEW.login_domain_status = 'active' or NEW.login_domain_status is null then
+      NEW.login_domain_status := case when login_has_host then 'pending' else 'none' end;
+    end if;
+    if NEW.link_domain_status = 'active' or NEW.link_domain_status is null then
+      NEW.link_domain_status := case when link_has_host then 'pending' else 'none' end;
+    end if;
+    return NEW;
+  end if;
+
+  -- UPDATE: hostname change always demotes; never promote to active as authenticated.
+  if NEW.login_domain is distinct from OLD.login_domain then
+    NEW.login_domain_status := case when login_has_host then 'pending' else 'none' end;
+  elsif NEW.login_domain_status = 'active' and OLD.login_domain_status is distinct from 'active' then
+    NEW.login_domain_status := OLD.login_domain_status;
+  end if;
+
+  if NEW.link_domain is distinct from OLD.link_domain then
+    NEW.link_domain_status := case when link_has_host then 'pending' else 'none' end;
+  elsif NEW.link_domain_status = 'active' and OLD.link_domain_status is distinct from 'active' then
+    NEW.link_domain_status := OLD.link_domain_status;
+  end if;
+
+  return NEW;
+end;
+$$;
+
+drop trigger if exists white_label_guard_domain_status on public.white_label_companies;
+create trigger white_label_guard_domain_status
+  before insert or update on public.white_label_companies
+  for each row
+  execute function public.white_label_guard_domain_status();
+
+revoke all on function public.white_label_guard_domain_status() from public;
+grant execute on function public.white_label_guard_domain_status() to authenticated, service_role;
+
 comment on table public.white_label_companies is
   'Agency/company white-label branding so owners can rebrand products under their own logo, colors, and domains.';
+
+comment on function public.white_label_guard_domain_status() is
+  'Owners (auth.uid() set) cannot set domain status to active; operator SQL / service_role (null uid) activate after DNS/Vercel verification.';
