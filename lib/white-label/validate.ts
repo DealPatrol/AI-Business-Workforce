@@ -40,6 +40,12 @@ const PLATFORM_HOSTS = new Set([
   'ai-business-workforce.vercel.app',
 ]);
 
+const PLATFORM_SUFFIXES = [
+  '.frontporchgrowth.com',
+  '.executivereceptionist.com',
+  '.vercel.app',
+];
+
 function clean(text: unknown) {
   return String(text ?? '')
     .replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ')
@@ -74,7 +80,9 @@ export function cleanHostname(value: unknown, field: string): string | { error: 
   const raw = clean(value).toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
   if (!raw) return '';
   if (!HOST.test(raw)) return { error: `${field} must be a subdomain like app.youragency.com.` };
-  if (PLATFORM_HOSTS.has(raw)) return { error: `${field} cannot be a Front Porch Growth host.` };
+  if (PLATFORM_HOSTS.has(raw) || PLATFORM_SUFFIXES.some((suffix) => raw.endsWith(suffix))) {
+    return { error: `${field} cannot use a Front Porch Growth or Vercel host.` };
+  }
   if (!raw.includes('.')) return { error: `${field} needs a real domain.` };
   const labels = raw.split('.');
   if (labels.length < 3) {

@@ -5,8 +5,8 @@ import type { WhiteLabelBrand } from '@/lib/white-label/types';
 
 /**
  * Resolve agency branding for a customer-facing product page.
- * When the page has an owner, that owner's brand wins. Cookie / ?wl= only apply
- * when they match that owner, or when there is no owner (e.g. schedule links).
+ * Requires the page owner's auth user id. Cookie / ?wl= may only match that
+ * owner — they never brand a page that has no owner binding.
  */
 export async function resolveProductBrand(options: {
   wl?: string | null;
@@ -14,6 +14,13 @@ export async function resolveProductBrand(options: {
   productKey?: string | null;
 }): Promise<WhiteLabelBrand | null> {
   const ownerId = (options.ownerId || '').trim();
+  if (!ownerId) return null;
+
+  const ownerBrand = await loadBrandByOwnerId(ownerId);
+  if (!ownerBrand?.companyName) return null;
+  const filtered = filterProduct(ownerBrand, options.productKey);
+  if (!filtered) return null;
+
   const fromQuery = (options.wl || '').trim().toLowerCase();
   let fromCookie = '';
   try {
@@ -23,28 +30,13 @@ export async function resolveProductBrand(options: {
     /* cookies() can throw outside a request */
   }
 
-  if (ownerId) {
-    const ownerBrand = await loadBrandByOwnerId(ownerId);
-    if (!ownerBrand?.companyName) return null;
-    const filtered = filterProduct(ownerBrand, options.productKey);
-    if (!filtered) return null;
-
-    // Explicit ?wl= or cookie may only restyle this page when they name the same agency.
-    const hint = fromQuery || fromCookie;
-    if (hint && hint !== ownerBrand.slug) return null;
-    return filtered;
-  }
-
-  const slug = fromQuery || fromCookie;
-  if (!slug) return null;
-  const brand = await loadBrandBySlug(slug);
-  if (!brand?.companyName) return null;
-  return filterProduct(brand, options.productKey);
+  const hint = fromQuery || fromCookie;
+  if (hint && hint !== ownerBrand.slug) return null;
+  return filtered;
 }
 
 function filterProduct(brand: WhiteLabelBrand, productKey: string | null | undefined) {
   if (!productKey) return brand;
-  // Empty list means nothing is white-labeled (matches the portal).
   if (!brand.enabledProducts.includes(productKey)) return null;
   return brand;
 }

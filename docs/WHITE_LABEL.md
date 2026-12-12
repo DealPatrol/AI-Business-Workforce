@@ -20,9 +20,17 @@ Run `supabase/migrations/20261212010000_white_label_companies.sql` in the Supaba
 | `/book/[slug]` | Agency logo/colors when bookings is enabled (by owner or `?wl=`) |
 | `/schedule/[calendarId]` | Footer / theme from `?wl=` / cookie when receptionist is enabled |
 | `/q/[token]` | Agency colors (and logo when set) on postcard QR pages when postcards is enabled |
-| Custom login domain | CNAME subdomain → add host in Vercel Domains → root rewrites to `/brand/[slug]` |
+| Custom login domain | Only after status is `active`: CNAME → Vercel Domains → root rewrites to `/brand/[slug]` |
 
-Domains must be **subdomains** (for example `app.youragency.com`), not the agency apex. DNS: CNAME to your Vercel project host (often `cname.vercel-dns.com`). SSL is issued after the domain is attached in Vercel.
+Domains must be **subdomains** (for example `app.youragency.com`), not the agency apex, and not under `frontporchgrowth.com` / `executivereceptionist.com` / `vercel.app`. Saving a domain stores it as **`pending`**; middleware ignores it until an operator sets `login_domain_status` / `link_domain_status` to **`active`** (after DNS + Vercel attach are confirmed):
+
+```sql
+update public.white_label_companies
+set login_domain_status = 'active'
+where login_domain = 'app.youragency.com';
+```
+
+DNS: CNAME to your Vercel project host (often `cname.vercel-dns.com`). SSL is issued after the domain is attached in Vercel.
 
 ## Security notes
 

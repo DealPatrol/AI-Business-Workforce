@@ -313,7 +313,10 @@ export function CompanyForm({ initial, products, dns: initialDns, portalPath: in
                 onChange={(e) => update('loginDomain', e.target.value.toLowerCase())}
                 placeholder="app.youragency.com"
               />
-              <p className={styles.hint}>Subdomain only. CNAME to this app&apos;s host, then add the domain in Vercel.</p>
+              <p className={styles.hint}>
+                Subdomain only. Saves as pending — it does not route traffic until an operator marks it active after DNS
+                and Vercel Domains are confirmed.
+              </p>
             </label>
             <label>
               Branded link domain
@@ -322,7 +325,7 @@ export function CompanyForm({ initial, products, dns: initialDns, portalPath: in
                 onChange={(e) => update('linkDomain', e.target.value.toLowerCase())}
                 placeholder="links.youragency.com"
               />
-              <p className={styles.hint}>For system links (booking, QR, forms) under your domain.</p>
+              <p className={styles.hint}>Also pending until activated. For system links (booking, QR, forms) under your domain.</p>
             </label>
             <label>
               Privacy policy URL

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { BrandMark, brandFinePrint } from '@/components/white-label/BrandMark';
+import { getBusinessBySlug } from '@/lib/bookings/store';
 import { brandCssVariables } from '@/lib/white-label/theme';
 import { resolveProductBrand } from '@/lib/white-label/resolve-request';
 import styles from '../../book.module.css';
@@ -10,12 +11,19 @@ export const metadata = {
 };
 
 type PageProps = {
+  params: Promise<{ slug: string }>;
   searchParams: Promise<{ wl?: string }>;
 };
 
-export default async function BookingConfirmedPage({ searchParams }: PageProps) {
+export default async function BookingConfirmedPage({ params, searchParams }: PageProps) {
+  const { slug } = await params;
   const query = await searchParams;
-  const brand = await resolveProductBrand({ wl: query.wl, productKey: 'bookings' });
+  const business = await getBusinessBySlug(slug).catch(() => null);
+  const brand = await resolveProductBrand({
+    wl: query.wl,
+    ownerId: business?.owner_id,
+    productKey: 'bookings',
+  });
   const fine = brandFinePrint(brand, '');
   const home = brand ? `/brand/${brand.slug}` : '/';
 

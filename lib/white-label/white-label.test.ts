@@ -51,6 +51,10 @@ describe('white-label validation', () => {
     assert.equal(slug.ok, false);
     const host = cleanHostname('frontporchgrowth.com', 'White-label domain');
     assert.equal(typeof host, 'object');
+    const sub = cleanHostname('app.frontporchgrowth.com', 'White-label domain');
+    assert.equal(typeof sub, 'object');
+    const vercel = cleanHostname('evil.vercel.app', 'White-label domain');
+    assert.equal(typeof vercel, 'object');
     const root = cleanHostname('agency.com', 'White-label domain');
     assert.equal(typeof root, 'object');
   });

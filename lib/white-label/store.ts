@@ -238,10 +238,12 @@ export async function getBrandByHost(supabase: SupabaseClient, host: string) {
   const hostname = host.trim().toLowerCase().split(':')[0] || '';
   if (!hostname) return null;
 
+  // Only verified (active) domains route traffic. Pending saves never become live identity.
   const byLogin = await supabase
     .from('white_label_companies')
     .select(PUBLIC_BRAND_COLUMNS)
     .eq('login_domain', hostname)
+    .eq('login_domain_status', 'active')
     .maybeSingle();
   if (byLogin.error) throw new Error(byLogin.error.message);
   if (byLogin.data) return brandFromPublicRow(byLogin.data as Record<string, unknown>);
@@ -250,6 +252,7 @@ export async function getBrandByHost(supabase: SupabaseClient, host: string) {
     .from('white_label_companies')
     .select(PUBLIC_BRAND_COLUMNS)
     .eq('link_domain', hostname)
+    .eq('link_domain_status', 'active')
     .maybeSingle();
   if (byLink.error) throw new Error(byLink.error.message);
   return byLink.data ? brandFromPublicRow(byLink.data as Record<string, unknown>) : null;
