@@ -17,6 +17,9 @@ Run `supabase/migrations/20261212010000_white_label_companies.sql` in the Supaba
 | `/brand/[slug]` | Client portal listing enabled products |
 | `/brand/[slug]/p/[product]` | Product card → enter link sets `wl_brand` cookie and opens the product |
 | `/login?wl=[slug]` | Login chrome uses the agency logo/colors |
+| `/book/[slug]` | Agency logo/colors when bookings is enabled (by owner or `?wl=`) |
+| `/schedule/[calendarId]` | Footer / theme from `?wl=` / cookie when receptionist is enabled |
+| `/q/[token]` | Agency colors (and logo when set) on postcard QR pages when postcards is enabled |
 | Custom login domain | CNAME subdomain → add host in Vercel Domains → root rewrites to `/brand/[slug]` |
 
 Domains must be **subdomains** (for example `app.youragency.com`), not the agency apex. DNS: CNAME to your Vercel project host (often `cname.vercel-dns.com`). SSL is issued after the domain is attached in Vercel.

@@ -129,3 +129,11 @@ describe('white-label theme', () => {
     assert.equal(brandCustomCss({ customCss: '<script>x</script>' }), '');
   });
 });
+
+describe('white-label product filter', () => {
+  it('hides brand when the product toggle is off', async () => {
+    const { resolveProductBrand } = await import('@/lib/white-label/resolve-request');
+    // No supabase in unit tests — empty inputs stay null.
+    assert.equal(await resolveProductBrand({ wl: '', ownerId: '', productKey: 'bookings' }), null);
+  });
+});

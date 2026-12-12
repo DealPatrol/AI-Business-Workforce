@@ -171,6 +171,18 @@ export async function getBrandBySlug(supabase: SupabaseClient, slug: string) {
   return data ? toBrand(mapCompany(data as DbRow)) : null;
 }
 
+export async function getBrandByOwnerId(supabase: SupabaseClient, ownerId: string) {
+  const id = ownerId.trim();
+  if (!id) return null;
+  const { data, error } = await supabase
+    .from('white_label_companies')
+    .select(SELECT)
+    .eq('owner_id', id)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  return data ? toBrand(mapCompany(data as DbRow)) : null;
+}
+
 export async function getBrandByHost(supabase: SupabaseClient, host: string) {
   const hostname = host.trim().toLowerCase().split(':')[0] || '';
   if (!hostname) return null;

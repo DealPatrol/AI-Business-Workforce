@@ -1,6 +1,6 @@
 import { createClient as createBrowserless } from '@supabase/supabase-js';
-import { isSupabaseConfigured } from '@/lib/supabase/admin';
-import { getBrandByHost, getBrandBySlug } from '@/lib/white-label/store';
+import { createAdminClient, isSupabaseConfigured } from '@/lib/supabase/admin';
+import { getBrandByHost, getBrandByOwnerId, getBrandBySlug } from '@/lib/white-label/store';
 import type { WhiteLabelBrand } from '@/lib/white-label/types';
 
 /** Public brand lookup (anon key + RLS public read). */
@@ -30,6 +30,16 @@ export async function loadBrandByHost(host: string): Promise<WhiteLabelBrand | n
   if (!client) return null;
   try {
     return await getBrandByHost(client, host);
+  } catch {
+    return null;
+  }
+}
+
+/** Owner-scoped lookup for product pages (uses service role; owner_id is not public). */
+export async function loadBrandByOwnerId(ownerId: string): Promise<WhiteLabelBrand | null> {
+  if (!isSupabaseConfigured()) return null;
+  try {
+    return await getBrandByOwnerId(createAdminClient(), ownerId);
   } catch {
     return null;
   }
