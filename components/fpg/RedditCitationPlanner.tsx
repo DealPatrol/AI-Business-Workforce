@@ -31,6 +31,11 @@ function saveRows(rows: Row[]) {
   listeners.forEach((cb) => cb());
 }
 
+function localDate() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
 const box = { border: '1px solid #D6DDD7', borderRadius: 10, padding: 10, fontSize: 16 } as const;
 const pre = { whiteSpace: 'pre-wrap', overflowX: 'auto', background: '#F6F5F0', padding: 12, borderRadius: 10 } as const;
 
@@ -42,7 +47,7 @@ export function RedditCitationPlanner() {
   const [services, setServices] = useState('AC repair, furnace tune-up, duct cleaning');
   const [phone, setPhone] = useState('');
   const [question, setQuestion] = useState('Anyone know a good HVAC guy in Cullman who actually shows up?');
-  const [checked, setChecked] = useState<Record<number, boolean>>({});
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
   const raw = useSyncExternalStore(subscribe, readRaw, () => '[]');
   const rows = useMemo<Row[]>(() => {
     try {
@@ -63,7 +68,7 @@ export function RedditCitationPlanner() {
   const prompts = citationPrompts(input);
   const searches = redditSearches(input);
   const answer = disclosedAnswer(input, question.trim());
-  const named = prompts.filter((_, i) => checked[i]).length;
+  const named = prompts.filter((p) => checked[p]).length;
 
   const fields: Array<[string, string, (v: string) => void, string]> = [
     ['Business name', business, setBusiness, 'Porchlight Heating & Air'],
@@ -89,7 +94,7 @@ export function RedditCitationPlanner() {
         {prompts.map((p, i) => (
           <li key={p} style={{ margin: '10px 0' }}>
             <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-              <input type="checkbox" checked={!!checked[i]} onChange={(e) => setChecked({ ...checked, [i]: e.target.checked })} style={{ width: 'auto' }} />
+              <input type="checkbox" checked={!!checked[p]} onChange={(e) => setChecked({ ...checked, [p]: e.target.checked })} style={{ width: 'auto' }} />
               <span>{p}</span>
             </label>
             <span className={styles.fine}>
@@ -105,7 +110,7 @@ export function RedditCitationPlanner() {
       </ol>
       <div className={styles.result} aria-live="polite">
         Named in {named} of {prompts.length} answers.{' '}
-        <button type="button" className={styles.secondary} onClick={() => saveRows([{ date: new Date().toISOString().slice(0, 10), named, total: prompts.length }, ...rows].slice(0, 24))}>
+        <button type="button" className={styles.secondary} onClick={() => saveRows([{ date: localDate(), named, total: prompts.length }, ...rows].slice(0, 24))}>
           Log this month
         </button>
       </div>

@@ -37,12 +37,13 @@ export function citationPrompts(i: CitationInput): string[] {
 export function redditSearches(i: CitationInput) {
   const g = (q: string) => 'https://www.google.com/search?q=' + encodeURIComponent(q);
   const r = (q: string) => 'https://www.reddit.com/search/?q=' + encodeURIComponent(q);
+  const sr = (q: string) => 'https://www.reddit.com/search/?type=sr&q=' + encodeURIComponent(q);
   return [
     { label: 'Reddit threads about ' + i.trade + ' in ' + i.city, url: g('site:reddit.com ' + i.trade + ' ' + i.city) },
     { label: '“Recommend” threads', url: g('site:reddit.com recommend ' + i.trade + ' ' + i.city + ' ' + i.state) },
-    { label: 'Your city subreddit', url: r(i.city + ' ' + i.state) },
+    { label: 'Your city subreddit', url: sr(i.city) },
     { label: 'Cost questions', url: r((i.services[0] || i.trade) + ' cost') },
-    { label: 'Trade subreddits', url: r(i.trade) },
+    { label: 'Trade subreddits', url: sr(i.trade) },
   ];
 }
 
