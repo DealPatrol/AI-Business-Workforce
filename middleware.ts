@@ -13,7 +13,10 @@ import {
   isExecutiveReceptionistHost,
   isFrontPorchGrowthHost,
   isLegacyHostPagePath,
+  isPlatformOrLocalHost,
 } from '@/lib/site-url';
+import { WHITE_LABEL_COOKIE, WHITE_LABEL_COOKIE_MAX_AGE } from '@/lib/white-label/cookie';
+import { loadBrandByHost } from '@/lib/white-label/load-brand';
 
 type CookieToSet = {
   name: string;
@@ -133,6 +136,41 @@ function executiveReceptionistAssetRewrite(request: NextRequest) {
   return NextResponse.rewrite(url);
 }
 
+/**
+ * Agency white-label login domains (Company → Whitelabel).
+ * Apex of a verified login domain serves the branded portal; other paths keep
+ * working with a brand cookie for login/desk chrome.
+ */
+async function whiteLabelHostResponse(request: NextRequest) {
+  const host = requestHost(request);
+  if (isPlatformOrLocalHost(host)) return null;
+  const { pathname } = request.nextUrl;
+  if (pathname.startsWith('/api/') || pathname.startsWith('/_next/')) return null;
+
+  const brand = await loadBrandByHost(hostnameOf(host)).catch(() => null);
+  if (!brand?.slug) return null;
+
+  let response: NextResponse;
+  if (pathname === '/' || pathname === '') {
+    const url = request.nextUrl.clone();
+    url.pathname = `/brand/${brand.slug}`;
+    response = NextResponse.rewrite(url);
+  } else if (pathname === '/login' && !request.nextUrl.searchParams.get('wl')) {
+    const url = request.nextUrl.clone();
+    url.searchParams.set('wl', brand.slug);
+    response = NextResponse.redirect(url);
+  } else {
+    response = NextResponse.next();
+  }
+
+  response.cookies.set(WHITE_LABEL_COOKIE, brand.slug, {
+    path: '/',
+    maxAge: WHITE_LABEL_COOKIE_MAX_AGE,
+    sameSite: 'lax',
+  });
+  return response;
+}
+
 export async function middleware(request: NextRequest) {
   const wwwRedirect = wwwExecutiveReceptionistRedirect(request);
   if (wwwRedirect) return wwwRedirect;
@@ -154,6 +192,9 @@ export async function middleware(request: NextRequest) {
 
   const standalone = standaloneAvaResponse(request);
   if (standalone) return standalone;
+
+  const whiteLabel = await whiteLabelHostResponse(request);
+  if (whiteLabel) return whiteLabel;
 
   const { pathname } = request.nextUrl;
   if (pathname === '/prospector/unsubscribe' && request.method === 'POST') {

@@ -1,0 +1,28 @@
+# Company white-label (agency branding)
+
+Modeled on HighLevel **Agency → Settings → Company → Whitelabel**. Signed-in owners open **Desk → White-label** (`/dashboard/company`) and configure:
+
+1. **Basic details** — company name, contact, address, agency vs business.
+2. **Whitelabel** — logo / icon / favicon URLs, primary + accent colors, portal slug, login domain, branded link domain, privacy/terms URLs, optional custom CSS, light/dark theme, hide “Powered by”.
+3. **Products** — toggle any product on this site (desk, Lead Finder, postcards, receptionist, reviews, etc.). Enabled products appear on the branded portal.
+
+## Apply the migration
+
+Run `supabase/migrations/20261212010000_white_label_companies.sql` in the Supabase SQL editor before saving settings.
+
+## How clients see the brand
+
+| Surface | Behavior |
+| --- | --- |
+| `/brand/[slug]` | Client portal listing enabled products |
+| `/brand/[slug]/p/[product]` | Product card → enter link sets `wl_brand` cookie and opens the product |
+| `/login?wl=[slug]` | Login chrome uses the agency logo/colors |
+| Custom login domain | CNAME subdomain → add host in Vercel Domains → root rewrites to `/brand/[slug]` |
+
+Domains must be **subdomains** (for example `app.youragency.com`), not the agency apex. DNS: CNAME to your Vercel project host (often `cname.vercel-dns.com`). SSL is issued after the domain is attached in Vercel.
+
+## Security notes
+
+- Logo and policy fields accept **https** URLs only.
+- Custom CSS is sanitized (no `@import`, no `javascript:` / `expression()`, no style/script tags). Custom JavaScript is not supported.
+- Public brand reads use RLS (`company_name` and `slug` non-empty). Owners manage their own row.

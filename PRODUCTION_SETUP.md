@@ -90,6 +90,10 @@ Still requires credentials/integration work before claiming live:
 
 Never commit secrets to GitHub. Configure them in Vercel/Supabase secret management.
 
+## Company white-label
+
+Apply `supabase/migrations/20261212010000_white_label_companies.sql` so signed-in owners can save agency branding at `/dashboard/company`. Custom login domains need a CNAME plus the same host added under Vercel → Project → Domains. See `docs/WHITE_LABEL.md`.
+
 ## YardMailer postcard imagery (MVP code present — not live without keys)
 
 Migrations:
