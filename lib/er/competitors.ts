@@ -6,6 +6,10 @@
 export const PRICES_CHECKED = '2026-11-22';
 export const PRICES_CHECKED_LABEL = 'November 22, 2026';
 
+/** Dialzara and Upfirst prices were read from their own pricing pages on this date (morning, Central time). */
+export const PRICES_CHECKED_DEC12 = '2026-12-12';
+export const PRICES_CHECKED_DEC12_LABEL = 'December 12, 2026';
+
 export type CompetitorPlan = { name: string; price: string; includes: string };
 
 export type Competitor = {
@@ -25,6 +29,8 @@ export type Competitor = {
   sourceUrl: string;
   sourceLabel: string;
   faqs: { q: string; a: string }[];
+  /** Set when this competitor was read on a different day from PRICES_CHECKED. */
+  checkedLabel?: string;
 };
 
 export const AVA_FACTS = {
@@ -246,7 +252,97 @@ export const COMPETITORS: Competitor[] = [
       },
     ],
   },
+  {
+    slug: 'ava-vs-dialzara',
+    name: 'Dialzara',
+    kind: 'AI receptionist',
+    oneLine: 'Dialzara is a self-serve AI receptionist with monthly plans that include talk minutes, plus a managed Done for You service.',
+    metaTitle: 'Ava vs Dialzara: AI Receptionist Price Comparison',
+    description: 'Ava vs Dialzara, with Dialzara prices from dialzara.com/pricing checked December 12, 2026. Included minutes, per-minute overage, and who each one fits.',
+    plans: [
+      { name: 'Business Lite', price: '$29/month', includes: '60 minutes, then $0.48/min' },
+      { name: 'Business Pro', price: '$99/month', includes: '220 minutes, then $0.45/min' },
+      { name: 'Business Plus', price: '$199/month', includes: '500 minutes, then $0.40/min' },
+      { name: 'Business Elite', price: '$349/month', includes: '1,000 minutes, then $0.35/min; initial prompt setup included' },
+      { name: 'Done for You', price: 'From $1,500/month', includes: 'Managed service, quoted' },
+    ],
+    billing: 'Monthly plan by included talk minutes. No contract, cancel any time.',
+    overage: 'Extra minutes bill at $0.48, $0.45, $0.40 or $0.35 per minute, depending on the plan.',
+    trial: '7-day free trial.',
+    example:
+      'Example: 100 calls a month, about three minutes each, is about 300 minutes. Dialzara Business Plus is $199 for 500 minutes. Ava Core is $397 for 300 AI minutes, then $0.35/min, with no setup fee.',
+    theyWin: [
+      'Lower price per minute on every plan.',
+      'A free trial, and a prompt you can edit yourself.',
+      'Warm transfers to your team on Pro and above.',
+    ],
+    avaWins: [
+      'Setup written for you from your website and notes, without moving to a $1,500/month managed tier.',
+      'Trade intake questions for HVAC, plumbing, roofing and more.',
+      'A callable demo shop at (256) 952-4935 before you pay.',
+    ],
+    sourceUrl: 'https://dialzara.com/pricing',
+    sourceLabel: 'dialzara.com/pricing',
+    checkedLabel: PRICES_CHECKED_DEC12_LABEL,
+    faqs: [
+      {
+        q: 'Is Dialzara cheaper than Ava?',
+        a: 'Yes, per minute. Dialzara Business Pro is $99 for 220 minutes. Ava Core costs more ($397 for 300 minutes) because setup and the trade script are done for you.',
+      },
+      {
+        q: 'Which one does the setup for me?',
+        a: 'Ava setup is done for you on every plan, with no setup fee. Dialzara plans are self-editable; its Elite plan includes initial prompt setup and its Done for You service starts at $1,500 a month.',
+      },
+    ],
+  },
+  {
+    slug: 'ava-vs-upfirst',
+    name: 'Upfirst',
+    kind: 'AI receptionist',
+    oneLine: 'Upfirst is an AI answering service billed by calls per month, with texting, scheduling and transfers listed on every plan.',
+    metaTitle: 'Ava vs Upfirst: AI Answering Service Price Comparison',
+    description: 'Ava vs Upfirst, with Upfirst prices from upfirst.ai/pricing checked December 12, 2026. Per-call plans vs Ava’s flat monthly minutes.',
+    plans: [
+      { name: 'Starter', price: '$24.95/month ($20 billed annually)', includes: '30 calls, then $1.50 per extra call' },
+      { name: 'Premium', price: '$59.95/month ($48 billed annually)', includes: '90 calls, then $1 per extra call' },
+      { name: 'Pro', price: '$159.95/month ($128 billed annually)', includes: '300 calls, then 75¢ per extra call' },
+      { name: 'Scale', price: '$299/month ($240 billed annually)', includes: '600 calls, then 70¢ per extra call' },
+    ],
+    billing: 'Per call each month. Upfirst says spam calls do not count toward call volume.',
+    overage: 'Extra calls bill at $1.50, $1, 75¢ or 70¢ each, depending on the plan.',
+    trial: '14-day free trial; Upfirst says no card is required.',
+    example:
+      'Example: 100 calls a month. Upfirst Premium is $59.95 for 90 calls plus 10 extra at $1, about $69.95. Ava Core is $397 for 300 AI minutes, then $0.35/min, with no setup fee.',
+    theyWin: [
+      'Much lower price at most call volumes.',
+      'Two-way texting and calendar booking listed on every plan.',
+      'A 14-day free trial.',
+    ],
+    avaWins: [
+      'Setup done for you on every plan; Upfirst lists white-glove onboarding only on Scale and Enterprise.',
+      'Trade-specific intake questions and a callable demo shop at (256) 952-4935.',
+      'Billed by minutes, so a caller who rings back twice is not counted as extra calls.',
+    ],
+    sourceUrl: 'https://upfirst.ai/pricing',
+    sourceLabel: 'upfirst.ai/pricing',
+    checkedLabel: PRICES_CHECKED_DEC12_LABEL,
+    faqs: [
+      {
+        q: 'Is Upfirst cheaper than Ava?',
+        a: 'Yes. Upfirst Premium is $59.95 a month for 90 calls. Ava Core is $397 for 300 AI minutes. Ava is for shops that want setup and trade scripts done for them.',
+      },
+      {
+        q: 'Does Ava book appointments like Upfirst?',
+        a: 'No. Ava emails you the lead and call summary and you schedule the job. Upfirst lists calendar booking on every plan.',
+      },
+    ],
+  },
 ];
+
+/** The day this competitor’s prices were read. */
+export function checkedLabelFor(c: Competitor): string {
+  return c.checkedLabel ?? PRICES_CHECKED_LABEL;
+}
 
 export function getCompetitor(slug: string) {
   return COMPETITORS.find((c) => c.slug === slug);

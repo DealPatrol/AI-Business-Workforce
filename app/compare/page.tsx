@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ErBreadcrumbs, ErShell, erStyles as s } from '@/components/er/ErSite';
 import { breadcrumbNode, executiveReceptionistOrganization, faqNode, jsonLdGraph } from '@/lib/ava/structured-data';
-import { AVA_FACTS, COMPETITORS, PRICES_CHECKED_LABEL } from '@/lib/er/competitors';
+import { AVA_FACTS, COMPETITORS, PRICES_CHECKED_DEC12_LABEL, PRICES_CHECKED_LABEL } from '@/lib/er/competitors';
 import { requestHost } from '@/lib/seo/request-host';
 import { FpgCompareHub } from '@/components/fpg/CompareHub';
 import { ER_ICON_METADATA, ER_OG_IMAGE, ER_OG_IMAGE_ALT } from '@/lib/er/page-meta';
@@ -11,13 +11,13 @@ import { EXECUTIVE_RECEPTIONIST_ORIGIN, isExecutiveReceptionistHost } from '@/li
 export const dynamic = 'force-dynamic';
 
 const title = 'Compare AI Receptionists: Ava vs Smith.ai, Ruby, Rosie';
-const description = `Ava compared with Smith.ai, Ruby, Goodcall, Rosie, My AI Front Desk and Quo Sona. Prices from each company’s own pricing page, checked ${PRICES_CHECKED_LABEL}.`;
+const description = `Ava compared with Smith.ai, Ruby, Goodcall, Rosie, My AI Front Desk, Quo Sona, Dialzara and Upfirst. Prices from each company’s own pricing page, checked ${PRICES_CHECKED_LABEL} or later.`;
 const canonical = `${EXECUTIVE_RECEPTIONIST_ORIGIN}/compare`;
 
 const FAQS = [
   {
     q: 'Where do these prices come from?',
-    a: `Each comparison links to the company’s own pricing page. They were read on ${PRICES_CHECKED_LABEL}. Prices change, so check the linked page before you buy.`,
+    a: `Each comparison links to the company’s own pricing page. They were read on ${PRICES_CHECKED_LABEL} (Dialzara and Upfirst on ${PRICES_CHECKED_DEC12_LABEL}). Prices change, so check the linked page before you buy.`,
   },
   {
     q: 'Is Ava the cheapest AI receptionist?',
@@ -69,7 +69,7 @@ export default async function ComparePage() {
           <p className={s.eyebrow}>Compare AI receptionists</p>
           <h1>Ava next to the receptionists you are pricing.</h1>
           <p className={s.lede}>
-            Published prices from each company’s own pricing page, checked {PRICES_CHECKED_LABEL}. Where another option is cheaper or does
+            Published prices from each company’s own pricing page, checked {PRICES_CHECKED_LABEL} (Dialzara and Upfirst {PRICES_CHECKED_DEC12_LABEL}). Where another option is cheaper or does
             something Ava doesn’t, the page says so.
           </p>
         </div>
@@ -130,7 +130,7 @@ export default async function ComparePage() {
               </tbody>
             </table>
           </div>
-          <p className={s.note}>Prices checked {PRICES_CHECKED_LABEL} on each company’s own pricing page. Each comparison links its source.</p>
+          <p className={s.note}>Prices checked {PRICES_CHECKED_LABEL} (Dialzara and Upfirst {PRICES_CHECKED_DEC12_LABEL}) on each company’s own pricing page. Each comparison links its source.</p>
         </div>
       </section>
       <section className={`${s.section} ${s.faq}`}>
