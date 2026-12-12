@@ -158,7 +158,6 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         "type": "ul",
         "items": [
-          "**Text-Back:** $97/month, no AI voice, waitlist until carrier verification.",
           "**Core:** $397/month for 300 AI minutes, then $0.35/min, with no setup fee.",
           "**Elite:** $789/month for 1,000 AI minutes, then $0.25/min, with no setup fee."
         ]
@@ -350,7 +349,6 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         "type": "ul",
         "items": [
-          "**Text-Back:** $97/month, no AI voice, waitlist until carrier verification.",
           "**Core:** $397/month for 300 AI minutes, then $0.35/min, with no setup fee.",
           "**Elite:** $789/month for 1,000 AI minutes, then $0.25/min, with no setup fee. "
         ]

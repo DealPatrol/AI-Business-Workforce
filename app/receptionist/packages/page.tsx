@@ -188,15 +188,9 @@ export default function PackagesPage() {
                         </td>
                         <td>{plan.perMinuteLabel}</td>
                         <td>
-                          {plan.purchasable ? (
-                            <TrackedCheckoutLink className={styles.btnGhost} href={`/api/checkout?plan=${key}`} plan={key}>
-                              Get {plan.label}
-                            </TrackedCheckoutLink>
-                          ) : (
-                            <a className={styles.btnGhost} href="/missed-call">
-                              Join the waitlist
-                            </a>
-                          )}
+                          <TrackedCheckoutLink className={styles.btnGhost} href={`/api/checkout?plan=${key}`} plan={key}>
+                            Get {plan.label}
+                          </TrackedCheckoutLink>
                         </td>
                       </tr>
                     );

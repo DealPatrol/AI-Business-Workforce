@@ -353,7 +353,9 @@ function AvaOnboardingForm() {
   }
 
   const selectedPlanRaw = (prefill.plan || searchParams.get('plan') || 'starter').toLowerCase();
-  const selectedPlan: AvaPlanKey = isAvaPlanKey(selectedPlanRaw) ? selectedPlanRaw : 'starter';
+  const selectedPlanKey: AvaPlanKey = isAvaPlanKey(selectedPlanRaw) ? selectedPlanRaw : 'starter';
+  // Text-Back is not offered publicly, so an old textback link falls back to Core.
+  const selectedPlan: AvaPlanKey = AVA_PLANS[selectedPlanKey].purchasable ? selectedPlanKey : 'core';
   const isStoreOnboarding = selectedPlanRaw === 'store';
 
   return (
@@ -489,7 +491,7 @@ function AvaOnboardingForm() {
               </p>
               {!isStoreOnboarding ? (
                 <div className={toolStyles.plans} role="radiogroup" aria-label="Pick your plan">
-                  {AVA_PLAN_KEYS.map((key) => (
+                  {AVA_PLAN_KEYS.filter((key) => AVA_PLANS[key].purchasable).map((key) => (
                     <label key={key}>
                       <input
                         type="radio"

@@ -36,6 +36,8 @@ const nextConfig: NextConfig = {
       { source: '/dispatch', destination: `${er}/`, permanent: true },
       { source: '/dispatch/:slug', destination: `${er}/ava/:slug`, permanent: true },
       { source: '/reviews', destination: '/reputation', permanent: true },
+      // The missed-call text-back waitlist page is retired; send visitors to the Alabama receptionist page.
+      { source: '/missed-call', destination: '/ai-receptionist-alabama', permanent: true },
       { source: '/lead-finder', destination: '/dashboard/prospector', permanent: true },
     ];
   },
