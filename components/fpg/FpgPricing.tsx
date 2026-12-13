@@ -6,6 +6,10 @@ import {
   CITATION_SPRINT_PAYMENT_URL,
   FOUND_PAYMENT_URL,
   RECOMMENDED_PAYMENT_URL,
+  ANNUAL_PREPAY,
+  ANNUAL_PREPAY_LABELS,
+  EXTRA_LOCATION,
+  annualPaymentUrl,
 } from '@/lib/fpg/aeo-offer';
 
 export function FpgPricingTop() {
@@ -72,6 +76,62 @@ export function FpgPricingTop() {
           Found has no setup fee. Recommended includes a $1,250 setup fee, billed at checkout. Market Leader
           and Pay When Named are set up by email at <a href={`mailto:${FPG_PUBLIC_EMAIL}`}>{FPG_PUBLIC_EMAIL}</a>. Or{' '}
           <Link href="/ai-search-visibility#gap-report">request a free Gap Report</Link>.
+        </p>
+      </section>
+      <section className={fpg.section} id="annual-and-locations">
+        <span className={fpg.kicker}>Prepay and add-ons</span>
+        <h2 className={fpg.h2}>Pay for a year, get 2 months free.</h2>
+        <p className={fpg.body}>
+          Prepay 12 months of Found or Recommended and pay for 10. Recommended setup is waived when you prepay the first term.
+        </p>
+        <div className={fpg.tableWrap}>
+          <table className={fpg.table}>
+            <thead>
+              <tr>
+                <th scope="col">Plan</th>
+                <th scope="col">Monthly</th>
+                <th scope="col">Annual prepay</th>
+                <th scope="col" />
+              </tr>
+            </thead>
+            <tbody>
+              {(['found', 'recommended'] as const).map((key) => {
+                const plan = ANNUAL_PREPAY[key];
+                const url = annualPaymentUrl(key);
+                const saves = key === 'found' ? ANNUAL_PREPAY_LABELS.foundSaves : ANNUAL_PREPAY_LABELS.recommendedSaves;
+                const annualLabel = key === 'found' ? ANNUAL_PREPAY_LABELS.found : ANNUAL_PREPAY_LABELS.recommended;
+                return (
+                  <tr key={key}>
+                    <td>{plan.name}</td>
+                    <td>${plan.monthly.toLocaleString('en-US')}/mo</td>
+                    <td>
+                      {annualLabel} once a year <span className={fpg.fine}>(you save {saves})</span>
+                    </td>
+                    <td>
+                      {url ? (
+                        <a className={fpg.secondary} href={url}>
+                          Prepay {plan.name} for a year
+                        </a>
+                      ) : (
+                        <a
+                          className={fpg.secondary}
+                          href={`mailto:${FPG_PUBLIC_EMAIL}?subject=${encodeURIComponent(`Annual prepay: ${plan.name}`)}`}
+                        >
+                          Email to prepay {plan.name}
+                        </a>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <h2 className={fpg.h2} style={{ marginTop: 28 }}>Need another location or service line?</h2>
+        <p className={fpg.body}>
+          Add an extra location or service line to Found or Recommended for {EXTRA_LOCATION.foundRecommendedLabel} a month each, including that
+          location&rsquo;s Google Business Profile and listing work. Each extra Market Leader location is {EXTRA_LOCATION.marketLeaderLabel} a month.
+          Extra locations are set up by email at <a href={`mailto:${FPG_PUBLIC_EMAIL}`}>{FPG_PUBLIC_EMAIL}</a>, not at checkout.
         </p>
       </section>
       <section className={fpg.section} id="receptionist-plans">
