@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SuiteShell } from '@/components/suite/SuiteShell';
-import { InvoicingWaitlistForm } from '@/components/suite/InvoicingWaitlistForm';
+import { GapReportForm } from '@/components/visibility/GapReportForm';
+import visibility from '@/components/visibility/visibility.module.css';
 import avaStyles from '@/components/ava-home/ava-home.module.css';
 import { DESK_TOOLS } from '@/lib/desk-tools';
 import { frontPorchLocalBusiness, faqNode } from '@/lib/ava/structured-data';
@@ -128,7 +129,7 @@ export default function SuiteHomePage() {
             show you which shop they name instead, and list the 5 biggest gaps on one page. No card, no call required.
           </p>
           <div className={fpg.actions}>
-            <Link className={fpg.primary} href="/ai-search-visibility#gap-report">
+            <Link className={fpg.primary} href="#gap-report">
               Get my free Gap Report
             </Link>
             <Link className={fpg.secondary} href="/are-you-the-answer">
@@ -143,6 +144,18 @@ export default function SuiteHomePage() {
             <a href={FPG_PUBLIC_PHONE_HREF}>{FPG_PUBLIC_PHONE}</a>. Need the phone answered? That is our sister brand,{' '}
             <a href={ER_HOME}>Executive Receptionist</a>.
           </p>
+        </section>
+
+        <section className={fpg.section} id="gap-report" aria-labelledby="home-gap-title">
+          <span className={fpg.kicker}>Free · no card · about 2 minutes to fill in</span>
+          <h2 className={fpg.h2} id="home-gap-title">Get your free AI Visibility Gap Report.</h2>
+          <p className={fpg.body}>
+            Tell us your shop, your trade and your towns. We check who ChatGPT, Google AI Overviews and Perplexity name for the questions your
+            customers ask, then email you the 5 biggest gaps. The report is yours to keep whether or not you hire us.
+          </p>
+          <div className={visibility.main} style={{ paddingBottom: 0 }}>
+            <GapReportForm source="Homepage" />
+          </div>
         </section>
 
         <section className={fpg.section} id="plans">
@@ -337,23 +350,15 @@ export default function SuiteHomePage() {
             need an account first.
           </p>
           <ul className={avaStyles.tiles}>
-            {DESK_TOOLS.map((tool) => (
-              <li key={tool.key} id={tool.key === 'invoices' ? 'invoicing' : undefined}>
-                {tool.key === 'invoices' ? (
-                  <div className={avaStyles.tile}>
-                    <h3>{tool.name}</h3>
-                    <p>{tool.what}</p>
-                    <InvoicingWaitlistForm />
-                  </div>
-                ) : (
-                  <Link className={avaStyles.tile} href={tool.href}>
-                    <h3>{tool.name}</h3>
-                    <p>{tool.what}</p>
-                    <span className={`${avaStyles.tileMeta} ${tool.status === 'live' ? avaStyles.tileMetaLive : ''}`}>
-                      {tool.status === 'waitlist' ? 'Waitlist' : tool.signedIn ? 'In your desk' : 'Open'}
-                    </span>
-                  </Link>
-                )}
+            {DESK_TOOLS.filter((tool) => tool.status !== 'waitlist').map((tool) => (
+              <li key={tool.key}>
+                <Link className={avaStyles.tile} href={tool.href}>
+                  <h3>{tool.name}</h3>
+                  <p>{tool.what}</p>
+                  <span className={`${avaStyles.tileMeta} ${tool.status === 'live' ? avaStyles.tileMetaLive : ''}`}>
+                    {tool.signedIn ? 'In your desk' : 'Open'}
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
