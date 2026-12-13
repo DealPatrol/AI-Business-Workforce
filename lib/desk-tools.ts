@@ -101,14 +101,6 @@ export const DESK_TOOLS: readonly DeskTool[] = [
     status: 'live',
   },
   {
-    key: 'missed-call',
-    name: 'Missed-call text-back',
-    what: 'A lighter option: a missed caller gets a text from your business.',
-    href: '/missed-call',
-    signedIn: false,
-    status: 'waitlist',
-  },
-  {
     key: 'google-profile',
     name: 'Google Business Profile',
     what: 'Get your profile set up or cleaned up so callers find you.',

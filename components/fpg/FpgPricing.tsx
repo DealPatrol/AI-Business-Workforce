@@ -55,8 +55,7 @@ export function FpgPricingTop() {
           </table>
         </div>
         <p className={fpg.fine}>
-          Not included anywhere on this site: ranking guarantees, review gating, or mail sent without your approval. Missed-call text-back is a{' '}
-          <Link href="/missed-call">waitlist</Link>, not a live product.
+          Not included anywhere on this site: ranking guarantees, review gating, or mail sent without your approval.
         </p>
         <div className={fpg.actions} style={{ marginTop: 20 }}>
           <a className={fpg.secondary} href={CITATION_SPRINT_PAYMENT_URL}>
