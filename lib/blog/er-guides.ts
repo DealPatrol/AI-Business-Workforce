@@ -17,7 +17,7 @@ function post(input: Omit<BlogPost, 'words' | 'site' | 'published'>): BlogPost {
 }
 
 const AVA_PLANS_LINE =
-  'Executive Receptionist (Ava) public plans: Text-Back is $97 a month with no AI voice and is on the waitlist until carrier verification. Core is $397 a month for 300 AI minutes, then $0.35 a minute, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25 a minute, with no setup fee. Extra minutes are added to the next invoice.';
+  'Executive Receptionist (Ava) public plans: Core is $397 a month for 300 AI minutes, then $0.35 a minute, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25 a minute, with no setup fee. Extra minutes are added to the next invoice.';
 
 export const ER_GUIDE_POSTS: BlogPost[] = [
   post({

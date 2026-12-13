@@ -1,7 +1,7 @@
 import { headers } from 'next/headers';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CheckCircle2, Leaf, MapPin, Phone } from 'lucide-react';
+import { BrandMark } from '@/components/white-label/BrandMark';
 import {
   formatRecipientAddress,
   hashRequestSource,
@@ -11,6 +11,8 @@ import {
 import { createAdminClient } from '@/lib/supabase/admin';
 import { imageryBucket } from '@/lib/imagery/auth';
 import { getPublicRecipientImagery } from '@/lib/imagery/public-imagery';
+import { brandCssVariables } from '@/lib/white-label/theme';
+import { resolveProductBrand } from '@/lib/white-label/resolve-request';
 import EstimateRequestForm from './estimate-request-form';
 import styles from './qr-page.module.css';
 
@@ -28,6 +30,7 @@ const BASE_COLUMNS = `
   concept_image_url,
   concept_summary,
   campaigns!inner (
+    owner_id,
     business_name,
     business_phone,
     business_email,
@@ -93,10 +96,12 @@ async function loadPublicRecipient(
 
 type PageProps = {
   params: Promise<{ token: string }>;
+  searchParams: Promise<{ wl?: string }>;
 };
 
-export default async function RecipientPage({ params }: PageProps) {
+export default async function RecipientPage({ params, searchParams }: PageProps) {
   const { token } = await params;
+  const { wl } = await searchParams;
   if (!PUBLIC_TOKEN_PATTERN.test(token)) notFound();
 
   const supabase = createAdminClient();
@@ -119,14 +124,28 @@ export default async function RecipientPage({ params }: PageProps) {
   const business = recipient.campaigns;
   // Only human-approved Current/After, via fresh short-lived signed URLs from the private bucket.
   const imagery = await getPublicRecipientImagery(supabase, recipient, imageryBucket());
+  const brand = await resolveProductBrand({
+    wl,
+    ownerId: business.owner_id,
+    productKey: 'postcards',
+  });
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} style={brand ? brandCssVariables(brand) : undefined}>
       <nav className={styles.nav}>
-        <Link href="/" className={styles.brand}>
-          <span><Leaf size={18} /></span>
-          {business.business_name}
-        </Link>
+        <BrandMark
+          brand={brand}
+          className={styles.brand}
+          keepFallbackLabel
+          fallback={
+            <>
+              <span>
+                <Leaf size={18} />
+              </span>
+              {business.business_name}
+            </>
+          }
+        />
         {business.business_phone && (
           <a className={styles.phone} href={`tel:${business.business_phone}`}>
             <Phone size={15} /> {business.business_phone}

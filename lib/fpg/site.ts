@@ -21,11 +21,11 @@ export const FPG_LOCAL_ORIGIN = 'https://fpg-local-growth.vercel.app';
 export const FPG_PLANS: Array<{ key: string; name: string; price: string; period: string; blurb: string; bullets: string[]; href: string; badge?: string }> = [
   {
     key: 'reviews',
-    name: 'Reviews + Text-Back',
+    name: 'Reviews',
     price: '$79',
     period: '/month',
-    blurb: 'The two features shops use most, without a contract.',
-    bullets: ['Text-message review requests', 'Missed-call text-back', 'Review page and QR code for the truck', 'AI-drafted review replies you approve'],
+    blurb: 'Review requests for your shop, without a contract.',
+    bullets: ['Text-message review requests', 'Review page and QR code for the truck', 'AI-drafted review replies you approve'],
     href: `${FPG_LOCAL_ORIGIN}/signup?plan=reviews`,
   },
   {
@@ -42,8 +42,8 @@ export const FPG_PLANS: Array<{ key: string; name: string; price: string; period
     name: 'Front Porch Complete',
     price: '$149',
     period: '/month',
-    blurb: 'Profile, reviews and text-back in one plan.',
-    bullets: ['Everything in Local Profile', 'Everything in Reviews + Text-Back', 'Priority setup with Cole'],
+    blurb: 'Profile and reviews in one plan.',
+    bullets: ['Everything in Local Profile', 'Everything in Reviews', 'Priority setup with Cole'],
     href: `${FPG_LOCAL_ORIGIN}/signup?plan=complete`,
     badge: 'Best value',
   },
@@ -136,7 +136,6 @@ export function fpgFooterColumns(): Array<{ title: string; links: FpgLink[] }> {
       title: 'Services',
       links: [
         ...FPG_SERVICES.map(({ href, label }) => ({ href, label })),
-        { href: '/missed-call', label: 'Missed-call text-back (waitlist)' },
         { href: '/pricing', label: 'Pricing' },
       ],
     },

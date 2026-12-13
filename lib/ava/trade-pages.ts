@@ -1536,7 +1536,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'Is there a local rate?',
-        a: 'No. The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee.',
+        a: 'No. The same two plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee.',
       },
       {
         q: 'Which Gadsden trades is it set up for?',
@@ -1681,7 +1681,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'What does it cost?',
-        a: 'The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Month to month, cancel anytime.',
+        a: 'The same two plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Month to month, cancel anytime.',
       },
       {
         q: 'Can Ava book the visit?',
@@ -1774,7 +1774,7 @@ export const AVA_GUIDES: AvaGuide[] = [
       },
       {
         q: 'What does it cost?',
-        a: 'The same five plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Month to month, cancel anytime.',
+        a: 'The same two plans apply statewide: Core is $397 a month for 300 AI minutes, then $0.35/min, with no setup fee. Elite is $789 a month for 1,000 AI minutes, then $0.25/min, includes the AI Answer Guarantee, and has no setup fee. Month to month, cancel anytime.',
       },
       {
         q: 'Can I keep my number?',

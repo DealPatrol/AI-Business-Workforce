@@ -117,6 +117,24 @@ export function isFrontPorchGrowthHost(hostHeader: string | null | undefined) {
   return FRONT_PORCH_GROWTH_HOSTS.has(hostnameOf(hostHeader));
 }
 
+/**
+ * Hosts that are never treated as agency white-label domains.
+ * Custom login domains must be customer subdomains (app.agency.com), not these.
+ */
+export function isPlatformOrLocalHost(hostHeader: string | null | undefined) {
+  const host = hostnameOf(hostHeader);
+  if (!host) return true;
+  if (host === 'localhost' || host.endsWith('.localhost')) return true;
+  if (host === '127.0.0.1' || host === '0.0.0.0') return true;
+  if (host.endsWith('.vercel.app')) return true;
+  if (host === LEGACY_VERCEL_HOST) return true;
+  if (FRONT_PORCH_GROWTH_HOSTS.has(host)) return true;
+  if (EXECUTIVE_RECEPTIONIST_HOSTS.has(host)) return true;
+  const siteHost = hostnameOf(getSiteUrl());
+  if (siteHost && host === siteHost) return true;
+  return false;
+}
+
 /** Absolute executivereceptionist.com URL, for links from Front Porch Growth pages. */
 export function executiveReceptionistUrl(path: string) {
   return absoluteUrl(EXECUTIVE_RECEPTIONIST_ORIGIN, path);

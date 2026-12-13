@@ -2,6 +2,10 @@
 
 The public homepage is the Front Porch Growth suite at `/`: YardMailer postcards, Executive Receptionist, Lead Finder, and an invoicing waitlist. The previous YardMailer homepage is `/postcards`. Old anchors `/#how` and `/#package` 308-redirect to those sections on `/postcards`. `/#demo10`, `/demo10`, and `/api/demo10-payment` 308-redirect to `/postcards`. Apply `supabase/migrations/008_invoicing_waitlist.sql` before the invoicing form can save.
 
+## Company white-label
+
+Agencies can rebrand any product under **Desk → White-label** (`/dashboard/company`): logo, colors, login domain, policy URLs, and per-product toggles (HighLevel-style Company → Whitelabel). Clients use `/brand/[slug]` or a custom subdomain. Apply `supabase/migrations/20261212010000_white_label_companies.sql` first. Details: `docs/WHITE_LABEL.md`.
+
 # YardMailer
 
 AI-powered business automation platform focused on measurable outcomes for service businesses.

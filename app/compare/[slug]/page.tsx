@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ErBreadcrumbs, ErShell, erStyles as s } from '@/components/er/ErSite';
 import { AVA_DEMO_LINE } from '@/lib/ava/demo-line';
 import { avaSoftwareNode, breadcrumbNode, executiveReceptionistOrganization, faqNode, jsonLdGraph } from '@/lib/ava/structured-data';
-import { AVA_FACTS, COMPETITORS, PRICES_CHECKED_LABEL, getCompetitor } from '@/lib/er/competitors';
+import { AVA_FACTS, COMPETITORS, checkedLabelFor, getCompetitor } from '@/lib/er/competitors';
 import { EXECUTIVE_RECEPTIONIST_ORIGIN } from '@/lib/site-url';
 
 export function generateStaticParams() {
@@ -33,7 +33,7 @@ export default async function CompetitorPage({ params }: { params: Promise<{ slu
     ...c.faqs,
     {
       q: `When were ${c.name}’s prices checked?`,
-      a: `On ${PRICES_CHECKED_LABEL}, from ${c.sourceLabel}. Prices change, so confirm on their page before you buy.`,
+      a: `On ${checkedLabelFor(c)}, from ${c.sourceLabel}. Prices change, so confirm on their page before you buy.`,
     },
     {
       q: 'What does Ava cost?',
@@ -70,7 +70,7 @@ export default async function CompetitorPage({ params }: { params: Promise<{ slu
               See Ava pricing
             </Link>
           </div>
-          <p className={s.fine}>Prices checked {PRICES_CHECKED_LABEL}.</p>
+          <p className={s.fine}>Prices checked {checkedLabelFor(c)}.</p>
         </div>
       </section>
 
@@ -123,7 +123,7 @@ export default async function CompetitorPage({ params }: { params: Promise<{ slu
             </table>
           </div>
           <p className={s.note}>
-            {c.name} prices from <a href={c.sourceUrl} rel="noreferrer">{c.sourceLabel}</a>, checked {PRICES_CHECKED_LABEL}.
+            {c.name} prices from <a href={c.sourceUrl} rel="noreferrer">{c.sourceLabel}</a>, checked {checkedLabelFor(c)}.
           </p>
         </div>
       </section>

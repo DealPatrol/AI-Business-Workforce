@@ -222,7 +222,7 @@ export async function POST(req: NextRequest) {
     if (!AVA_PLANS[avaPlan].purchasable) {
       return checkoutError(
         req,
-        'Text-Back is on the waitlist until carrier verification is approved.',
+        'Something went wrong, call (256) 952-4935 or try again.',
         409,
         '/missed-call',
       );

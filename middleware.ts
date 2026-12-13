@@ -13,7 +13,10 @@ import {
   isExecutiveReceptionistHost,
   isFrontPorchGrowthHost,
   isLegacyHostPagePath,
+  isPlatformOrLocalHost,
 } from '@/lib/site-url';
+import { WHITE_LABEL_COOKIE, WHITE_LABEL_COOKIE_MAX_AGE } from '@/lib/white-label/cookie';
+import { loadBrandByHost } from '@/lib/white-label/load-brand';
 
 type CookieToSet = {
   name: string;
@@ -133,6 +136,52 @@ function executiveReceptionistAssetRewrite(request: NextRequest) {
   return NextResponse.rewrite(url);
 }
 
+function setBrandCookie(response: NextResponse, slug: string) {
+  response.cookies.set(WHITE_LABEL_COOKIE, slug, {
+    path: '/',
+    maxAge: WHITE_LABEL_COOKIE_MAX_AGE,
+    sameSite: 'lax',
+  });
+}
+
+type WhiteLabelAction =
+  | { kind: 'respond'; response: NextResponse }
+  | { kind: 'continue'; slug: string }
+  | null;
+
+/**
+ * Agency white-label login domains (Company → Whitelabel).
+ * Root rewrites to the portal; other paths continue so /login /desk /dashboard
+ * still get Supabase session refresh, with the brand cookie applied afterward.
+ */
+async function whiteLabelHostAction(request: NextRequest): Promise<WhiteLabelAction> {
+  const host = requestHost(request);
+  if (isPlatformOrLocalHost(host)) return null;
+  const { pathname } = request.nextUrl;
+  if (pathname.startsWith('/api/') || pathname.startsWith('/_next/')) return null;
+
+  const brand = await loadBrandByHost(hostnameOf(host)).catch(() => null);
+  if (!brand?.slug) return null;
+
+  if (pathname === '/' || pathname === '') {
+    const url = request.nextUrl.clone();
+    url.pathname = `/brand/${brand.slug}`;
+    const response = NextResponse.rewrite(url);
+    setBrandCookie(response, brand.slug);
+    return { kind: 'respond', response };
+  }
+
+  if (pathname === '/login' && !request.nextUrl.searchParams.get('wl')) {
+    const url = request.nextUrl.clone();
+    url.searchParams.set('wl', brand.slug);
+    const response = NextResponse.redirect(url);
+    setBrandCookie(response, brand.slug);
+    return { kind: 'respond', response };
+  }
+
+  return { kind: 'continue', slug: brand.slug };
+}
+
 export async function middleware(request: NextRequest) {
   const wwwRedirect = wwwExecutiveReceptionistRedirect(request);
   if (wwwRedirect) return wwwRedirect;
@@ -155,6 +204,10 @@ export async function middleware(request: NextRequest) {
   const standalone = standaloneAvaResponse(request);
   if (standalone) return standalone;
 
+  const whiteLabel = await whiteLabelHostAction(request);
+  if (whiteLabel?.kind === 'respond') return whiteLabel.response;
+  const brandSlug = whiteLabel?.kind === 'continue' ? whiteLabel.slug : null;
+
   const { pathname } = request.nextUrl;
   if (pathname === '/prospector/unsubscribe' && request.method === 'POST') {
     const url = request.nextUrl.clone();
@@ -162,15 +215,23 @@ export async function middleware(request: NextRequest) {
     return NextResponse.rewrite(url);
   }
 
-  if (!pathname.startsWith('/dashboard') && pathname !== '/login' && pathname !== '/desk') {
-    return NextResponse.next();
+  const needsAuthRefresh =
+    pathname.startsWith('/dashboard') || pathname === '/login' || pathname === '/desk';
+
+  if (!needsAuthRefresh) {
+    const response = NextResponse.next();
+    if (brandSlug) setBrandCookie(response, brandSlug);
+    return response;
   }
 
   let response = NextResponse.next({ request });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
-  if (!url || !key) return response;
+  if (!url || !key) {
+    if (brandSlug) setBrandCookie(response, brandSlug);
+    return response;
+  }
 
   const supabase = createServerClient(url, key, {
     cookies: {
@@ -188,6 +249,7 @@ export async function middleware(request: NextRequest) {
   });
 
   await supabase.auth.getUser();
+  if (brandSlug) setBrandCookie(response, brandSlug);
   return response;
 }
 

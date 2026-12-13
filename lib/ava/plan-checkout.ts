@@ -52,7 +52,7 @@ export async function startAvaPlanCheckout(input: {
 }) {
   if (!AVA_PLANS[input.planKey].purchasable) {
     return {
-      error: 'Text-Back is on the waitlist until carrier verification is approved.',
+      error: 'Something went wrong, call (256) 952-4935 or try again.',
       status: 409 as const,
     };
   }

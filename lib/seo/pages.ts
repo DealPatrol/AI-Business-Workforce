@@ -214,13 +214,6 @@ const PAGES = {
     titleMode: 'absolute',
     receptionist: false,
   },
-  '/missed-call': {
-    title: 'Missed-Call Text-Back waitlist | Front Porch Growth',
-    description:
-      'Waitlist for missed-call callback texts from Executive Receptionist, sent on behalf of your business after carrier verification.',
-    titleMode: 'absolute',
-    receptionist: false,
-  },
   '/sms': {
     title: 'SMS terms | Front Porch Growth',
     description:
@@ -378,6 +371,25 @@ const PAGES = {
     titleMode: 'template',
     receptionist: false,
   },
+  '/dashboard/company': {
+    title: 'Company white-label',
+    description: 'Brand login, portals, and any product on this site with your logo, colors, and domains.',
+    titleMode: 'template',
+    receptionist: false,
+  },
+  '/brand/[slug]': {
+    title: 'Branded portal',
+    description: 'White-labeled product portal for agency clients.',
+    titleMode: 'template',
+    receptionist: false,
+  },
+  '/brand/[slug]/p/[product]': {
+    title: 'Branded product',
+    description: 'Open a white-labeled product under your agency brand.',
+    titleMode: 'template',
+    receptionist: false,
+  },
+
   '/prospector/unsubscribe': {
     title: 'Unsubscribe',
     description: ROOT_DESCRIPTION,
