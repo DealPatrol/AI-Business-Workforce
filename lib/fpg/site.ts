@@ -24,7 +24,7 @@ export const FPG_PLANS: Array<{ key: string; name: string; price: string; period
     name: 'Reviews',
     price: '$79',
     period: '/month',
-    blurb: 'The two features shops use most, without a contract.',
+    blurb: 'Review requests for your shop, without a contract.',
     bullets: ['Text-message review requests', 'Review page and QR code for the truck', 'AI-drafted review replies you approve'],
     href: `${FPG_LOCAL_ORIGIN}/signup?plan=reviews`,
   },
