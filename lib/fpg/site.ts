@@ -135,7 +135,6 @@ export function fpgFooterColumns(): Array<{ title: string; links: FpgLink[] }> {
       title: 'Services',
       links: [
         ...FPG_SERVICES.map(({ href, label }) => ({ href, label })),
-        { href: '/missed-call', label: 'Missed-call text-back (waitlist)' },
         { href: '/pricing', label: 'Pricing' },
       ],
     },

@@ -111,14 +111,6 @@ export const WHITE_LABEL_PRODUCTS: readonly WhiteLabelProduct[] = [
     group: 'receptionist',
   },
   {
-    key: 'missed-call',
-    name: 'Missed-call text-back',
-    what: 'Text-back waitlist / offer page.',
-    href: '/missed-call',
-    sourcePath: '/missed-call',
-    group: 'receptionist',
-  },
-  {
     key: 'visual-canvasser',
     name: 'AI inspiration photos',
     what: 'Before/after concept photos for homeowners.',
@@ -147,5 +139,6 @@ export function whiteLabelProductKeys() {
 }
 
 export function isWhiteLabelProductKey(key: string) {
-  return PRODUCT_BY_KEY.has(key);
+  // Retired product: still accepted so a company that enabled it earlier can save unchanged.
+  return PRODUCT_BY_KEY.has(key) || key === 'missed-call';
 }
