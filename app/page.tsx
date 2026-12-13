@@ -19,7 +19,7 @@ const description = seo.description;
 const HOME_FAQS = [
   {
     q: 'What is Front Porch Growth?',
-    a: 'Front Porch Growth is a set of marketing tools for home-service shops. The main plans are $79 a month for review requests and missed-call text-back, $99 for a done-for-you Google profile, and $149 for both. We also do AI Search Visibility (HVAC, plumbing, electrical and roofing), YardMailer postcards, Google Business Profile setup, a free SEO and AI-visibility grader, Lead Scout, and review-request tools. Cole Collins built it in Hanceville, Alabama.',
+    a: 'Front Porch Growth is a set of marketing tools for home-service shops. The main plans are $79 a month for review requests, $99 for a done-for-you Google profile, and $149 for both. We also do AI Search Visibility (HVAC, plumbing, electrical and roofing), YardMailer postcards, Google Business Profile setup, a free SEO and AI-visibility grader, Lead Scout, and review-request tools. Cole Collins built it in Hanceville, Alabama.',
   },
   {
     q: 'Where is the AI receptionist?',
