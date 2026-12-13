@@ -17,7 +17,10 @@ export type FpgLink = { href: string; label: string; detail?: string };
 
 export const FPG_LOCAL_ORIGIN = 'https://fpg-local-growth.vercel.app';
 
-/** The lead offer: three flat monthly plans, no contract. Checkout lives on the Front Porch Growth Local app. */
+/**
+ * The lead offer: three flat monthly plans, no contract. Each button opens live Stripe Checkout on this site
+ * (/buy/fpg/<plan>), and falls back to the Front Porch Growth Local signup page until the plan's price is configured.
+ */
 export const FPG_PLANS: Array<{ key: string; name: string; price: string; period: string; blurb: string; bullets: string[]; href: string; badge?: string }> = [
   {
     key: 'reviews',
@@ -26,7 +29,7 @@ export const FPG_PLANS: Array<{ key: string; name: string; price: string; period
     period: '/month',
     blurb: 'Review requests for your shop, without a contract.',
     bullets: ['Text-message review requests', 'Review page and QR code for the truck', 'AI-drafted review replies you approve'],
-    href: `${FPG_LOCAL_ORIGIN}/signup?plan=reviews`,
+    href: '/buy/fpg/reviews',
   },
   {
     key: 'profile',
@@ -35,7 +38,7 @@ export const FPG_PLANS: Array<{ key: string; name: string; price: string; period
     period: '/month',
     blurb: 'A busy, active Google profile, done for you.',
     bullets: ['3 Google Business Profile posts a week', 'Replies drafted for every review', 'Weekly Google Maps rank grid', 'Monthly profile checkup'],
-    href: `${FPG_LOCAL_ORIGIN}/signup?plan=profile`,
+    href: '/buy/fpg/profile',
   },
   {
     key: 'complete',
@@ -44,7 +47,7 @@ export const FPG_PLANS: Array<{ key: string; name: string; price: string; period
     period: '/month',
     blurb: 'Profile and reviews in one plan.',
     bullets: ['Everything in Local Profile', 'Everything in Reviews', 'Priority setup with Cole'],
-    href: `${FPG_LOCAL_ORIGIN}/signup?plan=complete`,
+    href: '/buy/fpg/complete',
     badge: 'Best value',
   },
 ];

@@ -171,7 +171,7 @@ export default function SuiteHomePage() {
               </li>
             ))}
           </ul>
-          <p className={fpg.fine}>Per location, billed monthly. Setup takes about 5 minutes and needs no card. Want the done-for-you AI search work instead? <Link href="/ai-search-visibility">See AI Search Visibility</Link>.</p>
+          <p className={fpg.fine}>Per location, billed monthly through Stripe. Cancel anytime. Want the done-for-you AI search work instead? <Link href="/ai-search-visibility">See AI Search Visibility</Link>.</p>
         </section>
 
         <section className={fpg.section} id="why">
