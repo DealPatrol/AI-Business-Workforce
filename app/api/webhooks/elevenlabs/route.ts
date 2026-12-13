@@ -3,6 +3,7 @@ import { verifyElevenLabsSignature } from '@/lib/ava/elevenlabs-signature';
 import { extractPostCallLead, savePostCallLead } from '@/lib/ava/post-call-lead';
 import { fallbackLeadHtml, fallbackLeadSubject } from '@/lib/ava/lead-safety';
 import { avaOwnerEmail, escapeHtml, sendResendEmail } from '@/lib/ava/mail';
+import { handlePersonalCall, isPersonalAgent } from '@/lib/ava/personal-line';
 import { isDemoAgent, runDemoAfterCallSms, type DemoAfterCallEnv } from '@/lib/ava/demo-aftercall-sms';
 
 export const dynamic = 'force-dynamic';
@@ -47,7 +48,8 @@ export async function POST(req: NextRequest) {
   try {
     // Unknown agent ids (public demo, Executive Receptionist, canceled shops) return
     // { skipped: true, reason: 'ignored_agent' } with no lead, email, or SMS.
-    const result = await savePostCallLead(lead);
+    // Cole's own phone line (AVA_PERSONAL_AGENT_ID) is not a customer: one email to him, nothing else.
+    const result = isPersonalAgent(lead.agentId) ? await handlePersonalCall(event, lead) : await savePostCallLead(lead);
     // Public demo line only: optional after-call texts (off unless AVA_DEMO_AFTERCALL_SMS_ENABLED). Statuses only.
     const demoSms = isDemoAgent(lead.agentId) ? await runDemoAfterCallSms({ lead, event }, process.env as DemoAfterCallEnv) : undefined;
     return NextResponse.json({ received: true, ...result, ...(demoSms ? { demo_sms: demoSms } : {}) });
