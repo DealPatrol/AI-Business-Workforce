@@ -4,7 +4,8 @@ Ava can answer Cole Collins's own phone instead of a business line. It is a sepa
 
 - Agent: "Ava — Cole Collins Personal Receptionist" (`agent_6901m9q3xq9kedasadahxjd3sp2s`).
 - It takes a message only: it never quotes prices, books or promises a callback time, gives out Cole's number, or mentions texting.
-- Post-call data collection: caller_name, caller_phone, company, relationship, need, call_details, service_requested, property_address, urgency (+ urgency_reason), best_time_to_call, caller_email, call_type, escalation_reason.
+- Flow: greet and ask the name, "I will let Cole know you called, what message would you like me to pass on to him?", a friendly chat, then "Thanks for calling, Cole will be in touch shortly." The callback number comes from caller ID; a different number the caller offers is saved as `other_number_offered`.
+- Post-call data collection: caller_name, need, message_for_cole, call_details, company, relationship, service_requested, property_address, urgency (+ urgency_reason), best_time_to_call, other_number_offered, caller_email, call_type, escalation_reason.
 
 ## Turning on the email summary
 

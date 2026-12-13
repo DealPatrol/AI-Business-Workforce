@@ -12,7 +12,8 @@ const event = {
       transcript_summary: 'Dale from Dale Roofing wants Cole to call about the Smith job.',
       data_collection_results: {
         caller_name: { value: 'Dale Reed' },
-        caller_phone: { value: '2565550142' },
+        message_for_cole: { value: 'Gutters are done, needs a signed sheet.' },
+        other_number_offered: { value: '2565550199' },
         company: { value: 'Dale Roofing' },
         need: { value: 'Wants a callback about the Smith job' },
         call_details: { value: 'Gutters on the Smith job are done; needs a signed sheet.' },
@@ -23,7 +24,7 @@ const event = {
         call_type: { value: 'existing_job' },
       },
     },
-    metadata: { call_duration_secs: 90 },
+    metadata: { call_duration_secs: 90, phone_call: { external_number: '+12565550142' } },
     transcript: [{ role: 'user', message: 'Hi', time_in_call_secs: 1 }],
   },
 };
@@ -41,7 +42,9 @@ describe('personal line', () => {
     const lead = extractPostCallLead(event)!;
     const record = extractPersonalRecord(event, lead);
     assert.equal(record.callerName, 'Dale Reed');
-    assert.equal(record.callerPhone, '+12565550142');
+    assert.equal(record.callerPhone, '+12565550142'); // caller ID
+    assert.equal(record.otherNumber, '+12565550199');
+    assert.equal(record.message, 'Gutters are done, needs a signed sheet.');
     assert.equal(record.company, 'Dale Roofing');
     assert.equal(record.bestTime, 'After 3 PM weekdays');
     assert.equal(record.urgency, 'today');
@@ -51,6 +54,8 @@ describe('personal line', () => {
     assert.match(html, /Dale Roofing/);
     assert.match(html, /Crew leaves Friday/);
     assert.match(html, /tel:\+12565550142/);
+    assert.match(html, /Different number offered/);
+    assert.match(html, /signed sheet/);
   });
 
   it('shows Not provided for empty fields and escapes caller text', () => {

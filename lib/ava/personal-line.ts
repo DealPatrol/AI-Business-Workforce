@@ -24,6 +24,8 @@ export function isPersonalAgent(agentId: string | undefined | null, env: Record<
 export type PersonalCallRecord = {
   callerName: string;
   callerPhone: string;
+  otherNumber: string;
+  message: string;
   company: string;
   relationship: string;
   need: string;
@@ -61,7 +63,10 @@ export function extractPersonalRecord(event: unknown, lead: ExtractedCallLead): 
   const pick = (key: string, max: number) => collectedValue(collected, key).slice(0, max);
   return {
     callerName: pick('caller_name', 200) || lead.callerName,
-    callerPhone: toE164(pick('caller_phone', 40)) || lead.callerPhone,
+    // The number they called from (caller ID) is the callback number; a different number is only a note.
+    callerPhone: lead.callerPhone,
+    otherNumber: toE164(pick('other_number_offered', 40)) || pick('other_number_offered', 40),
+    message: pick('message_for_cole', 2000),
     company: pick('company', 200),
     relationship: pick('relationship', 200),
     need: pick('need', 500) || lead.need,
@@ -101,8 +106,10 @@ export function personalEmailHtml(record: PersonalCallRecord, lead: ExtractedCal
     '<tr><td style="padding:4px 12px 4px 0"><b>Callback</b></td><td>' + phone + '</td></tr>' +
     row('Company', record.company) +
     row('Relationship', record.relationship) +
+    row('Message for you', record.message) +
+    (record.otherNumber ? row('Different number offered', record.otherNumber) : '') +
     row('Why they called', record.need) +
-    row('Details', record.details) +
+    row('Other details', record.details) +
     row('Service wanted', record.service) +
     row('Job / property address', record.address) +
     row('Urgency', urgency) +
