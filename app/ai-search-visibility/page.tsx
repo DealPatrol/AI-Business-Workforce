@@ -224,7 +224,7 @@ function jsonLd() {
   };
 }
 
-type PageProps = { searchParams: Promise<{ paid?: string | string[]; setup?: string | string[] }> };
+type PageProps = { searchParams: Promise<{ paid?: string | string[]; setup?: string | string[]; offer?: string | string[] }> };
 
 const FREE_REPORT_HREF = '/are-you-the-answer';
 
@@ -254,7 +254,13 @@ export default async function AiSearchVisibilityPage({ searchParams }: PageProps
   const params = await searchParams;
   const thankYou = paidThankYouMessage(params.paid, params.setup);
   return (
-    <SuiteShell>
+    <SuiteShell
+      footerMeta={
+        <>
+          Front Porch Growth · Hanceville, Alabama · <a href="mailto:hello@frontporchgrowth.com">hello@frontporchgrowth.com</a>
+        </>
+      }
+    >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()).replace(/</g, '\\u003c') }} />
       <main className={styles.main}>
         {thankYou ? (
@@ -272,7 +278,10 @@ export default async function AiSearchVisibilityPage({ searchParams }: PageProps
               site, YouTube and LinkedIn. Alabama first, now nationwide. Start with a free Gap Report that shows who AI names and why.
             </p>
             <div className={styles.actions}>
-              <a className={styles.primary} href="#gap-report">
+              <a className={styles.primary} href="?offer=ai-visibility-snapshot#gap-report">
+                Get your free AI Visibility Snapshot
+              </a>
+              <a className={styles.secondary} href="#gap-report">
                 Request my free Gap Report
               </a>
               <a className={styles.secondary} href="#pricing">
@@ -505,7 +514,13 @@ export default async function AiSearchVisibilityPage({ searchParams }: PageProps
             We ask 10 questions your customers ask, show who AI names instead of you, compare your profile, reviews and
             listings with theirs, and list the 5 fixes that matter most. Free, no card.
           </p>
-          <GapReportForm source="AI search visibility" />
+          <GapReportForm
+            source={
+              (Array.isArray(params.offer) ? params.offer[0] : params.offer) === 'ai-visibility-snapshot'
+                ? 'AI Visibility Snapshot'
+                : 'AI search visibility'
+            }
+          />
         </section>
 
         <section className={styles.closing} aria-labelledby="closing-title">
