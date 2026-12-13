@@ -4,6 +4,7 @@ import { extractPostCallLead, savePostCallLead } from '@/lib/ava/post-call-lead'
 import { fallbackLeadHtml, fallbackLeadSubject } from '@/lib/ava/lead-safety';
 import { avaOwnerEmail, escapeHtml, sendResendEmail } from '@/lib/ava/mail';
 import { handlePersonalCall, isPersonalAgent } from '@/lib/ava/personal-line';
+import { runPersonalTextBack, type PersonalTextBackEnv } from '@/lib/ava/personal-textback';
 import { isDemoAgent, runDemoAfterCallSms, type DemoAfterCallEnv } from '@/lib/ava/demo-aftercall-sms';
 
 export const dynamic = 'force-dynamic';
@@ -52,7 +53,9 @@ export async function POST(req: NextRequest) {
     const result = isPersonalAgent(lead.agentId) ? await handlePersonalCall(event, lead) : await savePostCallLead(lead);
     // Public demo line only: optional after-call texts (off unless AVA_DEMO_AFTERCALL_SMS_ENABLED). Statuses only.
     const demoSms = isDemoAgent(lead.agentId) ? await runDemoAfterCallSms({ lead, event }, process.env as DemoAfterCallEnv) : undefined;
-    return NextResponse.json({ received: true, ...result, ...(demoSms ? { demo_sms: demoSms } : {}) });
+    // Personal line text-back: off unless PERSONAL_LINE_TEXTBACK_ENABLED, needs verbal consent, toll-free sender only.
+    const personalTextBack = isPersonalAgent(lead.agentId) ? await runPersonalTextBack({ lead, event }, process.env as PersonalTextBackEnv) : undefined;
+    return NextResponse.json({ received: true, ...result, ...(demoSms ? { demo_sms: demoSms } : {}), ...(personalTextBack ? { personal_textback: personalTextBack } : {}) });
   } catch (error) {
     console.error('ElevenLabs post-call webhook failed', error);
     // Keep the lead safe even if every retry fails: email the operator the details now.
