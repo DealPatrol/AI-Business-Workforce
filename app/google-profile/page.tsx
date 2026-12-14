@@ -91,8 +91,7 @@ export default function GoogleProfilePage() {
         <p>
           A profile goes stale fast: holiday hours, new services, unanswered reviews. Optional monthly{' '}
           <Link href="/google-profile/management">Google profile care</Link> is $99 a month (4 posts, details kept current, drafted
-          review replies) or $179 a month (8 posts, every review answered, photo uploads). Pair it with an AI receptionist in an{' '}
-          <a href="https://executivereceptionist.com/receptionist/packages">Executive Receptionist bundle</a> from $159 a month.
+          review replies) or $179 a month (8 posts, every review answered, photo uploads).
         </p>
         <h2>Common Google profile mistakes we fix</h2>
         <ul>

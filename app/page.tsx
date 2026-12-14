@@ -24,7 +24,7 @@ const HOME_FAQS = [
   },
   {
     q: 'Where is the AI receptionist?',
-    a: 'Ava, the AI receptionist, lives at Executive Receptionist (executivereceptionist.com). Front Porch Growth links there instead of republishing that product. Core on that site is $397 a month for 300 AI minutes, then $0.35 a minute, with no setup fee.',
+    a: 'Ava, the AI receptionist, lives at Executive Receptionist (executivereceptionist.com). Front Porch Growth links there instead of republishing that product.',
   },
   {
     q: 'What does a YardMailer postcard cost?',

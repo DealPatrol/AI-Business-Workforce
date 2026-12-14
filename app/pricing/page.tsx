@@ -117,7 +117,7 @@ export default async function PricingPage({ searchParams }: { searchParams?: Pro
       url: pageUrl,
       itemListElement: onReceptionistSite
         ? avaOfferNodes(`${pageUrl}#plans`)
-        : [...avaOfferNodes(`${pageUrl}#plans`), ...postcardPublicOffers(`${pageUrl}#other-products`)],
+        : postcardPublicOffers(`${pageUrl}#other-products`),
     },
   ]);
   const layout = (
@@ -131,12 +131,12 @@ export default async function PricingPage({ searchParams }: { searchParams?: Pro
     return layout;
   }
 
-  // Front Porch Growth: its own services first, then the sister brand's plans (kept so /pricing#plans checkout returns still land).
+  // Front Porch Growth: its own services only. The Executive Receptionist plans are not republished here;
+  // #plans is kept as an anchor so older /pricing#plans links still land on the sister-brand pointer.
   return (
     <SuiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }} />
       <FpgPricingTop planThanks={planThanks} />
-      <OfferPricingLayout variant="section" showTopbar={false} />
     </SuiteShell>
   );
 }

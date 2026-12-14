@@ -43,6 +43,46 @@ const SHARED_FACTS = `Cole Collins, based in Hanceville, Alabama, operates Execu
 - Reputation / review requests: https://frontporchgrowth.com/reputation and https://tryreputationflow.com/
 `;
 
+const FPG_SHARED_FACTS = `Cole Collins, based in Hanceville, Alabama, operates Executive Receptionist and Front Porch Growth as sister brands, plus other small sites listed at the end of this file. Phone (256) 595-3354. Demo line for the AI receptionist: (256) 952-4935. Inbound only: Ava does not make cold calls or send cold texts.
+
+## Executive Receptionist (Ava)
+- Home: https://executivereceptionist.com/
+- Ava is the receptionist's name. Executive Receptionist is the product and business.
+- Ava answers forwarded business calls 24/7, asks the questions the owner approves (name, callback number, address, what they need, how urgent), and emails the lead.
+- The shop keeps its existing number and forwards missed or after-hours calls.
+- Channels today: inbound phone calls and a website chat box from one agent.
+- Ava does not quote prices the owner has not approved, and does not give technical, legal, or medical advice. She captures the caller’s details and emails the summary. She does not book appointments or put visits on a calendar.
+- For HVAC, plumbing, and other home-service shops.
+- Try it: call (256) 952-4935. She answers as Porchlight Heating & Air, a made-up HVAC company. Browser demo: https://executivereceptionist.com/receptionist-demo
+- Plans, month to month, no free pilot, no setup fee: Core $397/mo (300 AI minutes, then $0.35/min), Core + Answer $594/mo, Elite $789/mo (1,000 AI minutes, then $0.25/min). Overage on Core and Elite is a manual invoice item, not a Checkout line. https://executivereceptionist.com/pricing
+- Packages (Ava + Google Business Profile care): Profile Care $99/mo, Profile Care Plus $179/mo, bundles Answered & Found $159/mo (Starter + Care), Booked & Found $259/mo (Growth + Care), Front of the Map $499/mo (Pro + Care Plus); bundles include the $99 Google profile setup. https://executivereceptionist.com/receptionist/packages
+- Book a free 15-minute demo (package finder runs in the browser): https://executivereceptionist.com/receptionist/book-a-demo
+- HVAC page: https://executivereceptionist.com/hvac
+- Plumbing answering guide: https://executivereceptionist.com/ava/ai-answering-service-for-plumbers
+- After-hours HVAC calls: https://executivereceptionist.com/blog/after-hours-hvac-calls
+- After-hours plumbing calls: https://executivereceptionist.com/blog/after-hours-plumbing-calls
+- Industries: https://executivereceptionist.com/industries · Comparisons: https://executivereceptionist.com/compare · Free tools: https://executivereceptionist.com/tools · Call scripts: https://executivereceptionist.com/templates
+- Alabama service area (same plans statewide, operated from Hanceville in Cullman County; no local offices claimed): Alabama HVAC & plumbing https://executivereceptionist.com/ava/ai-receptionist-for-hvac-and-plumbing-in-alabama · Cullman https://executivereceptionist.com/ava/ai-answering-service-cullman-al · Huntsville https://executivereceptionist.com/ava/ai-answering-service-huntsville-al · Gadsden https://executivereceptionist.com/ava/ai-answering-service-gadsden-al · Birmingham https://executivereceptionist.com/ava/ai-answering-service-birmingham-al · Decatur https://executivereceptionist.com/ava/ai-answering-service-decatur-al · Albertville & Guntersville https://executivereceptionist.com/ava/ai-answering-service-albertville-guntersville-al · Anniston & Oxford https://executivereceptionist.com/ava/ai-answering-service-anniston-oxford-al · Tuscaloosa & Northport https://executivereceptionist.com/ava/ai-answering-service-tuscaloosa-al · Montgomery & River Region https://executivereceptionist.com/ava/ai-answering-service-montgomery-al · Florence & Muscle Shoals https://executivereceptionist.com/ava/ai-answering-service-florence-muscle-shoals-al · Alabama contractors hub https://executivereceptionist.com/ava/ai-answering-service-for-contractors-alabama · Alabama roofers https://executivereceptionist.com/ava/ai-answering-service-for-roofers-alabama
+- AI receptionist vs voicemail: https://executivereceptionist.com/ava/ai-receptionist-vs-voicemail
+- Price comparisons (each competitor's prices read from its own pricing page; Dialzara and Upfirst checked December 12, 2026): Smith.ai https://executivereceptionist.com/compare/ava-vs-smith-ai · Ruby https://executivereceptionist.com/compare/ava-vs-ruby · Goodcall https://executivereceptionist.com/compare/ava-vs-goodcall · Rosie https://executivereceptionist.com/compare/ava-vs-rosie · My AI Front Desk https://executivereceptionist.com/compare/ava-vs-my-ai-front-desk · Quo Sona https://executivereceptionist.com/compare/ava-vs-quo-sona · Dialzara https://executivereceptionist.com/compare/ava-vs-dialzara · Upfirst https://executivereceptionist.com/compare/ava-vs-upfirst
+- Holiday phone coverage (Christmas Eve Thu Dec 24 and Christmas Fri Dec 25, 2026; New Year's Eve Thu Dec 31, 2026 and New Year's Day Fri Jan 1, 2027): free planner that writes a holiday greeting, carrier forwarding codes, a checklist and notes for whoever answers. Ava's plans cost the same on holidays as any other day. https://executivereceptionist.com/tools/holiday-call-coverage-planner
+- Trades covered with their own pages: HVAC https://executivereceptionist.com/hvac · plumbers https://executivereceptionist.com/ava/ai-answering-service-for-plumbers · roofers https://executivereceptionist.com/ava/ai-answering-service-for-roofers · electricians https://executivereceptionist.com/ava/ai-answering-service-for-electricians
+
+## Front Porch Growth
+- Home: https://frontporchgrowth.com/
+- Marketing services for home-service shops: YardMailer postcards, Google Business Profile setup, a free SEO and AI-visibility grader, Lead Scout, and review-request tools.
+- YardMailer postcards show a homeowner a concept for their own property, with a QR code to request an estimate. The shop approves the design, audience, and cost before anything is mailed. Pricing: https://frontporchgrowth.com/pricing
+- Receptionist product pages live only on executivereceptionist.com. Front Porch Growth links there instead of republishing that sales copy.
+- Free grader: https://frontporchgrowth.com/ai-visibility (no ranking guarantees)
+- Google Business Profile: setup $99 one time (https://frontporchgrowth.com/google-profile); monthly management $99/mo Profile Care or $179/mo Profile Care Plus (https://frontporchgrowth.com/google-profile/management); bundles with the Executive Receptionist AI receptionist from $159/mo.
+- AI Search Visibility (done for you, for local home-service trades: HVAC, plumbing, electrical, roofing, lawn and similar, plus agency partners; Alabama first, nationwide): https://frontporchgrowth.com/ai-search-visibility (free Gap Report, $497 Citation Sprint, plans Found $1,997 / Recommended $3,497 / Market Leader from $6,997 a month (Found has no setup fee; Recommended and Market Leader have setup fees), with process-only guarantees: Sprint delivered within 10 business days or the $497 is refunded; approved fixes live within 14 days or the next month is free; a report every Friday or that month is free; all monthly deliverables completed or that month is half off (no promise of being named or cited); weekly prompt tracking and a transparent report every Friday; covers Google Business Profile, entity and schema, directories, reviews, answer pages multiplied into video, LinkedIn and community answers)
+- AI Search Visibility for software and SaaS companies: https://frontporchgrowth.com/ai-search-for-saas (display prices only, no checkout on the page: $1,000 one-time AI Visibility Report, or $2,000/mo AI Search Engineering where SEO and AEO fixes ship as GitHub pull requests — schema, llms.txt, comparison and alternatives pages, FAQ content, internal links, metadata, sitemap. Free sample report checks on-site signals only and does not query ChatGPT.)
+- Who does AI cite?: https://frontporchgrowth.com/who-does-ai-cite (free. Lists directories, chambers, local news and trade sites AI answers often cite. Checked rows were read from a public page. Suggested rows were not. Does not query ChatGPT, Perplexity, or Google AI. Draft outreach only; nothing is sent. No checkout.)
+- Field guides: https://frontporchgrowth.com/ai-search-visibility/hvac, https://frontporchgrowth.com/ai-search-visibility/plumbing, https://frontporchgrowth.com/ai-search-visibility/electrical, https://frontporchgrowth.com/ai-search-visibility/roofing
+- Google Business Profile setup: https://frontporchgrowth.com/google-profile
+- Reputation / review requests: https://frontporchgrowth.com/reputation and https://tryreputationflow.com/
+`;
+
 const ER_INTRO = `# Executive Receptionist
 
 > Executive Receptionist is an AI phone receptionist named Ava for HVAC, plumbing, and other small businesses. It is operated by Cole Collins in Hanceville, Alabama. The sister marketing brand is Front Porch Growth (frontporchgrowth.com).
@@ -75,7 +115,8 @@ export function llmsTxtForHost(hostHeader: string | null | undefined) {
   const er = isExecutiveReceptionistHost(hostHeader);
   const intro = er ? ER_INTRO : FPG_INTRO;
   const fpgPages = er ? `${erPageCopies()}\n` : `${fpgLlmsSection()}\n`;
-  return `${intro}\n${SHARED_FACTS}\n${fpgPages}${sisterList()}\n${contact()}`;
+  const shared = er ? SHARED_FACTS : FPG_SHARED_FACTS;
+  return `${intro}\n${shared}\n${fpgPages}${sisterList()}\n${contact()}`;
 }
 
 export function llmsFullTxtForHost(hostHeader: string | null | undefined) {

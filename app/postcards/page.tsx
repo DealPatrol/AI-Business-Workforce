@@ -248,19 +248,6 @@ export default function HomePage() {
         </a>
       </section>
 
-      <section className={styles.avaSection}>
-        <div>
-          <small>OPTIONAL ADD-ON</small>
-          <h2>Want someone answering the leads your campaign creates?</h2>
-          <p>
-            Executive Receptionist is a separate AI receptionist add-on for businesses that want 24/7 call coverage. The postcard campaign remains the main service.
-          </p>
-        </div>
-        <Link href="https://executivereceptionist.com/">
-          See Executive Receptionist add-on <ArrowRight size={16} />
-        </Link>
-      </section>
-
       <footer className={styles.footer}>
         <Link className={styles.brand} href="/postcards">
           <span>

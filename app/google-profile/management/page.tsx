@@ -4,11 +4,10 @@ import { TrackedCheckoutLink } from '@/components/analytics/TrackedCheckoutLink'
 import { SuiteShell } from '@/components/suite/SuiteShell';
 import { ProfileCareForm } from '@/components/fpg/ProfileCareForm';
 import styles from '@/components/er/editorial.module.css';
-import { GBP_BUNDLES, GBP_CARE, GBP_SETUP, usd } from '@/lib/ava/gbp-packages';
-import { AVA_PLANS } from '@/lib/ava/pricing';
+import { GBP_CARE, GBP_SETUP, usd } from '@/lib/ava/gbp-packages';
 import { faqNode, jsonLdGraph } from '@/lib/ava/structured-data';
 import { metadataTitle, pageSeo, renderedTitle } from '@/lib/seo/pages';
-import { absoluteSiteUrl, executiveReceptionistUrl } from '@/lib/site-url';
+import { absoluteSiteUrl } from '@/lib/site-url';
 
 const PATH = '/google-profile/management';
 const seo = pageSeo(PATH);
@@ -37,7 +36,7 @@ const FAQS = [
   },
   {
     q: 'Do I need the $99 setup first?',
-    a: `Setup is ${GBP_SETUP.priceLabel} and is charged with your first month: categories, services, description, photos, hours and a review QR code. Already paid for setup? Email hello@frontporchgrowth.com before you start and we will start you without it. Bundles with the Executive Receptionist AI receptionist include the setup.`,
+    a: `Setup is ${GBP_SETUP.priceLabel} and is charged with your first month: categories, services, description, photos, hours and a review QR code. Already paid for setup? Email hello@frontporchgrowth.com before you start and we will start you without it. `,
   },
   {
     q: 'Who owns the profile?',
@@ -53,7 +52,7 @@ const FAQS = [
   },
   {
     q: 'Can you answer the calls the profile brings in?',
-    a: `Yes, through the sister brand Executive Receptionist. Its AI receptionist, Ava, answers missed and after-hours calls. Bundles start at ${usd(GBP_BUNDLES[0]?.monthlyCents ?? 0)} a month with the profile setup included.`,
+    a: 'Phone answering is a separate product from the sister brand Executive Receptionist, on its own site: executivereceptionist.com.',
   },
 ];
 
@@ -147,25 +146,6 @@ export default async function GoogleProfileManagementPage({ searchParams }: Page
                   </article>
                 );
               })}
-              <article className={styles.card}>
-                <span className={styles.badge}>With an AI receptionist</span>
-                <h3>Bundles with Ava</h3>
-                <p className={styles.price}>
-                  {usd(GBP_BUNDLES[0]?.monthlyCents ?? 0)}
-                  <small>/month and up</small>
-                </p>
-                <ul className={styles.list}>
-                  {GBP_BUNDLES.map((b) => (
-                    <li key={b.key}>
-                      {b.label}: {usd(b.monthlyCents)}/mo (Ava {AVA_PLANS[b.plan].label} + {GBP_CARE[b.care].label})
-                    </li>
-                  ))}
-                  <li>$99 profile setup included</li>
-                </ul>
-                <a className={styles.btnGhost} href={executiveReceptionistUrl('/receptionist/packages')}>
-                  See bundles on Executive Receptionist
-                </a>
-              </article>
             </div>
           </div>
         </section>

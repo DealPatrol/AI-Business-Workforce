@@ -30,10 +30,13 @@ export function blogPostUrl(post: Pick<BlogPost, 'site' | 'slug'>) {
   return absoluteUrl(blogOrigin(post.site), `/blog/${post.slug}`);
 }
 
-/** Executive Receptionist host lists only its own articles. Front Porch Growth lists all of them. */
+/** Receptionist articles that Front Porch Growth does not list (they stay on executivereceptionist.com). */
+export const FPG_UNLISTED_BLOG_SLUGS = ['missed-call-text-back-vs-ai-receptionist'] as const;
+
+/** Executive Receptionist host lists only its own articles. Front Porch Growth lists all of them except the unlisted ones. */
 export function blogPostsForHost(hostHeader: string | null | undefined) {
   if (isExecutiveReceptionistHost(hostHeader)) return BLOG_POSTS.filter((post) => post.site === 'er');
-  return BLOG_POSTS;
+  return BLOG_POSTS.filter((post) => !(FPG_UNLISTED_BLOG_SLUGS as readonly string[]).includes(post.slug));
 }
 
 export function blogPostsForSite(site: BlogSite) {
