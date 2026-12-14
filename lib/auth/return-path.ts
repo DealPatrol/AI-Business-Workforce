@@ -7,6 +7,8 @@ const ALLOWED_RETURN_PATHS = new Set([
   '/dashboard/bookings',
   '/dashboard/prospector',
   '/dashboard/prospector/settings',
+  '/dashboard/aerial-leads',
+  '/pressure-washing/start',
 ]);
 
 const BRAND_PORTAL = /^\/brand\/[a-z0-9]([a-z0-9-]{0,46}[a-z0-9])?(\/p\/[a-z0-9-]+)?$/;
