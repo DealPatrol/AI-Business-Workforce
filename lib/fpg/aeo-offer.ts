@@ -110,6 +110,49 @@ export function paidThankYouMessage(
   return null;
 }
 
+/** 12 months for the price of 10 ("2 months free"). Applies to the monthly AI Search Visibility plans. */
+export const ANNUAL_PREPAY_MONTHS_PAID = 10;
+
+export function annualPrepayCents(monthlyDollars: number) {
+  return monthlyDollars * ANNUAL_PREPAY_MONTHS_PAID * 100;
+}
+
+function dollars(value: number) {
+  return `$${value.toLocaleString('en-US')}`;
+}
+
+export const ANNUAL_PREPAY = {
+  found: { name: 'Found', monthly: AEO_PRICES.found, annual: AEO_PRICES.found * ANNUAL_PREPAY_MONTHS_PAID },
+  recommended: { name: 'Recommended', monthly: AEO_PRICES.recommended, annual: AEO_PRICES.recommended * ANNUAL_PREPAY_MONTHS_PAID },
+} as const;
+
+export const ANNUAL_PREPAY_LABELS = {
+  found: dollars(ANNUAL_PREPAY.found.annual),
+  recommended: dollars(ANNUAL_PREPAY.recommended.annual),
+  foundSaves: dollars(AEO_PRICES.found * 2),
+  recommendedSaves: dollars(AEO_PRICES.recommended * 2),
+} as const;
+
+/**
+ * Stripe Payment Link URLs for annual prepay. EMPTY ON PURPOSE: no annual Stripe prices exist yet, and creating
+ * live Stripe objects needs Cole's approval. While a URL is empty the pricing page shows an email link instead
+ * of a pay button, so nothing points at a link that does not exist. Paste the buy.stripe.com URL here once the
+ * annual price and link are created (Found $19,970 once a year; Recommended $34,970 once a year).
+ */
+export const ANNUAL_PAYMENT_URLS: { found: string; recommended: string } = { found: '', recommended: '' };
+
+export function annualPaymentUrl(plan: 'found' | 'recommended', urls: { found: string; recommended: string } = ANNUAL_PAYMENT_URLS) {
+  const url = urls[plan];
+  return /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_]+$/.test(url) ? url : '';
+}
+
+export const EXTRA_LOCATION = {
+  foundRecommendedMonthly: AEO_PRICES.extraLocationFoundRec,
+  marketLeaderMonthly: AEO_PRICES.extraLocationMarketLeader,
+  foundRecommendedLabel: dollars(AEO_PRICES.extraLocationFoundRec),
+  marketLeaderLabel: dollars(AEO_PRICES.extraLocationMarketLeader),
+} as const;
+
 export const MONTHLY_OFFERS: Array<{ name: string; price: number }> = [
   { name: 'Found', price: AEO_PRICES.found },
   { name: 'Recommended', price: AEO_PRICES.recommended },
