@@ -39,9 +39,9 @@ export const LEAD_LIST_COLUMNS = ['business_name', 'website', 'email', 'city', '
 
 /** Fictional rows. The page labels them "sample format". */
 export const SAMPLE_ROWS = [
-  { business_name: 'Example Dental Studio', website: 'example.com', email: 'office@example.com', city: 'Huntsville', state: 'AL' },
+  { business_name: 'Example HVAC Co', website: 'example.com', email: 'office@example.com', city: 'Huntsville', state: 'AL' },
   { business_name: 'Sample Roofing Co.', website: 'example.net', email: 'info@example.net', city: 'Macon', state: 'GA' },
-  { business_name: 'Demo Law Group', website: 'example.org', email: 'contact@example.org', city: 'Knoxville', state: 'TN' },
+  { business_name: 'Demo Plumbing Co', website: 'example.org', email: 'contact@example.org', city: 'Knoxville', state: 'TN' },
 ] as const;
 
 

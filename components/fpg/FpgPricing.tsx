@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import fpg from '@/components/fpg/fpg.module.css';
 import { fpgPriceRowsData } from '@/lib/fpg/prices';
-import { ER_HOME, FPG_PUBLIC_EMAIL } from '@/lib/fpg/site';
+import { ER_PRICING, FPG_PUBLIC_EMAIL } from '@/lib/fpg/site';
 import {
   CITATION_SPRINT_PAYMENT_URL,
   FOUND_PAYMENT_URL,
@@ -140,11 +140,12 @@ export function FpgPricingTop({ planThanks }: { planThanks?: string | null } = {
         </p>
       </section>
       <section className={fpg.section} id="receptionist-plans">
+        <span id="plans" />
         <span className={fpg.kicker}>Sister brand</span>
-        <h2 className={fpg.h2}>Executive Receptionist plans</h2>
+        <h2 className={fpg.h2}>Looking for the AI receptionist?</h2>
         <p className={fpg.body}>
-          The AI receptionist is a separate product with its own site, <a href={ER_HOME}>executivereceptionist.com</a>. Its plans are also listed
-          below: Core $397/mo (300 AI minutes, then $0.35/min, no setup fee), Core + Answer $594/mo, Elite $789/mo (1,000 AI minutes, then $0.25/min, includes AI Answer Guarantee, no setup fee), and standalone AI Answer Guarantee $297/mo.
+          The AI receptionist is a separate product from a sister brand, with its own site and plans:{' '}
+          <a href={ER_PRICING}>executivereceptionist.com/pricing</a>.
         </p>
       </section>
     </div>

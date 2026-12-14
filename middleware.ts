@@ -61,6 +61,20 @@ function frontPorchReceptionistRedirect(request: NextRequest) {
   return NextResponse.redirect(destination, RECEPTIONIST_HOME_REDIRECT_STATUS);
 }
 
+/**
+ * The missed-call text-back article is Executive Receptionist content. On frontporchgrowth.com its URL
+ * goes to the same article on executivereceptionist.com, which serves it.
+ */
+function frontPorchUnlistedBlogRedirect(request: NextRequest) {
+  if (!isFrontPorchGrowthHost(requestHost(request))) return null;
+  const path = request.nextUrl.pathname.replace(/\/+$/, '');
+  if (path !== '/blog/missed-call-text-back-vs-ai-receptionist') return null;
+  return NextResponse.redirect(
+    new URL(`${path}${request.nextUrl.search}`, EXECUTIVE_RECEPTIONIST_ORIGIN),
+    RECEPTIONIST_HOME_REDIRECT_STATUS,
+  );
+}
+
 /** Other HVAC receptionist pages were merged into /hvac. Same host, so previews redirect too. */
 function hvacMergeRedirect(request: NextRequest) {
   const target = hvacMergeTarget(request.nextUrl.pathname);
@@ -194,6 +208,9 @@ export async function middleware(request: NextRequest) {
 
   const receptionistHome = frontPorchReceptionistRedirect(request);
   if (receptionistHome) return receptionistHome;
+
+  const unlistedBlog = frontPorchUnlistedBlogRedirect(request);
+  if (unlistedBlog) return unlistedBlog;
 
   const hvacMerged = hvacMergeRedirect(request);
   if (hvacMerged) return hvacMerged;
