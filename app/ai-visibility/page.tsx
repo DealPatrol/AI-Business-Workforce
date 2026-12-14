@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 const INCLUDED = [
-  { title: 'AI recommendation tracking', body: 'We ask AI assistants the questions your customers ask, like “who’s a good dentist in Cullman?” or “best plumber near me?”, and record whether you come up.' },
+  { title: 'AI recommendation tracking', body: 'We ask AI assistants the questions your customers ask, like “who’s a good HVAC company in Cullman?” or “best plumber near me?”, and record whether you come up.' },
   { title: 'SEO audit', body: 'The basics Google still checks: titles, headings, speed, mobile, sitemap, and whether your pages can be listed at all.' },
   { title: 'Competitor visibility', body: 'Which nearby businesses show up for the same questions, so you know who you are up against.' },
   { title: 'Business fact check', body: 'Your name, phone, address, hours, and service area, checked for the same answer everywhere they appear.' },
@@ -64,7 +64,7 @@ const FAQS = [
     a: 'More people now ask ChatGPT, Google’s AI answers, or other assistants who to call, instead of scrolling through a list of links. GEO (generative engine optimization) means making sure those assistants can find accurate facts about your business and have a reason to mention you. It builds on regular SEO; it does not replace it.',
   },
   {
-    q: 'Can you guarantee I’ll show up in ChatGPT or rank #1 on Google?',
+    q: 'Can you guarantee I’ll show up in an AI search tool or rank #1 on Google?',
     a: 'No, and you should be wary of anyone who does. Search engines and AI assistants decide for themselves, and answers change from person to person and day to day. What we can do is fix what is in your control, check honestly, and show you what changed.',
   },
   {
@@ -73,7 +73,7 @@ const FAQS = [
   },
   {
     q: 'How do the AI checks work?',
-    a: 'We ask a fixed set of questions, like “who’s a good roofer in Gadsden?” or “best family lawyer in Huntsville?”, to a few AI assistants on a schedule, and save each answer. Every report lists which assistant, the exact question, the location, the date, and how many times we asked. It is a sample, not a picture of every search anyone makes.',
+    a: 'We ask a fixed set of questions, like “who’s a good roofer in Gadsden?” or “best HVAC company in Huntsville?”, to a few AI assistants on a schedule, and save each answer. Every report lists which assistant, the exact question, the location, the date, and how many times we asked. It is a sample, not a picture of every search anyone makes.',
   },
   {
     q: 'Will you make a page for every town around me?',
@@ -166,8 +166,8 @@ export default function AiVisibilityPage() {
           <h2 id="story-title">The phone used to ring from the first page of Google. Now there is a second front door.</h2>
           <div className={styles.storyCols}>
             <p>
-              Picture someone in Hanceville who needs a new dentist, a lawyer, a haircut, or an AC repair this week. Some will search
-              “dentist near me” and scroll. Others will open an app and type, “Who’s a good dentist in Cullman that takes new patients?”
+              Picture someone in Hanceville who needs an AC repair, a plumber, an electrician, or a roofer this week. Some will search
+              “plumber near me” and scroll. Others will open an app and type, “Who’s a good plumber in Cullman that can come today?”
               and get two or three names back.
             </p>
             <p>
@@ -181,7 +181,7 @@ export default function AiVisibilityPage() {
               <a href="https://www.reddit.com/r/smallbusiness/comments/1rvc62f/heads_up_ai_assistants_are_now_recommending_your/" target="_blank" rel="noopener noreferrer nofollow">
                 r/smallbusiness
               </a>
-              ) It works the same for a dental office, a law firm, a salon, an auto shop, or a plumber.
+              ) It works the same for an HVAC company, an electrician, a roofer, a lawn care crew, or a plumber.
             </p>
           </div>
         </section>
@@ -316,7 +316,7 @@ export default function AiVisibilityPage() {
             </article>
           </div>
           <p className={styles.fine}>
-            Market Leader starts at $6,997/mo. Visibility guarantee and full plan details are on the{' '}
+            Market Leader starts at $6,997/mo. Process guarantees (on-time delivery and a report every Friday) and full plan details are on the{' '}
             <Link href="/ai-search-visibility#pricing">AI search visibility</Link> page. Or{' '}
             <Link href="/ai-search-visibility#gap-report">request a free Gap Report</Link>. Questions:{' '}
             <a href={mailto('AI search visibility plans')}>{CONTACT}</a>.

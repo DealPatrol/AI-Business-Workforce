@@ -74,7 +74,7 @@ export default function TradesHubPage() {
             <li>
               <Link className={styles.card} href="/ai-search-visibility">
                 <h3>Roofers: AI search visibility</h3>
-                <p>Get named when a homeowner asks ChatGPT or Google’s AI for a roofer. Starts with a free Competitor Gap Report.</p>
+                <p>See how AI search tools describe your roofing company when a homeowner asks for a roofer. Starts with a free Competitor Gap Report.</p>
               </Link>
             </li>
           </ul>

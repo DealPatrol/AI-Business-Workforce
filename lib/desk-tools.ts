@@ -80,7 +80,7 @@ export const DESK_TOOLS: readonly DeskTool[] = [
     key: 'invoices',
     name: 'Invoices',
     what: 'Estimates and invoices for the jobs Ava brings in. On the waitlist today.',
-    href: '/#invoicing',
+    href: '/',
     signedIn: false,
     status: 'waitlist',
   },

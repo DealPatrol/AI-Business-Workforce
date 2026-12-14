@@ -15,8 +15,8 @@ import {
   GUARANTEE_LINE_FOUND,
   GUARANTEE_LINE_MARKET_LEADER,
   GUARANTEE_LINE_RECOMMENDED,
+  GUARANTEE_SPRINT_LINE,
   paidThankYouMessage,
-  PWN_BODY,
   RECOMMENDED_PAYMENT_URL,
   SETUP_WAIVERS,
   SPRINT_CREDIT_LINE,
@@ -56,10 +56,10 @@ const INCLUDED = [
   { title: 'Directories and citations', body: 'BBB, Yelp, Angi, HomeAdvisor, Nextdoor, Apple Maps, Bing Places, your chamber and home builders association, and manufacturer dealer locators, with the same name, address and phone everywhere.' },
   { title: 'Reviews and review velocity', body: 'A request link and text script for every finished job, a monthly review target, and replies to every review. We never write, buy or filter reviews.' },
   { title: 'Reddit, Facebook groups and Nextdoor', body: 'We find the local “who do you recommend?” threads and draft helpful answers you post as yourself, following each group’s rules.' },
-  { title: 'Answer-first pages and schema', body: 'Cost, emergency, town and FAQ pages that open with a short answer AI can quote, plus the right structured data: HVACBusiness, Plumber, Dentist, LegalService, MedicalBusiness and more.' },
+  { title: 'Answer-first pages and schema', body: 'Cost, emergency, town and FAQ pages that open with a short answer AI can quote, plus the right structured data: HVACBusiness, Plumber, Electrician, RoofingContractor and more.' },
   { title: 'One answer, six places', body: 'Every answer page also becomes an FAQ, a Google post, a short video script, a LinkedIn post and a helpful community answer you post as yourself, so AI finds the same answer everywhere it looks.' },
   { title: 'Entity and sameAs', body: 'One consistent identity across your site, Google profile, directories, LinkedIn, YouTube and Wikidata where you qualify, tied together with structured data so AI knows exactly who you are.' },
-  { title: 'Weekly AI visibility tracking', body: 'Your questions run every week, with hand checks on ChatGPT, Google AI Overviews, Perplexity and Gemini. You see how often you are named, next to the competitors named instead.' },
+  { title: 'Weekly AI visibility tracking', body: 'Your questions run every week, with hand checks on tools like ChatGPT, Google AI Overviews, Perplexity and Gemini. You see how often you are named, next to the competitors named instead, so you can see what is changing. We do not promise any result.' },
 ];
 
 type Tier = {
@@ -83,7 +83,7 @@ const TIERS: Tier[] = [
     who: 'A paid first step, delivered in 10 business days.',
     limits: ['25 customer questions × 4 AI tools, 2 runs each', '1 answer-first page for your biggest gap'],
     features: ['Baseline report with the full log', 'Schema on your homepage and 1 service page', 'Google Business Profile and listings fix list', '30-minute walkthrough'],
-    guarantee: SPRINT_CREDIT_LINE,
+    guarantee: `${SPRINT_CREDIT_LINE} ${GUARANTEE_SPRINT_LINE}`,
     cta: { label: 'Pay $497 for the Sprint', href: CITATION_SPRINT_PAYMENT_URL },
   },
   {
@@ -113,7 +113,7 @@ const TIERS: Tier[] = [
     name: 'Market Leader',
     price: '6,997+',
     unit: '/mo',
-    who: 'Multi-location, regional, or high-ticket (injury law, implants, B2B).',
+    who: 'Multi-location, regional, or high-ticket home-service and B2B work.',
     limits: ['200 questions incl. 10 money questions per market (of 20 tracked), weekly, plus monthly hand checks on named AI tools', '16 answer-first pages a month', '8 competitors tracked'],
     features: ['Everything in Recommended', 'Weather and event pages within 48 hours', 'Quarterly local data study', '3 authority placements a month', 'Quarterly strategy session; one business per field per region', 'Extra locations +$1,500/mo'],
     setup: 'Plus $2,500 setup · 6-month first term, then month to month',
@@ -123,9 +123,10 @@ const TIERS: Tier[] = [
 ];
 
 const VERTICALS = [
-  { slug: 'dental', title: 'Dentists', body: 'Implant, cosmetic, emergency and new-patient questions. HIPAA-safe review replies, no outcome promises.' },
-  { slug: 'med-spa', title: 'Med spas', body: 'Botox, filler, laser and facial questions by town. Licensed-provider credentials up front, “results vary” language.' },
-  { slug: 'law-firms', title: 'Law firms', body: 'Injury, divorce, DUI and estate questions. Built to Alabama’s 2026 lawyer-advertising rules, with no promised results.' },
+  { slug: 'hvac', title: 'HVAC', body: 'Emergency AC, no-heat, replacement and maintenance-plan questions by town.' },
+  { slug: 'plumbing', title: 'Plumbing and septic', body: 'Emergency, water heater, sewer and septic questions by town.' },
+  { slug: 'electrical', title: 'Electrical', body: 'Panel, rewiring, generator and emergency electrician questions by town.' },
+  { slug: 'roofing', title: 'Roofing', body: 'Storm damage, repair and replacement questions by town.' },
   { slug: 'b2b', title: 'B2B and software', body: 'Shortlist questions buyers ask before a quote or demo: “best IT company for small business in Huntsville,” “alternatives to X.”' },
 ];
 
@@ -133,14 +134,14 @@ const WEEKLY = [
   'Every question we track, who AI named, and whether you were in it, losses included',
   'The websites the answers cited, so you see what AI trusts',
   'What we shipped that week: pages, posts, listings, reviews answered',
-  'Your guarantee tracker: baseline, target, current average, days left',
+  'Your deliverables tracker: what was promised this month, what shipped, what is next',
   'What we need from you next, in one line',
 ];
 
 const FAQS = [
   {
     q: 'What is AI search visibility?',
-    a: 'When a homeowner asks ChatGPT, Google’s AI Overviews or Perplexity “who should I call to fix my AC?” or “who’s a good electrician near me?”, the answer names two or three companies and cites a few websites. AI search visibility is the work of making your company one of the names, with pages and listings those tools can read and trust. Some people call it AEO or GEO.',
+    a: 'When a homeowner asks ChatGPT, Google’s AI Overviews or Perplexity “who should I call to fix my AC?” or “who’s a good electrician near me?”, the answer names two or three companies and cites a few websites. AI search visibility is the work of making your company easier for those tools to find, read and trust, with accurate pages and listings. Some people call it AEO or GEO.',
   },
   {
     q: 'What is in the free Competitor Gap Report?',
@@ -151,24 +152,16 @@ const FAQS = [
     a: GUARANTEE_FAQ,
   },
   {
-    q: 'Can I pay only once AI names me?',
-    a: `Yes, on Found and Recommended. ${PWN_BODY}`,
-  },
-  {
-    q: 'Do you promise #1 in ChatGPT or Google?',
-    a: 'No. AI answers change from one run to the next and nobody controls them. We promise the visibility number above, with the full log shared with you, and we never promise a ranking, calls, cases, patients or revenue. Full terms are in your agreement.',
+    q: 'Do you promise #1 in an AI search tool or Google?',
+    a: 'No. AI answers change from one run to the next and nobody controls them. We promise the work and the schedule described above, with the full log shared with you, and we never promise being named or cited, a ranking, leads, calls or revenue. Full terms are in your agreement.',
   },
   {
     q: 'Which businesses do you work with?',
-    a: 'Local service businesses and B2B firms: HVAC, plumbing and septic, electrical, roofing and home services, plus dentists, med spas, law firms, CPAs, IT companies and B2B software. We started in Alabama (Gadsden and Etowah County, Cullman, Huntsville, Anniston, Birmingham) and now take clients nationwide. On Recommended and Market Leader we take one business per field per town or region, so we never work for your direct competitor there.',
+    a: 'Local home-service trades (HVAC, plumbing and septic, electrical, roofing, lawn and similar), agency partners, and some B2B firms such as CPAs, IT companies and B2B software. We started in Alabama (Gadsden and Etowah County, Cullman, Huntsville, Anniston, Birmingham) and now take clients nationwide. On Recommended and Market Leader we take one business per field per town or region, so we never work for your direct competitor there.',
   },
   {
     q: 'What do I get every week?',
-    a: 'A plain-English report every Friday: every question we track, who AI named, whether you were in it, the websites it cited, what we shipped that week, and your guarantee tracker. We show the weeks you lose ground too, and you can rerun any check yourself.',
-  },
-  {
-    q: 'Do you work with dentists, med spas and law firms?',
-    a: 'Yes, with extra care. Review replies never confirm someone is a patient or client. Med spa pages name the licensed provider. Law firm content follows Alabama’s lawyer-advertising rules as rewritten on January 1, 2026 (or your state’s rules), and your own counsel or compliance lead approves it. We never promise medical or legal outcomes.',
+    a: 'A plain-English report every Friday: every question we track, who AI named, whether you were in it, the websites it cited, what we shipped that week, and your deliverables tracker. We show the weeks you lose ground too, and you can rerun any check yourself.',
   },
   {
     q: 'Are you affiliated with OpenAI, Google or Perplexity?',
@@ -192,7 +185,7 @@ function jsonLd() {
       {
         '@type': 'Service',
         '@id': `${url}#service`,
-        name: 'AI search visibility for local and B2B businesses: trades, dental, med spa, law',
+        name: 'AI search visibility for local home-service trades',
         serviceType: 'Answer engine optimization (AEO) for local service businesses',
         description,
         url,
@@ -203,7 +196,6 @@ function jsonLd() {
         provider: { '@type': 'Organization', name: 'Front Porch Growth', url: absoluteSiteUrl('/'), email: CONTACT },
         offers: [
           { '@type': 'Offer', name: 'AI Visibility Gap Report', price: 0, priceCurrency: 'USD' },
-          { '@type': 'Offer', name: 'Pay When Named setup', price: 497, priceCurrency: 'USD' },
           ...TIERS.map((tier) => ({
             '@type': 'Offer',
             name: tier.name,
@@ -264,11 +256,11 @@ export default async function AiSearchVisibilityPage({ searchParams }: PageProps
         ) : null}
         <section className={styles.hero} aria-labelledby="hero-title">
           <div>
-            <span className={styles.eyebrow}>AI SEARCH VISIBILITY · TRADES · DENTAL · MED SPA · LAW · B2B</span>
+            <span className={styles.eyebrow}>AI SEARCH VISIBILITY · HOME-SERVICE TRADES · AGENCY PARTNERS</span>
             <h1 id="hero-title">When someone asks AI who to call, your business should be one of the names.</h1>
             <p className={styles.lede}>
-              We help local and B2B businesses (HVAC, plumbing, electrical, roofing, dentists, med spas, law firms and B2B firms) get
-              named and cited by ChatGPT, Google AI Overviews and Perplexity, through your Google profile, listings, reviews, your own
+              We help local home-service businesses (HVAC, plumbing, electrical, roofing, lawn and similar) and agency partners work on
+              how AI search tools like ChatGPT, Google AI Overviews and Perplexity describe them, through your Google profile, listings, reviews, your own
               site, YouTube and LinkedIn. Alabama first, now nationwide. Start with a free Gap Report that shows who AI names and why.
             </p>
             <div className={styles.actions}>
@@ -280,7 +272,7 @@ export default async function AiSearchVisibilityPage({ searchParams }: PageProps
               </a>
             </div>
             <p className={styles.fine}>
-              Free report, no card. Monthly plans: named in your money questions by day 90, or we work free, then refund. A plain report every Friday.
+              Free report, no card. We guarantee the work and the schedule, not an AI answer. A plain report every Friday, or that month is free.
             </p>
           </div>
         </section>
@@ -426,17 +418,10 @@ export default async function AiSearchVisibilityPage({ searchParams }: PageProps
               </article>
             ))}
           </div>
-          <article className={styles.card} style={{ marginTop: 24 }} aria-labelledby="pay-when-named">
-            <h3 id="pay-when-named">Pay When Named</h3>
-            <p>
-              Prefer to pay for results? {PWN_BODY}{' '}
-              <a href={mailto('Pay When Named: AI search visibility')}>Ask about Pay When Named</a>.
-            </p>
-          </article>
           <p className={styles.fine}>
             {SETUP_WAIVERS} The Citation Sprint, Found and Recommended can be paid online. If you bought the
             Citation Sprint in the last 30 days, email {CONTACT} when you upgrade and we credit the $497 toward
-            month 1. Market Leader and Pay When Named are set up by email at{' '}
+            month 1. Market Leader is set up by email at{' '}
             <a href={mailto('AI search visibility plans')}>{CONTACT}</a>, or start with a{' '}
             <a href="#gap-report">free Gap Report</a>.
           </p>
@@ -447,7 +432,7 @@ export default async function AiSearchVisibilityPage({ searchParams }: PageProps
             <span className={styles.eyebrowLight}>THE GUARANTEE, PLAINLY</span>
             <h2 id="honest-title">{GUARANTEE_HEADLINE}</h2>
             <p>
-              {GUARANTEE_BODY} Or choose Pay When Named and skip the monthly bill until you are named. Every run is logged with the date,
+              {GUARANTEE_BODY} Every run is logged with the date,
               method and answer.
             </p>
           </div>

@@ -10,7 +10,7 @@ export const FRONT_PORCH_ORIGIN = 'https://frontporchgrowth.com';
 export const BLOG_INDEX_SEO = {
   title: 'Blog: Calls, Search, and AI Answers for Local Shops',
   description:
-    'Plain guides for home-service owners: after-hours calls, AI receptionists, and showing up in Google and ChatGPT answers. No fluff, no ranking promises.',
+    'Plain guides for home-service owners: after-hours calls, AI receptionists, and showing up in Google and AI search answers. No fluff, no ranking promises.',
 };
 
 export function blogSlugs() {

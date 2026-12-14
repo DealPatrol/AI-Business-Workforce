@@ -12,10 +12,15 @@ import {
   annualPaymentUrl,
 } from '@/lib/fpg/aeo-offer';
 
-export function FpgPricingTop() {
+export function FpgPricingTop({ planThanks }: { planThanks?: string | null } = {}) {
   const rows = fpgPriceRowsData();
   return (
     <div className={fpg.wrap}>
+      {planThanks ? (
+        <p className={fpg.fine} id="plan-thanks" role="status" style={{ fontWeight: 700 }}>
+          {planThanks}
+        </p>
+      ) : null}
       <section className={fpg.hero}>
         <span className={fpg.eyebrow}>Pricing</span>
         <h1>Every Front Porch Growth price, on one page.</h1>
@@ -74,7 +79,7 @@ export function FpgPricingTop() {
         </div>
         <p className={fpg.fine}>
           Found has no setup fee. Recommended includes a $1,250 setup fee, billed at checkout. Market Leader
-          and Pay When Named are set up by email at <a href={`mailto:${FPG_PUBLIC_EMAIL}`}>{FPG_PUBLIC_EMAIL}</a>. Or{' '}
+          is set up by email at <a href={`mailto:${FPG_PUBLIC_EMAIL}`}>{FPG_PUBLIC_EMAIL}</a>. Or{' '}
           <Link href="/ai-search-visibility#gap-report">request a free Gap Report</Link>.
         </p>
       </section>

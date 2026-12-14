@@ -98,7 +98,7 @@ export default async function PostcardTradePage({ params }: { params: Promise<{ 
           ))}
         </tbody>
       </table>
-      <p>Simple break-even check: a {mid.quantity}-card 4×6 run is {mid.fourBySixLabel} the first time. If one {t.trade} job is worth more than that to you, one booked job covers the run. Later runs skip the setup fee.</p>
+      <p>Simple break-even check: a {mid.quantity}-card 4×6 run is {mid.fourBySixLabel} the first time. If one {t.trade} job is worth more than that to you, one job covers the run. Later runs skip the setup fee.</p>
 
       <h2>How a campaign works</h2>
       <ol>

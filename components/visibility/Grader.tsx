@@ -35,11 +35,8 @@ type Result = {
 };
 
 const TRADES = [
-  'Dentist / dental office',
-  'Law firm / attorney',
   'Hair salon / barber',
   'Auto repair',
-  'Med spa',
   'Real estate agent',
   'Restaurant',
   'Chiropractor',
@@ -141,7 +138,7 @@ export function Grader() {
         <div className={styles.fieldRow}>
           <div className={styles.field}>
             <label htmlFor={`${formId}-trade`}>Type of business</label>
-            <input id={`${formId}-trade`} name="trade" list={`${formId}-trades`} placeholder="Dentist, law firm, salon, HVAC…" required maxLength={60} />
+            <input id={`${formId}-trade`} name="trade" list={`${formId}-trades`} placeholder="HVAC, plumbing, roofing, lawn care…" required maxLength={60} />
             <datalist id={`${formId}-trades`}>
               {TRADES.map((trade) => (
                 <option key={trade} value={trade} />

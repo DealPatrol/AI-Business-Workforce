@@ -27,9 +27,9 @@ export const FPG_PAGE_SEO: Record<string, FpgPageSeo> = {
       'Type your business facts once and copy a business-in-brief paragraph, LocalBusiness JSON-LD and a starter llms.txt for AI search. Free, in your browser.',
   },
   '/free-tools/reddit-citation-planner': {
-    title: 'Reddit Citation Planner: Get Named by ChatGPT (Free) | Front Porch Growth',
+    title: 'Reddit Citation Planner for AI Search | Front Porch Growth',
     description:
-      'Test the questions customers ask ChatGPT and Perplexity, find the local Reddit threads AI quotes, and write a helpful, disclosed owner reply. Free, in your browser.',
+      'Test the questions customers ask AI search tools, find the local Reddit threads they quote, and write a disclosed owner reply. Free, in your browser.',
   },
   '/free-tools/postcard-cost-calculator': {
     title: 'Postcard Mailing Cost Calculator | Front Porch Growth',

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SuiteShell } from '@/components/suite/SuiteShell';
-import { InvoicingWaitlistForm } from '@/components/suite/InvoicingWaitlistForm';
+import { GapReportForm } from '@/components/visibility/GapReportForm';
+import visibility from '@/components/visibility/visibility.module.css';
 import avaStyles from '@/components/ava-home/ava-home.module.css';
 import { DESK_TOOLS } from '@/lib/desk-tools';
 import { frontPorchLocalBusiness, faqNode } from '@/lib/ava/structured-data';
@@ -35,7 +36,7 @@ const HOME_FAQS = [
   },
   {
     q: 'Do you guarantee Google or AI-search rankings?',
-    a: 'No. The free grader and checklist tell you what is missing; they do not promise a position in Google or in ChatGPT answers. The done-for-you AI Search Visibility plans carry a measured visibility guarantee (named in your money questions by day 90), explained on that page.',
+    a: 'No. The free grader and checklist tell you what is missing; they do not promise a position in Google or in AI search answers. The done-for-you AI Search Visibility plans guarantee the work and the schedule (on-time delivery, approved fixes live within 14 days, a report every Friday), never being named or cited. The terms are on that page.',
   },
   {
     q: 'How do review requests work?',
@@ -61,13 +62,13 @@ export const metadata: Metadata = {
     url: '/',
     siteName: 'Front Porch Growth',
     type: 'website',
-    images: [{ url: '/og-home.png', width: 1200, height: 630, alt: 'Front Porch Growth tools for home-service shops' }],
+    images: [{ url: '/og-ai-visibility.png', width: 1200, height: 630, alt: 'Front Porch Growth free SEO and AI visibility grader for home-service shops' }],
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/og-home.png'],
+    images: ['/og-ai-visibility.png'],
   },
 };
 
@@ -96,7 +97,7 @@ const REASONS = [
   },
   {
     title: 'No ranking promises, real logs instead',
-    detail: 'Nobody can promise a spot on Google or in ChatGPT. You get the checks, the logged answers and what changed, so you can rerun them yourself.',
+    detail: 'Nobody can promise a spot on Google or in an AI search tool. You get the checks, the logged answers and what changed, so you can rerun them yourself.',
   },
 ];
 
@@ -128,7 +129,7 @@ export default function SuiteHomePage() {
             show you which shop they name instead, and list the 5 biggest gaps on one page. No card, no call required.
           </p>
           <div className={fpg.actions}>
-            <Link className={fpg.primary} href="/ai-search-visibility#gap-report">
+            <Link className={fpg.primary} href="#gap-report">
               Get my free Gap Report
             </Link>
             <Link className={fpg.secondary} href="/are-you-the-answer">
@@ -143,6 +144,18 @@ export default function SuiteHomePage() {
             <a href={FPG_PUBLIC_PHONE_HREF}>{FPG_PUBLIC_PHONE}</a>. Need the phone answered? That is our sister brand,{' '}
             <a href={ER_HOME}>Executive Receptionist</a>.
           </p>
+        </section>
+
+        <section className={fpg.section} id="gap-report" aria-labelledby="home-gap-title">
+          <span className={fpg.kicker}>Free · no card · about 2 minutes to fill in</span>
+          <h2 className={fpg.h2} id="home-gap-title">Get your free AI Visibility Gap Report.</h2>
+          <p className={fpg.body}>
+            Tell us your shop, your trade and your towns. We check who ChatGPT, Google AI Overviews and Perplexity name for the questions your
+            customers ask, then email you the 5 biggest gaps. The report is yours to keep whether or not you hire us.
+          </p>
+          <div className={visibility.main} style={{ paddingBottom: 0 }}>
+            <GapReportForm source="Homepage" />
+          </div>
         </section>
 
         <section className={fpg.section} id="plans">
@@ -171,7 +184,7 @@ export default function SuiteHomePage() {
               </li>
             ))}
           </ul>
-          <p className={fpg.fine}>Per location, billed monthly. Setup takes about 5 minutes and needs no card. Want the done-for-you AI search work instead? <Link href="/ai-search-visibility">See AI Search Visibility</Link>.</p>
+          <p className={fpg.fine}>Per location, billed monthly through Stripe. Cancel anytime. Want the done-for-you AI search work instead? <Link href="/ai-search-visibility">See AI Search Visibility</Link>.</p>
         </section>
 
         <section className={fpg.section} id="why">
@@ -337,23 +350,15 @@ export default function SuiteHomePage() {
             need an account first.
           </p>
           <ul className={avaStyles.tiles}>
-            {DESK_TOOLS.map((tool) => (
-              <li key={tool.key} id={tool.key === 'invoices' ? 'invoicing' : undefined}>
-                {tool.key === 'invoices' ? (
-                  <div className={avaStyles.tile}>
-                    <h3>{tool.name}</h3>
-                    <p>{tool.what}</p>
-                    <InvoicingWaitlistForm />
-                  </div>
-                ) : (
-                  <Link className={avaStyles.tile} href={tool.href}>
-                    <h3>{tool.name}</h3>
-                    <p>{tool.what}</p>
-                    <span className={`${avaStyles.tileMeta} ${tool.status === 'live' ? avaStyles.tileMetaLive : ''}`}>
-                      {tool.status === 'waitlist' ? 'Waitlist' : tool.signedIn ? 'In your desk' : 'Open'}
-                    </span>
-                  </Link>
-                )}
+            {DESK_TOOLS.filter((tool) => tool.status !== 'waitlist').map((tool) => (
+              <li key={tool.key}>
+                <Link className={avaStyles.tile} href={tool.href}>
+                  <h3>{tool.name}</h3>
+                  <p>{tool.what}</p>
+                  <span className={`${avaStyles.tileMeta} ${tool.status === 'live' ? avaStyles.tileMetaLive : ''}`}>
+                    {tool.signedIn ? 'In your desk' : 'Open'}
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
