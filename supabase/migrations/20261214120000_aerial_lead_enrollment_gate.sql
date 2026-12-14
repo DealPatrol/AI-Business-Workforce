@@ -24,7 +24,7 @@ create table public.aerial_lead_enrollments (
   ))
 );
 alter table public.aerial_lead_enrollments enable row level security;
-revoke all on public.aerial_lead_enrollments from public, anon, authenticated;
+revoke all on public.aerial_lead_enrollments from public, anon, authenticated, service_role;
 grant select, insert on public.aerial_lead_enrollments to service_role;
 -- A future trusted provisioning path may update verified evidence only; never
 -- change the owner or address of an existing enrollment. Corrections re-enroll.
