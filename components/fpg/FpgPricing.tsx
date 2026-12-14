@@ -8,10 +8,15 @@ import {
   RECOMMENDED_PAYMENT_URL,
 } from '@/lib/fpg/aeo-offer';
 
-export function FpgPricingTop() {
+export function FpgPricingTop({ planThanks }: { planThanks?: string | null } = {}) {
   const rows = fpgPriceRowsData();
   return (
     <div className={fpg.wrap}>
+      {planThanks ? (
+        <p className={fpg.fine} id="plan-thanks" role="status" style={{ fontWeight: 700 }}>
+          {planThanks}
+        </p>
+      ) : null}
       <section className={fpg.hero}>
         <span className={fpg.eyebrow}>Pricing</span>
         <h1>Every Front Porch Growth price, on one page.</h1>

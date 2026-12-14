@@ -16,6 +16,7 @@ import { pageSeo } from '@/lib/seo/pages';
 import { absoluteUrl, EXECUTIVE_RECEPTIONIST_ORIGIN, getSiteUrl, isExecutiveReceptionistHost } from '@/lib/site-url';
 import styles from '@/components/ava/offer-pricing.module.css';
 import { FpgPricingTop } from '@/components/fpg/FpgPricing';
+import { fpgPlanThanksMessage } from '@/lib/fpg/plan-checkout';
 
 const seo = pageSeo('/pricing');
 const description = seo.description;
@@ -101,7 +102,9 @@ function OtherProducts() {
   );
 }
 
-export default async function PricingPage() {
+export default async function PricingPage({ searchParams }: { searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
+  const query = (await searchParams) ?? {};
+  const planThanks = fpgPlanThanksMessage(query.fpg_plan_paid);
   const headerList = await headers();
   const host = headerList.get('x-forwarded-host') || headerList.get('host');
   const onReceptionistSite = isExecutiveReceptionistHost(host);
@@ -132,7 +135,7 @@ export default async function PricingPage() {
   return (
     <SuiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }} />
-      <FpgPricingTop />
+      <FpgPricingTop planThanks={planThanks} />
       <OfferPricingLayout variant="section" showTopbar={false} />
     </SuiteShell>
   );
