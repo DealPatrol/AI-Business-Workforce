@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { scoutLandingTarget } from '@/lib/scout-landing-route';
 import { hvacMergeTarget, receptionistHomePath } from '@/lib/seo/receptionist-home';
 import {
   EXECUTIVE_RECEPTIONIST_ORIGIN,
@@ -197,6 +198,13 @@ async function whiteLabelHostAction(request: NextRequest): Promise<WhiteLabelAct
 }
 
 export async function middleware(request: NextRequest) {
+  const scoutPath = scoutLandingTarget(hostnameOf(requestHost(request)), request.nextUrl.pathname, request.method);
+  if (scoutPath) {
+    const url = request.nextUrl.clone();
+    url.pathname = scoutPath;
+    return NextResponse.rewrite(url);
+  }
+
   const wwwRedirect = wwwExecutiveReceptionistRedirect(request);
   if (wwwRedirect) return wwwRedirect;
 
