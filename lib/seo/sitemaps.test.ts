@@ -14,6 +14,8 @@ const FRONT_PORCH_PATHS = [
   '/compare',
   '/reputation',
   '/lead-scout',
+  '/pressure-washing',
+  '/pressure-washing/white-label',
   '/leads',
   '/leads/hot',
   '/agents',

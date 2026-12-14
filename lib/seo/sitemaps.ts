@@ -82,6 +82,8 @@ export function frontPorchGrowthSitemap(origin: string, now: Date): MetadataRout
     entry(origin, '/compare', now, 'monthly', 0.8),
     entry(origin, '/reputation', now, 'weekly', 0.8),
     entry(origin, '/lead-scout', now, 'weekly', 0.7),
+    entry(origin, '/pressure-washing', now, 'weekly', 0.8),
+    entry(origin, '/pressure-washing/white-label', now, 'monthly', 0.6),
     entry(origin, '/leads', now, 'weekly', 0.8),
     entry(origin, '/leads/hot', now, 'weekly', 0.8),
     entry(origin, '/agents', now, 'weekly', 0.7),

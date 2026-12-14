@@ -7,6 +7,16 @@ export type FpgPageSeo = { title: string; description: string };
 
 /** Absolute titles and descriptions for the Quo-pattern pages added to frontporchgrowth.com. */
 export const FPG_PAGE_SEO: Record<string, FpgPageSeo> = {
+  '/pressure-washing': {
+    title: 'Pressure Washing Leads: Street Scout + Aerial Leads',
+    description:
+      'Aerial imagery from different years, near-infrared masking and per-driveway stain scores for pressure washing leads. $89/mo Dec-Jan, then $209/mo.',
+  },
+  '/pressure-washing/white-label': {
+    title: 'White-Label Aerial Lead Engine for Pressure Washing',
+    description:
+      'Resell Street Scout + Aerial Leads under your brand: multi-year aerial compare, stain scoring, parcel matching and postcard drafts.',
+  },
   '/trades': {
     title: 'Marketing for Home-Service Trades | Front Porch Growth',
     description:
