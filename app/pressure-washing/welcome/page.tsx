@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SuiteShell } from '@/components/suite/SuiteShell';
 import { FPG_PUBLIC_EMAIL, FPG_PUBLIC_PHONE, FPG_PUBLIC_PHONE_HREF } from '@/lib/fpg/site';
-import { currentClaim } from '@/lib/pw-scout/account';
-import { launchTerms, PW_SCOUT_START_PATH, type LaunchPhase } from '@/lib/pw-scout/offer';
+import { launchTerms, lookupPwScoutSession, PW_SCOUT_START_PATH, type LaunchPhase } from '@/lib/pw-scout/offer';
+import { STRIPE_API_VERSION } from '@/lib/stripe-checkout';
 import SignupForm from './signup-form';
 import styles from '../pw.module.css';
 
@@ -11,23 +11,22 @@ export const metadata: Metadata = {
   title: { absolute: 'Welcome to Street Scout + Aerial Leads | Front Porch Growth' },
   description: 'Your Street Scout + Aerial Leads subscription is active. Create your Front Porch Growth account and start finding leads.',
   robots: { index: false, follow: false },
+  referrer: 'no-referrer',
 };
 
 export const dynamic = 'force-dynamic';
 
 const MESSAGES: Record<string, string> = {
   'not-paid': 'This checkout is not finished yet, so no account was created.',
-  claimed: 'The account for this purchase is already set up.',
-  opened: 'This sign-up link was already opened in another browser.',
   error: 'We hit a snag confirming your purchase.',
+  'not-configured': 'We hit a snag confirming your purchase.',
   invalid: 'This link is missing or expired.',
-  none: 'This link is missing or expired.',
 };
 
-export default async function WelcomePage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
-  const { status } = await searchParams;
-  const lookup = await currentClaim();
-  const reason = lookup.ok ? '' : (status && MESSAGES[status] ? status : lookup.reason);
+export default async function WelcomePage({ searchParams }: { searchParams: Promise<{ session_id?: string }> }) {
+  const { session_id } = await searchParams;
+  const lookup = await lookupPwScoutSession(session_id, { apiVersion: STRIPE_API_VERSION });
+  const reason = lookup.ok ? '' : lookup.reason;
   const phase = (lookup.ok ? lookup.session.subscriptionMetadata.launch_phase : '') as LaunchPhase | '';
   const terms = launchTerms(phase === 'jan' || phase === 'standard' ? phase : 'dec-jan');
   const login = '/login?next=' + encodeURIComponent(PW_SCOUT_START_PATH);
@@ -60,7 +59,7 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
                 <>
                   <span className={styles.eyebrowDark}>Step 1 of 2 · Create your account</span>
                   <h2>Set up your sign-in</h2>
-                  <SignupForm email={lookup.session.email} />
+                  <SignupForm sessionId={lookup.session.sessionId} email={lookup.session.email} />
                 </>
               ) : (
                 <>
@@ -76,7 +75,7 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
             <div>
               <span className={styles.eyebrowDark}>What happens next</span>
               <ul className={styles.check}>
-                <li><span className={styles.num}>1</span><div><b>Create your account</b><br /><span className={styles.small}>Email and password, or a one-time sign-in link.</span></div></li>
+                <li><span className={styles.num}>1</span><div><b>Create your account</b><br /><span className={styles.small}>Choose a password, then confirm your email from the link we send.</span></div></li>
                 <li><span className={styles.num}>2</span><div><b>Start finding leads</b><br /><span className={styles.small}>Pick your service area and first route in Street Scout.</span></div></li>
                 <li><span className={styles.num}>3</span><div><b>Run Aerial Leads</b><br /><span className={styles.small}>Score driveways, check parcels and drafts. You approve everything.</span></div></li>
               </ul>

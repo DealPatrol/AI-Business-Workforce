@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { SuiteShell } from '@/components/suite/SuiteShell';
 import { PW_SCOUT_START_PATH } from '@/lib/pw-scout/offer';
 import { createClient } from '@/lib/supabase/server';
+import SetPassword from './set-password';
 import StartForm, { type SavedArea } from './start-form';
 import styles from '../pw.module.css';
 
@@ -41,6 +42,7 @@ export default async function StartPage() {
               <span className={styles.eyebrowDark}>Step 1 · Service area + first route</span>
               <h2>Where do you wash?</h2>
               <StartForm saved={saved} />
+              <SetPassword />
             </div>
             <div>
               <span className={styles.eyebrowDark}>Your workspace</span>
@@ -49,7 +51,7 @@ export default async function StartPage() {
                 <li><span className={styles.num}>3</span><div><b><Link href="/dashboard/aerial-leads">Aerial Leads</Link></b><br /><span className={styles.small}>Scan an area: multi-year compare, stain score, parcel match, estimate and postcard draft.</span></div></li>
                 <li><span className={styles.num}>4</span><div><b>Review and approve</b><br /><span className={styles.small}>Verify each property before you quote. Nothing sends until you approve it.</span></div></li>
               </ul>
-              <p className={styles.small}>Coverage varies by county. Cullman County, AL is connected today; we check other counties for you after you save your area.</p>
+              <p className={styles.small}>Coverage varies by county. Cullman County, AL is connected today. For any other county, email hello@frontporchgrowth.com with your county and we will tell you what can be connected.</p>
             </div>
           </div>
         </section>

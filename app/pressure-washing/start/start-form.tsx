@@ -57,7 +57,7 @@ export default function StartForm({ saved }: { saved: SavedArea | null }) {
           <p className={styles.small} style={{ marginTop: 12 }}>
             {area.live
               ? 'Your county has imagery and parcel data connected. Run your first scan now.'
-              : 'We are checking aerial imagery and parcel data for your county and will email you when scans are ready there. Street Scout works now.'}
+              : 'Your county is not connected to Aerial Leads yet. Email hello@frontporchgrowth.com with your county and we will tell you what can be connected. Street Scout works now.'}
           </p>
         </div>
       )}

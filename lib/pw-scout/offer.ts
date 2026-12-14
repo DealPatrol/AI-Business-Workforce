@@ -17,7 +17,6 @@ export const PW_SCOUT_LAUNCH_CENTS = 8900;
 export const PW_SCOUT_PATH = '/pressure-washing';
 export const PW_SCOUT_WELCOME_PATH = '/pressure-washing/welcome';
 export const PW_SCOUT_START_PATH = '/pressure-washing/start';
-export const PW_SCOUT_CLAIM_PATH = '/api/pw-scout/claim';
 export const PW_SCOUT_WHITE_LABEL_PATH = '/pressure-washing/white-label';
 export const PW_SCOUT_BUY_PATH = '/buy/pressure-washing';
 
@@ -91,7 +90,7 @@ export function buildPwScoutCheckoutParams(input: { origin: string; priceId: str
   if (!input.priceId) throw new Error('STRIPE_PW_SCOUT_PRICE_ID is not set');
   const params = new URLSearchParams();
   params.set('mode', 'subscription');
-  params.set('success_url', input.origin + PW_SCOUT_CLAIM_PATH + '?session_id={CHECKOUT_SESSION_ID}');
+  params.set('success_url', input.origin + PW_SCOUT_WELCOME_PATH + '?session_id={CHECKOUT_SESSION_ID}');
   params.set('cancel_url', input.origin + PW_SCOUT_PATH + '?checkout=cancelled#pricing');
   params.set('billing_address_collection', 'auto');
   params.set('payment_method_collection', 'always');

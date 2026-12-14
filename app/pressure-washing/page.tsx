@@ -88,9 +88,9 @@ export default async function PressureWashingPage({ searchParams }: { searchPara
             <table className={styles.table}>
               <thead><tr><th>Example</th><th>Stained</th><th>Band</th></tr></thead>
               <tbody>
-                <tr><td>Driveway 3</td><td>69%</td><td>50%+</td></tr>
+                <tr><td>Driveway 18</td><td>69%</td><td>50%+</td></tr>
                 <tr><td>Driveway 16</td><td>47%</td><td>25–50%</td></tr>
-                <tr><td>Driveway 21</td><td>19%</td><td>0–25%</td></tr>
+                <tr><td>Driveway 20</td><td>19%</td><td>0–25%</td></tr>
                 <tr><td>Driveway 27</td><td>61%</td><td>50%+</td></tr>
               </tbody>
             </table>
