@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { parseJsonBody, requireCampaignOwner } from '@/lib/imagery/auth';
-import { parseScanRequest } from '@/lib/aerial-leads/input';
+import { isUuid, parseJsonBody, requireCampaignOwner } from '@/lib/imagery/auth';
+import { parseBusiness, parseThresholds } from '@/lib/aerial-leads/input';
+import { parsePriceConfig } from '@/lib/aerial-leads/pricing';
+import { approvedScan } from '@/lib/aerial-leads/enrollment';
 import { scanArea } from '@/lib/aerial-leads/pipeline';
 import { maskOwnerName } from '@/lib/aerial-leads/parcels';
 import { saveScan } from '@/lib/aerial-leads/store';
@@ -17,16 +19,25 @@ export async function POST(request: NextRequest) {
   const auth = await requireCampaignOwner();
   if (!auth.ok) return auth.response;
 
-  let parsed;
-  try {
-    parsed = parseScanRequest(await parseJsonBody(request));
-  } catch (error) {
-    return NextResponse.json({ error: (error as Error).message }, { status: 400 });
+  const body = (await parseJsonBody(request)) || {};
+  if (typeof body !== 'object' || typeof body.enrollmentId !== 'string' || !isUuid(body.enrollmentId) ||
+      'bbox' in body || 'areaId' in body) {
+    return NextResponse.json({ error: 'An enrollment ID is required. Scan coverage is assigned by the server.' }, { status: 400 });
   }
+  const { data: enrollment, error: enrollmentError } = await auth.ctx.admin
+    .from('aerial_lead_enrollments').select('*').eq('id', body.enrollmentId)
+    .eq('owner_id', auth.ctx.userId).maybeSingle();
+  if (enrollmentError) return NextResponse.json({ error: 'Unable to verify scan eligibility.' }, { status: 503 });
+  const approved = approvedScan(enrollment, auth.ctx.userId);
+  if (!approved) return NextResponse.json({ error: 'Scan unavailable. Verified paid signup, address and licensed coverage are required.' }, { status: 403 });
+  let business;
+  try { business = parseBusiness(body.business); }
+  catch (error) { return NextResponse.json({ error: (error as Error).message }, { status: 400 }); }
 
   try {
-    const result = await scanArea({ area: parsed.area, bbox: parsed.bbox, thresholds: parsed.thresholds, price: parsed.price });
-    const saved = await saveScan(auth.ctx.admin, auth.ctx.userId, result, parsed.business);
+    const result = await scanArea({ ...approved, thresholds: parseThresholds(body.thresholds),
+      price: parsePriceConfig((body.price ?? {}) as Record<string, unknown>) });
+    const saved = await saveScan(auth.ctx.admin, auth.ctx.userId, result, business);
     return NextResponse.json({
       scanId: saved.scanId,
       scannedParcels: result.scannedParcels,
