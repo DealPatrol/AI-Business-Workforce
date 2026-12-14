@@ -33,12 +33,13 @@ const FAQS = [
   ['Are the percentages real measurements?', 'In the app, the stain score is calculated from aerial imagery of the actual property. In our ads and on this page, the driveways and numbers are illustrations, not real properties. Either way, you look at the property yourself before you quote.'],
   ['Does it mail or contact anyone for me?', 'No. It drafts postcards and estimates. You review every property and approve every card. Printing and mailing are separate YardMailer orders.'],
   ['Does it guarantee jobs?', 'No. It helps you decide which homes to look at first. What you send and what you quote is up to you.'],
-  ['How does the $89 launch rate work?', 'Sign up in December and your first two monthly bills are $89. Sign up in January and your first bill is $89. From February 2027 every bill is $209/month. Cancel anytime.'],
+  ['How does the $89 launch rate work?', 'Sign up in December 2026 and your first two monthly bills are $89. Sign up in January 2027 and your first bill is $89. Every bill after that, from February 2027, is $209/month. Cancel anytime.'],
 ];
 
 export default async function PressureWashingPage({ searchParams }: { searchParams: Promise<{ checkout?: string }> }) {
   const { checkout } = await searchParams;
-  const terms = launchTerms(launchPhase());
+  const phase = launchPhase();
+  const terms = launchTerms(phase);
   return (
     <SuiteShell>
       <div className={styles.wrap}>
@@ -51,7 +52,7 @@ export default async function PressureWashingPage({ searchParams }: { searchPara
               <h1>Find the driveways that need you.</h1>
               <p className={styles.lede}>A lead engine built on years of public aerial imagery: it lines up flights from different years, masks grass and shade with near-infrared, scores how much of each driveway looks stained, matches the county parcel record and drafts the postcard. You verify and approve.</p>
               <div className={styles.ctaRow}>
-                <a className={styles.primary} href={PW_SCOUT_BUY_PATH + '?src=landing'}>Start for $89/month →</a>
+                <a className={styles.primary} href={PW_SCOUT_BUY_PATH + '?src=landing'}>{terms.cta} →</a>
                 <a className={styles.ghost} href="#coverage">Check coverage first</a>
               </div>
               <p className={styles.fine}>{terms.headline}, {terms.then}. Cancel anytime. Coverage varies by county.</p>
@@ -100,10 +101,10 @@ export default async function PressureWashingPage({ searchParams }: { searchPara
         <section className={styles.section} id="pricing">
           <div className={[styles.inner, styles.twoCol].join(' ')}>
             <div className={styles.priceCard}>
-              <span className={styles.eyebrowDark}>December 2026 launch rate</span>
-              <div className={styles.priceBig}>$89<small>/month</small></div>
-              <p style={{ fontWeight: 700, margin: '10px 0 0' }}>December 2026 + January 2027</p>
-              <div className={styles.then}>then $209/month from February 2027</div>
+              <span className={styles.eyebrowDark}>{phase === 'standard' ? 'Monthly plan' : 'Launch rate'}</span>
+              <div className={styles.priceBig}>{terms.big}<small>/month</small></div>
+              <p style={{ fontWeight: 700, margin: '10px 0 0' }}>{terms.period}</p>
+              {phase !== 'standard' && <div className={styles.then}>{terms.then}</div>}
               <ul className={styles.list}>
                 <li>Street Scout route + satellite view</li>
                 <li>Aerial Leads multi-year compare and stain scoring</li>

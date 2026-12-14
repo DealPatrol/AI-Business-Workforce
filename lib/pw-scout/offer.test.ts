@@ -28,7 +28,7 @@ describe('pw scout launch pricing', () => {
     assert.equal(p.get('mode'), 'subscription');
     assert.equal(p.get('discounts[0][coupon]'), 'two');
     assert.equal(p.get('allow_promotion_codes'), null);
-    assert.equal(p.get('success_url'), 'https://frontporchgrowth.com/pressure-washing/welcome?session_id={CHECKOUT_SESSION_ID}');
+    assert.equal(p.get('success_url'), 'https://frontporchgrowth.com/api/pw-scout/claim?session_id={CHECKOUT_SESSION_ID}');
     assert.equal(p.get('cancel_url'), 'https://frontporchgrowth.com/pressure-washing?checkout=cancelled#pricing');
     assert.match(p.get('custom_text[submit][message]') || '', /\$89 each.*\$209\/month, starting in February 2027/);
     assert.equal(p.get('metadata[product]'), 'pw_scout');
@@ -36,10 +36,21 @@ describe('pw scout launch pricing', () => {
   });
 });
 
+describe('pw scout claim token', () => {
+  it('matches only the stored hash', async () => {
+    const { claimMatches, decodeClaimCookie, encodeClaimCookie, hashClaimToken, newClaimToken } = await import('@/lib/pw-scout/claim');
+    const tok = newClaimToken();
+    assert.equal(claimMatches(tok, hashClaimToken(tok)), true);
+    assert.equal(claimMatches('other', hashClaimToken(tok)), false);
+    assert.equal(claimMatches(tok, undefined), false);
+    assert.deepEqual(decodeClaimCookie(encodeClaimCookie('cs_live_abc', tok)), { sessionId: 'cs_live_abc', token: tok });
+  });
+});
+
 describe('pw scout session check', () => {
   const good = { id: 'cs_live_abcdefghijkl', mode: 'subscription', status: 'complete', payment_status: 'paid', metadata: { product: 'pw_scout' }, customer: 'cus_1', subscription: 'sub_1', customer_details: { email: 'Owner@Example.com ' } };
   it('accepts a complete, paid session for this product', () => {
-    assert.deepEqual(paidPwScoutSession(good), { email: 'owner@example.com', customerId: 'cus_1', subscriptionId: 'sub_1', sessionId: 'cs_live_abcdefghijkl' });
+    assert.deepEqual(paidPwScoutSession(good), { email: 'owner@example.com', customerId: 'cus_1', subscriptionId: 'sub_1', sessionId: 'cs_live_abcdefghijkl', subscriptionMetadata: {} });
   });
   it('rejects open, unpaid or other-product sessions', () => {
     assert.equal(paidPwScoutSession({ ...good, status: 'open' }), null);
@@ -55,6 +66,9 @@ describe('pw scout session check', () => {
   it('knows live counties', () => {
     assert.equal(isLiveCounty('Cullman', 'al'), true);
     assert.equal(isLiveCounty('Cullman County', 'AL'), true);
+    assert.equal(isLiveCounty('Cullman County, AL', 'AL'), true);
+    assert.equal(isLiveCounty('cullman county', 'al'), true);
     assert.equal(isLiveCounty('Jefferson', 'AL'), false);
+    assert.equal(isLiveCounty('', 'AL'), false);
   });
 });

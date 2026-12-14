@@ -17,6 +17,7 @@ export const PW_SCOUT_LAUNCH_CENTS = 8900;
 export const PW_SCOUT_PATH = '/pressure-washing';
 export const PW_SCOUT_WELCOME_PATH = '/pressure-washing/welcome';
 export const PW_SCOUT_START_PATH = '/pressure-washing/start';
+export const PW_SCOUT_CLAIM_PATH = '/api/pw-scout/claim';
 export const PW_SCOUT_WHITE_LABEL_PATH = '/pressure-washing/white-label';
 export const PW_SCOUT_BUY_PATH = '/buy/pressure-washing';
 
@@ -37,6 +38,9 @@ export function launchPhase(now: Date = new Date()): LaunchPhase {
 export function launchTerms(phase: LaunchPhase) {
   if (phase === 'dec-jan') {
     return {
+      big: '$89',
+      period: 'December 2026 + January 2027',
+      cta: 'Start for $89/month',
       headline: '$89/month for December 2026 and January 2027',
       then: 'then $209/month starting with your February 2027 bill',
       checkoutText:
@@ -45,6 +49,9 @@ export function launchTerms(phase: LaunchPhase) {
   }
   if (phase === 'jan') {
     return {
+      big: '$89',
+      period: 'Your January 2027 bill',
+      cta: 'Start for $89 in January',
       headline: '$89 for your January 2027 bill',
       then: 'then $209/month starting in February 2027',
       checkoutText:
@@ -52,6 +59,9 @@ export function launchTerms(phase: LaunchPhase) {
     };
   }
   return {
+    big: '$209',
+    period: 'Billed monthly',
+    cta: 'Start for $209/month',
     headline: '$209/month',
     then: 'billed monthly',
     checkoutText: 'Street Scout + Aerial Leads: $209/month, billed monthly. Cancel anytime. Coverage varies by county; we confirm yours during onboarding.',
@@ -81,7 +91,7 @@ export function buildPwScoutCheckoutParams(input: { origin: string; priceId: str
   if (!input.priceId) throw new Error('STRIPE_PW_SCOUT_PRICE_ID is not set');
   const params = new URLSearchParams();
   params.set('mode', 'subscription');
-  params.set('success_url', input.origin + PW_SCOUT_WELCOME_PATH + '?session_id={CHECKOUT_SESSION_ID}');
+  params.set('success_url', input.origin + PW_SCOUT_CLAIM_PATH + '?session_id={CHECKOUT_SESSION_ID}');
   params.set('cancel_url', input.origin + PW_SCOUT_PATH + '?checkout=cancelled#pricing');
   params.set('billing_address_collection', 'auto');
   params.set('payment_method_collection', 'always');
@@ -111,7 +121,7 @@ export function safeSource(value: string | null | undefined) {
 }
 
 /** The part of a Checkout Session the welcome page and sign-up need. */
-export type PaidSession = { email: string; customerId: string; subscriptionId: string; sessionId: string };
+export type PaidSession = { email: string; customerId: string; subscriptionId: string; sessionId: string; subscriptionMetadata: Record<string, string> };
 
 type SessionJson = {
   id?: string;
@@ -120,7 +130,7 @@ type SessionJson = {
   mode?: string;
   metadata?: Record<string, string> | null;
   customer?: string | { id?: string } | null;
-  subscription?: string | { id?: string } | null;
+  subscription?: string | { id?: string; metadata?: Record<string, string> | null } | null;
   customer_details?: { email?: string | null } | null;
   customer_email?: string | null;
 };
@@ -137,7 +147,8 @@ export function paidPwScoutSession(session: SessionJson | null | undefined): Pai
   const email = String(session.customer_details?.email || session.customer_email || '').trim().toLowerCase();
   if (!email) return null;
   const id = (v: SessionJson['customer']) => (typeof v === 'string' ? v : v?.id || '');
-  return { email, customerId: id(session.customer), subscriptionId: id(session.subscription), sessionId: String(session.id || '') };
+  const subscriptionMetadata = (typeof session.subscription === 'object' && session.subscription?.metadata) || {};
+  return { email, customerId: id(session.customer), subscriptionId: id(session.subscription), sessionId: String(session.id || ''), subscriptionMetadata };
 }
 
 export type SessionLookup = { ok: true; session: PaidSession } | { ok: false; reason: 'invalid' | 'not-configured' | 'not-paid' | 'error' };
@@ -148,7 +159,7 @@ export async function lookupPwScoutSession(sessionId: string | null | undefined,
   if (!secret) return { ok: false, reason: 'not-configured' };
   const doFetch = deps.fetchImpl ?? fetch;
   try {
-    const response = await doFetch('https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(sessionId), {
+    const response = await doFetch('https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(sessionId) + '?expand[]=subscription', {
       headers: { Authorization: 'Bearer ' + secret, ...(deps.apiVersion ? { 'Stripe-Version': deps.apiVersion } : {}) },
       cache: 'no-store',
     });
@@ -163,10 +174,14 @@ export async function lookupPwScoutSession(sessionId: string | null | undefined,
 /** Counties where Aerial Leads has imagery and parcel sources connected today. */
 export const PW_SCOUT_LIVE_COUNTIES = [{ id: 'cullman-al', name: 'Cullman County, AL', state: 'AL' }] as const;
 
+function countyKey(value: string) {
+  return value.toLowerCase().split(',')[0].replace(/\bcounty\b/g, '').replace(/[^a-z]/g, '');
+}
+
 export function isLiveCounty(county: string, state: string) {
-  const c = county.trim().toLowerCase().replace(/\s+county$/, '');
+  const c = countyKey(county);
   const s = state.trim().toUpperCase();
-  return PW_SCOUT_LIVE_COUNTIES.some((x) => x.state === s && x.name.toLowerCase().startsWith(c + ' county'));
+  return Boolean(c) && PW_SCOUT_LIVE_COUNTIES.some((x) => x.state === s && countyKey(x.name) === c);
 }
 
 export function satelliteMapUrl(area: string) {

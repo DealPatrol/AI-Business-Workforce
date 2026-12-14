@@ -3,7 +3,7 @@
 import { FormEvent, useState } from 'react';
 import styles from '../pw.module.css';
 
-export default function SignupForm({ sessionId, email }: { sessionId: string; email: string }) {
+export default function SignupForm({ email }: { email: string }) {
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [login, setLogin] = useState('');
@@ -12,7 +12,7 @@ export default function SignupForm({ sessionId, email }: { sessionId: string; em
   async function send(payload: Record<string, string>) {
     setError(''); setMessage(''); setLogin(''); setBusy(true);
     try {
-      const res = await fetch('/api/pw-scout/signup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sessionId, ...payload }) });
+      const res = await fetch('/api/pw-scout/signup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
       const data = (await res.json().catch(() => ({}))) as { next?: string; error?: string; message?: string; login?: string };
       if (data.next) { window.location.assign(data.next); return; }
       if (data.message) setMessage(data.message);
