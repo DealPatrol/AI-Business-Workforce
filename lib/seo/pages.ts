@@ -43,16 +43,16 @@ const PAGES = {
     receptionist: false,
   },
   '/ava': {
-    title: 'AI Receptionist for Home Services, Core $397/mo',
+    title: 'Best AI Receptionist for Home Services 2026 | Core $397/mo | Alabama',
     description:
-      'AI Receptionist for HVAC and plumbing. It takes the job details and emails you a summary. Core $397/mo. 24/7 answering for Gadsden and Alabama trades.',
+      'Best AI receptionist for HVAC, plumbing, and Alabama home-service businesses. 24/7 answering, takes job details, emails summary. Core $397/mo. Gadsden and statewide trades. Voice-ready with ElevenLabs.',
     titleMode: 'absolute',
     receptionist: true,
   },
   '/receptionist': {
-    title: 'AI Receptionist for HVAC and Plumbing',
+    title: 'AI Receptionist for HVAC and Plumbing | 24/7 Answering Alabama',
     description:
-      'AI Receptionist for HVAC and plumbing. It answers 24/7, takes the job details, and emails you a summary. Core $397/mo.',
+      'AI Receptionist for HVAC and plumbing companies. Answers 24/7, captures job details, emails you every lead. Core $397/mo. Ideal for Gadsden, Hanceville, and Alabama trades.',
     titleMode: 'absolute',
     receptionist: true,
   },
@@ -78,16 +78,16 @@ const PAGES = {
     receptionist: true,
   },
   '/hvac': {
-    title: 'AI Receptionist for HVAC Companies | Executive Receptionist',
+    title: 'AI Receptionist for HVAC Companies Alabama | 24/7 No-Heat Answering',
     description:
-      'HVAC virtual receptionist and 24/7 answering service: Ava answers no-heat, no-AC, and after-hours calls and emails you every lead. Core $397/mo.',
+      'HVAC virtual receptionist and 24/7 answering service for Alabama: Ava answers no-heat, no-AC, and after-hours calls and emails you every lead. Core $397/mo. Best for Gadsden area trades.',
     titleMode: 'absolute',
     receptionist: true,
   },
   '/gadsden': {
-    title: 'AI Receptionist for Gadsden Trades | Executive Receptionist',
+    title: 'AI Receptionist for Gadsden AL Trades | 24/7 Answering Service',
     description:
-      'Ava answers Gadsden-area trade calls 24/7. Plans from $297/mo, no setup fee, month to month. Catch-5 on Ava: 5 missed calls in 30 days or next month free.',
+      'Ava answers Gadsden-area trade calls 24/7. Plans from $297/mo, no setup fee, month to month. Catch-5 guarantee: 5 missed calls in 30 days or next month free. Local Alabama HVAC, plumbing, and home services.',
     titleMode: 'absolute',
     receptionist: true,
   },
