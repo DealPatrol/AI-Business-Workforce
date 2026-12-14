@@ -5,7 +5,7 @@ export const ROOT_TITLE = 'Front Porch Growth';
 export const AI_RECEPTIONIST = 'AI Receptionist';
 
 export const ROOT_DESCRIPTION =
-  'Phone answering and postcard marketing for home-service businesses. An AI Receptionist takes the job and sends you the lead, built by a lawn care owner.';
+  'Marketing for home-service businesses: AI search visibility, YardMailer postcards, Google profile setup and free tools. Built by a lawn care owner.';
 
 export type SeoSpec = {
   title: string;
@@ -245,7 +245,7 @@ const PAGES = {
   '/ai-search-visibility': {
     title: 'AI Search Visibility Agency | Front Porch Growth',
     description:
-      'Get named in ChatGPT, Google AI Overviews and Perplexity: trades, dental, med spa, law, B2B. Free Gap Report. Plans from $1,997/mo.',
+      'Done-for-you AI search visibility work for local home-service trades. Free Gap Report. Process guarantees. Plans from $1,997/mo.',
     titleMode: 'absolute',
     receptionist: false,
   },
@@ -259,7 +259,7 @@ const PAGES = {
   '/are-you-the-answer': {
     title: 'Are you the answer? Free audit | Front Porch Growth',
     description:
-      'Free audit of whether ChatGPT, Perplexity, Google AI Overviews, and Gemini name your Alabama shop. AI Answer Guarantee from $297/mo.',
+      'Free audit of whether AI search tools like ChatGPT, Perplexity, Google AI Overviews, and Gemini name your Alabama shop. No card.',
     titleMode: 'absolute',
     receptionist: false,
   },

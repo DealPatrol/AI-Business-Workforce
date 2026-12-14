@@ -16,8 +16,6 @@ export const SCHEMA_TYPES: Array<{ type: string; label: string; noun: string }> 
   { type: 'HousePainter', label: 'Painting', noun: 'a painting company' },
   { type: 'Locksmith', label: 'Locksmith', noun: 'a locksmith' },
   { type: 'HomeAndConstructionBusiness', label: 'Other home service (landscaping, cleaning, pest control…)', noun: 'a home service business' },
-  { type: 'Dentist', label: 'Dentist', noun: 'a dental practice' },
-  { type: 'Attorney', label: 'Law firm', noun: 'a law firm' },
   { type: 'LocalBusiness', label: 'Other local business', noun: 'a local business' },
 ];
 

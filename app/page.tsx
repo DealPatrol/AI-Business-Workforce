@@ -35,7 +35,7 @@ const HOME_FAQS = [
   },
   {
     q: 'Do you guarantee Google or AI-search rankings?',
-    a: 'No. The free grader and checklist tell you what is missing; they do not promise a position in Google or in ChatGPT answers. The done-for-you AI Search Visibility plans carry a measured visibility guarantee (named in your money questions by day 90), explained on that page.',
+    a: 'No. The free grader and checklist tell you what is missing; they do not promise a position in Google or in AI search answers. The done-for-you AI Search Visibility plans guarantee the work and the schedule (on-time delivery, approved fixes live within 14 days, a report every Friday), never being named or cited. The terms are on that page.',
   },
   {
     q: 'How do review requests work?',
@@ -61,13 +61,13 @@ export const metadata: Metadata = {
     url: '/',
     siteName: 'Front Porch Growth',
     type: 'website',
-    images: [{ url: '/og-home.png', width: 1200, height: 630, alt: 'Front Porch Growth tools for home-service shops' }],
+    images: [{ url: '/og-ai-visibility.png', width: 1200, height: 630, alt: 'Front Porch Growth free SEO and AI visibility grader for home-service shops' }],
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/og-home.png'],
+    images: ['/og-ai-visibility.png'],
   },
 };
 
@@ -96,7 +96,7 @@ const REASONS = [
   },
   {
     title: 'No ranking promises, real logs instead',
-    detail: 'Nobody can promise a spot on Google or in ChatGPT. You get the checks, the logged answers and what changed, so you can rerun them yourself.',
+    detail: 'Nobody can promise a spot on Google or in an AI search tool. You get the checks, the logged answers and what changed, so you can rerun them yourself.',
   },
 ];
 

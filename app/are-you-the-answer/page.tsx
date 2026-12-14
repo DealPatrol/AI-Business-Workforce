@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Suspense } from 'react';
 import { SuiteShell } from '@/components/suite/SuiteShell';
 import { AnswerAuditForm } from '@/components/visibility/AnswerAuditForm';
@@ -49,32 +50,25 @@ const STEPS = [
   {
     n: '4',
     title: 'If you want us to do the work, we go month to month.',
-    body: 'If you aren’t named in the answer for at least 3 of those 10 queries within 60 days, your next month is free.',
+    body: 'We fix what AI search tools read, send a report every Friday, and guarantee the work and the schedule, not an AI answer. See the plans.',
   },
 ];
 
 const GUARANTEE =
-  "If your shop isn't named in the answer for at least 3 of 10 tracked local queries within 60 days, your next month is free. A query counts when at least two of these four — ChatGPT, Perplexity, Google AI Overviews, and Gemini — name your business in the answer. We lock the 10 queries with you at kickoff and score them on the same day each month. Paid ads and wrong-business matches don't count.";
-
-const CATCH_5 =
-  "If Ava doesn't catch at least 5 missed calls in your first 30 days, your next month is free. Spam, vendors, and wrong numbers don't count, and spam is credited.";
+  'We guarantee the work and the schedule, never what an AI tool says. The Citation Sprint is delivered within 10 business days, or the $497 is refunded. On monthly plans, approved fixes go live within 14 days, or the next month is free. A report arrives every Friday, or that month is free. All monthly deliverables are completed, or that month is half off. We never promise that you will be named or cited, a ranking, leads or revenue.';
 
 const FAQS = [
   {
     q: 'What do you actually guarantee?',
-    a: "That we'll get your shop named in the answer for at least 3 of 10 locked local queries within 60 days, on at least two of the four tools above. If we don't, your next month is free. We don't guarantee booked jobs, revenue, or that you'll be the only name in the answer.",
+    a: 'The work and the schedule: the Citation Sprint is delivered within 10 business days or the $497 is refunded; approved fixes go live within 14 days or the next month is free; a report arrives every Friday or that month is free; and all monthly deliverables are completed or that month is half off. We never promise that an AI tool will name you, a ranking, leads or revenue.',
   },
   {
     q: 'Is the audit really free?',
     a: 'Yes. You get the scorecard and the three fixes whether or not you hire us.',
   },
   {
-    q: 'Do I have to buy the phone receptionist?',
-    a: 'No. AI Answer Guarantee is $297/month on its own. You can add it to Core for $197/month, and it is already included in Elite.',
-  },
-  {
     q: 'Which businesses is this for?',
-    a: 'Local trades in Alabama — HVAC, plumbing, electrical, septic, and similar shop work. We are not taking dental or medical offices on this offer.',
+    a: 'Local home-service trades in Alabama — HVAC, plumbing, electrical, roofing, septic, lawn and similar shop work — and agency partners.',
   },
   {
     q: 'What tools do you use?',
@@ -82,7 +76,7 @@ const FAQS = [
   },
   {
     q: 'Can I cancel?',
-    a: 'Yes. Month to month. No setup fee and no annual contract.',
+    a: 'Found and Recommended have a 90-day first term, then month to month with 30 days’ notice. Market Leader has a 6-month first term. The Citation Sprint is a one-time $497. The audit itself is free with no commitment.',
   },
 ];
 
@@ -115,8 +109,8 @@ function jsonLd() {
       {
         '@type': 'Service',
         '@id': `${url}#service`,
-        name: 'AI Answer Guarantee',
-        serviceType: 'AI answer audit and citation work for local trades',
+        name: 'Are you the answer? free AI search audit',
+        serviceType: 'AI search audit and visibility work for local home-service trades',
         description,
         url,
         areaServed: { '@type': 'State', name: 'Alabama' },
@@ -129,10 +123,6 @@ function jsonLd() {
         },
         offers: [
           { '@type': 'Offer', name: 'Are you the answer? free audit', price: 0, priceCurrency: 'USD' },
-          { '@type': 'Offer', name: 'AI Answer Guarantee', price: 297, priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: 297, priceCurrency: 'USD', unitText: 'MONTH' } },
-          { '@type': 'Offer', name: 'Executive Receptionist Core', price: 397, priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: 397, priceCurrency: 'USD', unitText: 'MONTH' } },
-          { '@type': 'Offer', name: 'Core + Answer', price: 594, priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: 594, priceCurrency: 'USD', unitText: 'MONTH' } },
-          { '@type': 'Offer', name: 'Executive Receptionist Elite', price: 789, priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: 789, priceCurrency: 'USD', unitText: 'MONTH' } },
         ],
       },
       {
@@ -165,7 +155,7 @@ export default function AreYouTheAnswerPage() {
                 See pricing
               </a>
             </div>
-            <p className={styles.fine}>Free report, no card. We don&apos;t guarantee booked jobs or revenue.</p>
+            <p className={styles.fine}>Free report, no card. We never promise results from AI search tools.</p>
           </div>
 
           <figure className={styles.sample} aria-label="Sample scorecard for a fictional demo shop">
@@ -228,64 +218,21 @@ export default function AreYouTheAnswerPage() {
 
         <section id="pricing" className={styles.section} aria-labelledby="pricing-title">
           <span className={styles.eyebrow}>PRICING</span>
-          <h2 id="pricing-title">Month to month. No setup fee.</h2>
-          <p className={styles.sectionLede}>The audit stays free either way.</p>
-          <div className={`${styles.tiers} ${styles.tiersFour}`}>
-            <article className={styles.tier} aria-labelledby="tier-standalone">
-              <h3 id="tier-standalone">AI Answer Guarantee</h3>
-              <p className={styles.tierWho}>The monthly AI-answer work and the guarantee below. No receptionist.</p>
-              <p className={styles.price}>
-                <b>$297</b> <span>/ month</span>
-              </p>
-              <p className={styles.catchNote}>No setup fee, month to month.</p>
-              <a className={styles.secondary} href="#audit">
-                Request a free audit
-              </a>
-            </article>
-            <article className={styles.tier} aria-labelledby="tier-core">
-              <h3 id="tier-core">Executive Receptionist Core</h3>
-              <p className={styles.tierWho}>Ava answers missed calls. Catch-5 applies to Ava.</p>
-              <p className={styles.price}>
-                <b>$397</b> <span>/ month</span>
-              </p>
-              <p className={styles.catchNote}>{CATCH_5}</p>
-              <a className={styles.secondary} href="#audit">
-                Request a free audit
-              </a>
-            </article>
-            <article className={`${styles.tier} ${styles.tierFeatured}`} aria-labelledby="tier-bundle">
-              <span className={styles.badge}>Core + Answer</span>
-              <h3 id="tier-bundle">Core + Answer</h3>
-              <p className={styles.tierWho}>Add AI Answer Guarantee to Core for $197 a month, $594 total.</p>
-              <p className={styles.price}>
-                <b>$594</b> <span>/ month</span>
-              </p>
-              <p className={styles.catchNote}>
-                Catch-5 still applies to Ava. The AI Answer Guarantee still applies to the 10 queries.
-              </p>
-              <a className={styles.primary} href="#audit">
-                Request a free audit
-              </a>
-            </article>
-            <article className={styles.tier} aria-labelledby="tier-elite">
-              <h3 id="tier-elite">Executive Receptionist Elite</h3>
-              <p className={styles.tierWho}>Elite is $789 a month and includes AI Answer Guarantee. No extra charge.</p>
-              <p className={styles.price}>
-                <b>$789</b> <span>/ month</span>
-              </p>
-              <p className={styles.catchNote}>
-                Catch-5 applies to Ava. The AI Answer Guarantee applies to the 10 queries. {CATCH_5}
-              </p>
-              <a className={styles.secondary} href="#audit">
-                Request a free audit
-              </a>
-            </article>
+          <h2 id="pricing-title">If you want us to do the work</h2>
+          <p className={styles.sectionLede}>The audit stays free either way. The published plans and prices are on the AI search visibility page.</p>
+          <div className={styles.actions}>
+            <Link className={styles.primary} href="/ai-search-visibility#pricing">
+              See plans and prices
+            </Link>
+            <a className={styles.secondary} href="#audit">
+              Request a free audit
+            </a>
           </div>
         </section>
 
         <section className={styles.section} aria-labelledby="guarantee-title">
-          <span className={styles.eyebrow}>THE GUARANTEE</span>
-          <h2 id="guarantee-title">Named in the answer, or your next month is free.</h2>
+          <span className={styles.eyebrow}>THE GUARANTEES</span>
+          <h2 id="guarantee-title">We guarantee the work and the schedule, not an AI answer.</h2>
           <blockquote className={styles.guarantee}>
             <p>{GUARANTEE}</p>
           </blockquote>

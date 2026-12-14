@@ -78,7 +78,7 @@ export const FPG_SERVICES: Array<FpgLink & { price: string }> = [
     href: '/ai-search-visibility',
     label: 'AI Search Visibility',
     price: 'Free Gap Report · $497 Sprint · from $1,997/mo',
-    detail: 'Done-for-you work so ChatGPT, Google AI Overviews and Perplexity can find and cite your shop. For HVAC, plumbing, electrical, roofing, dental, med spa, law and B2B.',
+    detail: 'Done-for-you work on the profiles, listings, reviews and pages that AI search tools like ChatGPT, Google AI Overviews and Perplexity read. For HVAC, plumbing, electrical, roofing, lawn and similar home-service trades, and agency partners.',
   },
   {
     href: '/ai-search-for-saas',
@@ -94,7 +94,7 @@ export const FPG_FREE_TOOLS: FpgLink[] = [
   { href: '/chrome-extension', label: 'Are you the answer? Chrome extension', detail: 'On a Google Maps listing or a shop website, see whether the public signals AI answer engines use are in place. Free, and the check stays on your device.' },
   { href: '/ai-visibility', label: 'SEO & AI visibility grader', detail: 'Score what search engines and AI assistants can read on your site.' },
   { href: '/free-tools/ai-business-facts-generator', label: 'AI business facts generator', detail: 'One set of facts for AI search: a business-in-brief paragraph, LocalBusiness JSON-LD and a starter llms.txt.' },
-  { href: '/free-tools/reddit-citation-planner', label: 'Reddit citation planner', detail: 'Test what ChatGPT says when customers ask who to hire, find the Reddit threads it quotes, and draft a disclosed owner reply.' },
+  { href: '/free-tools/reddit-citation-planner', label: 'Reddit citation planner', detail: 'Test what AI search tools say when customers ask who to hire, find the Reddit threads they quote, and draft a disclosed owner reply.' },
   { href: '/free-tools/postcard-cost-calculator', label: 'Postcard campaign cost calculator', detail: 'Exact YardMailer cost for any quantity, next to the do-it-yourself postage line.' },
   { href: '/free-tools/postcard-roi-calculator', label: 'Postcard break-even calculator', detail: 'How many jobs a mailing has to win to pay for itself, using your own numbers.' },
   { href: '/lead-scout', label: 'Lead Scout', detail: 'Search public Google listings by trade and city. It contacts no one.' },

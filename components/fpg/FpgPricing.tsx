@@ -70,7 +70,7 @@ export function FpgPricingTop() {
         </div>
         <p className={fpg.fine}>
           Found has no setup fee. Recommended includes a $1,250 setup fee, billed at checkout. Market Leader
-          and Pay When Named are set up by email at <a href={`mailto:${FPG_PUBLIC_EMAIL}`}>{FPG_PUBLIC_EMAIL}</a>. Or{' '}
+          is set up by email at <a href={`mailto:${FPG_PUBLIC_EMAIL}`}>{FPG_PUBLIC_EMAIL}</a>. Or{' '}
           <Link href="/ai-search-visibility#gap-report">request a free Gap Report</Link>.
         </p>
       </section>

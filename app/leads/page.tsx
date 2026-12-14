@@ -27,7 +27,7 @@ const FAQS = [
   },
   {
     q: 'Which industries can I pick?',
-    a: 'Almost any industry that has public websites: dentists, law offices, roofers, HVAC, plumbers, salons, auto repair, med spas, real estate, restaurants, gyms, accountants, and more. Type it in at checkout.',
+    a: 'Almost any industry that has public websites: roofers, HVAC, plumbers, electricians, lawn care, auto repair, real estate, restaurants, gyms, accountants, and more. Type it in at checkout.',
   },
   {
     q: 'Can I get one state only?',

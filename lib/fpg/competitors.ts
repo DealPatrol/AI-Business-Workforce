@@ -223,14 +223,14 @@ export const FPG_COMPETITORS: FpgCompetitor[] = [
     description:
       'Local AI search plans from $1,997/mo, next to AEO Engine’s $1,597–$2,997/mo programs. Prices from each company’s page, Nov 2026.',
     h1: 'Front Porch Growth vs AEO Engine',
-    fit: 'AEO Engine runs high-volume content, PR and backlink programs for brands. Front Porch Growth’s AI Search Visibility is built for local and B2B service businesses (trades, dentists, med spas, law firms) town by town, and starts with a free Competitor Gap Report.',
+    fit: 'AEO Engine runs high-volume content, PR and backlink programs for brands. Front Porch Growth’s AI Search Visibility is built for local home-service trades and agency partners, town by town, and starts with a free Competitor Gap Report.',
     rows: [
       { label: 'First step', us: 'Free Competitor Gap Report; optional $497 Citation Sprint', them: '30-minute strategy call' },
       { label: 'Monthly plans', us: '$1,997 (no setup fee) · $3,497 · from $6,997 a month, the last two plus setup', them: 'Growth $1,597 · Scale $2,997 · Enterprise from $10,000 a month' },
       { label: 'Term', us: '90-day first term on Found and Recommended; 6 months on Market Leader, then month to month', them: '90-day initial term, billed monthly' },
-      { label: 'Focus', us: 'Local and B2B service businesses by field and town; answer pages multiplied into Google posts, video scripts and LinkedIn posts', them: 'Brands; 30–60 articles a month, backlinks, PR campaigns' },
+      { label: 'Focus', us: 'Local home-service trades by field and town; answer pages multiplied into Google posts, video scripts and LinkedIn posts', them: 'Brands; 30–60 articles a month, backlinks, PR campaigns' },
       { label: 'What is measured', us: 'Whether you are named on 60–200 questions run every week, with a Friday report showing every answer', them: 'Organic + AI traffic; AI visibility tracking for 150–300 prompts' },
-      { label: 'Promise', us: 'Named in 3, 4 or 5 of 10 money questions in ChatGPT or Google AI Overviews by day 90, or we work free up to 90 days, then refund your last month. Visibility only.', them: '30% organic + AI traffic growth in 90 days for qualified clients, or they work free' },
+      { label: 'Promise', us: 'The work and the schedule: Sprint delivered in 10 business days or the $497 is refunded; approved fixes live within 14 days or the next month is free; a report every Friday or that month is free; all monthly deliverables completed or that month is half off. We do not promise being named.', them: '30% organic + AI traffic growth in 90 days for qualified clients, or they work free' },
     ],
     costHeading: 'First 90 days, entry plan',
     costMath: [
@@ -242,7 +242,7 @@ export const FPG_COMPETITORS: FpgCompetitor[] = [
       'Built for brands competing nationally for a whole category.',
     ],
     weAreBetter: [
-      'Made for local fields town by town: real town pages, cost pages, and compliance-aware pages for dentists, med spas and law firms.',
+      'Made for local fields town by town: real town pages and cost pages for HVAC, plumbing, electrical and roofing shops.',
       'A transparent report every Friday with every question and every answer, not a monthly summary.',
       'A free report first, so you see the gaps before paying anything.',
       'One business per field per town on the Recommended plan.',
@@ -254,8 +254,8 @@ export const FPG_COMPETITORS: FpgCompetitor[] = [
         a: 'Yes, people use all three names for the work of getting a business named and cited in AI answers.',
       },
       {
-        q: 'Do you guarantee a spot in ChatGPT?',
-        a: 'No. AI answers change from run to run. Front Porch Growth sets a measured visibility target — named in an agreed set of money questions — and shares every logged answer.',
+        q: 'Do you guarantee a spot in an AI search tool?',
+        a: 'No. AI answers change from run to run, and we never promise being named or cited. Front Porch Growth guarantees the work and the schedule (on-time delivery, approved fixes live within 14 days, a report every Friday, all monthly deliverables) and shares every logged answer.',
       },
     ],
   },

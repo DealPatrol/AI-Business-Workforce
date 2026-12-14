@@ -493,8 +493,8 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     "slug": "is-my-business-in-chatgpt",
     "site": "fpg",
-    "title": "Is Your Business Showing Up in ChatGPT? How to Check for Free",
-    "metaTitle": "Is Your Business Showing Up in ChatGPT? Free Check",
+    "title": "Is Your Business Showing Up in AI Search? How to Check for Free",
+    "metaTitle": "Is Your Business Showing Up in AI Search? Free Check",
     "description": "More customers ask ChatGPT and Google's AI who to call. Here's a free, honest way to check if your business gets named, and what to fix if it doesn't.",
     "tags": [
       "local SEO",
