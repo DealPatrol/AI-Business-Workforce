@@ -7,6 +7,8 @@ import { AVA_PLAN_KEYS, AVA_PLANS, AVA_PUBLIC_PLAN_KEYS, isAvaPlanKey } from '@/
 import { avaPlanForPriceId } from '@/lib/ava/plan-checkout';
 import { buildAvaCheckoutParams } from '@/lib/stripe-checkout';
 
+import { AVA_ELECTRICIAN_TRIAL_OFFER, buildElectricianTrialParams } from '@/lib/ava/electrician-trial';
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 describe('monthly plans', () => {
@@ -204,5 +206,38 @@ describe('public copy', () => {
         assert.equal(re.test(source), false, `${rel} matches ${re}`);
       }
     }
+  });
+});
+
+describe('private electrician trial checkout', () => {
+  const origin = 'https://executivereceptionist.com';
+
+  it('sends one Core recurring line and no setup, promo, or usage line', () => {
+    const params = buildElectricianTrialParams({ origin, corePriceId: 'price_core123' });
+    assert.equal(params.get('mode'), 'subscription');
+    assert.equal(params.get('payment_method_collection'), 'always');
+    assert.equal(params.get('subscription_data[trial_period_days]'), '14');
+    assert.equal(params.get('subscription_data[trial_settings][end_behavior][missing_payment_method]'), 'cancel');
+    assert.equal(params.get('metadata[plan]'), 'core');
+    assert.equal(params.get('subscription_data[metadata][plan]'), 'core');
+    assert.equal(params.get('metadata[monthly_cents]'), '39700');
+    assert.equal(params.get('metadata[offer]'), AVA_ELECTRICIAN_TRIAL_OFFER);
+    assert.equal(params.get('subscription_data[metadata][offer]'), AVA_ELECTRICIAN_TRIAL_OFFER);
+    assert.equal(params.get('subscription_data[metadata][trial_overage_waived]'), 'true');
+    assert.equal(params.get('subscription_data[metadata][overage_cents]'), null);
+    assert.equal(params.get('allow_promotion_codes'), null);
+    assert.deepEqual([...params.keys()].filter((key) => key.startsWith('line_items')), [
+      'line_items[0][price]', 'line_items[0][quantity]',
+    ]);
+    assert.equal(params.get('line_items[0][price]'), 'price_core123');
+    assert.match(params.get('custom_text[submit][message]') ?? '', /Today: \$0.*\$397\/month/);
+    assert.match(params.get('success_url') ?? '', /\/onboarding\/ava\?/);
+  });
+
+  it('fails closed for malformed prices and leaves public Core billing unchanged', () => {
+    assert.throws(() => buildElectricianTrialParams({ origin, corePriceId: 'not-a-price' }));
+    const publicParams = buildAvaCheckoutParams({ origin, planKey: 'core', priceId: 'price_core123' });
+    assert.equal(publicParams.has('subscription_data[trial_period_days]'), false);
+    assert.equal(publicParams.get('metadata[offer]'), 'monthly');
   });
 });
