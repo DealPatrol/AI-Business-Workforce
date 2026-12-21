@@ -196,7 +196,9 @@ export function classifySnippet(text: string): 'praise' | 'complaint' | 'neutral
   if (complaint && !praise) return 'complaint';
   if (praise && !complaint) return 'praise';
   if (complaint && praise) {
-    const complaintHits = COMPLAINT_HINTS.filter((hint) => hintPattern(hint).test(text) && !hintIsNegated(text, hint)).length;
+    const complaintHits =
+      COMPLAINT_HINTS.filter((hint) => hintPattern(hint).test(text) && !hintIsNegated(text, hint)).length +
+      PRAISE_HINTS.filter((hint) => hintIsNegated(text, hint)).length;
     const praiseHits = PRAISE_HINTS.filter((hint) => hintPattern(hint).test(text) && !hintIsNegated(text, hint)).length;
     return complaintHits >= praiseHits ? 'complaint' : 'praise';
   }

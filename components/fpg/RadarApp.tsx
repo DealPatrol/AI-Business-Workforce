@@ -64,7 +64,7 @@ export function RadarApp() {
     if (sessionStorage.getItem(CHECKOUT_KEY) === '1') setCheckoutConfigured(true);
     if (sessionId && stored) {
       void unlock({ blob: stored, sessionId });
-    } else if (restoreToken && stored) {
+    } else if (restoreToken) {
       void unlock({ blob: stored, restoreToken });
     } else if (stored) {
       void unlock({ blob: stored });
@@ -88,13 +88,13 @@ export function RadarApp() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const data = (await res.json()) as { error?: string; report?: RadarReport; pendingRestore?: boolean; message?: string };
-      if (data.pendingRestore) {
+      const data = (await res.json()) as { error?: string; report?: RadarReport; pendingRestore?: boolean; restored?: boolean; message?: string };
+      if (data.pendingRestore || data.restored) {
         setError(data.message || 'If that email has an active monthly refresh, a restore link is on its way.');
         return;
       }
       if (!res.ok || !data.report) {
-        if (!payload.email && !payload.sessionId && !payload.restoreToken && res.status === 401) return;
+        if (!payload.email && !payload.sessionId && !payload.restoreToken && (res.status === 401 || res.status === 429)) return;
         setError(data.error || 'Could not unlock the full report.');
         return;
       }

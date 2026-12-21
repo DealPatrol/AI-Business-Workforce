@@ -37,6 +37,7 @@ describe('Customer Voice Radar', () => {
     assert.equal(classifySnippet('They were not fair about the quote.'), 'complaint');
     assert.equal(classifySnippet('The tech was not very friendly.'), 'complaint');
     assert.equal(classifySnippet('The price was not really fair.'), 'complaint');
+    assert.equal(classifySnippet('Friendly crew, but I would not recommend them.'), 'complaint');
   });
 
   it('builds a report whose quotes all exist in the pasted source', () => {

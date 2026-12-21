@@ -67,7 +67,11 @@ export async function POST(request: NextRequest) {
       liveLookupNote: live.note,
     });
     const corpus = corpusFromSources(input.reviews, live.batches, input.competitorReviews);
-    if (allowPaidLookups) report = await maybeRefineRadarReport(report, corpus, input.reviews);
+    const ownerLive = live.batches
+      .filter((batch) => batch.about === 'business')
+      .flatMap((batch) => batch.reviews.map((review) => review.text))
+      .join('\n');
+    if (allowPaidLookups) report = await maybeRefineRadarReport(report, corpus, `${input.reviews}\n${ownerLive}`);
     assertQuotesAreReal(report, corpus);
 
     const cookie = request.cookies.get('radar_unlock')?.value || '';
