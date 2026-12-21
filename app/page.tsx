@@ -138,6 +138,9 @@ export default function SuiteHomePage() {
             <Link className={fpg.secondary} href="/ai-visibility">
               Grade my site free
             </Link>
+            <Link className={fpg.secondary} href="/radar">
+              Customer Voice Radar
+            </Link>
           </div>
           <p className={fpg.fine}>
             Want reviews and a busier Google profile instead? <a href="#plans">See the three plans from $79/mo</a>. Questions first? Call{' '}

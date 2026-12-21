@@ -44,6 +44,7 @@ export function gapLeadSubject(interest: string) {
   if (interest.startsWith('Google profile care')) return 'Google profile care request';
   if (interest.includes('Are you the answer')) return 'Are you the answer? audit request';
   if (interest.toLowerCase().includes('citation-prospecting')) return 'Citation prospecting request';
+  if (interest.toLowerCase().includes('customer voice radar')) return 'Customer Voice Radar unlock';
   return 'Gap Report request';
 }
 
@@ -52,6 +53,7 @@ export function gapLeadHeading(interest: string) {
   if (interest.startsWith('Google profile care')) return 'New Google profile care request';
   if (interest.includes('Are you the answer')) return 'New Are you the answer? audit request';
   if (interest.toLowerCase().includes('citation-prospecting')) return 'New citation prospecting request';
+  if (interest.toLowerCase().includes('customer voice radar')) return 'New Customer Voice Radar unlock';
   return 'New AI Visibility Gap Report request';
 }
 

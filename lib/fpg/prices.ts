@@ -28,6 +28,7 @@ export function fpgPriceRowsData(): Row[] {
     { product: 'Google profile care plus', href: '/google-profile/management', what: '8 posts a month, every review answered, photo uploads, Q&A', price: '$179/mo', billing: 'Monthly, cancel anytime' },
     { product: 'Review requests (ReputationFlow)', href: '/reputation', what: 'Free starter link, or email requests and reply drafts', price: '$0 or $20/mo', billing: 'On tryreputationflow.com' },
     { product: 'Business lead lists', href: '/leads', what: 'Spreadsheet of businesses with their published emails', price: 'From $20', billing: 'One time' },
+    { product: 'Customer Voice & Competitor Radar', href: '/radar', what: 'Free teaser of review themes; full report with Google posts and AI-search FAQs', price: 'Free teaser · $29 report or $29/mo', billing: 'One time or monthly refresh' },
     { product: 'Free tools', href: '/free-tools', what: 'Grader, postcard calculators, Lead Scout, writing agents', price: 'Free', billing: 'No card' },
   ];
 }
