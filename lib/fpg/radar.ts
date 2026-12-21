@@ -101,6 +101,8 @@ const COMPLAINT_HINTS = [
   'no quote', 'never sent', 'ghosted', 'ignored', 'missed', 'cancel', 'cancelled',
   'canceled', 'damage', 'leak', 'still broken', 'not fixed',
   'unfair', 'unkind', 'not fair', 'not kind', 'not friendly', 'not honest',
+  'not very friendly', 'not really friendly', 'not very fair', 'not really fair',
+  'not very kind', 'not really kind', 'not very honest', 'not really honest',
 ];
 
 const GAP_PATTERNS: Array<{ gap: string; needles: string[] }> = [
@@ -188,7 +190,8 @@ function includesHint(text: string, hints: string[]) {
 }
 
 export function classifySnippet(text: string): 'praise' | 'complaint' | 'neutral' {
-  const complaint = includesHint(text, COMPLAINT_HINTS);
+  const negatedPraise = PRAISE_HINTS.some((hint) => hintIsNegated(text, hint));
+  const complaint = includesHint(text, COMPLAINT_HINTS) || negatedPraise;
   const praise = includesHint(text, PRAISE_HINTS);
   if (complaint && !praise) return 'complaint';
   if (praise && !complaint) return 'praise';
@@ -241,14 +244,9 @@ export function corpusFromSources(pasted: string, live: LiveReviewBatch[], compe
   return `${pasted}\n${competitorReviews}\n${liveText}`;
 }
 
-function mentionsCompetitor(text: string, named: string[]) {
-  const lower = text.toLowerCase();
-  return named.some((name) => name.length >= 3 && lower.includes(name.toLowerCase()));
-}
-
 function quotesFromPaste(reviews: string, business: string, named: string[], about: 'business' | 'competitor'): RadarQuote[] {
   return splitReviewSnippets(reviews).map((text) => {
-    const competitorHit = about === 'competitor' || mentionsCompetitor(text, named);
+    const competitorHit = about === 'competitor';
     const placeName = competitorHit
       ? named.find((name) => text.toLowerCase().includes(name.toLowerCase())) || named[0] || 'Competitor'
       : business;
@@ -517,7 +515,7 @@ export function buildRadarReport(input: RadarInput, live: LiveReviewBatch[], liv
     complaints,
     competitorGaps,
     gbpPosts: gbpPosts(input, copyQuotes, sourceHasQuotes, copyTone),
-    geoFaqs: geoFaqs(input, praiseForCopy.length ? praiseForCopy : copyQuotes, complaintQuotes, sourceHasQuotes),
+    geoFaqs: geoFaqs(input, praiseForCopy, complaintQuotes, sourceHasQuotes),
   };
 }
 
@@ -549,10 +547,11 @@ export function assertQuotesAreReal(report: RadarReport, corpus: string) {
     ...report.gbpPosts.map((post) => post.body),
     ...report.geoFaqs.map((faq) => faq.a),
   ];
+  const allowed = `${corpus}\n${report.business}\n${report.trade}\n${report.town}\n${report.website}`;
   for (const text of quotedCopy) {
     const spans = [...text.matchAll(/[“"]([^”"]{12,})[”"]/g)].map((match) => match[1]);
     for (const span of spans) {
-      if (!corpus.trim() || !quoteInCorpus(span, corpus)) {
+      if (!quoteInCorpus(span, allowed)) {
         throw new Error(`Report copy quoted text that is not in the source: ${span.slice(0, 80)}`);
       }
     }

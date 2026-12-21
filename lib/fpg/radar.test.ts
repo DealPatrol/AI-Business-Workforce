@@ -35,6 +35,8 @@ describe('Customer Voice Radar', () => {
     assert.equal(classifySnippet(snippets[1]), 'complaint');
     assert.equal(classifySnippet('The price was unfair and the tech was unkind.'), 'complaint');
     assert.equal(classifySnippet('They were not fair about the quote.'), 'complaint');
+    assert.equal(classifySnippet('The tech was not very friendly.'), 'complaint');
+    assert.equal(classifySnippet('The price was not really fair.'), 'complaint');
   });
 
   it('builds a report whose quotes all exist in the pasted source', () => {
@@ -126,6 +128,15 @@ describe('Customer Voice Radar', () => {
     assert.equal(report.complaints.some((theme) => theme.quotes.some((quote) => quote.text.includes('never called'))), false);
     assert.equal(report.competitorGaps.some((gap) => gap.quotes.some((quote) => quote.about === 'competitor')), true);
     assert.equal(report.gbpPosts.some((post) => post.body.includes('never called me back')), false);
+    const mention = parseRadarInput({
+      business: 'Porchlight Heating & Air',
+      trade: 'HVAC',
+      town: 'Cullman',
+      competitors: 'Best Air',
+      reviews: 'They showed up on time and the tech was friendly. Better than Best Air.',
+    });
+    const mentioned = buildRadarReport(mention, [], { liveLookup: 'off', liveLookupNote: 'off' });
+    assert.equal(mentioned.praise.some((theme) => theme.quotes.some((quote) => quote.about === 'business')), true);
   });
 
   it('quotes complaint language in Google posts when every owner review is a complaint', () => {
@@ -138,6 +149,18 @@ describe('Customer Voice Radar', () => {
     const report = buildRadarReport(onlyComplaints, [], { liveLookup: 'off', liveLookupNote: 'off' });
     assert.equal(report.gbpPosts.every((post) => /No customer quote/.test(post.basedOn)), false);
     assert.equal(report.gbpPosts.some((post) => post.body.includes('Nobody called me back')), true);
+    assert.equal(report.geoFaqs.some((faq) => /good choice/.test(faq.q) && faq.a.includes('Nobody called me back')), false);
+  });
+
+  it('does not fail report checks when the business name itself is quoted', () => {
+    const quoted = parseRadarInput({
+      business: 'The "Cullman Comfort Pros"',
+      trade: 'HVAC',
+      town: 'Cullman',
+      reviews: 'They showed up on time and the tech was friendly. I would recommend them.',
+    });
+    const report = buildRadarReport(quoted, [], { liveLookup: 'off', liveLookupNote: 'off' });
+    assert.doesNotThrow(() => assertQuotesAreReal(report, corpusFromSources(quoted.reviews, [])));
   });
 });
 

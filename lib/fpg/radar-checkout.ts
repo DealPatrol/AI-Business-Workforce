@@ -132,24 +132,47 @@ export async function radarCheckoutSessionPaid(sessionId: string) {
     metadata?: { product?: string; offer?: string };
   } | null;
   if (!session || session.metadata?.product !== RADAR_CHECKOUT_PRODUCT) return null;
-  if (session.payment_status !== 'paid') return null;
+  if (session.payment_status !== 'paid' && session.payment_status !== 'no_payment_required') return null;
   const offer = session.metadata?.offer;
   const email = (session.customer_details?.email || session.customer_email || '').trim().toLowerCase();
   return { offer: offer === 'refresh' ? 'refresh' as const : 'report' as const, email };
 }
 
+async function stripeCustomerIdsForEmail(secret: string, email: string) {
+  const ids = new Set<string>();
+  const variants = [...new Set([email.trim(), email.trim().toLowerCase()].filter(Boolean))];
+  for (const variant of variants) {
+    const customersResponse = await fetch(`https://api.stripe.com/v1/customers?email=${encodeURIComponent(variant)}&limit=5`, {
+      headers: { Authorization: `Bearer ${secret}`, 'Stripe-Version': STRIPE_API_VERSION },
+      cache: 'no-store',
+    });
+    if (!customersResponse.ok) continue;
+    const customers = (await customersResponse.json().catch(() => null)) as { data?: Array<{ id?: string }> } | null;
+    for (const customer of customers?.data || []) {
+      if (customer.id) ids.add(customer.id);
+    }
+  }
+  const search = await fetch(
+    `https://api.stripe.com/v1/customers/search?query=${encodeURIComponent(`email~"${email.trim().replace(/"/g, '')}"`)}&limit=5`,
+    {
+      headers: { Authorization: `Bearer ${secret}`, 'Stripe-Version': STRIPE_API_VERSION },
+      cache: 'no-store',
+    },
+  );
+  if (search.ok) {
+    const found = (await search.json().catch(() => null)) as { data?: Array<{ id?: string }> } | null;
+    for (const customer of found?.data || []) {
+      if (customer.id) ids.add(customer.id);
+    }
+  }
+  return [...ids];
+}
+
 export async function radarRefreshActiveForEmail(email: string) {
   const secret = process.env.STRIPE_SECRET_KEY?.trim();
-  const normalized = email.trim().toLowerCase();
-  if (!secret || !normalized) return false;
-  const customersResponse = await fetch(`https://api.stripe.com/v1/customers?email=${encodeURIComponent(normalized)}&limit=5`, {
-    headers: { Authorization: `Bearer ${secret}`, 'Stripe-Version': STRIPE_API_VERSION },
-    cache: 'no-store',
-  });
-  if (!customersResponse.ok) return false;
-  const customers = (await customersResponse.json().catch(() => null)) as { data?: Array<{ id?: string }> } | null;
-  for (const customer of customers?.data || []) {
-    if (!customer.id) continue;
+  if (!secret || !email.trim()) return false;
+  for (const customerId of await stripeCustomerIdsForEmail(secret, email)) {
+    const customer = { id: customerId };
     const subsResponse = await fetch(
       `https://api.stripe.com/v1/subscriptions?customer=${encodeURIComponent(customer.id)}&status=active&limit=10`,
       {

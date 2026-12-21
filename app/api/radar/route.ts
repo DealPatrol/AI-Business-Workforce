@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
 const perIp = createRateLimiter(8, 10 * 60_000);
-const perBusiness = createRateLimiter(4, 10 * 60_000);
+const perVisitorBusiness = createRateLimiter(4, 10 * 60_000);
 const global = createRateLimiter(80, 60 * 60_000);
 
 function clientIp(request: NextRequest) {
@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
   const invalid = radarInputError(input);
   if (invalid) return NextResponse.json({ error: invalid }, { status: 400 });
 
-  const businessDecision = perBusiness(input.business.toLowerCase());
+  const businessDecision = perVisitorBusiness(`${clientIp(request)}:${input.business.toLowerCase()}`);
   if (!businessDecision.ok) {
     return NextResponse.json(
       { error: 'Too many reports for that business just now. Try again in a few minutes.' },
@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
       liveLookupNote: live.note,
     });
     const corpus = corpusFromSources(input.reviews, live.batches, input.competitorReviews);
-    if (allowPaidLookups) report = await maybeRefineRadarReport(report, corpus);
+    if (allowPaidLookups) report = await maybeRefineRadarReport(report, corpus, input.reviews);
     assertQuotesAreReal(report, corpus);
 
     const cookie = request.cookies.get('radar_unlock')?.value || '';

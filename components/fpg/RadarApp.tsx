@@ -19,6 +19,7 @@ type Teaser = {
 
 const BLOB_KEY = 'fpg-radar-blob';
 const TEASER_KEY = 'fpg-radar-teaser';
+const CHECKOUT_KEY = 'fpg-radar-checkout';
 
 function Quotes({ quotes }: { quotes: RadarQuote[] }) {
   if (!quotes.length) return null;
@@ -59,8 +60,14 @@ export function RadarApp() {
     }
     const search = new URLSearchParams(window.location.search);
     const sessionId = search.get('session_id') || '';
+    const restoreToken = search.get('restore') || '';
+    if (sessionStorage.getItem(CHECKOUT_KEY) === '1') setCheckoutConfigured(true);
     if (sessionId && stored) {
       void unlock({ blob: stored, sessionId });
+    } else if (restoreToken && stored) {
+      void unlock({ blob: stored, restoreToken });
+    } else if (stored) {
+      void unlock({ blob: stored });
     } else if (sessionId && !stored) {
       setError('Payment returned, but this browser no longer has the report. Generate the teaser again, then restore with the checkout email if you bought monthly refresh.');
     }
@@ -72,7 +79,7 @@ export function RadarApp() {
     return () => document.body.classList.remove('radar-print');
   }, []);
 
-  async function unlock(payload: { blob: string; email?: string; sessionId?: string; restore?: boolean }) {
+  async function unlock(payload: { blob: string; email?: string; sessionId?: string; restore?: boolean; restoreToken?: string }) {
     setBusy(true);
     setError('');
     try {
@@ -81,8 +88,13 @@ export function RadarApp() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const data = (await res.json()) as { error?: string; report?: RadarReport };
+      const data = (await res.json()) as { error?: string; report?: RadarReport; pendingRestore?: boolean; message?: string };
+      if (data.pendingRestore) {
+        setError(data.message || 'If that email has an active monthly refresh, a restore link is on its way.');
+        return;
+      }
       if (!res.ok || !data.report) {
+        if (!payload.email && !payload.sessionId && !payload.restoreToken && res.status === 401) return;
         setError(data.error || 'Could not unlock the full report.');
         return;
       }
@@ -139,6 +151,7 @@ export function RadarApp() {
       setTeaser(payload.teaser);
       sessionStorage.setItem(TEASER_KEY, JSON.stringify(payload.teaser));
       setCheckoutConfigured(Boolean(payload.checkoutConfigured));
+      sessionStorage.setItem(CHECKOUT_KEY, payload.checkoutConfigured ? '1' : '0');
       if (payload.blob) {
         setBlob(payload.blob);
         sessionStorage.setItem(BLOB_KEY, payload.blob);
@@ -297,7 +310,7 @@ export function RadarApp() {
                     />
                   </label>
                   <button className={fpg.secondary} type="submit" disabled={busy || !blob || !restoreEmail}>
-                    Restore monthly access
+                    Email a restore link
                   </button>
                 </form>
                 <p className={styles.note}>

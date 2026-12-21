@@ -18,7 +18,7 @@ function asString(value: unknown, max: number) {
   return typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, max) : '';
 }
 
-function keepQuotes(quotes: unknown, corpus: string, fallback: RadarTheme['quotes']) {
+function keepQuotes(quotes: unknown, corpus: string, fallback: RadarTheme['quotes'], about: 'business' | 'competitor') {
   if (!Array.isArray(quotes)) return fallback;
   const kept = quotes
     .map((item) => {
@@ -29,7 +29,7 @@ function keepQuotes(quotes: unknown, corpus: string, fallback: RadarTheme['quote
       return {
         text,
         source: asString(row.source, 160) || fallback[0]?.source || 'Source review text',
-        about: row.about === 'competitor' ? 'competitor' as const : fallback[0]?.about || 'business' as const,
+        about,
         placeName: asString(row.placeName, 120) || fallback[0]?.placeName || '',
       };
     })
@@ -38,7 +38,7 @@ function keepQuotes(quotes: unknown, corpus: string, fallback: RadarTheme['quote
   return kept.length ? kept : fallback;
 }
 
-export async function maybeRefineRadarReport(report: RadarReport, corpus: string): Promise<RadarReport> {
+export async function maybeRefineRadarReport(report: RadarReport, corpus: string, ownerCorpus = corpus): Promise<RadarReport> {
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   if (!apiKey || !corpus.trim()) return report;
   try {
@@ -67,8 +67,8 @@ export async function maybeRefineRadarReport(report: RadarReport, corpus: string
     const next: RadarReport = {
       ...report,
       source: { ...report.source, analysis: 'rules+model' },
-      praise: refineThemes(parsed.praise, 'praise', corpus, report.praise),
-      complaints: refineThemes(parsed.complaints, 'complaint', corpus, report.complaints),
+      praise: refineThemes(parsed.praise, 'praise', ownerCorpus, report.praise),
+      complaints: refineThemes(parsed.complaints, 'complaint', ownerCorpus, report.complaints),
       competitorGaps: refineGaps(parsed.competitorGaps, corpus, report.competitorGaps),
     };
     next.findings = findingsFrom(next.praise, next.complaints, next.competitorGaps, next.source);
@@ -88,7 +88,7 @@ function refineThemes(value: unknown, kind: 'praise' | 'complaint', corpus: stri
       const row = item as Record<string, unknown>;
       const theme = asString(row.theme, 80);
       if (!theme) return null;
-      return { kind, theme, quotes: keepQuotes(row.quotes, corpus, fallback[0]?.quotes ?? []) };
+      return { kind, theme, quotes: keepQuotes(row.quotes, corpus, fallback[0]?.quotes ?? [], 'business') };
     })
     .filter((item): item is RadarTheme => Boolean(item))
     .slice(0, 5);
@@ -104,7 +104,7 @@ function refineGaps(value: unknown, corpus: string, fallback: RadarGap[]) {
       const gap = asString(row.gap, 80);
       const evidence = asString(row.evidence, 280);
       if (!gap || !evidence) return null;
-      return { gap, evidence, quotes: keepQuotes(row.quotes, corpus, []) };
+      return { gap, evidence, quotes: keepQuotes(row.quotes, corpus, [], 'competitor') };
     })
     .filter((item): item is RadarGap => Boolean(item))
     .slice(0, 6);

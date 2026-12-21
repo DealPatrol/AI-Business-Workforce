@@ -21,6 +21,23 @@ function clientIp(request: NextRequest) {
   return (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
 }
 
+async function sendRadarRestoreEmail(email: string, token: string) {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) return;
+  const origin = (process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://frontporchgrowth.com').replace(/\/$/, '');
+  const link = `${origin}/radar?restore=${encodeURIComponent(token)}`;
+  await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: 'Front Porch Growth <onboarding@resend.dev>',
+      to: [email],
+      subject: 'Restore your Customer Voice Radar monthly access',
+      html: `<p>Use this link within 30 minutes to restore monthly Radar access on this browser:</p><p><a href="${link}">${link}</a></p>`,
+    }),
+  });
+}
+
 function unlockResponse(report: unknown, token: string, maxAgeSeconds: number) {
   const response = NextResponse.json({ ok: true, report });
   if (token) {
@@ -57,6 +74,11 @@ export async function POST(request: NextRequest) {
   if (existing) return NextResponse.json({ ok: true, report });
 
   const sessionId = String(body.sessionId ?? '').trim();
+  const restoreToken = String(body.restoreToken ?? '').trim();
+  const rawEmail = String(body.email ?? '').trim();
+  if (!sessionId && !rawEmail && !restoreToken) {
+    return NextResponse.json({ error: 'Unlock this report with email or a paid checkout session.' }, { status: 401 });
+  }
   if (sessionId) {
     const paid = await radarCheckoutSessionPaid(sessionId);
     if (!paid) return NextResponse.json({ error: 'That checkout session is not paid yet.' }, { status: 402 });
@@ -65,15 +87,33 @@ export async function POST(request: NextRequest) {
     return unlockResponse(report, token, Math.floor((exp - Date.now()) / 1000));
   }
 
-  const email = String(body.email ?? '').trim().toLowerCase();
+  if (restoreToken) {
+    const restored = readRadarUnlock(restoreToken, secret);
+    if (!restored || restored.kind !== 'paid' || restored.offer !== 'refresh') {
+      return NextResponse.json({ error: 'That restore link is invalid or expired.' }, { status: 402 });
+    }
+    const exp = radarUnlockExpiry('paid', 'refresh');
+    const token = signRadarUnlock({ kind: 'paid', offer: 'refresh', email: restored.email, exp }, secret);
+    return unlockResponse(report, token, Math.floor((exp - Date.now()) / 1000));
+  }
+
+  const email = rawEmail.toLowerCase();
   if (!EMAIL_RE.test(email)) return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 400 });
 
   if (body.restore === true) {
-    const active = await radarRefreshActiveForEmail(email);
-    if (!active) return NextResponse.json({ error: 'No active $29 monthly Radar refresh was found for that email.' }, { status: 402 });
-    const exp = radarUnlockExpiry('paid', 'refresh');
-    const token = signRadarUnlock({ kind: 'paid', offer: 'refresh', email, exp }, secret);
-    return unlockResponse(report, token, Math.floor((exp - Date.now()) / 1000));
+    const active = await radarRefreshActiveForEmail(rawEmail);
+    if (active) {
+      const restoreExp = Date.now() + 30 * 60_000;
+      const mailed = signRadarUnlock({ kind: 'paid', offer: 'refresh', email, exp: restoreExp }, secret);
+      await sendRadarRestoreEmail(email, mailed).catch((error) => {
+        console.error('Radar restore email failed', error);
+      });
+    }
+    return NextResponse.json({
+      ok: true,
+      pendingRestore: true,
+      message: 'If that email has an active monthly refresh, a restore link is on its way. The full report stays locked until that link is used.',
+    });
   }
 
   await sendGapLead({
