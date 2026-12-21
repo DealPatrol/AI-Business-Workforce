@@ -61,6 +61,7 @@ export type RadarInput = {
   website: string;
   competitors: string;
   reviews: string;
+  competitorReviews: string;
 };
 
 export type RadarReport = {
@@ -93,12 +94,13 @@ const PRAISE_HINTS = [
 ];
 
 const COMPLAINT_HINTS = [
-  'never called', 'no call', 'did not call', "didn't call", 'no-show', 'no show',
+  'never called', 'nobody called', 'no call', 'did not call', "didn't call", 'no-show', 'no show',
   'never showed', 'did not show', "didn't show", 'late', 'slow', 'waiting', 'waited',
   'never came', 'rude', 'unprofessional', 'overcharged', 'too expensive', 'scam',
   'poor', 'terrible', 'horrible', 'worst', 'disappointed', 'never returned',
   'no quote', 'never sent', 'ghosted', 'ignored', 'missed', 'cancel', 'cancelled',
   'canceled', 'damage', 'leak', 'still broken', 'not fixed',
+  'unfair', 'unkind', 'not fair', 'not kind', 'not friendly', 'not honest',
 ];
 
 const GAP_PATTERNS: Array<{ gap: string; needles: string[] }> = [
@@ -136,6 +138,7 @@ export function parseRadarInput(body: Record<string, unknown>): RadarInput {
     website: cleanRadarText(body.website, 300),
     competitors: cleanRadarMultiline(body.competitors, 400),
     reviews: cleanRadarMultiline(body.reviews, 12_000),
+    competitorReviews: cleanRadarMultiline(body.competitorReviews, 12_000),
   };
 }
 
@@ -166,9 +169,22 @@ export function splitReviewSnippets(text: string) {
     .slice(0, 40);
 }
 
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function hintPattern(hint: string) {
+  const escaped = escapeRegExp(hint).replace(/\\ /g, '\\s+');
+  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i');
+}
+
+function hintIsNegated(text: string, hint: string) {
+  const escaped = escapeRegExp(hint).replace(/\\ /g, '\\s+');
+  return new RegExp(`\\b(?:not|never|no|n't)\\s+(?:very\\s+|really\\s+)?${escaped}\\b`, 'i').test(text);
+}
+
 function includesHint(text: string, hints: string[]) {
-  const lower = text.toLowerCase();
-  return hints.some((hint) => lower.includes(hint));
+  return hints.some((hint) => hintPattern(hint).test(text) && !hintIsNegated(text, hint));
 }
 
 export function classifySnippet(text: string): 'praise' | 'complaint' | 'neutral' {
@@ -177,9 +193,8 @@ export function classifySnippet(text: string): 'praise' | 'complaint' | 'neutral
   if (complaint && !praise) return 'complaint';
   if (praise && !complaint) return 'praise';
   if (complaint && praise) {
-    const lower = text.toLowerCase();
-    const complaintHits = COMPLAINT_HINTS.filter((hint) => lower.includes(hint)).length;
-    const praiseHits = PRAISE_HINTS.filter((hint) => lower.includes(hint)).length;
+    const complaintHits = COMPLAINT_HINTS.filter((hint) => hintPattern(hint).test(text) && !hintIsNegated(text, hint)).length;
+    const praiseHits = PRAISE_HINTS.filter((hint) => hintPattern(hint).test(text) && !hintIsNegated(text, hint)).length;
     return complaintHits >= praiseHits ? 'complaint' : 'praise';
   }
   return 'neutral';
@@ -189,13 +204,14 @@ function themeLabel(kind: 'praise' | 'complaint', text: string) {
   const lower = text.toLowerCase();
   if (kind === 'praise') {
     if (/(on time|on-time|punctual|showed up|arrived)/.test(lower)) return 'Showed up when they said';
-    if (/(friendly|kind|courteous|professional)/.test(lower)) return 'Friendly, professional crew';
-    if (/(honest|fair|price|quote)/.test(lower)) return 'Clear, fair pricing';
+    if (/\b(friendly|kind|courteous|professional)\b/.test(lower) && !/\b(unkind|not kind|not friendly)\b/.test(lower)) return 'Friendly, professional crew';
+    if (/\b(honest|fair)\b/.test(lower) && !/\b(unfair|not fair|not honest)\b/.test(lower)) return 'Clear, fair pricing';
+    if (/\b(price|quote)\b/.test(lower)) return 'Clear, fair pricing';
     if (/(quick|fast|same day)/.test(lower)) return 'Fast response';
     if (/(clean|tidy)/.test(lower)) return 'Left the job clean';
     return 'Customers recommend the work';
   }
-  if (/(never called|no call|didn't call|did not call|never returned|voicemail)/.test(lower)) return 'Calls not returned';
+  if (/(never called|nobody called|no call|didn't call|did not call|never returned|voicemail)/.test(lower)) return 'Calls not returned';
   if (/(no-show|no show|never showed|didn't show|did not show|never came)/.test(lower)) return 'Missed appointments';
   if (/(quote|estimate)/.test(lower)) return 'Slow or missing quotes';
   if (/(late|wait)/.test(lower)) return 'Long waits';
@@ -220,18 +236,29 @@ export function quoteInCorpus(quote: string, corpus: string) {
   return corpus.replace(/\s+/g, ' ').includes(needle);
 }
 
-export function corpusFromSources(pasted: string, live: LiveReviewBatch[]) {
+export function corpusFromSources(pasted: string, live: LiveReviewBatch[], competitorReviews = '') {
   const liveText = live.flatMap((batch) => batch.reviews.map((review) => review.text)).join('\n');
-  return `${pasted}\n${liveText}`;
+  return `${pasted}\n${competitorReviews}\n${liveText}`;
 }
 
-function quotesFromPaste(reviews: string, business: string): RadarQuote[] {
-  return splitReviewSnippets(reviews).map((text) => ({
-    text,
-    source: 'Pasted public review or customer note',
-    about: 'business' as const,
-    placeName: business,
-  }));
+function mentionsCompetitor(text: string, named: string[]) {
+  const lower = text.toLowerCase();
+  return named.some((name) => name.length >= 3 && lower.includes(name.toLowerCase()));
+}
+
+function quotesFromPaste(reviews: string, business: string, named: string[], about: 'business' | 'competitor'): RadarQuote[] {
+  return splitReviewSnippets(reviews).map((text) => {
+    const competitorHit = about === 'competitor' || mentionsCompetitor(text, named);
+    const placeName = competitorHit
+      ? named.find((name) => text.toLowerCase().includes(name.toLowerCase())) || named[0] || 'Competitor'
+      : business;
+    return {
+      text,
+      source: competitorHit ? `Pasted public competitor review for ${placeName}` : 'Pasted public review or customer note',
+      about: competitorHit ? 'competitor' as const : 'business' as const,
+      placeName,
+    };
+  });
 }
 
 function quotesFromLive(batches: LiveReviewBatch[]): RadarQuote[] {
@@ -294,14 +321,24 @@ function pickQuote(quotes: RadarQuote[], index: number) {
   return quotes[index % quotes.length] ?? null;
 }
 
-function gbpPosts(input: RadarInput, praise: RadarQuote[], sourceHasQuotes: boolean): RadarPost[] {
+function gbpPosts(input: RadarInput, quotes: RadarQuote[], sourceHasQuotes: boolean, tone: 'praise' | 'complaint'): RadarPost[] {
   const { business, trade, town } = input;
-  if (!sourceHasQuotes || !praise.length) {
+  if (!sourceHasQuotes || !quotes.length) {
     return [1, 2, 3, 4, 5].map((n) => ({
       title: `${trade} in ${town}: post ${n}`,
       body: `${business} serves ${town} for ${trade}. This draft uses only the business details you typed. Paste real customer reviews to rewrite it in customer language. No customer quote is included because none was provided.`,
       basedOn: 'Business name, trade, and town only. No customer quote.',
     }));
+  }
+  if (tone === 'complaint') {
+    return [1, 2, 3, 4, 5].map((n, index) => {
+      const quote = pickQuote(quotes, index)!;
+      return {
+        title: `${business} is listening in ${town} (${n})`,
+        body: `A customer note said: “${quote.text}” ${business} is using that ${trade} feedback in ${town} to tighten follow-up. This draft quotes the source text and does not invent a new review.`,
+        basedOn: quote.source,
+      };
+    });
   }
   const templates = [
     (quote: RadarQuote) => ({
@@ -326,7 +363,7 @@ function gbpPosts(input: RadarInput, praise: RadarQuote[], sourceHasQuotes: bool
     }),
   ];
   return templates.map((build, index) => {
-    const quote = pickQuote(praise, index)!;
+    const quote = pickQuote(quotes, index)!;
     const post = build(quote);
     return { ...post, basedOn: quote.source };
   });
@@ -370,7 +407,7 @@ function geoFaqs(input: RadarInput, praise: RadarQuote[], complaints: RadarQuote
   ];
 }
 
-function findingsFrom(praise: RadarTheme[], complaints: RadarTheme[], gaps: RadarGap[], source: RadarSource): RadarFinding[] {
+export function findingsFrom(praise: RadarTheme[], complaints: RadarTheme[], gaps: RadarGap[], source: RadarSource): RadarFinding[] {
   const findings: RadarFinding[] = [];
   if (praise[0]) {
     findings.push({
@@ -446,26 +483,28 @@ export function buildRadarReport(input: RadarInput, live: LiveReviewBatch[], liv
   liveLookupNote: string;
   analysis?: RadarSource['analysis'];
 }): RadarReport {
-  const pasted = quotesFromPaste(input.reviews, input.business);
+  const named = competitorNames(input.competitors);
+  const pasted = quotesFromPaste(input.reviews, input.business, named, 'business');
+  const pastedCompetitors = quotesFromPaste(input.competitorReviews, input.business, named, 'competitor');
   const liveQuotes = quotesFromLive(live);
-  const allQuotes = [...pasted, ...liveQuotes];
+  const allQuotes = [...pasted, ...pastedCompetitors, ...liveQuotes];
   const own = allQuotes.filter((quote) => quote.about === 'business');
   const praiseQuotes = own.filter((quote) => classifySnippet(quote.text) !== 'complaint');
   const complaintQuotes = own.filter((quote) => classifySnippet(quote.text) === 'complaint');
   const praise = groupThemes('praise', praiseQuotes.filter((quote) => classifySnippet(quote.text) === 'praise' || classifySnippet(quote.text) === 'neutral'));
   const complaints = groupThemes('complaint', complaintQuotes);
-  const named = competitorNames(input.competitors);
   const competitorGaps = competitorGapsFromQuotes(allQuotes, named);
   const sourceHasQuotes = own.length > 0;
   const source = buildRadarSource({
-    pastedReviewCount: pasted.length,
+    pastedReviewCount: pasted.length + pastedCompetitors.length,
     liveReviewCount: liveQuotes.length,
     liveLookup: liveMeta.liveLookup,
     liveLookupNote: liveMeta.liveLookupNote,
     analysis: liveMeta.analysis ?? 'rules',
   });
   const praiseForCopy = praiseQuotes.filter((quote) => classifySnippet(quote.text) === 'praise');
-  const copyQuotes = praiseForCopy.length ? praiseForCopy : praiseQuotes;
+  const copyQuotes = praiseForCopy.length ? praiseForCopy : complaintQuotes.length ? complaintQuotes : praiseQuotes;
+  const copyTone = praiseForCopy.length || (!complaintQuotes.length && praiseQuotes.length) ? 'praise' : complaintQuotes.length ? 'complaint' : 'praise';
   return {
     business: input.business,
     trade: input.trade,
@@ -477,8 +516,8 @@ export function buildRadarReport(input: RadarInput, live: LiveReviewBatch[], liv
     praise,
     complaints,
     competitorGaps,
-    gbpPosts: gbpPosts(input, copyQuotes, sourceHasQuotes),
-    geoFaqs: geoFaqs(input, copyQuotes, complaintQuotes, sourceHasQuotes),
+    gbpPosts: gbpPosts(input, copyQuotes, sourceHasQuotes, copyTone),
+    geoFaqs: geoFaqs(input, praiseForCopy.length ? praiseForCopy : copyQuotes, complaintQuotes, sourceHasQuotes),
   };
 }
 
@@ -506,10 +545,16 @@ export function assertQuotesAreReal(report: RadarReport, corpus: string) {
       throw new Error(`Report quote is not in the source text: ${quote.text.slice(0, 80)}`);
     }
   }
-  if (!corpus.trim()) {
-    const invented = [...report.gbpPosts, ...report.geoFaqs.map((faq) => ({ body: faq.a }))].some((item) =>
-      /[“"][^”"]{12,}[”"]/.test(item.body),
-    );
-    if (invented) throw new Error('Report invented a customer quote with no source text.');
+  const quotedCopy = [
+    ...report.gbpPosts.map((post) => post.body),
+    ...report.geoFaqs.map((faq) => faq.a),
+  ];
+  for (const text of quotedCopy) {
+    const spans = [...text.matchAll(/[“"]([^”"]{12,})[”"]/g)].map((match) => match[1]);
+    for (const span of spans) {
+      if (!corpus.trim() || !quoteInCorpus(span, corpus)) {
+        throw new Error(`Report copy quoted text that is not in the source: ${span.slice(0, 80)}`);
+      }
+    }
   }
 }

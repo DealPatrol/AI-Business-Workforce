@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createRateLimiter } from '@/lib/rate-limit';
 import { sendGapLead } from '@/lib/fpg/gap-lead';
-import { radarCheckoutSessionPaid } from '@/lib/fpg/radar-checkout';
+import { radarCheckoutSessionPaid, radarRefreshActiveForEmail } from '@/lib/fpg/radar-checkout';
 import {
   openRadarReport,
   radarUnlockCookieName,
@@ -61,12 +61,20 @@ export async function POST(request: NextRequest) {
     const paid = await radarCheckoutSessionPaid(sessionId);
     if (!paid) return NextResponse.json({ error: 'That checkout session is not paid yet.' }, { status: 402 });
     const exp = radarUnlockExpiry('paid', paid.offer);
-    const token = signRadarUnlock({ kind: 'paid', offer: paid.offer, exp }, secret);
+    const token = signRadarUnlock({ kind: 'paid', offer: paid.offer, email: paid.email, exp }, secret);
     return unlockResponse(report, token, Math.floor((exp - Date.now()) / 1000));
   }
 
   const email = String(body.email ?? '').trim().toLowerCase();
   if (!EMAIL_RE.test(email)) return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 400 });
+
+  if (body.restore === true) {
+    const active = await radarRefreshActiveForEmail(email);
+    if (!active) return NextResponse.json({ error: 'No active $29 monthly Radar refresh was found for that email.' }, { status: 402 });
+    const exp = radarUnlockExpiry('paid', 'refresh');
+    const token = signRadarUnlock({ kind: 'paid', offer: 'refresh', email, exp }, secret);
+    return unlockResponse(report, token, Math.floor((exp - Date.now()) / 1000));
+  }
 
   await sendGapLead({
     business: report.business,

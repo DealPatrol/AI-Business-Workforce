@@ -33,6 +33,8 @@ describe('Customer Voice Radar', () => {
     assert.equal(snippets.length >= 2, true);
     assert.equal(classifySnippet(snippets[0]), 'praise');
     assert.equal(classifySnippet(snippets[1]), 'complaint');
+    assert.equal(classifySnippet('The price was unfair and the tech was unkind.'), 'complaint');
+    assert.equal(classifySnippet('They were not fair about the quote.'), 'complaint');
   });
 
   it('builds a report whose quotes all exist in the pasted source', () => {
@@ -107,7 +109,35 @@ describe('Customer Voice Radar', () => {
     const token = signRadarUnlock({ kind: 'email', exp: Date.now() + 60_000 }, 'test-secret');
     assert.equal(readRadarUnlock(token, 'test-secret')?.kind, 'email');
     assert.equal(readRadarUnlock(token, 'nope'), null);
-    assert.equal(radarUnlockSecret({} as NodeJS.ProcessEnv).length > 8, true);
+    assert.equal(radarUnlockSecret({ NODE_ENV: 'development' } as NodeJS.ProcessEnv).length > 8, true);
+    assert.equal(radarUnlockSecret({ NODE_ENV: 'production' } as NodeJS.ProcessEnv), '');
+  });
+
+  it('keeps pasted competitor reviews out of the owner praise and complaint lists', () => {
+    const mixed = parseRadarInput({
+      business: 'Porchlight Heating & Air',
+      trade: 'HVAC',
+      town: 'Cullman',
+      competitors: 'Cullman Comfort',
+      reviews: 'They showed up on time and the tech was friendly. I would recommend them.',
+      competitorReviews: 'Cullman Comfort never called me back and never sent a quote.',
+    });
+    const report = buildRadarReport(mixed, [], { liveLookup: 'off', liveLookupNote: 'off' });
+    assert.equal(report.complaints.some((theme) => theme.quotes.some((quote) => quote.text.includes('never called'))), false);
+    assert.equal(report.competitorGaps.some((gap) => gap.quotes.some((quote) => quote.about === 'competitor')), true);
+    assert.equal(report.gbpPosts.some((post) => post.body.includes('never called me back')), false);
+  });
+
+  it('quotes complaint language in Google posts when every owner review is a complaint', () => {
+    const onlyComplaints = parseRadarInput({
+      business: 'Porchlight Heating & Air',
+      trade: 'HVAC',
+      town: 'Cullman',
+      reviews: 'Nobody called me back after I left a voicemail. Still waiting on a quote.',
+    });
+    const report = buildRadarReport(onlyComplaints, [], { liveLookup: 'off', liveLookupNote: 'off' });
+    assert.equal(report.gbpPosts.every((post) => /No customer quote/.test(post.basedOn)), false);
+    assert.equal(report.gbpPosts.some((post) => post.body.includes('Nobody called me back')), true);
   });
 });
 

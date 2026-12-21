@@ -18,6 +18,7 @@ type Teaser = {
 };
 
 const BLOB_KEY = 'fpg-radar-blob';
+const TEASER_KEY = 'fpg-radar-teaser';
 
 function Quotes({ quotes }: { quotes: RadarQuote[] }) {
   if (!quotes.length) return null;
@@ -42,15 +43,26 @@ export function RadarApp() {
   const [blob, setBlob] = useState('');
   const [checkoutConfigured, setCheckoutConfigured] = useState(false);
   const [unlockEmail, setUnlockEmail] = useState('');
+  const [restoreEmail, setRestoreEmail] = useState('');
   const [canceled, setCanceled] = useState(false);
 
   useEffect(() => {
     const stored = sessionStorage.getItem(BLOB_KEY) || '';
+    const storedTeaser = sessionStorage.getItem(TEASER_KEY) || '';
     if (stored) setBlob(stored);
+    if (storedTeaser) {
+      try {
+        setTeaser(JSON.parse(storedTeaser) as Teaser);
+      } catch {
+        sessionStorage.removeItem(TEASER_KEY);
+      }
+    }
     const search = new URLSearchParams(window.location.search);
     const sessionId = search.get('session_id') || '';
     if (sessionId && stored) {
       void unlock({ blob: stored, sessionId });
+    } else if (sessionId && !stored) {
+      setError('Payment returned, but this browser no longer has the report. Generate the teaser again, then restore with the checkout email if you bought monthly refresh.');
     }
     if (search.get('checkout') === 'unavailable') {
       setError('Stripe checkout is not configured on this site yet. Unlock with email, or add STRIPE_SECRET_KEY.');
@@ -60,7 +72,7 @@ export function RadarApp() {
     return () => document.body.classList.remove('radar-print');
   }, []);
 
-  async function unlock(payload: { blob: string; email?: string; sessionId?: string }) {
+  async function unlock(payload: { blob: string; email?: string; sessionId?: string; restore?: boolean }) {
     setBusy(true);
     setError('');
     try {
@@ -75,6 +87,15 @@ export function RadarApp() {
         return;
       }
       setReport(data.report);
+      setTeaser((current) => current ?? {
+        business: data.report!.business,
+        trade: data.report!.trade,
+        town: data.report!.town,
+        website: data.report!.website,
+        generatedAt: data.report!.generatedAt,
+        source: data.report!.source,
+        findings: data.report!.findings.slice(0, 3),
+      });
     } catch {
       setError('Could not unlock the full report.');
     } finally {
@@ -100,6 +121,7 @@ export function RadarApp() {
           website: value('website'),
           competitors: value('competitors'),
           reviews: value('reviews'),
+          competitorReviews: value('competitorReviews'),
           company_site: value('company_site'),
         }),
       });
@@ -115,6 +137,7 @@ export function RadarApp() {
         return;
       }
       setTeaser(payload.teaser);
+      sessionStorage.setItem(TEASER_KEY, JSON.stringify(payload.teaser));
       setCheckoutConfigured(Boolean(payload.checkoutConfigured));
       if (payload.blob) {
         setBlob(payload.blob);
@@ -162,11 +185,19 @@ export function RadarApp() {
           <input name="competitors" maxLength={400} placeholder="Nearby shops, comma separated" />
         </label>
         <label className={styles.field}>
-          Public review snippets or customer feedback (optional, strongly recommended)
+          Your public review snippets or customer feedback (optional, strongly recommended)
           <textarea
             name="reviews"
             maxLength={12000}
-            placeholder="Paste public Google reviews, one per paragraph. Include competitor reviews if you want gap findings. Do not paste private messages."
+            placeholder="Paste your shop’s public Google reviews, one per paragraph. Do not paste private messages."
+          />
+        </label>
+        <label className={styles.field}>
+          Competitor review snippets (optional)
+          <textarea
+            name="competitorReviews"
+            maxLength={12000}
+            placeholder="Paste public competitor reviews here so gaps are not mixed into your own praise and complaints."
           />
         </label>
         <p className={styles.note}>
@@ -179,19 +210,19 @@ export function RadarApp() {
         {canceled ? <p className={styles.note}>Checkout was canceled. The teaser is still free.</p> : null}
       </form>
 
-      {teaser ? (
+      {teaser || report ? (
         <article className={styles.report} id="radar-report">
           <p className={styles.printOnly}>
-            Customer Voice & Competitor Radar · {teaser.business} · {teaser.town}
+            Customer Voice & Competitor Radar · {(teaser || report)!.business} · {(teaser || report)!.town}
           </p>
           <section className={fpg.section}>
             <span className={fpg.kicker}>Source</span>
             <div className={styles.source}>
               <p>
-                <strong>{teaser.source.label}</strong>
+                <strong>{(teaser || report)!.source.label}</strong>
               </p>
-              <p className={styles.note}>{teaser.source.liveLookupNote}</p>
-              <p className={styles.note}>{teaser.source.guidance}</p>
+              <p className={styles.note}>{(teaser || report)!.source.liveLookupNote}</p>
+              <p className={styles.note}>{(teaser || report)!.source.guidance}</p>
             </div>
           </section>
 
@@ -199,7 +230,7 @@ export function RadarApp() {
             <span className={fpg.kicker}>Free teaser · top 3 findings</span>
             <h2 className={fpg.h2}>What the reviews say first</h2>
             <ul className={fpg.grid3}>
-              {teaser.findings.map((finding) => (
+              {(teaser || report)!.findings.map((finding) => (
                 <li className={fpg.card} key={finding.title}>
                   <h3>{finding.title}</h3>
                   <p>{finding.detail}</p>
@@ -249,9 +280,29 @@ export function RadarApp() {
                     Monthly refresh $29/mo
                   </a>
                 </div>
+                <form
+                  className={styles.form}
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void unlock({ blob, email: restoreEmail, restore: true });
+                  }}
+                >
+                  <label className={styles.field}>
+                    Already paying for monthly refresh? Restore with the checkout email
+                    <input
+                      type="email"
+                      value={restoreEmail}
+                      onChange={(event) => setRestoreEmail(event.target.value)}
+                      autoComplete="email"
+                    />
+                  </label>
+                  <button className={fpg.secondary} type="submit" disabled={busy || !blob || !restoreEmail}>
+                    Restore monthly access
+                  </button>
+                </form>
                 <p className={styles.note}>
                   {checkoutConfigured
-                    ? 'Checkout opens Stripe. If a Radar price ID is not set yet, Stripe still charges the $29 test amount from this site’s checkout builder.'
+                    ? 'Checkout opens Stripe and charges $29 for the full report, or $29 a month for refresh.'
                     : 'Stripe is not configured yet, so the pay buttons return here. Email unlock still opens the full report.'}
                 </p>
               </div>

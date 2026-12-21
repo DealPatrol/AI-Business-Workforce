@@ -34,6 +34,7 @@ export function buildRadarCheckoutParams(input: { origin: string; offer: RadarOf
   params.set('cancel_url', `${input.origin}/radar?radar_canceled=1`);
   params.set('billing_address_collection', 'auto');
   params.set('allow_promotion_codes', 'true');
+  if (offer.mode === 'payment') params.set('customer_creation', 'always');
   params.set('branding_settings[display_name]', 'Front Porch Growth');
   params.set('line_items[0][quantity]', '1');
   if (input.priceId) {
@@ -126,12 +127,43 @@ export async function radarCheckoutSessionPaid(sessionId: string) {
   if (!response.ok) return null;
   const session = (await response.json().catch(() => null)) as {
     payment_status?: string;
-    status?: string;
+    customer_details?: { email?: string | null } | null;
+    customer_email?: string | null;
     metadata?: { product?: string; offer?: string };
   } | null;
   if (!session || session.metadata?.product !== RADAR_CHECKOUT_PRODUCT) return null;
-  const paid = session.payment_status === 'paid' || session.status === 'complete';
-  if (!paid) return null;
+  if (session.payment_status !== 'paid') return null;
   const offer = session.metadata?.offer;
-  return { offer: offer === 'refresh' ? 'refresh' as const : 'report' as const };
+  const email = (session.customer_details?.email || session.customer_email || '').trim().toLowerCase();
+  return { offer: offer === 'refresh' ? 'refresh' as const : 'report' as const, email };
+}
+
+export async function radarRefreshActiveForEmail(email: string) {
+  const secret = process.env.STRIPE_SECRET_KEY?.trim();
+  const normalized = email.trim().toLowerCase();
+  if (!secret || !normalized) return false;
+  const customersResponse = await fetch(`https://api.stripe.com/v1/customers?email=${encodeURIComponent(normalized)}&limit=5`, {
+    headers: { Authorization: `Bearer ${secret}`, 'Stripe-Version': STRIPE_API_VERSION },
+    cache: 'no-store',
+  });
+  if (!customersResponse.ok) return false;
+  const customers = (await customersResponse.json().catch(() => null)) as { data?: Array<{ id?: string }> } | null;
+  for (const customer of customers?.data || []) {
+    if (!customer.id) continue;
+    const subsResponse = await fetch(
+      `https://api.stripe.com/v1/subscriptions?customer=${encodeURIComponent(customer.id)}&status=active&limit=10`,
+      {
+        headers: { Authorization: `Bearer ${secret}`, 'Stripe-Version': STRIPE_API_VERSION },
+        cache: 'no-store',
+      },
+    );
+    if (!subsResponse.ok) continue;
+    const subs = (await subsResponse.json().catch(() => null)) as {
+      data?: Array<{ metadata?: { product?: string; offer?: string } }>;
+    } | null;
+    if ((subs?.data || []).some((sub) => sub.metadata?.product === RADAR_CHECKOUT_PRODUCT && sub.metadata?.offer === 'refresh')) {
+      return true;
+    }
+  }
+  return false;
 }

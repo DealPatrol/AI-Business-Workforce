@@ -17,6 +17,8 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
 const perIp = createRateLimiter(8, 10 * 60_000);
+const perBusiness = createRateLimiter(4, 10 * 60_000);
+const global = createRateLimiter(80, 60 * 60_000);
 
 function clientIp(request: NextRequest) {
   return (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || request.headers.get('x-real-ip') || 'unknown';
@@ -46,14 +48,26 @@ export async function POST(request: NextRequest) {
   const invalid = radarInputError(input);
   if (invalid) return NextResponse.json({ error: invalid }, { status: 400 });
 
+  const businessDecision = perBusiness(input.business.toLowerCase());
+  if (!businessDecision.ok) {
+    return NextResponse.json(
+      { error: 'Too many reports for that business just now. Try again in a few minutes.' },
+      { status: 429, headers: { 'Retry-After': String(businessDecision.retryAfterSeconds) } },
+    );
+  }
+  const globalDecision = global('all');
+  const allowPaidLookups = globalDecision.ok;
+
   try {
-    const live = await fetchRadarLiveReviews(input);
+    const live = allowPaidLookups
+      ? await fetchRadarLiveReviews(input)
+      : { status: 'off' as const, note: 'Live lookup paused after a busy hour. Paste review snippets to continue.', batches: [] };
     let report = buildRadarReport(input, live.batches, {
       liveLookup: live.status,
       liveLookupNote: live.note,
     });
-    const corpus = corpusFromSources(input.reviews, live.batches);
-    report = await maybeRefineRadarReport(report, corpus);
+    const corpus = corpusFromSources(input.reviews, live.batches, input.competitorReviews);
+    if (allowPaidLookups) report = await maybeRefineRadarReport(report, corpus);
     assertQuotesAreReal(report, corpus);
 
     const cookie = request.cookies.get('radar_unlock')?.value || '';

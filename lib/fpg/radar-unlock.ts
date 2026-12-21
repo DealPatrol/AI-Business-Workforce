@@ -8,7 +8,7 @@ export function radarUnlockSecret(env: NodeJS.ProcessEnv = process.env) {
     env.RADAR_UNLOCK_SECRET?.trim() ||
     env.SUPABASE_SECRET_KEY?.trim() ||
     env.STRIPE_SECRET_KEY?.trim() ||
-    'fpg-radar-unlock-fallback'
+    (env.NODE_ENV === 'production' ? '' : 'fpg-radar-unlock-dev-only')
   );
 }
 
@@ -42,7 +42,7 @@ export function openRadarReport(blob: string, secret = radarUnlockSecret()): Rad
   }
 }
 
-export function signRadarUnlock(payload: { kind: 'email' | 'paid'; offer?: string; exp: number }, secret = radarUnlockSecret()) {
+export function signRadarUnlock(payload: { kind: 'email' | 'paid'; offer?: string; email?: string; exp: number }, secret = radarUnlockSecret()) {
   if (!secret) return '';
   const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
   const sig = createHmac('sha256', secret).update(body).digest('base64url');
@@ -57,10 +57,10 @@ export function readRadarUnlock(token: string, secret = radarUnlockSecret()) {
   const b = Buffer.from(expected);
   if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
   try {
-    const payload = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')) as { kind?: string; offer?: string; exp?: number };
+    const payload = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')) as { kind?: string; offer?: string; email?: string; exp?: number };
     if ((payload.kind !== 'email' && payload.kind !== 'paid') || typeof payload.exp !== 'number') return null;
     if (payload.exp < Date.now()) return null;
-    return payload as { kind: 'email' | 'paid'; offer?: string; exp: number };
+    return payload as { kind: 'email' | 'paid'; offer?: string; email?: string; exp: number };
   } catch {
     return null;
   }
