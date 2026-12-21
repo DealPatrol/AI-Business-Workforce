@@ -25,3 +25,8 @@ form.checkout-form{display: inline-flex;margin: 0;padding: 0;border: 0;vertical-
 
 .button:hover, .button:focus-visible { background: #D13823; }
 .primary:hover, .navCta:hover { background: #D13823; }
+
+@media print {
+  body.radar-print nav,
+  body.radar-print footer { display: none !important; }
+}

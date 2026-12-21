@@ -64,6 +64,7 @@ const FRONT_PORCH_PATHS = [
   '/trades/roofers',
   '/trades/lawn-care',
   '/trades/cleaners',
+  '/radar',
   '/trades',
   '/free-tools',
   '/free-tools/ai-business-facts-generator',

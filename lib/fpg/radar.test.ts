@@ -1,0 +1,134 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import {
+  assertQuotesAreReal,
+  buildRadarReport,
+  classifySnippet,
+  corpusFromSources,
+  parseRadarInput,
+  quoteInCorpus,
+  radarTeaser,
+  splitReviewSnippets,
+} from '@/lib/fpg/radar';
+import { buildRadarCheckoutParams, isRadarOffer, priceMatchesRadarOffer, radarPriceId } from '@/lib/fpg/radar-checkout';
+import { openRadarReport, radarUnlockSecret, readRadarUnlock, sealRadarReport, signRadarUnlock } from '@/lib/fpg/radar-unlock';
+
+const pasted = [
+  'They showed up on time and the tech was friendly. I would recommend them.',
+  'Nobody called me back after I left a voicemail. Still waiting on a quote.',
+].join('\n\n');
+
+const input = parseRadarInput({
+  business: 'Porchlight Heating & Air',
+  trade: 'HVAC',
+  town: 'Cullman',
+  website: 'porchlightair.com',
+  competitors: 'Cullman Comfort, Northside Air',
+  reviews: pasted,
+});
+
+describe('Customer Voice Radar', () => {
+  it('splits pasted reviews and classifies praise vs complaints', () => {
+    const snippets = splitReviewSnippets(pasted);
+    assert.equal(snippets.length >= 2, true);
+    assert.equal(classifySnippet(snippets[0]), 'praise');
+    assert.equal(classifySnippet(snippets[1]), 'complaint');
+  });
+
+  it('builds a report whose quotes all exist in the pasted source', () => {
+    const report = buildRadarReport(input, [], {
+      liveLookup: 'off',
+      liveLookupNote: 'Live lookup is off.',
+    });
+    const corpus = corpusFromSources(pasted, []);
+    assertQuotesAreReal(report, corpus);
+    assert.equal(report.gbpPosts.length, 5);
+    assert.equal(report.geoFaqs.length, 5);
+    assert.equal(report.findings.length, 3);
+    assert.match(report.source.label, /pasted review/);
+    assert.equal(quoteInCorpus('They showed up on time and the tech was friendly.', corpus), true);
+    assert.equal(report.gbpPosts.some((post) => post.body.includes('They showed up on time')), true);
+    const teaser = radarTeaser(report);
+    assert.equal(teaser.findings.length, 3);
+    assert.equal('gbpPosts' in teaser, false);
+  });
+
+  it('does not invent customer quotes when no review text is provided', () => {
+    const empty = parseRadarInput({
+      business: 'Porchlight Heating & Air',
+      trade: 'HVAC',
+      town: 'Cullman',
+      competitors: 'Cullman Comfort',
+    });
+    const report = buildRadarReport(empty, [], {
+      liveLookup: 'unavailable',
+      liveLookupNote: 'Live lookup is off.',
+    });
+    assertQuotesAreReal(report, '');
+    assert.match(report.source.label, /No customer review text/);
+    assert.match(report.source.guidance, /Paste public Google review/);
+    assert.equal(report.gbpPosts.every((post) => /No customer quote/.test(post.basedOn)), true);
+    assert.equal(report.competitorGaps[0].quotes.length, 0);
+    assert.match(report.competitorGaps[0].evidence, /does not guess/);
+  });
+
+  it('uses live review text only when it is actually returned', () => {
+    const report = buildRadarReport(
+      parseRadarInput({ business: 'Porchlight Heating & Air', trade: 'HVAC', town: 'Cullman' }),
+      [
+        {
+          placeName: 'Porchlight Heating & Air',
+          about: 'business',
+          mapsUrl: null,
+          reviews: [{ text: 'Honest pricing and they left the porch clean.', rating: 5, author: 'Jamie' }],
+        },
+      ],
+      { liveLookup: 'done', liveLookupNote: 'Live lookup ran.' },
+    );
+    const corpus = corpusFromSources('', [
+      {
+        placeName: 'Porchlight Heating & Air',
+        about: 'business',
+        mapsUrl: null,
+        reviews: [{ text: 'Honest pricing and they left the porch clean.', rating: 5, author: 'Jamie' }],
+      },
+    ]);
+    assertQuotesAreReal(report, corpus);
+    assert.match(report.source.label, /live Google review/);
+    assert.equal(report.praise[0].quotes[0].source.includes('Jamie on Google'), true);
+  });
+
+  it('seals and unlocks a report without exposing it in the teaser payload', () => {
+    const report = buildRadarReport(input, [], { liveLookup: 'off', liveLookupNote: 'off' });
+    const blob = sealRadarReport(report, 'test-secret');
+    const opened = openRadarReport(blob, 'test-secret');
+    assert.equal(opened?.business, report.business);
+    assert.equal(openRadarReport(blob, 'other-secret'), null);
+    const token = signRadarUnlock({ kind: 'email', exp: Date.now() + 60_000 }, 'test-secret');
+    assert.equal(readRadarUnlock(token, 'test-secret')?.kind, 'email');
+    assert.equal(readRadarUnlock(token, 'nope'), null);
+    assert.equal(radarUnlockSecret({} as NodeJS.ProcessEnv).length > 8, true);
+  });
+});
+
+describe('Radar Stripe checkout', () => {
+  it('builds $29 one-time and monthly sessions from env price ids or inline price_data', () => {
+    assert.equal(isRadarOffer('report'), true);
+    assert.equal(radarPriceId('report', { STRIPE_RADAR_REPORT_PRICE_ID: 'price_radar' } as unknown as NodeJS.ProcessEnv), 'price_radar');
+    const withPrice = buildRadarCheckoutParams({ origin: 'https://frontporchgrowth.com', offer: 'report', priceId: 'price_radar' });
+    assert.equal(withPrice.get('mode'), 'payment');
+    assert.equal(withPrice.get('line_items[0][price]'), 'price_radar');
+    assert.equal(withPrice.get('metadata[product]'), 'radar');
+    const fallback = buildRadarCheckoutParams({ origin: 'https://frontporchgrowth.com', offer: 'refresh' });
+    assert.equal(fallback.get('mode'), 'subscription');
+    assert.equal(fallback.get('line_items[0][price_data][unit_amount]'), '2900');
+    assert.equal(fallback.get('line_items[0][price_data][recurring][interval]'), 'month');
+    assert.match(fallback.get('success_url') || '', /radar_paid=refresh/);
+  });
+
+  it('accepts only an active $29 USD price of the right type', () => {
+    assert.equal(priceMatchesRadarOffer('report', { active: true, currency: 'usd', type: 'one_time', unit_amount: 2900 }), true);
+    assert.equal(priceMatchesRadarOffer('refresh', { active: true, currency: 'usd', type: 'recurring', unit_amount: 2900, recurring: { interval: 'month' } }), true);
+    assert.equal(priceMatchesRadarOffer('report', { active: true, currency: 'usd', type: 'recurring', unit_amount: 2900 }), false);
+  });
+});

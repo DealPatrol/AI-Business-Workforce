@@ -100,6 +100,7 @@ export const FPG_FREE_TOOLS: FpgLink[] = [
   { href: '/free-tools/reddit-citation-planner', label: 'Reddit citation planner', detail: 'Test what AI search tools say when customers ask who to hire, find the Reddit threads they quote, and draft a disclosed owner reply.' },
   { href: '/free-tools/postcard-cost-calculator', label: 'Postcard campaign cost calculator', detail: 'Exact YardMailer cost for any quantity, next to the do-it-yourself postage line.' },
   { href: '/free-tools/postcard-roi-calculator', label: 'Postcard break-even calculator', detail: 'How many jobs a mailing has to win to pay for itself, using your own numbers.' },
+  { href: '/radar', label: 'Customer Voice & Competitor Radar', detail: 'Paste public reviews for a free teaser of praise, complaints and competitor gaps. Unlock Google posts and AI-search FAQs.' },
   { href: '/lead-scout', label: 'Lead Scout', detail: 'Search public Google listings by trade and city. It contacts no one.' },
   { href: '/agents', label: 'Writing agents', detail: 'Draft estimates, review replies, job ads and service pages. Nothing is sent.' },
 ];
@@ -127,6 +128,7 @@ export const FPG_NAV: FpgLink[] = [
   { href: '/#services', label: 'Services' },
   { href: '/trades', label: 'Industries' },
   { href: '/compare', label: 'Compare' },
+  { href: '/radar', label: 'Radar' },
   { href: '/free-tools', label: 'Free tools' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/blog', label: 'Guides' },

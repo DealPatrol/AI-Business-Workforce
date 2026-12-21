@@ -1,0 +1,21 @@
+.form { background: #fff; border: 1px solid #E6E2D6; border-radius: 16px; padding: 20px; display: grid; gap: 14px; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.field { display: grid; gap: 6px; font-weight: 650; font-size: 15px; }
+.field input, .field textarea { min-height: 42px; border: 1px solid #D6DDD7; border-radius: 10px; padding: 10px 12px; font-size: 16px; font-family: inherit; }
+.field textarea { min-height: 140px; resize: vertical; }
+.honeypot { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+.note { font-size: 14px; color: #4E5E52; margin: 0; }
+.error { color: #9B2C1A; font-weight: 700; }
+.source { background: #EEF2EE; border-radius: 12px; padding: 14px 16px; }
+.quote { margin: 8px 0 0; padding: 10px 12px; border-left: 3px solid #8CAE93; background: #F7F5EF; }
+.quote cite { display: block; margin-top: 6px; font-size: 13px; color: #4E5E52; font-style: normal; }
+.lock { background: #fff; border: 1px dashed #D6DDD7; border-radius: 16px; padding: 20px; }
+.report section { break-inside: avoid; }
+.printOnly { display: none; }
+
+@media print {
+  .noPrint { display: none !important; }
+  .printOnly { display: block; }
+  .report { color: #000; }
+  .quote { background: #fff; }
+}

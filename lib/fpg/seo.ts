@@ -26,6 +26,11 @@ export const FPG_PAGE_SEO: Record<string, FpgPageSeo> = {
     title: CITATION_PAGE_TITLE,
     description: CITATION_PAGE_DESCRIPTION,
   },
+  '/radar': {
+    title: 'Customer Voice & Competitor Radar | Front Porch Growth',
+    description:
+      'Paste public reviews for a free teaser of praise and complaints. Unlock competitor gaps, 5 Google posts and 5 AI-search FAQs.',
+  },
   '/free-tools': {
     title: 'Free Marketing Tools for Local Shops | Front Porch Growth',
     description:
@@ -97,6 +102,7 @@ export function breadcrumbNode(items: Array<{ name: string; path: string }>) {
 
 /** Quo-pattern pages added to the Front Porch Growth sitemap, in order. */
 export const FPG_EXTRA_INDEX_PATHS: string[] = [
+  '/radar',
   '/trades',
   '/free-tools',
   '/free-tools/ai-business-facts-generator',
