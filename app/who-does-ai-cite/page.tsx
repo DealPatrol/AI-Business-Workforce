@@ -215,7 +215,10 @@ export default function WhoDoesAiCitePage() {
           <p>
             The free list is the lead magnet. If you want Front Porch Growth to turn it into the actual citation work, that sits with{' '}
             <Link href="/ai-search-visibility">AI Search Visibility</Link>. Those published prices are unchanged. Any add-on we describe from
-            this list is display-only until we confirm it with you. There is no checkout on this page.
+            this list is display-only until we confirm it with you. There is no checkout on this page. For a broader list of
+            receptionist, review, booking, invoicing, and CRM tools, see the{' '}
+            <Link href="/ai-tools-for-local-businesses">AI tools for local service businesses</Link> directory. Software companies
+            can use <Link href="/ai-search-for-saas">AI Search Visibility for Software and SaaS</Link>.
           </p>
         </section>
 

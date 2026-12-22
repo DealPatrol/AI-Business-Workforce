@@ -200,7 +200,9 @@ export default function AiSearchForSaasPage() {
               That is a gap in the site, not a mystery ranking. Front Porch Growth is Cole Collins in Hanceville, Alabama. This offer is
               for software and SaaS companies. Local shops still use the{' '}
               <Link href="/ai-search-visibility">AI Search Visibility</Link> plans and the free{' '}
-              <Link href="/are-you-the-answer">Are you the answer?</Link> audit. We are not moving those prices.
+              <Link href="/are-you-the-answer">Are you the answer?</Link> audit. We are not moving those prices. Local shops can
+              also browse the <Link href="/ai-tools-for-local-businesses">AI tools for local service businesses</Link> directory
+              and the <Link href="/who-does-ai-cite">Who does AI cite?</Link> checker.
             </p>
           </div>
         </section>
