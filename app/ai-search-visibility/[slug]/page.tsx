@@ -255,6 +255,15 @@ export default async function AiSearchVisibilityGuidePage({ params }: Props) {
             <li>
               <Link href={HUB}>AI search visibility plans and guarantee</Link>
             </li>
+            <li>
+              <Link href="/ai-tools-for-local-businesses">AI tools for local service businesses</Link>
+            </li>
+            <li>
+              <Link href="/who-does-ai-cite">Who does AI cite?</Link>
+            </li>
+            <li>
+              <Link href="/ai-search-for-saas">AI Search Visibility for Software and SaaS</Link>
+            </li>
           </ul>
         </section>
 

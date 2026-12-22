@@ -6,6 +6,15 @@ import { FPG_COMPARE_CHECKED_LABEL, FPG_COMPETITORS } from '@/lib/fpg/competitor
 import { fpgPriceRowsData } from '@/lib/fpg/prices';
 import { ER_HOME, FPG_FREE_TOOLS, FPG_PUBLIC_PHONE, FPG_SERVICES, fpgIndustries } from '@/lib/fpg/site';
 import { SAAS_FAQS, SAAS_FIXES_SHIPPED, SAAS_MONTHLY_PRICE_LABEL, SAAS_PATH, SAAS_REPORT_PRICE_LABEL } from '@/lib/saas/offer';
+import {
+  AI_TOOL_CATEGORIES,
+  AI_TOOL_LISTINGS,
+  AI_TOOLS_FEATURED_PRICE_LABEL,
+  AI_TOOLS_H1,
+  AI_TOOLS_PATH,
+  AI_TOOLS_SPONSOR_PRICE_LABEL,
+  listingsForCategory,
+} from '@/lib/fpg/ai-tools';
 
 const ORIGIN = 'https://frontporchgrowth.com';
 const abs = (href: string) => (href.startsWith('http') ? href : `${ORIGIN}${href}`);
@@ -121,6 +130,29 @@ Local shops: ${ORIGIN}/ai-search-visibility and ${ORIGIN}/are-you-the-answer. Th
 `;
 }
 
+function aiTools() {
+  const sections = AI_TOOL_CATEGORIES.map((category) => {
+    const items = listingsForCategory(category.id)
+      .map((listing) => `- [${listing.name}](${abs(listing.href)}): ${listing.description} Pricing: ${listing.pricing}.`)
+      .join('\n');
+    return `## ${category.name}\n${items}`;
+  }).join('\n\n');
+  return `# ${AI_TOOLS_H1}
+
+Canonical page: ${ORIGIN}${AI_TOOLS_PATH}
+
+Public directory of tools for local service businesses. Free to browse. Submit a tool for review; submissions are never auto-published.
+
+Featured listing ${AI_TOOLS_FEATURED_PRICE_LABEL} and sponsor slot ${AI_TOOLS_SPONSOR_PRICE_LABEL} are display prices only. No checkout on this page.
+
+Related: ${ORIGIN}/ai-search-visibility, ${ORIGIN}/who-does-ai-cite, ${ORIGIN}/ai-search-for-saas.
+
+${sections}
+
+${AI_TOOL_LISTINGS.length} seeded listings.
+`;
+}
+
 function tools() {
   return `# Free tools
 
@@ -140,6 +172,7 @@ export const FPG_MARKDOWN_PAGES: Record<string, () => string | null> = {
   trades: industries,
   'free-tools': tools,
   'ai-search-for-saas': saas,
+  'ai-tools-for-local-businesses': aiTools,
   ...Object.fromEntries(FPG_COMPETITORS.map((c) => [c.slug, () => vs(c.slug)])),
 };
 

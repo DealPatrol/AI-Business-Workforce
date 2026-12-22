@@ -334,7 +334,8 @@
   color: var(--ink);
 }
 
-.field input {
+.field input,
+.field select {
   width: 100%;
   min-height: 48px;
   padding: 11px 13px;

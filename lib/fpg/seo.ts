@@ -31,6 +31,11 @@ export const FPG_PAGE_SEO: Record<string, FpgPageSeo> = {
     description:
       'Paste public reviews for a free teaser of praise and complaints. Unlock competitor gaps, 5 Google posts and 5 AI-search FAQs.',
   },
+  '/ai-tools-for-local-businesses': {
+    title: 'AI Tools for Local Businesses | Front Porch Growth',
+    description:
+      'A public directory of tools for local service shops: phones, reviews, booking, invoices, content, AI search, and CRM.',
+  },
   '/free-tools': {
     title: 'Free Marketing Tools for Local Shops | Front Porch Growth',
     description:

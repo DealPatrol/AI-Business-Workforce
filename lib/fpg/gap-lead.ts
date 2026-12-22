@@ -45,6 +45,8 @@ export function gapLeadSubject(interest: string) {
   if (interest.includes('Are you the answer')) return 'Are you the answer? audit request';
   if (interest.toLowerCase().includes('citation-prospecting')) return 'Citation prospecting request';
   if (interest.toLowerCase().includes('customer voice radar')) return 'Customer Voice Radar unlock';
+  if (interest.toLowerCase().includes('ai tools directory submission')) return 'AI tools directory submission';
+  if (interest.toLowerCase().includes('ai tools directory featured or sponsor listing')) return 'AI tools directory listing request';
   return 'Gap Report request';
 }
 
@@ -54,6 +56,8 @@ export function gapLeadHeading(interest: string) {
   if (interest.includes('Are you the answer')) return 'New Are you the answer? audit request';
   if (interest.toLowerCase().includes('citation-prospecting')) return 'New citation prospecting request';
   if (interest.toLowerCase().includes('customer voice radar')) return 'New Customer Voice Radar unlock';
+  if (interest.toLowerCase().includes('ai tools directory submission')) return 'New AI tools directory submission';
+  if (interest.toLowerCase().includes('ai tools directory featured or sponsor listing')) return 'New AI tools directory listing request';
   return 'New AI Visibility Gap Report request';
 }
 

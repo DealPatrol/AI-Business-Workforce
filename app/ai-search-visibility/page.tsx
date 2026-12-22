@@ -464,6 +464,16 @@ export default async function AiSearchVisibilityPage({ searchParams }: PageProps
           </ul>
         </section>
 
+        <section className={styles.section} aria-labelledby="directory-title">
+          <span className={styles.eyebrow}>DIRECTORY</span>
+          <h2 id="directory-title">Tools local shops already use</h2>
+          <p className={styles.sectionLede}>
+            Browse the public <Link href="/ai-tools-for-local-businesses">AI tools for local service businesses</Link> directory,
+            the free <Link href="/who-does-ai-cite">Who does AI cite?</Link> checker, or{' '}
+            <Link href="/ai-search-for-saas">AI Search Visibility for Software and SaaS</Link>.
+          </p>
+        </section>
+
         <section className={styles.section} aria-labelledby="guides-title">
           <span className={styles.eyebrow}>GUIDES</span>
           <h2 id="guides-title">By field, town and question</h2>
