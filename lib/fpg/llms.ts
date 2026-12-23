@@ -26,6 +26,9 @@ ${aeo}
 ### AI search visibility for software and SaaS
 - [AI Search Visibility for Software & SaaS](${ORIGIN}/ai-search-for-saas): display prices only, no checkout on the page. $1,000 one-time AI Visibility Report, or $2,000/mo AI Search Engineering (SEO and AEO fixes ship as GitHub pull requests: schema, llms.txt, comparison and alternatives pages, FAQ content, internal links, metadata, sitemap). Free sample report checks on-site signals and does not query ChatGPT. Markdown: ${ORIGIN}/fpg-md/ai-search-for-saas.md
 
+### AI visibility retainer
+- [AI Visibility Retainer](${ORIGIN}/ai-visibility-retainer): display price only, no checkout on the page. $2,000/mo fixed monthly package with a 3-month minimum noted for display only. Each month: 50 questions on ChatGPT and Google AI answers, a report on who gets cited, citation and directory fixes, and a monthly progress comparison. Ask about the month-one guarantee; terms are subject to agreement. Reddit mentions tier: research and drafted replies; nothing is posted without approval. Markdown: ${ORIGIN}/fpg-md/ai-visibility-retainer.md
+
 ### AI tools for local service businesses
 - [AI tools for local service businesses](${ORIGIN}/ai-tools-for-local-businesses): public directory grouped by receptionist, reviews, booking, invoicing, social, AI search, and CRM. Free to browse. Submit a tool for review; submissions are never auto-published. Featured listing $4.99 and sponsor slot $10/week are display prices only, with no checkout. Markdown: ${ORIGIN}/fpg-md/ai-tools-for-local-businesses.md
 

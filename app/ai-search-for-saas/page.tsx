@@ -202,7 +202,8 @@ export default function AiSearchForSaasPage() {
               <Link href="/ai-search-visibility">AI Search Visibility</Link> plans and the free{' '}
               <Link href="/are-you-the-answer">Are you the answer?</Link> audit. We are not moving those prices. Local shops can
               also browse the <Link href="/ai-tools-for-local-businesses">AI tools for local service businesses</Link> directory
-              and the <Link href="/who-does-ai-cite">Who does AI cite?</Link> checker.
+              and the <Link href="/who-does-ai-cite">Who does AI cite?</Link> checker. A simpler fixed monthly package is the{' '}
+              <Link href="/ai-visibility-retainer">AI Visibility Retainer</Link>.
             </p>
           </div>
         </section>

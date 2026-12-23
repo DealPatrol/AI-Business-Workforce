@@ -89,6 +89,12 @@ export const FPG_SERVICES: Array<FpgLink & { price: string }> = [
     price: '$1,000 report or $2,000/mo',
     detail: 'Done-for-you SEO and AI search visibility for software companies. A one-time report, or monthly fixes shipped as GitHub pull requests.',
   },
+  {
+    href: '/ai-visibility-retainer',
+    label: 'AI Visibility Retainer',
+    price: '$2,000/mo display price',
+    detail: 'Fixed monthly package: 50 questions on ChatGPT and Google AI answers, a citation report, citation and directory fixes, and a monthly progress comparison. No checkout on the page.',
+  },
 ];
 
 export const FPG_FREE_TOOLS: FpgLink[] = [

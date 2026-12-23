@@ -7,6 +7,16 @@ import { fpgPriceRowsData } from '@/lib/fpg/prices';
 import { ER_HOME, FPG_FREE_TOOLS, FPG_PUBLIC_PHONE, FPG_SERVICES, fpgIndustries } from '@/lib/fpg/site';
 import { SAAS_FAQS, SAAS_FIXES_SHIPPED, SAAS_MONTHLY_PRICE_LABEL, SAAS_PATH, SAAS_REPORT_PRICE_LABEL } from '@/lib/saas/offer';
 import {
+  RETAINER_FAQS,
+  RETAINER_GUARANTEE_BODY,
+  RETAINER_INCLUDED,
+  RETAINER_MINIMUM_LABEL,
+  RETAINER_NAME,
+  RETAINER_PATH,
+  RETAINER_PRICE_LABEL,
+  RETAINER_REDDIT_BODY,
+} from '@/lib/fpg/retainer';
+import {
   AI_TOOL_CATEGORIES,
   AI_TOOL_LISTINGS,
   AI_TOOLS_FEATURED_PRICE_LABEL,
@@ -130,6 +140,29 @@ Local shops: ${ORIGIN}/ai-search-visibility and ${ORIGIN}/are-you-the-answer. Th
 `;
 }
 
+function retainer() {
+  return `# ${RETAINER_NAME}
+
+Canonical page: ${ORIGIN}${RETAINER_PATH}
+
+One fixed monthly retainer for AI visibility work. Display price: ${RETAINER_PRICE_LABEL}. ${RETAINER_MINIMUM_LABEL}, noted for display only. No checkout on this page.
+
+This offer does not change local AI Search Visibility prices on ${ORIGIN}/ai-search-visibility (plans from $1,997/mo) or the SaaS offer on ${ORIGIN}${SAAS_PATH} ($1,000 report or $2,000/mo AI Search Engineering). The free checker at ${ORIGIN}/who-does-ai-cite does not query ChatGPT, Perplexity, or Google AI.
+
+## Included each month
+${RETAINER_INCLUDED.map((item) => `- ${item.title}: ${item.body}`).join('\n')}
+
+## Month-one guarantee
+${RETAINER_GUARANTEE_BODY}
+
+## Reddit mentions tier
+${RETAINER_REDDIT_BODY}
+
+## FAQ
+${RETAINER_FAQS.map((faq) => `**${faq.q}** ${faq.a}`).join('\n\n')}
+`;
+}
+
 function aiTools() {
   const sections = AI_TOOL_CATEGORIES.map((category) => {
     const items = listingsForCategory(category.id)
@@ -172,6 +205,7 @@ export const FPG_MARKDOWN_PAGES: Record<string, () => string | null> = {
   trades: industries,
   'free-tools': tools,
   'ai-search-for-saas': saas,
+  'ai-visibility-retainer': retainer,
   'ai-tools-for-local-businesses': aiTools,
   ...Object.fromEntries(FPG_COMPETITORS.map((c) => [c.slug, () => vs(c.slug)])),
 };
