@@ -960,6 +960,7 @@
   border-radius: 22px;
   background: var(--cream);
   border: 1px solid #efe3c8;
+  scroll-margin-top: 90px;
 }
 
 .closing .actions {
