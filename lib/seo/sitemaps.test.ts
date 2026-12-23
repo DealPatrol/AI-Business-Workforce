@@ -25,6 +25,7 @@ const FRONT_PORCH_PATHS = [
   '/ai-visibility',
   '/ai-search-visibility',
   '/ai-search-for-saas',
+  '/ai-visibility-retainer',
   '/are-you-the-answer',
   '/who-does-ai-cite',
   '/ai-tools-for-local-businesses',

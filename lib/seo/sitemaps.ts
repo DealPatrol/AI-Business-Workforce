@@ -93,6 +93,7 @@ export function frontPorchGrowthSitemap(origin: string, now: Date): MetadataRout
     entry(origin, '/ai-visibility', now, 'weekly', 0.85),
     entry(origin, '/ai-search-visibility', now, 'weekly', 0.85),
     entry(origin, '/ai-search-for-saas', now, 'weekly', 0.85),
+    entry(origin, '/ai-visibility-retainer', now, 'weekly', 0.85),
     entry(origin, '/are-you-the-answer', now, 'weekly', 0.9),
     entry(origin, '/who-does-ai-cite', now, 'weekly', 0.85),
     entry(origin, '/ai-tools-for-local-businesses', now, 'weekly', 0.85),

@@ -264,6 +264,9 @@ export default async function AiSearchVisibilityGuidePage({ params }: Props) {
             <li>
               <Link href="/ai-search-for-saas">AI Search Visibility for Software and SaaS</Link>
             </li>
+            <li>
+              <Link href="/ai-visibility-retainer">AI Visibility Retainer</Link>
+            </li>
           </ul>
         </section>
 

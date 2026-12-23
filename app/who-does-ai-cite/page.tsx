@@ -218,7 +218,9 @@ export default function WhoDoesAiCitePage() {
             this list is display-only until we confirm it with you. There is no checkout on this page. For a broader list of
             receptionist, review, booking, invoicing, and CRM tools, see the{' '}
             <Link href="/ai-tools-for-local-businesses">AI tools for local service businesses</Link> directory. Software companies
-            can use <Link href="/ai-search-for-saas">AI Search Visibility for Software and SaaS</Link>.
+            can use <Link href="/ai-search-for-saas">AI Search Visibility for Software and SaaS</Link>. A fixed monthly package
+            that tests 50 questions on ChatGPT and Google AI answers is the{' '}
+            <Link href="/ai-visibility-retainer">AI Visibility Retainer</Link>.
           </p>
         </section>
 
