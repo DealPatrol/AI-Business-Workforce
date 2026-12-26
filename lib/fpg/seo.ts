@@ -26,6 +26,11 @@ export const FPG_PAGE_SEO: Record<string, FpgPageSeo> = {
     title: CITATION_PAGE_TITLE,
     description: CITATION_PAGE_DESCRIPTION,
   },
+  '/free-tools/maps-rank-grid': {
+    title: 'Free Google Maps Rank Grid Checker | Front Porch Growth',
+    description:
+      'See where your shop ranks on Google Maps from a grid of spots around you. Free 3x3 check; weekly 5x5 grid with the Local Profile plan.',
+  },
   '/radar': {
     title: 'Customer Voice & Competitor Radar | Front Porch Growth',
     description:
@@ -114,6 +119,7 @@ export const FPG_EXTRA_INDEX_PATHS: string[] = [
   '/free-tools/reddit-citation-planner',
   '/free-tools/postcard-cost-calculator',
   '/free-tools/postcard-roi-calculator',
+  '/free-tools/maps-rank-grid',
   '/chrome-extension',
   '/chrome-extension/privacy',
   ...FPG_COMPETITORS.map((c) => `/compare/${c.slug}`),

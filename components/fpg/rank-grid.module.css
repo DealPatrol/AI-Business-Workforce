@@ -1,0 +1,30 @@
+.form { display: grid; gap: 12px; margin-top: 22px; background: #fff; border: 1px solid #E6E2D6; border-radius: 16px; padding: 20px; }
+.row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: #1E2620; }
+.form input, .form select { min-height: 42px; border: 1px solid #D8D3C4; border-radius: 10px; padding: 0 12px; font: inherit; font-weight: 400; background: #fff; }
+.submit { justify-self: start; min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: #E84630; color: #fff; font-weight: 700; cursor: pointer; }
+.submit:disabled { opacity: 0.6; cursor: wait; }
+.note { margin: 0; font-size: 13px; color: #4E5E52; }
+.error { margin: 12px 0 0; color: #B42318; font-weight: 600; }
+.result { margin-top: 24px; background: #fff; border: 1px solid #E6E2D6; border-radius: 16px; padding: 20px; }
+.result h2 { margin: 0 0 6px; font-size: 20px; }
+.grid { display: grid; gap: 6px; margin: 18px 0; max-width: 420px; }
+.cell { aspect-ratio: 1; display: grid; place-items: center; border-radius: 10px; font-weight: 800; font-size: 16px; color: #fff; }
+.center { outline: 3px solid #1E2620; outline-offset: 1px; }
+.top { background: #1F8A4C; }
+.mid { background: #D9A21B; }
+.low { background: #E07A2E; }
+.none { background: #B42318; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #4E5E52; }
+.legend span::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legend .top::before { background: #1F8A4C; }
+.legend .mid::before { background: #D9A21B; }
+.legend .low::before { background: #E07A2E; }
+.legend .none::before { background: #B42318; }
+.legend span { background: none; }
+.stats { display: flex; flex-wrap: wrap; gap: 18px; margin: 10px 0; font-size: 14px; }
+.stats b { display: block; font-size: 22px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.ghost { min-height: 42px; padding: 0 18px; border: 1px solid #1E2620; border-radius: 999px; background: #fff; font-weight: 700; cursor: pointer; color: #1E2620; text-decoration: none; display: inline-flex; align-items: center; }
+details.agency { border-top: 1px solid #E6E2D6; padding-top: 10px; }
+details.agency summary { cursor: pointer; font-weight: 600; font-size: 14px; }
