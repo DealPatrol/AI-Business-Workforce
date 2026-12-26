@@ -31,6 +31,8 @@ export type DeskMetrics = {
   revenueCents: number | null;
   avgJobValueCents: number | null;
   weeks: WeekBar[];
+  /** The same numbers for the window just before this one, for "vs last period". Null when no data reaches back that far. */
+  previous: { calls: number; bookedCalls: number; rate: number | null } | null;
 };
 
 export function metricRange(raw: unknown): MetricRange {
@@ -60,6 +62,8 @@ export function computeDeskMetrics(input: {
   rangeDays: MetricRange;
   avgJobValueCents: number | null;
   now?: Date;
+  /** When the account started. The previous window is only compared once the account covers all of it. */
+  accountCreatedAt?: string | null;
 }): DeskMetrics {
   const now = (input.now ?? new Date()).getTime();
   const from = now - input.rangeDays * 86_400_000;
@@ -90,6 +94,17 @@ export function computeDeskMetrics(input: {
     });
   }
 
+  const prevFrom = from - input.rangeDays * 86_400_000;
+  const prevCalls = input.calls.filter((c) => inRange(c.created_at, prevFrom, from));
+  const prevBooked = prevCalls.filter((c) => c.conversation_id && bookedConversations.has(c.conversation_id)).length;
+  const started = input.accountCreatedAt ? Date.parse(input.accountCreatedAt) : NaN;
+  const reachesBack = Number.isFinite(started)
+    ? started <= prevFrom
+    : input.calls.some((c) => inRange(c.created_at, prevFrom, from));
+  const previous = reachesBack
+    ? { calls: prevCalls.length, bookedCalls: prevBooked, rate: prevCalls.length ? Math.min(1, prevBooked / prevCalls.length) : null }
+    : null;
+
   return {
     rangeDays: input.rangeDays,
     calls: calls.length,
@@ -100,7 +115,19 @@ export function computeDeskMetrics(input: {
     revenueCents: avg === null ? null : outcomes * avg,
     avgJobValueCents: avg,
     weeks,
+    previous,
   };
+}
+
+/** "+3 vs previous 30 days", "-12%", or "" when there is nothing to compare with. */
+export function changeLabel(current: number, previous: number | null | undefined, kind: 'count' | 'percent' = 'count') {
+  if (previous === null || previous === undefined) return '';
+  if (kind === 'percent') {
+    const points = Math.round((current - previous) * 100);
+    return points === 0 ? 'same as before' : `${points > 0 ? '+' : ''}${points} pts`;
+  }
+  const diff = current - previous;
+  return diff === 0 ? 'same as before' : `${diff > 0 ? '+' : ''}${diff}`;
 }
 
 /** Whole cents between $1 and $100,000, or null. */
