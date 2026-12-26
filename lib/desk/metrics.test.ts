@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { computeDeskMetrics, formatUsd, metricRange, parseJobValueInput } from './metrics';
+import { changeLabel, computeDeskMetrics, formatUsd, metricRange, parseJobValueInput } from './metrics';
 
 const now = new Date('2026-11-20T18:00:00Z');
 const daysAgo = (d: number) => new Date(now.getTime() - d * 86_400_000).toISOString();
@@ -57,4 +57,26 @@ test('parses job values and ranges', () => {
   assert.equal(metricRange('90'), 90);
   assert.equal(metricRange('12'), 30);
   assert.equal(formatUsd(125_000), '$1,250');
+});
+
+test('compares with the window just before, once the account covers it', () => {
+  const base = {
+    now,
+    rangeDays: 7 as const,
+    avgJobValueCents: null,
+    bookings: [{ conversation_id: 'p1', created_at: daysAgo(10), status: 'booked', kind: 'visit' }],
+    leads: [],
+    calls: [
+      { conversation_id: 'n1', created_at: daysAgo(1) },
+      { conversation_id: 'n2', created_at: daysAgo(2) },
+      { conversation_id: 'n3', created_at: daysAgo(3) },
+      { conversation_id: 'p1', created_at: daysAgo(10) },
+    ],
+  };
+  const m = computeDeskMetrics({ ...base, accountCreatedAt: daysAgo(60) });
+  assert.deepEqual(m.previous, { calls: 1, bookedCalls: 1, rate: 1 });
+  assert.equal(changeLabel(m.calls, m.previous?.calls), '+2');
+  assert.equal(changeLabel(0, m.previous?.rate ?? null, 'percent'), '-100 pts');
+  assert.equal(computeDeskMetrics({ ...base, accountCreatedAt: daysAgo(9) }).previous, null);
+  assert.equal(changeLabel(3, null), '');
 });

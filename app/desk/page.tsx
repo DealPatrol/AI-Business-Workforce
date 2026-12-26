@@ -23,7 +23,7 @@ import {
   type DeskCall,
   type MetricData,
 } from '@/lib/desk/data';
-import { computeDeskMetrics, formatUsd, metricRange, METRIC_RANGES } from '@/lib/desk/metrics';
+import { changeLabel, computeDeskMetrics, formatUsd, metricRange, METRIC_RANGES } from '@/lib/desk/metrics';
 import type { TransferRule } from '@/lib/ava/capabilities/transfer';
 import { readAgentGreeting } from '@/lib/desk/eleven';
 import { isEditableAgent, LEAD_STATUS_LABEL } from '@/lib/desk/settings';
@@ -213,7 +213,7 @@ export default async function DeskPage({
       : Promise.resolve({ calendar: null as DeskCalendar | null, bookings: [] as DeskBooking[] }),
     greetingEditable ? readAgentGreeting(agentId) : Promise.resolve(''),
     onboarding
-      ? loadDeskMetricData(supabase, onboarding.id, new Date(now.getTime() - rangeDays * 86_400_000)).catch((error) => {
+      ? loadDeskMetricData(supabase, onboarding.id, new Date(now.getTime() - 2 * rangeDays * 86_400_000)).catch((error) => {
           note('results')(error);
           return null as MetricData | null;
         })
@@ -246,7 +246,7 @@ export default async function DeskPage({
   }
 
   const metrics = metricData
-    ? computeDeskMetrics({ ...metricData, leads, rangeDays, now })
+    ? computeDeskMetrics({ ...metricData, leads, rangeDays, now, accountCreatedAt: customer?.created_at ?? null })
     : null;
   const barMax = Math.max(1, ...(metrics?.weeks.map((w) => w.calls) ?? [1]));
 
@@ -337,7 +337,10 @@ export default async function DeskPage({
             <article>
               <small>Calls answered</small>
               <b>{metrics.calls}</b>
-              <span>Last {rangeDays} days</span>
+              <span>
+                Last {rangeDays} days
+                {metrics.previous ? ` · ${changeLabel(metrics.calls, metrics.previous.calls)} vs the ${rangeDays} days before` : ''}
+              </span>
             </article>
             <article>
               <small>Bookings</small>
@@ -351,6 +354,9 @@ export default async function DeskPage({
               <b>{metrics.rate === null ? '—' : `${Math.round(metrics.rate * 100)}%`}</b>
               <span>
                 {metrics.bookedCalls} of {metrics.calls} calls booked or won
+                {metrics.previous && metrics.rate !== null && metrics.previous.rate !== null
+                  ? ` · ${changeLabel(metrics.rate, metrics.previous.rate, 'percent')} vs before`
+                  : ''}
               </span>
             </article>
             <article>
@@ -490,6 +496,14 @@ export default async function DeskPage({
           <h2 id="calls-title">Call history</h2>
           <span className={styles.muted}>
             {callData.total} {callData.total === 1 ? 'call' : 'calls'}
+            {callData.total > 0 ? (
+              <>
+                {' · '}
+                <a href={`/api/desk/calls/export?days=${rangeDays === 7 ? 7 : rangeDays === 90 ? 90 : 30}`} download>
+                  Download last {rangeDays} days (CSV)
+                </a>
+              </>
+            ) : null}
           </span>
         </div>
         {callData.calls.length === 0 ? (
