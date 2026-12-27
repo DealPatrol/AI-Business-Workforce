@@ -104,7 +104,8 @@ function syncHeaderOffset() {
 function writeCalculatorUrl(pathname: string, nextInput: Top3Input) {
   const query = searchParamsFromInput(nextInput).toString();
   const hash = window.location.hash;
-  window.history.replaceState(window.history.state, '', `${pathname}${query ? `?${query}` : ''}${hash}`);
+  // Pass null so Next.js copies its internal history state and syncs useSearchParams.
+  window.history.replaceState(null, '', `${pathname}${query ? `?${query}` : ''}${hash}`);
   return query;
 }
 
@@ -112,9 +113,9 @@ export function Top3Calculator() {
   const params = useSearchParams();
   const pathname = usePathname();
   const [input, setInput] = useState<Top3Input>(() => inputFromSearchParams(params));
-  const selfWrites = useRef(new Set<string>());
-  const lastSeenParams = useRef(params.toString());
-  const fromPopState = useRef(false);
+  const inputRef = useRef(input);
+  inputRef.current = input;
+  const lastWrittenQuery = useRef<string | null>(null);
   const result = useMemo(() => computeTop3(input), [input]);
   const plan = useMemo(() => planMarkdown(input, result), [input, result]);
   const shareUrl = useMemo(() => {
@@ -135,8 +136,6 @@ export function Top3Calculator() {
     }
     const onResize = () => syncHeaderOffset();
     const onPop = () => {
-      fromPopState.current = true;
-      selfWrites.current.clear();
       setInput(inputFromSearchParams(new URLSearchParams(window.location.search)));
     };
     window.addEventListener('resize', onResize);
@@ -150,28 +149,17 @@ export function Top3Calculator() {
   }, []);
 
   useEffect(() => {
-    const raw = params.toString();
-    if (raw === lastSeenParams.current) return;
-    lastSeenParams.current = raw;
-    const incoming = inputFromSearchParams(params);
-    const incomingQuery = searchParamsFromInput(incoming).toString();
-    const currentQuery = searchParamsFromInput(input).toString();
-    if (fromPopState.current) {
-      fromPopState.current = false;
-      if (incomingQuery !== currentQuery) setInput(incoming);
-      return;
-    }
-    if (incomingQuery === currentQuery) return;
-    if (selfWrites.current.has(incomingQuery)) {
-      writeCalculatorUrl(pathname, input);
-      return;
-    }
-    selfWrites.current.clear();
+    const incoming = inputFromSearchParams(new URLSearchParams(window.location.search));
+    const live = searchParamsFromInput(incoming).toString();
+    const current = searchParamsFromInput(inputRef.current).toString();
+    if (live === current) return;
+    // Ignore a lagging search-params tick while the address bar still shows our latest write.
+    if (live === lastWrittenQuery.current) return;
     setInput(incoming);
-  }, [params, input, pathname]);
+  }, [params]);
 
   useEffect(() => {
-    selfWrites.current.add(writeCalculatorUrl(pathname, input));
+    lastWrittenQuery.current = writeCalculatorUrl(pathname, input);
   }, [input, pathname]);
 
   const set = <K extends keyof Top3Input>(key: K, value: Top3Input[K]) =>
