@@ -183,6 +183,18 @@ export function applyPreset(input: Top3Input, preset: BusinessPreset): Top3Input
   };
 }
 
+/** Reset numeric counts and competitor medians, keeping the client, place, rank, and preset. */
+export function resetCounts(input: Top3Input): Top3Input {
+  const clean = normalizeInput(input);
+  return {
+    ...defaultInput(clean.preset),
+    name: clean.name,
+    place: clean.place,
+    rank: clean.rank,
+    preset: clean.preset,
+  };
+}
+
 export function normalizeInput(raw: Partial<Top3Input> & { preset?: string; rank?: number }): Top3Input {
   const preset: BusinessPreset = raw.preset === 'saas' || raw.preset === 'ecom' || raw.preset === 'local' ? raw.preset : 'local';
   const rank: TargetRank = raw.rank === 1 || raw.rank === 2 || raw.rank === 3 ? raw.rank : 3;

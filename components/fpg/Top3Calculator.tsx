@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import fpg from './fpg.module.css';
 import styles from './top3-calculator.module.css';
@@ -13,7 +13,9 @@ import {
   computeTop3,
   defaultInput,
   inputFromSearchParams,
+  normalizeInput,
   planMarkdown,
+  resetCounts,
   searchParamsFromInput,
   type BusinessPreset,
   type TargetRank,
@@ -94,6 +96,8 @@ export function Top3Calculator() {
   const router = useRouter();
   const pathname = usePathname();
   const [input, setInput] = useState<Top3Input>(() => inputFromSearchParams(params));
+  const lastWrittenQuery = useRef<string | null>(null);
+  const lastSeenParams = useRef(params.toString());
   const result = useMemo(() => computeTop3(input), [input]);
   const plan = useMemo(() => planMarkdown(input, result), [input, result]);
   const shareUrl = useMemo(() => {
@@ -104,15 +108,34 @@ export function Top3Calculator() {
 
   useEffect(() => {
     document.body.classList.add('top3-print');
+    const id = window.location.hash.replace(/^#/, '');
+    if (id) {
+      window.requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView();
+      });
+    }
     return () => document.body.classList.remove('top3-print');
   }, []);
 
   useEffect(() => {
+    const raw = params.toString();
+    if (raw === lastSeenParams.current) return;
+    lastSeenParams.current = raw;
+    const incoming = inputFromSearchParams(params);
+    const incomingQuery = searchParamsFromInput(incoming).toString();
+    if (incomingQuery === lastWrittenQuery.current) return;
+    setInput(incoming);
+  }, [params]);
+
+  useEffect(() => {
     const query = searchParamsFromInput(input).toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    lastWrittenQuery.current = query;
+    const hash = typeof window === 'undefined' ? '' : window.location.hash;
+    router.replace(`${pathname}${query ? `?${query}` : ''}${hash}`, { scroll: false });
   }, [input, pathname, router]);
 
-  const set = <K extends keyof Top3Input>(key: K, value: Top3Input[K]) => setInput((prev) => ({ ...prev, [key]: value }));
+  const set = <K extends keyof Top3Input>(key: K, value: Top3Input[K]) =>
+    setInput((prev) => normalizeInput({ ...prev, [key]: value }));
   const local = PRESETS[input.preset].showLocalLevers;
   const clientLine = [input.name, input.place].filter(Boolean).join(' · ') || 'Untitled calculation';
 
@@ -179,16 +202,16 @@ export function Top3Calculator() {
         <p className={styles.note}>{PRESETS[input.preset].rdNote}</p>
 
         <div className={styles.grid2}>
-          <NumberField label="Your referring domains" value={input.currentRD} onChange={(v) => set('currentRD', v)} />
+          <NumberField label="Your referring domains" value={input.currentRD} onChange={(v) => set('currentRD', v)} max={1_000_000} />
           <NumberField
             label="Your core buyer-keyword pages (0–10)"
             value={input.currentCorePages}
             onChange={(v) => set('currentCorePages', v)}
             max={10}
           />
-          <NumberField label="Your supporting blog posts" value={input.currentBlogs} onChange={(v) => set('currentBlogs', v)} />
-          <NumberField label="Your videos" value={input.currentVideos} onChange={(v) => set('currentVideos', v)} />
-          {local ? <NumberField label="Your Google reviews" value={input.currentReviews} onChange={(v) => set('currentReviews', v)} /> : null}
+          <NumberField label="Your supporting blog posts" value={input.currentBlogs} onChange={(v) => set('currentBlogs', v)} max={10_000} />
+          <NumberField label="Your videos" value={input.currentVideos} onChange={(v) => set('currentVideos', v)} max={10_000} />
+          {local ? <NumberField label="Your Google reviews" value={input.currentReviews} onChange={(v) => set('currentReviews', v)} max={100_000} /> : null}
         </div>
 
         <p className={styles.note}>
@@ -200,17 +223,20 @@ export function Top3Calculator() {
             label="Top-3 median referring domains"
             value={input.competitorRD}
             onChange={(v) => set('competitorRD', v)}
+            max={1_000_000}
           />
           <NumberField
             label="Top-3 median supporting blog posts"
             value={input.competitorBlogs}
             onChange={(v) => set('competitorBlogs', v)}
+            max={10_000}
           />
           {local ? (
             <NumberField
               label="Top-3 median Google reviews"
               value={input.competitorReviews}
               onChange={(v) => set('competitorReviews', v)}
+              max={100_000}
             />
           ) : null}
         </div>
@@ -317,7 +343,7 @@ export function Top3Calculator() {
           <button type="button" className={fpg.primary} onClick={() => window.print()}>
             Print / Save PDF
           </button>
-          <button type="button" className={fpg.secondary} onClick={() => setInput(defaultInput(input.preset))}>
+          <button type="button" className={fpg.secondary} onClick={() => setInput(resetCounts(input))}>
             Reset counts
           </button>
         </div>

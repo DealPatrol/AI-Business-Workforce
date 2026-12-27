@@ -4,6 +4,7 @@ import {
   applyPreset,
   computeTop3,
   defaultInput,
+  resetCounts,
   inputFromSearchParams,
   planMarkdown,
   searchParamsFromInput,
@@ -88,6 +89,23 @@ describe('Top-3 ranking gap calculator', () => {
     assert.equal(restored.currentCorePages, 4);
     assert.equal(restored.competitorRD, 240);
     assert.match(sharePath(input), new RegExp(`^${TOP3_CALCULATOR_PATH}\\?`));
+  });
+
+  it('resets counts without clearing the client, place, rank, or preset', () => {
+    const reset = resetCounts({
+      ...defaultInput('saas'),
+      name: 'Porchlight Air',
+      place: 'Cullman HVAC',
+      rank: 1,
+      currentRD: 18,
+      competitorRD: 240,
+    });
+    assert.equal(reset.name, 'Porchlight Air');
+    assert.equal(reset.place, 'Cullman HVAC');
+    assert.equal(reset.rank, 1);
+    assert.equal(reset.preset, 'saas');
+    assert.equal(reset.currentRD, 0);
+    assert.equal(reset.competitorRD, 1117);
   });
 
   it('writes a paste-ready 90-day plan with the indirect social label', () => {
