@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import fpg from './fpg.module.css';
 import styles from './top3-calculator.module.css';
 import {
@@ -91,13 +91,30 @@ function NumberField({
   );
 }
 
+function headerOffsetPx() {
+  const nav = document.querySelector('nav[aria-label="Primary"]');
+  const height = nav instanceof HTMLElement ? Math.ceil(nav.getBoundingClientRect().height) : 88;
+  return height + 16;
+}
+
+function syncHeaderOffset() {
+  document.body.style.setProperty('--top3-header-offset', `${headerOffsetPx()}px`);
+}
+
+function writeCalculatorUrl(pathname: string, nextInput: Top3Input) {
+  const query = searchParamsFromInput(nextInput).toString();
+  const hash = window.location.hash;
+  window.history.replaceState(window.history.state, '', `${pathname}${query ? `?${query}` : ''}${hash}`);
+  return query;
+}
+
 export function Top3Calculator() {
   const params = useSearchParams();
-  const router = useRouter();
   const pathname = usePathname();
   const [input, setInput] = useState<Top3Input>(() => inputFromSearchParams(params));
-  const lastWrittenQuery = useRef<string | null>(null);
+  const selfWrites = useRef(new Set<string>());
   const lastSeenParams = useRef(params.toString());
+  const fromPopState = useRef(false);
   const result = useMemo(() => computeTop3(input), [input]);
   const plan = useMemo(() => planMarkdown(input, result), [input, result]);
   const shareUrl = useMemo(() => {
@@ -108,13 +125,28 @@ export function Top3Calculator() {
 
   useEffect(() => {
     document.body.classList.add('top3-print');
+    syncHeaderOffset();
     const id = window.location.hash.replace(/^#/, '');
     if (id) {
       window.requestAnimationFrame(() => {
+        syncHeaderOffset();
         document.getElementById(id)?.scrollIntoView();
       });
     }
-    return () => document.body.classList.remove('top3-print');
+    const onResize = () => syncHeaderOffset();
+    const onPop = () => {
+      fromPopState.current = true;
+      selfWrites.current.clear();
+      setInput(inputFromSearchParams(new URLSearchParams(window.location.search)));
+    };
+    window.addEventListener('resize', onResize);
+    window.addEventListener('popstate', onPop);
+    return () => {
+      document.body.classList.remove('top3-print');
+      document.body.style.removeProperty('--top3-header-offset');
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('popstate', onPop);
+    };
   }, []);
 
   useEffect(() => {
@@ -123,16 +155,24 @@ export function Top3Calculator() {
     lastSeenParams.current = raw;
     const incoming = inputFromSearchParams(params);
     const incomingQuery = searchParamsFromInput(incoming).toString();
-    if (incomingQuery === lastWrittenQuery.current) return;
+    const currentQuery = searchParamsFromInput(input).toString();
+    if (fromPopState.current) {
+      fromPopState.current = false;
+      if (incomingQuery !== currentQuery) setInput(incoming);
+      return;
+    }
+    if (incomingQuery === currentQuery) return;
+    if (selfWrites.current.has(incomingQuery)) {
+      writeCalculatorUrl(pathname, input);
+      return;
+    }
+    selfWrites.current.clear();
     setInput(incoming);
-  }, [params]);
+  }, [params, input, pathname]);
 
   useEffect(() => {
-    const query = searchParamsFromInput(input).toString();
-    lastWrittenQuery.current = query;
-    const hash = typeof window === 'undefined' ? '' : window.location.hash;
-    router.replace(`${pathname}${query ? `?${query}` : ''}${hash}`, { scroll: false });
-  }, [input, pathname, router]);
+    selfWrites.current.add(writeCalculatorUrl(pathname, input));
+  }, [input, pathname]);
 
   const set = <K extends keyof Top3Input>(key: K, value: Top3Input[K]) =>
     setInput((prev) => normalizeInput({ ...prev, [key]: value }));

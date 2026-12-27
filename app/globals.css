@@ -28,12 +28,7 @@ form.checkout-form{display: inline-flex;margin: 0;padding: 0;border: 0;vertical-
 
 body.top3-print #workflow,
 body.top3-print #sources,
-body.top3-print #gap-report { scroll-margin-top: 88px; }
-@media (max-width: 800px) {
-  body.top3-print #workflow,
-  body.top3-print #sources,
-  body.top3-print #gap-report { scroll-margin-top: 200px; }
-}
+body.top3-print #gap-report { scroll-margin-top: var(--top3-header-offset, 200px); }
 
 @media print {
   body.radar-print nav,
