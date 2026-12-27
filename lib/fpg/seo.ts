@@ -61,6 +61,11 @@ export const FPG_PAGE_SEO: Record<string, FpgPageSeo> = {
     description:
       'How many jobs does a postcard mailing need to win to pay for itself? Enter your card count, job value and margin.',
   },
+  '/free-tools/top-3-calculator': {
+    title: 'Top-3 SEO Ranking Gap Calculator | Front Porch Growth',
+    description:
+      'Compare your site with Top-3 competitors on 10 buyer keywords. Get remaining gaps and a 90-day weekly pace. Free.',
+  },
   '/chrome-extension': {
     title: 'Are you the answer? extension | Front Porch Growth',
     description:
@@ -114,6 +119,7 @@ export const FPG_EXTRA_INDEX_PATHS: string[] = [
   '/free-tools/reddit-citation-planner',
   '/free-tools/postcard-cost-calculator',
   '/free-tools/postcard-roi-calculator',
+  '/free-tools/top-3-calculator',
   '/chrome-extension',
   '/chrome-extension/privacy',
   ...FPG_COMPETITORS.map((c) => `/compare/${c.slug}`),

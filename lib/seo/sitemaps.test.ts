@@ -73,6 +73,7 @@ const FRONT_PORCH_PATHS = [
   '/free-tools/reddit-citation-planner',
   '/free-tools/postcard-cost-calculator',
   '/free-tools/postcard-roi-calculator',
+  '/free-tools/top-3-calculator',
   '/chrome-extension',
   '/chrome-extension/privacy',
   '/compare/front-porch-growth-vs-local-seo-bot',

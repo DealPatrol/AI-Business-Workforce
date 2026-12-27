@@ -39,6 +39,7 @@ const nextConfig: NextConfig = {
       // The missed-call text-back waitlist page is retired; send visitors to the Alabama receptionist page.
       { source: '/missed-call', destination: '/ai-receptionist-alabama', permanent: true },
       { source: '/lead-finder', destination: '/dashboard/prospector', permanent: true },
+      { source: '/top-3-calculator', destination: '/free-tools/top-3-calculator', permanent: true },
       // Retired guides for regulated verticals the agency no longer serves.
       { source: '/ai-search-visibility/dental', destination: '/ai-search-visibility', permanent: true },
       { source: '/ai-search-visibility/med-spa', destination: '/ai-search-visibility', permanent: true },

@@ -28,5 +28,7 @@ form.checkout-form{display: inline-flex;margin: 0;padding: 0;border: 0;vertical-
 
 @media print {
   body.radar-print nav,
-  body.radar-print footer { display: none !important; }
+  body.radar-print footer,
+  body.top3-print nav,
+  body.top3-print footer { display: none !important; }
 }
