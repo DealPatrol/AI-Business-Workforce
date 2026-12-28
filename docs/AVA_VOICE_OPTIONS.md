@@ -36,4 +36,4 @@ Paying customers can clone their own voice on `/desk` (Your voice). New customer
 
 Prospects can hear a one-time preview at `/try-your-voice`. That path clones, speaks a greeting, then deletes the temporary ElevenLabs voice so anonymous tries do not fill the Creator plan’s 30 custom-voice slots.
 
-Apply `supabase/migrations/20261228180000_ava_custom_voice.sql` before relying on saved clone IDs. `ELEVENLABS_API_KEY` must allow Instant Voice Clone (`POST /v1/voices/add`). Shared demo agents in `SHARED_AGENT_IDS` are never patched.
+Apply `supabase/migrations/20261228180000_ava_custom_voice.sql` and `supabase/migrations/20261228190000_ava_voice_preview_guard.sql` before relying on saved clone IDs or the public preview. The second migration adds a shared reservation so anonymous previews cannot fill the 30-voice cap across serverless isolates. `ELEVENLABS_API_KEY` must allow Instant Voice Clone (`POST /v1/voices/add`). Shared demo agents in `SHARED_AGENT_IDS` are never patched.

@@ -11,16 +11,18 @@ import {
   readVoiceSample,
   synthesizeGreeting,
 } from '@/lib/ava/voice-clone';
-import { saveVoicePreviewLead } from '@/lib/ava/voice-clone-store';
+import {
+  attachPreviewVoice,
+  finishVoicePreview,
+  reserveVoicePreview,
+  sweepStalePreviewVoices,
+} from '@/lib/ava/voice-clone-store';
 import { createRateLimiter } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
 const perIpRequests = createRateLimiter(10, 10 * 60_000);
-const perIp = createRateLimiter(3, 10 * 60_000);
-const perEmail = createRateLimiter(2, 60 * 60_000);
-const globalLimit = createRateLimiter(30, 60 * 60_000);
 
 function jsonError(error: unknown, fallback: string) {
   const status = typeof error === 'object' && error && 'status' in error ? Number((error as { status: number }).status) : 503;
@@ -71,38 +73,23 @@ export async function POST(request: NextRequest) {
   const sample = await readVoiceSample(form.get('audio'));
   if (!sample.ok) return NextResponse.json({ error: sample.error }, { status: 400 });
 
-  const ipLimit = perIp(ip);
-  if (!ipLimit.ok) {
-    return NextResponse.json(
-      { error: 'Too many voice previews from this connection. Wait a few minutes and try again.' },
-      { status: 429, headers: { 'Retry-After': String(ipLimit.retryAfterSeconds) } },
-    );
-  }
-  const emailLimit = perEmail(lead.email);
-  if (!emailLimit.ok) {
-    return NextResponse.json(
-      { error: 'That email already tried a preview recently. Check your inbox, or try again later.' },
-      { status: 429, headers: { 'Retry-After': String(emailLimit.retryAfterSeconds) } },
-    );
-  }
-  const global = globalLimit('try-your-voice');
-  if (!global.ok) {
-    return NextResponse.json(
-      { error: 'Voice preview is busy right now. Try again in a little while.' },
-      { status: 429, headers: { 'Retry-After': String(global.retryAfterSeconds) } },
-    );
+  await sweepStalePreviewVoices(deleteCustomerVoice);
+  const reserved = await reserveVoicePreview({
+    name: lead.name,
+    businessName: lead.businessName,
+    email: lead.email,
+    consentIp: ip,
+  });
+  if (!reserved.ok) {
+    return NextResponse.json({ error: reserved.error }, { status: reserved.status });
   }
 
   let createdId = '';
+  let deleted = false;
   try {
     createdId = await cloneVoiceSample(sample.sample, cleanVoiceName(lead.name, 'Prospect preview'));
+    await attachPreviewVoice(reserved.id, createdId);
     const preview = await synthesizeGreeting(createdId, lead.businessName);
-    await saveVoicePreviewLead({
-      name: lead.name,
-      businessName: lead.businessName,
-      email: lead.email,
-      consentIp: ip,
-    });
     void notifyOwner(lead).catch((error) => console.error('Voice preview owner email failed', error));
     return NextResponse.json({
       ok: true,
@@ -114,12 +101,10 @@ export async function POST(request: NextRequest) {
     return jsonError(error, 'The preview could not be created right now.');
   } finally {
     if (createdId) {
-      const deleted = await deleteCustomerVoice(createdId);
-      if (!deleted) {
-        const retried = await deleteCustomerVoice(createdId);
-        if (!retried) console.error('Temporary prospect voice clone was not deleted', createdId);
-      }
+      deleted = (await deleteCustomerVoice(createdId)) || (await deleteCustomerVoice(createdId));
+      if (!deleted) console.error('Temporary prospect voice clone was not deleted', createdId);
     }
+    await finishVoicePreview(reserved.id, createdId && deleted ? 'done' : 'failed', deleted || !createdId);
   }
 }
 

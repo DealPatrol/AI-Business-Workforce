@@ -65,23 +65,71 @@ export async function clearCustomVoice(onboardingId: string) {
   if (error) throw new Error(error.message);
 }
 
-export async function saveVoicePreviewLead(input: {
+export const PREVIEW_EMAIL_HOUR_LIMIT = 2;
+export const PREVIEW_IP_WINDOW_LIMIT = 3;
+export const PREVIEW_GLOBAL_HOUR_LIMIT = 20;
+export const PREVIEW_INFLIGHT_LIMIT = 2;
+
+export async function reserveVoicePreview(input: {
   name: string;
   businessName: string;
   email: string;
   consentIp?: string | null;
-}) {
-  try {
-    const { error } = await createAdminClient().from('ava_voice_preview_leads').insert({
-      name: input.name,
-      business_name: input.businessName,
-      email: input.email,
-      consent_at: new Date().toISOString(),
-      consent_text: VOICE_CLONE_CONSENT_TEXT,
-      consent_ip: input.consentIp?.trim() || null,
-    });
-    if (error) console.error('Voice preview lead was not saved', error.message);
-  } catch (error) {
-    console.error('Voice preview lead was not saved', error);
+}): Promise<{ ok: true; id: string } | { ok: false; error: string; status: number }> {
+  const { data, error } = await createAdminClient().rpc('reserve_ava_voice_preview', {
+    p_name: input.name,
+    p_business_name: input.businessName,
+    p_email: input.email,
+    p_consent_text: VOICE_CLONE_CONSENT_TEXT,
+    p_consent_ip: input.consentIp?.trim() || '',
+    p_email_limit: PREVIEW_EMAIL_HOUR_LIMIT,
+    p_ip_limit: PREVIEW_IP_WINDOW_LIMIT,
+    p_hour_limit: PREVIEW_GLOBAL_HOUR_LIMIT,
+    p_inflight_limit: PREVIEW_INFLIGHT_LIMIT,
+  });
+  if (error) {
+    console.error('Voice preview reservation failed', error.message);
+    return { ok: false, status: 503, error: 'Voice preview is not available right now.' };
+  }
+  if (!data || typeof data !== 'string') {
+    return { ok: false, status: 429, error: 'Voice preview is busy right now. Try again in a little while.' };
+  }
+  return { ok: true, id: data };
+}
+
+export async function attachPreviewVoice(leadId: string, voiceId: string) {
+  const { error } = await createAdminClient()
+    .from('ava_voice_preview_leads')
+    .update({ temp_voice_id: voiceId })
+    .eq('id', leadId);
+  if (error) throw new Error(error.message);
+}
+
+export async function finishVoicePreview(leadId: string, status: 'done' | 'failed', deleted: boolean) {
+  const patch: Record<string, string | null> = { status };
+  if (deleted) patch.voice_deleted_at = new Date().toISOString();
+  const { error } = await createAdminClient().from('ava_voice_preview_leads').update(patch).eq('id', leadId);
+  if (error) console.error('Voice preview status was not saved', error.message);
+}
+
+/** Deletes leftover prospect clones from timed-out or failed requests. */
+export async function sweepStalePreviewVoices(deleteVoice: (voiceId: string) => Promise<boolean>) {
+  const cutoff = new Date(Date.now() - 2 * 60_000).toISOString();
+  const { data, error } = await createAdminClient()
+    .from('ava_voice_preview_leads')
+    .select('id, temp_voice_id')
+    .not('temp_voice_id', 'is', null)
+    .is('voice_deleted_at', null)
+    .lt('created_at', cutoff)
+    .limit(10);
+  if (error) {
+    console.error('Stale voice preview cleanup could not load', error.message);
+    return;
+  }
+  for (const row of data ?? []) {
+    const voiceId = String((row as { temp_voice_id?: string | null }).temp_voice_id || '');
+    if (!voiceId) continue;
+    const deleted = await deleteVoice(voiceId);
+    if (deleted) await finishVoicePreview(String((row as { id: string }).id), 'failed', true);
   }
 }

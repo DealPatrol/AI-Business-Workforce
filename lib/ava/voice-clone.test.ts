@@ -84,6 +84,9 @@ describe('voice clone safety rails', () => {
     assert.match(route, /deleteCustomerVoice\(createdId\)/);
     assert.match(route, /createRateLimiter/);
     assert.match(route, /perIpRequests/);
+    assert.match(route, /reserveVoicePreview/);
+    assert.match(route, /sweepStalePreviewVoices/);
+    assert.match(read('supabase/migrations/20261228190000_ava_voice_preview_guard.sql'), /reserve_ava_voice_preview/);
     assert.match(route, /VOICE_SAMPLE|readVoiceSample/);
     assert.doesNotMatch(route, /ELEVENLABS_API_KEY\s*=/);
   });
