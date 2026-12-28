@@ -42,7 +42,7 @@ const STORE_FAQS = [
   },
   {
     q: 'Can I hear Ava before signing up?',
-    a: `Yes. Call the demo line at ${AVA_DEMO_LINE.display}, or try the browser demo. For other questions, call Executive Receptionist at ${AVA_OFFER.contactPhoneDisplay}.`,
+    a: `Yes. Call the demo line at ${AVA_DEMO_LINE.display}, where Ava answers as ${AVA_DEMO_LINE.answersAs}, or try the browser demo. For other questions, call Executive Receptionist at ${AVA_OFFER.contactPhoneDisplay}.`,
   },
   {
     q: 'How much does the AI receptionist cost?',
@@ -122,7 +122,7 @@ export function ReceptionistLanding({ niche }: Props) {
           {isStore ? (
             <>
               Prefer the phone? Call the demo line at{' '}
-              <a href={AVA_DEMO_LINE.href}>{AVA_DEMO_LINE.display}</a>.
+              <a href={AVA_DEMO_LINE.href}>{AVA_DEMO_LINE.display}</a>. She answers as {AVA_DEMO_LINE.answersAs}.
             </>
           ) : (
             <>
