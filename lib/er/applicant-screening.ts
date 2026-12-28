@@ -126,15 +126,24 @@ export type ReplySummary = {
 };
 
 function numberedAnswers(text: string) {
-  const marker = /(^|[^\d])(\d{1,2})[).:-]\s*/g;
+  // `1)` can appear inline. `1.` `1:` and `1-` count only at the start of a line, so times and ranges stay in the answer.
+  const marker = /(^|[^\d])(\d{1,2})\)\s*|(^|\n)[ \t]*(\d{1,2})[.:\-]\s+/g;
   const hits: Array<{ n: number; markerStart: number; contentStart: number }> = [];
   let match: RegExpExecArray | null;
   while ((match = marker.exec(text))) {
-    hits.push({
-      n: Number(match[2]),
-      markerStart: match.index + match[1].length,
-      contentStart: match.index + match[0].length,
-    });
+    if (match[2]) {
+      hits.push({
+        n: Number(match[2]),
+        markerStart: match.index + match[1].length,
+        contentStart: match.index + match[0].length,
+      });
+    } else {
+      hits.push({
+        n: Number(match[4]),
+        markerStart: match.index + match[3].length,
+        contentStart: match.index + match[0].length,
+      });
+    }
   }
   if (hits.length < 2) return null;
   const map = new Map<number, string>();
