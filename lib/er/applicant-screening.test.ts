@@ -66,6 +66,11 @@ describe('applicant screening templates', () => {
     assert.match(timed.notes.join(' '), /3\.5 years/);
     assert.match(timed.notes.join(' '), /7:30/);
     assert.match(timed.notes.join(' '), /8-5/);
+    const dotted = summarizeApplicantReply(defaultQuestions('hvac'), '1.Yes, Universal\n3.) Yes, weekends\n5-Heat pumps');
+    assert.equal(dotted.answered, 3);
+    assert.equal(dotted.missing.length, 2);
+    assert.match(dotted.notes.join(' '), /on-call evenings/);
+    assert.doesNotMatch(dotted.notes.join(' '), /How many years have you worked on residential HVAC\? → Yes, weekends/);
   });
 
   it('keeps consent rules and the display price on the page copy', () => {
