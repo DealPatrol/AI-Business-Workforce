@@ -40,7 +40,6 @@ export async function saveCustomVoice(
       custom_voice_consent_at: now,
       custom_voice_consent_text: VOICE_CLONE_CONSENT_TEXT,
       custom_voice_consent_ip: input.consentIp?.trim() || null,
-      custom_voice_pending_delete: null,
       updated_at: now,
     })
     .eq('id', onboardingId);
@@ -68,6 +67,7 @@ export async function restoreSavedCustomVoice(
         custom_voice_consent_at: null,
         custom_voice_consent_text: null,
         custom_voice_consent_ip: null,
+        custom_voice_pending_delete: previous.custom_voice_pending_delete,
         updated_at: new Date().toISOString(),
       })
       .eq('id', onboardingId)
@@ -83,6 +83,19 @@ export async function restoreSavedCustomVoice(
     voiceName: previous.custom_voice_name || 'Customer voice',
     expectedPreviousId: expectedCurrentId,
   });
+  await setCustomVoicePendingDelete(onboardingId, previous.custom_voice_pending_delete);
+}
+
+/** Remembers a clone that still needs deletion, without changing the live saved voice. */
+export async function setCustomVoicePendingDelete(onboardingId: string, voiceId: string | null) {
+  const { error } = await createAdminClient()
+    .from('ava_onboardings')
+    .update({
+      custom_voice_pending_delete: voiceId,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', onboardingId);
+  if (error) throw new Error(error.message);
 }
 
 export async function clearCustomVoice(onboardingId: string) {
@@ -161,18 +174,26 @@ export async function sweepStaleDeskClones(
 ) {
   const cutoff = new Date(Date.now() - 2 * 60_000).toISOString();
   const supabase = createAdminClient();
-  const { data, error } = await supabase
-    .from('ava_desk_voice_clones')
-    .select('id, onboarding_id, temp_voice_id')
-    .eq('status', 'reserved')
-    .is('voice_deleted_at', null)
-    .lt('created_at', cutoff)
-    .limit(10);
-  if (error) {
-    console.error('Stale Desk voice cleanup could not load', error.message);
+  const [{ data: reserved, error: reservedError }, { data: failed, error: failedError }] = await Promise.all([
+    supabase
+      .from('ava_desk_voice_clones')
+      .select('id, onboarding_id, temp_voice_id, status')
+      .eq('status', 'reserved')
+      .is('voice_deleted_at', null)
+      .lt('created_at', cutoff)
+      .limit(10),
+    supabase
+      .from('ava_desk_voice_clones')
+      .select('id, onboarding_id, temp_voice_id, status')
+      .eq('status', 'failed')
+      .is('voice_deleted_at', null)
+      .limit(10),
+  ]);
+  if (reservedError || failedError) {
+    console.error('Stale Desk voice cleanup could not load', reservedError?.message || failedError?.message);
     return;
   }
-  for (const row of data ?? []) {
+  for (const row of [...(reserved ?? []), ...(failed ?? [])]) {
     const reservationId = String((row as { id: string }).id);
     const onboardingId = String((row as { onboarding_id: string }).onboarding_id);
     let voiceId = String((row as { temp_voice_id?: string | null }).temp_voice_id || '');
@@ -182,11 +203,15 @@ export async function sweepStaleDeskClones(
       voiceId = found;
     }
     if (voiceId) {
-      const { data: saved } = await supabase
+      const { data: saved, error: savedError } = await supabase
         .from('ava_onboardings')
         .select('custom_voice_id')
         .eq('id', onboardingId)
         .maybeSingle();
+      if (savedError) {
+        console.error('Stale Desk voice cleanup could not read the saved clone', savedError.message);
+        continue;
+      }
       const liveId = String((saved as { custom_voice_id?: string | null } | null)?.custom_voice_id || '');
       if (liveId && liveId === voiceId) {
         await finishDeskVoiceClone(reservationId, 'done', false);

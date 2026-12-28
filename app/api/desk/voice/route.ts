@@ -24,6 +24,7 @@ import {
   reserveDeskVoiceClone,
   restoreSavedCustomVoice,
   saveCustomVoice,
+  setCustomVoicePendingDelete,
   sweepStaleDeskClones,
 } from '@/lib/ava/voice-clone-store';
 import { clientIp } from '@/lib/analytics/request-context';
@@ -186,23 +187,28 @@ export async function POST(request: NextRequest) {
               console.error('Could not roll back the saved voice after a failed apply', restoreError);
             }
             const current = await loadCustomVoice(onboarding.id).catch(() => null);
-            if (!current || current.custom_voice_id !== createdId) {
+            if (current && current.custom_voice_id !== createdId) {
               const deleted = (await deleteCustomerVoice(createdId)) || (await deleteCustomerVoice(createdId));
               if (!deleted) console.error('Unused replacement voice clone was not deleted', createdId);
               await finishDeskVoiceClone(reserved.id, 'failed', deleted);
-            } else {
+            } else if (current?.custom_voice_id === createdId) {
               await finishDeskVoiceClone(reserved.id, 'done', false);
             }
             throw error;
           }
         }
-        const staleIds = [previous.custom_voice_id, previous.custom_voice_pending_delete].filter(
+        const staleIds = [...new Set([previous.custom_voice_id, previous.custom_voice_pending_delete].filter(
           (id): id is string => Boolean(id && id !== createdId),
-        );
+        ))];
+        const undeleted: string[] = [];
         for (const staleId of staleIds) {
           const deleted = (await deleteCustomerVoice(staleId)) || (await deleteCustomerVoice(staleId));
-          if (!deleted) console.error('Previous Desk voice clone was not deleted', staleId);
+          if (!deleted) {
+            undeleted.push(staleId);
+            console.error('Previous Desk voice clone was not deleted', staleId);
+          }
         }
+        await setCustomVoicePendingDelete(onboarding.id, undeleted[0] || null);
         await finishDeskVoiceClone(reserved.id, 'done', false);
         return NextResponse.json({
           ok: true,
@@ -219,7 +225,7 @@ export async function POST(request: NextRequest) {
           const deleted = await deleteCustomerVoice(createdId);
           await finishDeskVoiceClone(reserved.id, 'failed', deleted);
         } else if (!createdId) {
-          await finishDeskVoiceClone(reserved.id, 'failed', true);
+          // Leave the reservation open. ElevenLabs may have created desk-<id> even if the id never came back.
         }
         throw error;
       }
