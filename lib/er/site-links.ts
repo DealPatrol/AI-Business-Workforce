@@ -78,6 +78,7 @@ export function erFooterColumns(): { heading: string; links: ErLink[] }[] {
         { href: '/receptionist/packages', label: 'Packages: Ava + Google profile' },
         { href: '/receptionist/book-a-demo', label: 'Book a demo' },
         { href: '/receptionist-demo', label: 'Demo' },
+        { href: '/try-your-voice', label: 'Try your voice' },
         { href: '/about', label: 'About' },
         { href: '/privacy', label: 'Privacy' },
         { href: '/terms', label: 'Terms' },

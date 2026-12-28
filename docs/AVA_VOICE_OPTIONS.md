@@ -29,3 +29,11 @@ The signed-URL endpoint accepts `voice=southern-man`, `voice=southern-woman`, or
 - These are browser demo voices only. This feature does not create a public dial-in number or change phone-number assignment.
 
 If customer provisioning should later duplicate a voice-specific template, treat that as a separate provisioning change: persist and validate the preference, document the source-selection rules and fallback, and verify that every template has matching tools and conversation configuration first.
+
+## Customer voice cloning
+
+Paying customers can clone their own voice on `/desk` (Your voice). New customers can pick **Use my own voice** during `/onboarding/ava` and finish the clone after they sign in.
+
+Prospects can hear a one-time preview at `/try-your-voice`. That path clones, speaks a greeting, then deletes the temporary ElevenLabs voice so anonymous tries do not fill the Creator plan’s 30 custom-voice slots.
+
+Apply `supabase/migrations/20261228180000_ava_custom_voice.sql`, `supabase/migrations/20261228190000_ava_voice_preview_guard.sql`, `supabase/migrations/20261228200000_ava_custom_voice_pending_delete.sql`, and `supabase/migrations/20261228210000_ava_desk_voice_clone_guard.sql` before relying on saved clone IDs or the public preview. The preview and Desk reservations keep concurrent clones from filling the 30-voice cap across serverless isolates. The pending-delete column keeps a clone id that still needs deletion after restore has already put Jen back. `ELEVENLABS_API_KEY` must allow Instant Voice Clone (`POST /v1/voices/add`). Shared demo agents in `SHARED_AGENT_IDS` are never patched.

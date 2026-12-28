@@ -75,7 +75,8 @@ describe('Ava voice (Jen)', () => {
     assert.equal(AVA_VOICE.id, 'QLAlOeRuLwKX0skeTR7R');
     assert.notEqual(AVA_VOICE.id, PREVIOUS_AVA_VOICE_ID);
     const provisioning = read('lib/ava/provisioning.ts');
-    assert.match(provisioning, /tts: \{ voice_id: AVA_VOICE\.id \}/);
+    assert.match(provisioning, /tts: \{ voice_id: customerAgentVoiceId\(details\.customVoiceId\) \}/);
+    assert.match(read('lib/ava/voice-clone.ts'), /return isElevenLabsVoiceId\(id\) \? id : AVA_VOICE\.id/);
     assert.doesNotMatch(provisioning, /EXAVITQu4vr4xnSDxMaL/);
   });
 

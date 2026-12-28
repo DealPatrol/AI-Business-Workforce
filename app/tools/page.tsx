@@ -27,6 +27,11 @@ export default function ToolsPage() {
           <p className={s.eyebrow}>Free tools</p>
           <h1>Free tools for the shop phone.</h1>
           <p className={s.lede}>No sign-up. Each tool runs in your browser and nothing you type is sent anywhere.</p>
+          <p className={s.lede}>
+            Want to hear the receptionist in your own voice? Use the{' '}
+            <Link href="/try-your-voice">try your voice</Link> preview. That page records a short sample, plays a
+            greeting, then deletes the temporary clone.
+          </p>
         </div>
       </section>
       <section className={s.section}>

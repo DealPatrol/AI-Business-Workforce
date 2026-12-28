@@ -1,0 +1,28 @@
+.wrap { display: grid; gap: 8px; }
+.wrap p { margin: 0; font-size: 14px; line-height: 1.5; color: #4E5E52; font-weight: 500; }
+.script {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid #4E5E52;
+  background: #F7F5EF;
+  color: #3b4a40;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.row button {
+  border: 1px solid #4E5E52;
+  border-radius: 10px;
+  background: #4E5E52;
+  color: #fff;
+  padding: 9px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 44px;
+}
+.row button:disabled { opacity: 0.6; cursor: wait; }
+.upload { display: grid; gap: 6px; font-size: 13px; font-weight: 800; color: #1E2620; }
+.upload input { font: inherit; font-size: 14px; max-width: 100%; }
+.error { margin: 0; color: #9b2c2c; font-size: 13px; font-weight: 700; }

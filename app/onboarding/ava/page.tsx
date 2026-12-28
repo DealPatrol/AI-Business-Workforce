@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, Loader2, Mail, Sparkles } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { CheckoutForm } from '@/components/checkout/CheckoutForm';
-import { AVA_VOICE_OPTIONS } from '@/lib/ava/voice-options';
+import { AVA_VOICE_OPTIONS, OWN_VOICE_KEY } from '@/lib/ava/voice-options';
 import { AVA_STORE_OFFER } from '@/lib/ava/store-pricing';
 import { buildWebChatEmbedSnippet } from '@/lib/ava/channels';
 import {
@@ -124,6 +124,7 @@ function AvaOnboardingForm() {
   });
   const [prefillNote, setPrefillNote] = useState('');
   const [formKey, setFormKey] = useState(0);
+  const [wantedOwnVoice, setWantedOwnVoice] = useState(false);
 
   function applyWebsiteDraft(draft: WebsiteDraft) {
     const { profile } = draft;
@@ -341,6 +342,7 @@ function AvaOnboardingForm() {
         email: contact.email,
         phone: contact.phone,
       });
+      setWantedOwnVoice(String(payload.preferredVoice || '') === OWN_VOICE_KEY);
       setStatus('sent');
     } catch (submissionError) {
       setError(
@@ -474,8 +476,20 @@ function AvaOnboardingForm() {
               Ava’s leads will show up on your desk. Sign in with the email you used at checkout and we will email you a
               link.
             </p>
+            {wantedOwnVoice ? (
+              <p className={styles.notice}>
+                You asked to use your own voice. After you sign in, open Desk → Your voice, record a short sample, and
+                preview the clone. Until then Ava uses Jen, the default voice.
+              </p>
+            ) : (
+              <p className={styles.notice}>
+                Want callers to hear you? After setup, open Desk → Your voice to clone your own voice.
+              </p>
+            )}
             <CarrierForwarding />
-            <Link href="/login?next=/desk">Sign in to your desk</Link>{' '}
+            <Link href="/login?next=/desk">
+              {wantedOwnVoice ? 'Sign in and set up your voice' : 'Sign in to your desk'}
+            </Link>{' '}
             <Link href="/ava">Return to Executive Receptionist</Link>
           </section>
         ) : !prefillReady ? (
@@ -726,11 +740,17 @@ function AvaOnboardingForm() {
                       {option.label} — {option.description}
                     </option>
                   ))}
+                  <option value={OWN_VOICE_KEY}>Use my own voice — clone it on your Desk after setup</option>
                 </select>
               </label>
               <p className={styles.notice}>
                 Demo voices use separate ElevenLabs agents when configured. Customer provisioning still
-                duplicates the shared template agent; this preference is a setup note for Cole.
+                duplicates the shared template agent. If you pick your own voice, you will record a short
+                sample on your Desk after setup. Until then Ava uses Jen.
+              </p>
+              <p className={styles.notice}>
+                Curious now? Hear a sample greeting in your voice on the{' '}
+                <Link href="/try-your-voice">try your voice</Link> preview page.
               </p>
             </fieldset>
 

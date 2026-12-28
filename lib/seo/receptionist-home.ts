@@ -30,6 +30,7 @@ const RECEPTIONIST_EXACT_PATHS = new Set([
   '/tools',
   '/templates',
   '/applicant-screening',
+  '/try-your-voice',
 ]);
 
 function normalize(pathname: string) {

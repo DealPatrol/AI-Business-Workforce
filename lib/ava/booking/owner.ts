@@ -20,11 +20,19 @@ export async function onboardingForOwnerEmail(email: string): Promise<OwnerOnboa
   const needle = email.trim().toLowerCase();
   if (!needle) return null;
   const supabase = createAdminClient();
-  const { data: customers, error } = await supabase.from('ava_customers').select('email, onboarding_id');
+  const emailPattern = needle.replace(/\\/g, '\\\\').replace(/%/g, '\\%').replace(/_/g, '\\_');
+  const { data: customers, error } = await supabase
+    .from('ava_customers')
+    .select('email, onboarding_id, created_at')
+    .ilike('email', `%${emailPattern}%`)
+    .order('created_at', { ascending: false })
+    .limit(100);
   if (error) throw new Error(error.message);
-  const onboardingId = (customers ?? []).find(
+  const matches = (customers ?? []).filter(
     (row) => String(row.email ?? '').trim().toLowerCase() === needle && row.onboarding_id,
-  )?.onboarding_id;
+  );
+  // Same rule as the Desk page: newest customer row that already has an onboarding.
+  const onboardingId = matches[0]?.onboarding_id;
   if (!onboardingId) return null;
   const { data, error: onboardingError } = await supabase.from('ava_onboardings').select('*').eq('id', onboardingId).maybeSingle();
   if (onboardingError) throw new Error(onboardingError.message);
