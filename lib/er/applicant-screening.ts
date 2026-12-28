@@ -93,13 +93,18 @@ export function afterHoursSmsDraft(input: SmsDraftInput) {
   const business = input.business.trim() || '[Business name]';
   const role = input.roleLabel.trim() || 'this role';
   const questions = input.questions.map((question) => question.trim()).filter(Boolean);
-  const numbered = questions.map((question, index) => `${index + 1}) ${question}`).join(' ');
+  const numbered = questions.map((question, index) => `${index + 1}) ${question}`).join('\n');
   return (
     `Hi, this is ${business}. Thanks for applying for the ${role} job after hours. ` +
-    `If you still want to be considered, reply with: ${numbered} ` +
+    `If you still want to be considered, reply with:\n${numbered}\n` +
     `Msg & data rates may apply. Reply STOP to opt out. Reply HELP for help. ` +
     `Only reply if you agreed to receive texts from ${business} about this application.`
   );
+}
+
+/** Questions that actually go in the draft: trimmed, non-blank, and not flagged as protected topics. */
+export function askedQuestions(questions: string[]) {
+  return questions.map((question) => question.trim()).filter((question) => question && protectedQuestionHits([question]).length === 0);
 }
 
 export function consentChecklist() {
@@ -120,9 +125,28 @@ export type ReplySummary = {
   caution: string | null;
 };
 
+function numberedAnswers(text: string) {
+  const marker = /(^|[^\d])(\d{1,2})[).:-]\s*/g;
+  const hits: Array<{ n: number; markerStart: number; contentStart: number }> = [];
+  let match: RegExpExecArray | null;
+  while ((match = marker.exec(text))) {
+    hits.push({
+      n: Number(match[2]),
+      markerStart: match.index + match[1].length,
+      contentStart: match.index + match[0].length,
+    });
+  }
+  if (hits.length < 2) return null;
+  const map = new Map<number, string>();
+  for (let i = 0; i < hits.length; i += 1) {
+    const end = i + 1 < hits.length ? hits[i + 1].markerStart : text.length;
+    const answer = text.slice(hits[i].contentStart, end).trim();
+    if (answer) map.set(hits[i].n, answer);
+  }
+  return map.size ? map : null;
+}
+
 function splitReplies(text: string) {
-  const numbered = [...text.matchAll(/(?:^|\n)\s*(\d+)[).:-]\s*([^\n]+)/g)];
-  if (numbered.length >= 2) return numbered.map((match) => match[2].trim());
   return text
     .split(/\n+/)
     .map((line) => line.replace(/^\s*[-*]\s*/, '').trim())
@@ -130,16 +154,21 @@ function splitReplies(text: string) {
 }
 
 export function summarizeApplicantReply(questions: string[], reply: string): ReplySummary {
-  const answers = splitReplies(reply);
+  const asked = askedQuestions(questions);
+  const numbered = numberedAnswers(reply);
+  const lines = numbered ? [] : splitReplies(reply);
   const missing: string[] = [];
   const notes: string[] = [];
-  questions.forEach((question, index) => {
-    const answer = answers[index];
+  asked.forEach((question, index) => {
+    const answer = numbered ? numbered.get(index + 1) : lines[index];
     if (!answer) missing.push(question);
     else notes.push(`${question} → ${answer}`);
   });
-  if (answers.length > questions.length) {
-    notes.push(`Extra detail: ${answers.slice(questions.length).join(' ')}`);
+  if (numbered) {
+    const extras = [...numbered.entries()].filter(([n]) => n < 1 || n > asked.length).map(([, answer]) => answer);
+    if (extras.length) notes.push(`Extra detail: ${extras.join(' ')}`);
+  } else if (lines.length > asked.length) {
+    notes.push(`Extra detail: ${lines.slice(asked.length).join(' ')}`);
   }
 
   const blob = reply.toLowerCase();
@@ -147,15 +176,15 @@ export function summarizeApplicantReply(questions: string[], reply: string): Rep
   if (missing.length) {
     interviewQuestions.push(`You did not cover: ${missing[0]} Can you answer that now?`);
   }
-  if (/\b(\d+)\s*(year|yr)/.test(blob) || /years have you/.test(questions.join(' ').toLowerCase())) {
+  if (/\b(\d+)\s*(year|yr)/.test(blob) || /years have you/.test(asked.join(' ').toLowerCase())) {
     interviewQuestions.push('Walk me through the last job like this that you finished without a callback.');
   } else {
     interviewQuestions.push('How many years have you done this work, and where did you do it?');
   }
-  if (/license|certif|epa|journeyman|apprentice/.test(questions.join(' ').toLowerCase())) {
+  if (/license|certif|epa|journeyman|apprentice/.test(asked.join(' ').toLowerCase())) {
     interviewQuestions.push('Can you show the license or certification on interview day?');
   }
-  if (/driver|transport/.test(questions.join(' ').toLowerCase())) {
+  if (/driver|transport/.test(asked.join(' ').toLowerCase())) {
     interviewQuestions.push('How would you get to a 7 a.m. job on the other side of the service area?');
   }
   interviewQuestions.push('What hours can you work in a normal week, and what would make you turn down on-call?');
@@ -167,7 +196,7 @@ export function summarizeApplicantReply(questions: string[], reply: string): Rep
     : null;
 
   return {
-    answered: Math.min(answers.length, questions.length),
+    answered: asked.length - missing.length,
     missing,
     notes,
     interviewQuestions: interviewQuestions.slice(0, 6),

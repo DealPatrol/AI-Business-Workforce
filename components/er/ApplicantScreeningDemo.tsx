@@ -6,6 +6,7 @@ import {
   APPLICANT_ROLES,
   SAMPLE_REPLY,
   afterHoursSmsDraft,
+  askedQuestions,
   defaultQuestions,
   protectedQuestionHits,
   summarizeApplicantReply,
@@ -37,9 +38,9 @@ export function ApplicantScreeningDemo() {
   const [reply, setReply] = useState('');
   const roleLabel = APPLICANT_ROLES.find((item) => item.id === role)?.label ?? 'this role';
   const hits = protectedQuestionHits(questions);
-  const safeQuestions = questions.filter((question) => protectedQuestionHits([question]).length === 0);
-  const draft = useMemo(() => afterHoursSmsDraft({ business, roleLabel, questions: safeQuestions }), [business, roleLabel, safeQuestions]);
-  const summary = reply.trim() ? summarizeApplicantReply(questions, reply) : null;
+  const asked = askedQuestions(questions);
+  const draft = useMemo(() => afterHoursSmsDraft({ business, roleLabel, questions: asked }), [business, roleLabel, asked]);
+  const summary = reply.trim() ? summarizeApplicantReply(asked, reply) : null;
 
   function pickRole(next: ApplicantRole) {
     setRole(next);
@@ -104,7 +105,7 @@ export function ApplicantScreeningDemo() {
       {summary ? (
         <div style={{ marginTop: 16 }}>
           <p>
-            Answered {summary.answered} of {questions.length} questions.
+            Answered {summary.answered} of {asked.length} questions.
           </p>
           {summary.caution ? <p role="alert">{summary.caution}</p> : null}
           <ul className={styles.list}>

@@ -47,6 +47,17 @@ describe('applicant screening templates', () => {
     assert.ok(summary.interviewQuestions.length >= 3);
     const thin = summarizeApplicantReply(defaultQuestions('hvac'), 'I can start Monday');
     assert.ok(thin.missing.length > 0);
+    const oneLine = summarizeApplicantReply(
+      defaultQuestions('hvac'),
+      '1) Yes, EPA 608 Universal 2) 6 years residential 3) Yes, weekends 4) Yes, I have a truck 5) Heat pumps',
+    );
+    assert.equal(oneLine.answered, 5);
+    assert.equal(oneLine.missing.length, 0);
+    const skipped = summarizeApplicantReply(defaultQuestions('hvac'), '1) Yes, Universal\n3) Yes, weekends\n5) Heat pumps');
+    assert.equal(skipped.answered, 3);
+    assert.equal(skipped.missing.length, 2);
+    assert.match(skipped.notes.join(' '), /on-call evenings/);
+    assert.doesNotMatch(skipped.notes.join(' '), /How many years have you worked on residential HVAC\? → Yes, weekends/);
   });
 
   it('keeps consent rules and the display price on the page copy', () => {
