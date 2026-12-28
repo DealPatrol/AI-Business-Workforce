@@ -26,7 +26,13 @@ form.checkout-form{display: inline-flex;margin: 0;padding: 0;border: 0;vertical-
 .button:hover, .button:focus-visible { background: #D13823; }
 .primary:hover, .navCta:hover { background: #D13823; }
 
+body.top3-print #workflow,
+body.top3-print #sources,
+body.top3-print #gap-report { scroll-margin-top: var(--top3-header-offset, 200px); }
+
 @media print {
   body.radar-print nav,
-  body.radar-print footer { display: none !important; }
+  body.radar-print footer,
+  body.top3-print nav,
+  body.top3-print footer { display: none !important; }
 }
