@@ -217,17 +217,28 @@ export function previewVoiceName(leadId: string) {
   return `preview-${leadId}`.slice(0, VOICE_NAME_MAX);
 }
 
-export async function findVoiceIdByName(name: string) {
+export function deskCloneVoiceName(reservationId: string) {
+  return `desk-${reservationId}`.slice(0, VOICE_NAME_MAX);
+}
+
+/** Returns the voice id, '' when the list loaded and the name is absent, or null when the lookup failed. */
+export async function findVoiceIdByName(name: string): Promise<string | null> {
   const key = apiKey();
-  if (!key || !name) return '';
-  const res = await fetch(`${API}/voices`, {
-    headers: { 'xi-api-key': key },
-    cache: 'no-store',
-  });
-  if (!res.ok) return '';
-  const data = (await res.json().catch(() => ({}))) as { voices?: Array<{ voice_id?: string; name?: string }> };
-  const match = (data.voices ?? []).find((voice) => voice.name === name);
-  return typeof match?.voice_id === 'string' ? match.voice_id.trim() : '';
+  if (!key || !name) return null;
+  try {
+    const res = await fetch(`${API}/voices`, {
+      headers: { 'xi-api-key': key },
+      cache: 'no-store',
+    });
+    if (!res.ok) return null;
+    const data = (await res.json().catch(() => null)) as { voices?: Array<{ voice_id?: string; name?: string }> } | null;
+    if (!data || !Array.isArray(data.voices)) return null;
+    const match = data.voices.find((voice) => voice.name === name);
+    return typeof match?.voice_id === 'string' ? match.voice_id.trim() : '';
+  } catch (error) {
+    console.error('ElevenLabs voice list could not be read', error);
+    return null;
+  }
 }
 
 export async function cloneVoiceSample(sample: VoiceSample, name: string) {

@@ -24,9 +24,9 @@ export async function onboardingForOwnerEmail(email: string): Promise<OwnerOnboa
   const { data: customers, error } = await supabase
     .from('ava_customers')
     .select('email, onboarding_id, created_at')
-    .ilike('email', emailPattern)
+    .ilike('email', `%${emailPattern}%`)
     .order('created_at', { ascending: false })
-    .limit(20);
+    .limit(100);
   if (error) throw new Error(error.message);
   const matches = (customers ?? []).filter(
     (row) => String(row.email ?? '').trim().toLowerCase() === needle && row.onboarding_id,

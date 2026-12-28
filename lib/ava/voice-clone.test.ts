@@ -75,6 +75,9 @@ describe('voice clone safety rails', () => {
     assert.match(route, /deleteCustomerVoice/);
     assert.match(route, /expectedPreviousId/);
     assert.match(route, /withVoiceCloneLock/);
+    assert.match(route, /reserveDeskVoiceClone/);
+    assert.match(route, /deskCloneVoiceName/);
+    assert.match(read('supabase/migrations/20261228210000_ava_desk_voice_clone_guard.sql'), /reserve_ava_desk_voice_clone/);
     for (const id of SHARED_AGENT_IDS) assert.equal(isEditableAgent(id), false, id);
   });
 
@@ -102,8 +105,12 @@ describe('voice clone safety rails', () => {
     assert.match(read('lib/ava/voice-clone-store.ts'), /throw new Error\('The saved voice clone could not be read right now.'\)/);
     assert.match(read('lib/ava/voice-clone.ts'), /return false/);
     assert.match(read('app/api/desk/voice/route.ts'), /The clone could not be deleted yet/);
-    assert.match(read('lib/ava/booking/owner.ts'), /\.ilike\('email'/);
+    assert.match(read('lib/ava/booking/owner.ts'), /%\$\{emailPattern\}%/);
+    assert.match(read('app/api/desk/voice/route.ts'), /markCustomVoicePendingDelete/);
+    assert.match(read('lib/ava/voice-clone.ts'), /return null/);
     assert.match(read('app/api/desk/voice/route.ts'), /restoreSavedCustomVoice/);
     assert.match(read('lib/ava/voice-clone-store.ts'), /preview-\$\{leadId\}/);
+    assert.match(read('lib/ava/voice-clone-store.ts'), /found === null/);
+    assert.match(read('app/api/desk/voice/route.ts'), /applyVoiceToAgent\(agentId, AVA_VOICE.id\)/);
   });
 });

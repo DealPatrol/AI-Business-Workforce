@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { VoiceSampleCapture } from '@/components/ava/VoiceSampleCapture';
 import { VOICE_CLONE_CONSENT_TEXT } from '@/lib/ava/voice-clone-copy';
 import styles from './desk.module.css';
@@ -23,12 +23,27 @@ export function VoiceCloneSettings(props: Props) {
   const [consent, setConsent] = useState(false);
   const [voiceId, setVoiceId] = useState(props.voiceId);
   const [voiceName, setVoiceName] = useState(props.voiceName);
+  const [pendingDelete, setPendingDelete] = useState(false);
   const [preview, setPreview] = useState('');
   const [busy, setBusy] = useState('');
   const [status, setStatus] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
 
   const current = voiceId ? voiceName || 'Your cloned voice' : 'Jen (default)';
   const canClone = Boolean(sample && consent && !busy);
+  const canRestore = Boolean(voiceId || pendingDelete);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetch('/api/desk/voice')
+      .then((response) => response.json().catch(() => ({})))
+      .then((data: { pendingDelete?: boolean }) => {
+        if (!cancelled && data.pendingDelete) setPendingDelete(true);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const previewEl = useMemo(() => {
     if (!preview) return null;
@@ -110,10 +125,22 @@ export function VoiceCloneSettings(props: Props) {
     setStatus(null);
     try {
       const response = await fetch('/api/desk/voice', { method: 'DELETE' });
-      const data = (await response.json().catch(() => ({}))) as { error?: string; note?: string };
-      if (!response.ok) throw new Error(data.error || 'Could not restore Jen.');
+      const data = (await response.json().catch(() => ({}))) as {
+        error?: string;
+        note?: string;
+        pendingDelete?: boolean;
+      };
+      if (!response.ok) {
+        if (data.pendingDelete) {
+          setVoiceId(null);
+          setVoiceName(null);
+          setPendingDelete(true);
+        }
+        throw new Error(data.error || 'Could not restore Jen.');
+      }
       setVoiceId(null);
       setVoiceName(null);
+      setPendingDelete(false);
       setPreview('');
       setSample(null);
       setConsent(false);
@@ -158,10 +185,12 @@ export function VoiceCloneSettings(props: Props) {
             <button type="button" disabled={Boolean(busy) || !props.editable} onClick={() => void apply()}>
               {busy === 'apply' ? 'Applying…' : 'Use this voice on my receptionist'}
             </button>
-            <button type="button" className={styles.voiceRestore} disabled={Boolean(busy)} onClick={() => void restore()}>
-              {busy === 'restore' ? 'Restoring…' : 'Restore Jen and delete my clone'}
-            </button>
           </>
+        ) : null}
+        {canRestore ? (
+          <button type="button" className={styles.voiceRestore} disabled={Boolean(busy)} onClick={() => void restore()}>
+            {busy === 'restore' ? 'Restoring…' : 'Restore Jen and delete my clone'}
+          </button>
         ) : null}
       </div>
       {previewEl}

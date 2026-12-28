@@ -5,12 +5,13 @@ export type CustomVoiceRecord = {
   custom_voice_id: string | null;
   custom_voice_name: string | null;
   custom_voice_consent_at: string | null;
+  custom_voice_pending_delete: string | null;
 };
 
 export async function loadCustomVoice(onboardingId: string): Promise<CustomVoiceRecord> {
   const { data, error } = await createAdminClient()
     .from('ava_onboardings')
-    .select('custom_voice_id, custom_voice_name, custom_voice_consent_at')
+    .select('custom_voice_id, custom_voice_name, custom_voice_consent_at, custom_voice_pending_delete')
     .eq('id', onboardingId)
     .maybeSingle();
   if (error) {
@@ -22,6 +23,7 @@ export async function loadCustomVoice(onboardingId: string): Promise<CustomVoice
     custom_voice_id: row?.custom_voice_id?.trim() || null,
     custom_voice_name: row?.custom_voice_name?.trim() || null,
     custom_voice_consent_at: row?.custom_voice_consent_at || null,
+    custom_voice_pending_delete: row?.custom_voice_pending_delete?.trim() || null,
   };
 }
 
@@ -38,6 +40,7 @@ export async function saveCustomVoice(
       custom_voice_consent_at: now,
       custom_voice_consent_text: VOICE_CLONE_CONSENT_TEXT,
       custom_voice_consent_ip: input.consentIp?.trim() || null,
+      custom_voice_pending_delete: null,
       updated_at: now,
     })
     .eq('id', onboardingId);
@@ -91,10 +94,110 @@ export async function clearCustomVoice(onboardingId: string) {
       custom_voice_consent_at: null,
       custom_voice_consent_text: null,
       custom_voice_consent_ip: null,
+      custom_voice_pending_delete: null,
       updated_at: new Date().toISOString(),
     })
     .eq('id', onboardingId);
   if (error) throw new Error(error.message);
+}
+
+/** Agent is already on Jen; keep the undeleted clone id so restore can retry without reprovisioning it. */
+export async function markCustomVoicePendingDelete(onboardingId: string, voiceId: string) {
+  const { error } = await createAdminClient()
+    .from('ava_onboardings')
+    .update({
+      custom_voice_id: null,
+      custom_voice_name: null,
+      custom_voice_consent_at: null,
+      custom_voice_consent_text: null,
+      custom_voice_consent_ip: null,
+      custom_voice_pending_delete: voiceId,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', onboardingId);
+  if (error) throw new Error(error.message);
+}
+
+export const DESK_CLONE_OWNER_HOUR_LIMIT = 6;
+export const DESK_CLONE_INFLIGHT_LIMIT = 2;
+
+export async function reserveDeskVoiceClone(
+  onboardingId: string,
+): Promise<{ ok: true; id: string } | { ok: false; error: string; status: number }> {
+  const { data, error } = await createAdminClient().rpc('reserve_ava_desk_voice_clone', {
+    p_onboarding_id: onboardingId,
+    p_owner_limit: DESK_CLONE_OWNER_HOUR_LIMIT,
+    p_inflight_limit: DESK_CLONE_INFLIGHT_LIMIT,
+  });
+  if (error) {
+    console.error('Desk voice clone reservation failed', error.message);
+    return { ok: false, status: 503, error: 'Voice cloning is not available right now.' };
+  }
+  if (!data || typeof data !== 'string') {
+    return { ok: false, status: 429, error: 'A voice clone is already in progress. Wait a moment and try again.' };
+  }
+  return { ok: true, id: data };
+}
+
+export async function attachDeskCloneVoice(reservationId: string, voiceId: string) {
+  const { error } = await createAdminClient()
+    .from('ava_desk_voice_clones')
+    .update({ temp_voice_id: voiceId })
+    .eq('id', reservationId);
+  if (error) throw new Error(error.message);
+}
+
+export async function finishDeskVoiceClone(reservationId: string, status: 'done' | 'failed', deleted: boolean) {
+  const patch: Record<string, string | null> = { status };
+  if (deleted) patch.voice_deleted_at = new Date().toISOString();
+  const { error } = await createAdminClient().from('ava_desk_voice_clones').update(patch).eq('id', reservationId);
+  if (error) console.error('Desk voice clone status was not saved', error.message);
+}
+
+/** Deletes Desk clones left behind when a request dies before save or cleanup. */
+export async function sweepStaleDeskClones(
+  deleteVoice: (voiceId: string) => Promise<boolean>,
+  findVoiceId: (name: string) => Promise<string | null>,
+) {
+  const cutoff = new Date(Date.now() - 2 * 60_000).toISOString();
+  const supabase = createAdminClient();
+  const { data, error } = await supabase
+    .from('ava_desk_voice_clones')
+    .select('id, onboarding_id, temp_voice_id')
+    .eq('status', 'reserved')
+    .is('voice_deleted_at', null)
+    .lt('created_at', cutoff)
+    .limit(10);
+  if (error) {
+    console.error('Stale Desk voice cleanup could not load', error.message);
+    return;
+  }
+  for (const row of data ?? []) {
+    const reservationId = String((row as { id: string }).id);
+    const onboardingId = String((row as { onboarding_id: string }).onboarding_id);
+    let voiceId = String((row as { temp_voice_id?: string | null }).temp_voice_id || '');
+    if (!voiceId) {
+      const found = await findVoiceId(`desk-${reservationId}`);
+      if (found === null) continue;
+      voiceId = found;
+    }
+    if (voiceId) {
+      const { data: saved } = await supabase
+        .from('ava_onboardings')
+        .select('custom_voice_id')
+        .eq('id', onboardingId)
+        .maybeSingle();
+      const liveId = String((saved as { custom_voice_id?: string | null } | null)?.custom_voice_id || '');
+      if (liveId && liveId === voiceId) {
+        await finishDeskVoiceClone(reservationId, 'done', false);
+        continue;
+      }
+      const deleted = await deleteVoice(voiceId);
+      if (deleted) await finishDeskVoiceClone(reservationId, 'failed', true);
+      continue;
+    }
+    await finishDeskVoiceClone(reservationId, 'failed', true);
+  }
 }
 
 export const PREVIEW_EMAIL_HOUR_LIMIT = 2;
@@ -147,7 +250,7 @@ export async function finishVoicePreview(leadId: string, status: 'done' | 'faile
 /** Deletes leftover prospect clones from timed-out or failed requests. */
 export async function sweepStalePreviewVoices(
   deleteVoice: (voiceId: string) => Promise<boolean>,
-  findVoiceId: (name: string) => Promise<string>,
+  findVoiceId: (name: string) => Promise<string | null>,
 ) {
   const cutoff = new Date(Date.now() - 2 * 60_000).toISOString();
   const { data, error } = await createAdminClient()
@@ -163,7 +266,11 @@ export async function sweepStalePreviewVoices(
   for (const row of data ?? []) {
     const leadId = String((row as { id: string }).id);
     let voiceId = String((row as { temp_voice_id?: string | null }).temp_voice_id || '');
-    if (!voiceId) voiceId = await findVoiceId(`preview-${leadId}`);
+    if (!voiceId) {
+      const found = await findVoiceId(`preview-${leadId}`);
+      if (found === null) continue;
+      voiceId = found;
+    }
     if (!voiceId) {
       await finishVoicePreview(leadId, 'failed', true);
       continue;

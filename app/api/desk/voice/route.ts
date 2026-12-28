@@ -7,13 +7,25 @@ import {
   cloneVoiceSample,
   customerAgentVoiceId,
   deleteCustomerVoice,
+  deskCloneVoiceName,
+  findVoiceIdByName,
   parseConsent,
   previewPayload,
   readVoiceSample,
   synthesizeGreeting,
 } from '@/lib/ava/voice-clone';
 import { withVoiceCloneLock } from '@/lib/ava/voice-clone-lock';
-import { clearCustomVoice, loadCustomVoice, restoreSavedCustomVoice, saveCustomVoice } from '@/lib/ava/voice-clone-store';
+import {
+  attachDeskCloneVoice,
+  clearCustomVoice,
+  finishDeskVoiceClone,
+  loadCustomVoice,
+  markCustomVoicePendingDelete,
+  reserveDeskVoiceClone,
+  restoreSavedCustomVoice,
+  saveCustomVoice,
+  sweepStaleDeskClones,
+} from '@/lib/ava/voice-clone-store';
 import { clientIp } from '@/lib/analytics/request-context';
 import { isEditableAgent } from '@/lib/desk/settings';
 import { createRateLimiter } from '@/lib/rate-limit';
@@ -49,23 +61,28 @@ async function restoreDefaultVoice(onboarding: { id: string; elevenlabs_agent_id
   const editable = isEditableAgent(agentId);
   const hasKey = Boolean(process.env.ELEVENLABS_API_KEY?.trim());
   const voice = await loadCustomVoice(onboarding.id);
-  if (voice.custom_voice_id) {
-    const deleted =
-      (await deleteCustomerVoice(voice.custom_voice_id)) || (await deleteCustomerVoice(voice.custom_voice_id));
-    if (!deleted) {
-      return NextResponse.json(
-        {
-          error: editable
-            ? 'The clone could not be deleted yet, so the receptionist was left unchanged. Try restore again.'
-            : 'The clone could not be deleted yet. Try again so the voice slot is freed.',
-        },
-        { status: 503 },
-      );
-    }
-  }
   if (editable) {
     if (!hasKey) return NextResponse.json({ error: 'Voice changes are not available right now.' }, { status: 503 });
     await applyVoiceToAgent(agentId, AVA_VOICE.id);
+  }
+  const cloneIds = [...new Set([voice.custom_voice_id, voice.custom_voice_pending_delete].filter(Boolean))] as string[];
+  const undeleted: string[] = [];
+  for (const cloneId of cloneIds) {
+    const deleted = (await deleteCustomerVoice(cloneId)) || (await deleteCustomerVoice(cloneId));
+    if (!deleted) undeleted.push(cloneId);
+  }
+  if (undeleted.length) {
+    await markCustomVoicePendingDelete(onboarding.id, undeleted[0]);
+    if (undeleted[1]) console.error('Additional Desk voice clone was not deleted', undeleted[1]);
+    return NextResponse.json(
+      {
+        error: editable
+          ? 'Jen is back on the receptionist, but the clone could not be deleted yet. Try restore again so the voice slot is freed.'
+          : 'The clone could not be deleted yet. Try again so the voice slot is freed.',
+        pendingDelete: true,
+      },
+      { status: 503 },
+    );
   }
   await clearCustomVoice(onboarding.id);
   return NextResponse.json({
@@ -88,6 +105,7 @@ export async function GET() {
     return NextResponse.json({
       voiceId: voice.custom_voice_id,
       voiceName: voice.custom_voice_name,
+      pendingDelete: Boolean(voice.custom_voice_pending_delete),
       consentedAt: voice.custom_voice_consent_at,
       defaultVoiceName: 'Jen',
       editable: isEditableAgent(agentId),
@@ -134,13 +152,20 @@ export async function POST(request: NextRequest) {
 
   const voiceName = cleanVoiceName(form.get('voiceName'), `${onboarding.business_name || 'Customer'} voice`);
 
+  await sweepStaleDeskClones(deleteCustomerVoice, findVoiceIdByName);
+  const reserved = await reserveDeskVoiceClone(onboarding.id);
+  if (!reserved.ok) {
+    return NextResponse.json({ error: reserved.error }, { status: reserved.status });
+  }
+
   try {
     return await withVoiceCloneLock(onboarding.id, async () => {
       const previous = await loadCustomVoice(onboarding.id);
       let createdId = '';
       let saved = false;
       try {
-        createdId = await cloneVoiceSample(sample.sample, voiceName);
+        createdId = await cloneVoiceSample(sample.sample, deskCloneVoiceName(reserved.id));
+        await attachDeskCloneVoice(reserved.id, createdId);
         const preview = await synthesizeGreeting(createdId, onboarding.business_name || 'our office');
         await saveCustomVoice(onboarding.id, {
           voiceId: createdId,
@@ -155,17 +180,30 @@ export async function POST(request: NextRequest) {
           try {
             await applyVoiceToAgent(agentId, createdId);
           } catch (error) {
-            await restoreSavedCustomVoice(onboarding.id, previous, createdId);
-            await deleteCustomerVoice(createdId);
+            try {
+              await restoreSavedCustomVoice(onboarding.id, previous, createdId);
+            } catch (restoreError) {
+              console.error('Could not roll back the saved voice after a failed apply', restoreError);
+            }
+            const current = await loadCustomVoice(onboarding.id).catch(() => null);
+            if (!current || current.custom_voice_id !== createdId) {
+              const deleted = (await deleteCustomerVoice(createdId)) || (await deleteCustomerVoice(createdId));
+              if (!deleted) console.error('Unused replacement voice clone was not deleted', createdId);
+              await finishDeskVoiceClone(reserved.id, 'failed', deleted);
+            } else {
+              await finishDeskVoiceClone(reserved.id, 'done', false);
+            }
             throw error;
           }
         }
-        if (previous.custom_voice_id && previous.custom_voice_id !== createdId) {
-          const deleted =
-            (await deleteCustomerVoice(previous.custom_voice_id)) ||
-            (await deleteCustomerVoice(previous.custom_voice_id));
-          if (!deleted) console.error('Previous Desk voice clone was not deleted', previous.custom_voice_id);
+        const staleIds = [previous.custom_voice_id, previous.custom_voice_pending_delete].filter(
+          (id): id is string => Boolean(id && id !== createdId),
+        );
+        for (const staleId of staleIds) {
+          const deleted = (await deleteCustomerVoice(staleId)) || (await deleteCustomerVoice(staleId));
+          if (!deleted) console.error('Previous Desk voice clone was not deleted', staleId);
         }
+        await finishDeskVoiceClone(reserved.id, 'done', false);
         return NextResponse.json({
           ok: true,
           voiceId: createdId,
@@ -177,7 +215,12 @@ export async function POST(request: NextRequest) {
             : 'Preview ready. The clone is saved and goes live on your own receptionist after that agent is ready.',
         });
       } catch (error) {
-        if (createdId && !saved) await deleteCustomerVoice(createdId);
+        if (createdId && !saved) {
+          const deleted = await deleteCustomerVoice(createdId);
+          await finishDeskVoiceClone(reserved.id, 'failed', deleted);
+        } else if (!createdId) {
+          await finishDeskVoiceClone(reserved.id, 'failed', true);
+        }
         throw error;
       }
     });
