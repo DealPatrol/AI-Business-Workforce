@@ -93,6 +93,9 @@ export function ErHome({ niche }: { niche?: ErDemoNiche }) {
             <a className={styles.pillLight} href="#missed-call-audit">
               Get your missed-call audit
             </a>
+            <a className={styles.pillLight} href="/try-your-voice">
+              Hear it in your voice
+            </a>
           </div>
           <p className={`${styles.fine} ${styles.heroFineDesktop}`}>
             {AVA_OFFER.voiceSummary} {AVA_OFFER.catchFive} {AVA_OFFER.guaranteeShort}

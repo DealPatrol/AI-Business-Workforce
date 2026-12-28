@@ -33,6 +33,8 @@ export type DeskOnboarding = {
   channel_voice: boolean | null;
   channel_sms: boolean | null;
   channel_web_chat: boolean | null;
+  custom_voice_id?: string | null;
+  custom_voice_name?: string | null;
 };
 
 export type DeskCall = {
@@ -115,6 +117,21 @@ export async function loadDeskAccount(supabase: SupabaseClient) {
       .maybeSingle();
     if (onboardingError) fail('the receptionist setup', onboardingError.message);
     onboarding = (data as DeskOnboarding | null) ?? null;
+    if (onboarding) {
+      const voice = await supabase
+        .from('ava_onboardings')
+        .select('custom_voice_id, custom_voice_name')
+        .eq('id', onboarding.id)
+        .maybeSingle();
+      if (!voice.error && voice.data) {
+        const row = voice.data as { custom_voice_id?: string | null; custom_voice_name?: string | null };
+        onboarding = {
+          ...onboarding,
+          custom_voice_id: row.custom_voice_id ?? null,
+          custom_voice_name: row.custom_voice_name ?? null,
+        };
+      }
+    }
   }
   return { customer, onboarding };
 }

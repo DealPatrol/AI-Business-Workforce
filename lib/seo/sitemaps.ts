@@ -51,6 +51,7 @@ export const EXECUTIVE_RECEPTIONIST_INDEX: IndexEntry[] = [
   { path: '/tools/answering-service-cost-calculator', changeFrequency: 'monthly', priority: 0.75 },
   { path: '/tools/after-hours-greeting-generator', changeFrequency: 'monthly', priority: 0.75 },
   { path: '/tools/holiday-call-coverage-planner', changeFrequency: 'monthly', priority: 0.75 },
+  { path: '/try-your-voice', changeFrequency: 'weekly', priority: 0.85 },
   { path: '/applicant-screening', changeFrequency: 'monthly', priority: 0.75 },
   { path: '/templates', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/terms', changeFrequency: 'yearly', priority: 0.3 },

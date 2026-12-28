@@ -58,6 +58,7 @@ type AvaOnboardingRow = {
   agent_status: string;
   phone_status: string;
   provisioning_error: string | null;
+  custom_voice_id?: string | null;
 };
 
 function priceSheetOf(raw: unknown) {
@@ -81,6 +82,7 @@ function toProvisioningRecord(row: AvaOnboardingRow) {
     transferNumber: row.transfer_phone ?? null,
     transferRules: row.transfer_rules ?? null,
     priceSheet: priceSheetOf(row.price_sheet),
+    customVoiceId: row.custom_voice_id ?? null,
     elevenlabsAgentId: row.elevenlabs_agent_id,
   };
 }

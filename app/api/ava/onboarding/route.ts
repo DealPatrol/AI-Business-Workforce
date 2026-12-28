@@ -22,7 +22,7 @@ import {
 } from '@/lib/analytics/request-context';
 import { DestinationLockedError } from '@/lib/ava/destination-edit';
 import { parseSmsConsent } from '@/lib/ava/sms-consent';
-import { AVA_VOICE_OPTIONS, isAvaVoiceKey } from '@/lib/ava/voice-options';
+import { AVA_VOICE_OPTIONS, OWN_VOICE_KEY, isPreferredVoiceKey } from '@/lib/ava/voice-options';
 import {
   buildWebChatEmbedSnippet,
   channelSummaryLine,
@@ -130,7 +130,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Enter a valid staff email address.' }, { status: 400 });
     }
 
-    if (fields.preferredVoice && !isAvaVoiceKey(fields.preferredVoice)) {
+    if (fields.preferredVoice && !isPreferredVoiceKey(fields.preferredVoice)) {
       return NextResponse.json({ error: 'Choose a valid Executive Receptionist voice option.' }, { status: 400 });
     }
 
@@ -231,8 +231,9 @@ export async function POST(request: NextRequest) {
       ['Urgent-call rules', fields.urgentCallRules],
       [
         'Preferred Executive Receptionist voice',
-        AVA_VOICE_OPTIONS.find((option) => option.key === fields.preferredVoice)?.label ||
-          'No preference',
+        fields.preferredVoice === OWN_VOICE_KEY
+          ? 'Use my own voice (clone on the Desk after setup)'
+          : AVA_VOICE_OPTIONS.find((option) => option.key === fields.preferredVoice)?.label || 'No preference',
       ],
       ['Channels requested', channelSummaryLine(channelFlags)],
       ['Stripe Checkout session', fields.sessionId || 'Not provided'],

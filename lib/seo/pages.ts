@@ -305,6 +305,13 @@ const PAGES = {
     titleMode: 'absolute',
     receptionist: true,
   },
+  '/try-your-voice': {
+    title: 'Hear the AI Receptionist in Your Voice',
+    description:
+      'Record a short sample and hear an AI Receptionist greeting in your own voice. Free preview, then put it live on your phone line.',
+    titleMode: 'absolute',
+    receptionist: true,
+  },
   '/postcards': {
     title: 'YardMailer Postcards | Front Porch Growth',
     description:

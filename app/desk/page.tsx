@@ -36,6 +36,7 @@ import { metadataTitle, pageSeo } from '@/lib/seo/pages';
 import { createClient } from '@/lib/supabase/server';
 import { BookingSettings } from './booking-settings';
 import { DeskSettings } from './desk-settings';
+import { VoiceCloneSettings } from './voice-clone';
 import { JobValueForm } from './job-value';
 import { LeadActions } from './lead-actions';
 import { SignOut } from './sign-out';
@@ -277,6 +278,7 @@ export default async function DeskPage({
         {onboarding && !isStore ? <a href="#calendar">Calendar</a> : null}
         <a href="#billing">Plan &amp; billing</a>
         <a href="#settings">Settings</a>
+        {onboarding ? <a href="#voice">Your voice</a> : null}
         <Link href="/dashboard/company">White-label</Link>
         {onboarding && !isStore ? <a href="#transfers">Transfers</a> : null}
         <a href="#texts">Texts</a>
@@ -838,6 +840,12 @@ export default async function DeskPage({
               greetingEditable={greetingEditable}
               notificationEmail={onboarding.staff_email || email}
               businessHours={onboarding.business_hours || ''}
+            />
+            <VoiceCloneSettings
+              businessName={businessName}
+              editable={greetingEditable}
+              voiceId={onboarding.custom_voice_id ?? null}
+              voiceName={onboarding.custom_voice_name ?? null}
             />
             {!isStore ? (
               <details className={styles.settingsWrap} id="booking-settings">

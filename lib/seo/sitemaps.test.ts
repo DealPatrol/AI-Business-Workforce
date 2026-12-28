@@ -138,7 +138,7 @@ describe('host sitemaps', () => {
     }
     assert.equal(paths.includes('/blog/is-my-business-in-chatgpt'), false);
     // /compare on executivereceptionist.com is the Ava comparison hub (a different page from FPG's /compare).
-    for (const path of ['/compare', '/compare/ava-vs-smith-ai', '/industries', '/tools', '/tools/call-forwarding-codes', '/applicant-screening', '/templates']) {
+    for (const path of ['/compare', '/compare/ava-vs-smith-ai', '/industries', '/tools', '/tools/call-forwarding-codes', '/applicant-screening', '/templates', '/try-your-voice']) {
       assert.ok(paths.includes(path), path);
     }
     for (const path of ['/postcards', '/receptionist', '/agents', '/trades/plumbers', '/missed-call']) {
@@ -204,6 +204,7 @@ describe('receptionist home redirects', () => {
       assert.equal(receptionistHomePath(path), null, path);
     }
     assert.equal(receptionistHomePath('/applicant-screening'), '/applicant-screening');
+    assert.equal(receptionistHomePath('/try-your-voice'), '/try-your-voice');
     assert.equal(hvacMergeTarget('/hvac'), null);
   });
 });

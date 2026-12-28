@@ -7,7 +7,7 @@ import {
   transferToNumberTool,
   type TransferMode,
 } from '@/lib/ava/capabilities/transfer';
-import { AVA_VOICE } from '@/lib/ava/voice';
+import { customerAgentVoiceId } from '@/lib/ava/voice-clone';
 
 const ELEVENLABS_API = 'https://api.elevenlabs.io/v1';
 
@@ -32,6 +32,8 @@ export type AvaOnboardingDetails = {
   transferMode?: TransferMode;
   /** Owner-approved price and FAQ sheet. Without one, Ava never says a dollar figure. */
   priceSheet?: PriceSheet | null;
+  /** Saved ElevenLabs clone. When set, provisioning keeps this voice instead of resetting to Jen. */
+  customVoiceId?: string | null;
 };
 
 function transferModeFor(details: AvaOnboardingDetails): TransferMode {
@@ -281,8 +283,8 @@ async function configureCustomerAgent(agentId: string, details: AvaOnboardingDet
             knowledge_base: knowledgeBase,
           },
         },
-        // Every new customer speaks with Ava's current voice, whatever the template agent uses.
-        tts: { voice_id: AVA_VOICE.id },
+        // Keep a customer's clone on reprovision; otherwise use Jen, whatever the template agent uses.
+        tts: { voice_id: customerAgentVoiceId(details.customVoiceId) },
         // Replace the template's demo Spanish greeting with this business's.
         language_presets: {
           es: { overrides: { agent: { first_message: spanishFirstMessage(details.businessName, details.plan) } } },
