@@ -20,10 +20,13 @@ export async function onboardingForOwnerEmail(email: string): Promise<OwnerOnboa
   const needle = email.trim().toLowerCase();
   if (!needle) return null;
   const supabase = createAdminClient();
+  const emailPattern = needle.replace(/\\/g, '\\\\').replace(/%/g, '\\%').replace(/_/g, '\\_');
   const { data: customers, error } = await supabase
     .from('ava_customers')
     .select('email, onboarding_id, created_at')
-    .order('created_at', { ascending: false });
+    .ilike('email', emailPattern)
+    .order('created_at', { ascending: false })
+    .limit(20);
   if (error) throw new Error(error.message);
   const matches = (customers ?? []).filter(
     (row) => String(row.email ?? '').trim().toLowerCase() === needle && row.onboarding_id,

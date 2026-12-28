@@ -3,10 +3,11 @@ import { clientIp } from '@/lib/analytics/request-context';
 import { avaOwnerEmail, escapeHtml, sendResendEmail } from '@/lib/ava/mail';
 import {
   cleanProspectLead,
-  cleanVoiceName,
   cloneVoiceSample,
   deleteCustomerVoice,
+  findVoiceIdByName,
   parseConsent,
+  previewVoiceName,
   previewPayload,
   readVoiceSample,
   synthesizeGreeting,
@@ -73,7 +74,7 @@ export async function POST(request: NextRequest) {
   const sample = await readVoiceSample(form.get('audio'));
   if (!sample.ok) return NextResponse.json({ error: sample.error }, { status: 400 });
 
-  await sweepStalePreviewVoices(deleteCustomerVoice);
+  await sweepStalePreviewVoices(deleteCustomerVoice, findVoiceIdByName);
   const reserved = await reserveVoicePreview({
     name: lead.name,
     businessName: lead.businessName,
@@ -87,7 +88,7 @@ export async function POST(request: NextRequest) {
   let createdId = '';
   let deleted = false;
   try {
-    createdId = await cloneVoiceSample(sample.sample, cleanVoiceName(lead.name, 'Prospect preview'));
+    createdId = await cloneVoiceSample(sample.sample, previewVoiceName(reserved.id));
     await attachPreviewVoice(reserved.id, createdId);
     const preview = await synthesizeGreeting(createdId, lead.businessName);
     void notifyOwner(lead).catch((error) => console.error('Voice preview owner email failed', error));

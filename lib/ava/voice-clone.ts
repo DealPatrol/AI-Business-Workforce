@@ -213,6 +213,23 @@ async function elevenJson(path: string, init: RequestInit = {}) {
   return data;
 }
 
+export function previewVoiceName(leadId: string) {
+  return `preview-${leadId}`.slice(0, VOICE_NAME_MAX);
+}
+
+export async function findVoiceIdByName(name: string) {
+  const key = apiKey();
+  if (!key || !name) return '';
+  const res = await fetch(`${API}/voices`, {
+    headers: { 'xi-api-key': key },
+    cache: 'no-store',
+  });
+  if (!res.ok) return '';
+  const data = (await res.json().catch(() => ({}))) as { voices?: Array<{ voice_id?: string; name?: string }> };
+  const match = (data.voices ?? []).find((voice) => voice.name === name);
+  return typeof match?.voice_id === 'string' ? match.voice_id.trim() : '';
+}
+
 export async function cloneVoiceSample(sample: VoiceSample, name: string) {
   const form = new FormData();
   form.set('name', name.slice(0, VOICE_NAME_MAX));

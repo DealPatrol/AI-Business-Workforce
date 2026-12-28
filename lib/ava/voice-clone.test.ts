@@ -101,6 +101,9 @@ describe('voice clone safety rails', () => {
   it('keeps the stored clone id when a voice read or delete fails', () => {
     assert.match(read('lib/ava/voice-clone-store.ts'), /throw new Error\('The saved voice clone could not be read right now.'\)/);
     assert.match(read('lib/ava/voice-clone.ts'), /return false/);
-    assert.match(read('app/api/desk/voice/route.ts'), /the old clone could not be deleted yet/);
+    assert.match(read('app/api/desk/voice/route.ts'), /The clone could not be deleted yet/);
+    assert.match(read('lib/ava/booking/owner.ts'), /\.ilike\('email'/);
+    assert.match(read('app/api/desk/voice/route.ts'), /restoreSavedCustomVoice/);
+    assert.match(read('lib/ava/voice-clone-store.ts'), /preview-\$\{leadId\}/);
   });
 });

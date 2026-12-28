@@ -13,7 +13,7 @@ import {
   synthesizeGreeting,
 } from '@/lib/ava/voice-clone';
 import { withVoiceCloneLock } from '@/lib/ava/voice-clone-lock';
-import { clearCustomVoice, loadCustomVoice, saveCustomVoice } from '@/lib/ava/voice-clone-store';
+import { clearCustomVoice, loadCustomVoice, restoreSavedCustomVoice, saveCustomVoice } from '@/lib/ava/voice-clone-store';
 import { clientIp } from '@/lib/analytics/request-context';
 import { isEditableAgent } from '@/lib/desk/settings';
 import { createRateLimiter } from '@/lib/rate-limit';
@@ -49,21 +49,23 @@ async function restoreDefaultVoice(onboarding: { id: string; elevenlabs_agent_id
   const editable = isEditableAgent(agentId);
   const hasKey = Boolean(process.env.ELEVENLABS_API_KEY?.trim());
   const voice = await loadCustomVoice(onboarding.id);
-  if (editable) {
-    if (!hasKey) return NextResponse.json({ error: 'Voice changes are not available right now.' }, { status: 503 });
-    await applyVoiceToAgent(agentId, AVA_VOICE.id);
-  }
   if (voice.custom_voice_id) {
-    const deleted = await deleteCustomerVoice(voice.custom_voice_id);
+    const deleted =
+      (await deleteCustomerVoice(voice.custom_voice_id)) || (await deleteCustomerVoice(voice.custom_voice_id));
     if (!deleted) {
       return NextResponse.json(
         {
-          error:
-            'Jen is back on the receptionist, but the old clone could not be deleted yet. Try restore again so the voice slot is freed.',
+          error: editable
+            ? 'The clone could not be deleted yet, so the receptionist was left unchanged. Try restore again.'
+            : 'The clone could not be deleted yet. Try again so the voice slot is freed.',
         },
         { status: 503 },
       );
     }
+  }
+  if (editable) {
+    if (!hasKey) return NextResponse.json({ error: 'Voice changes are not available right now.' }, { status: 503 });
+    await applyVoiceToAgent(agentId, AVA_VOICE.id);
   }
   await clearCustomVoice(onboarding.id);
   return NextResponse.json({
@@ -149,7 +151,15 @@ export async function POST(request: NextRequest) {
         saved = true;
         const agentId = onboarding.elevenlabs_agent_id?.trim() || '';
         const editable = isEditableAgent(agentId);
-        if (editable) await applyVoiceToAgent(agentId, createdId);
+        if (editable) {
+          try {
+            await applyVoiceToAgent(agentId, createdId);
+          } catch (error) {
+            await restoreSavedCustomVoice(onboarding.id, previous, createdId);
+            await deleteCustomerVoice(createdId);
+            throw error;
+          }
+        }
         if (previous.custom_voice_id && previous.custom_voice_id !== createdId) {
           const deleted =
             (await deleteCustomerVoice(previous.custom_voice_id)) ||

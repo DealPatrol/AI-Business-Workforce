@@ -50,6 +50,38 @@ export async function saveCustomVoice(
   }
 }
 
+/** Puts the previously saved clone back after a failed apply, so the live voice id is not lost. */
+export async function restoreSavedCustomVoice(
+  onboardingId: string,
+  previous: CustomVoiceRecord,
+  expectedCurrentId: string,
+) {
+  if (!previous.custom_voice_id) {
+    const { data, error } = await createAdminClient()
+      .from('ava_onboardings')
+      .update({
+        custom_voice_id: null,
+        custom_voice_name: null,
+        custom_voice_consent_at: null,
+        custom_voice_consent_text: null,
+        custom_voice_consent_ip: null,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', onboardingId)
+      .eq('custom_voice_id', expectedCurrentId)
+      .select('id')
+      .maybeSingle();
+    if (error) throw new Error(error.message);
+    if (!data) throw new Error('The previous voice could not be restored.');
+    return;
+  }
+  await saveCustomVoice(onboardingId, {
+    voiceId: previous.custom_voice_id,
+    voiceName: previous.custom_voice_name || 'Customer voice',
+    expectedPreviousId: expectedCurrentId,
+  });
+}
+
 export async function clearCustomVoice(onboardingId: string) {
   const { error } = await createAdminClient()
     .from('ava_onboardings')
@@ -113,12 +145,14 @@ export async function finishVoicePreview(leadId: string, status: 'done' | 'faile
 }
 
 /** Deletes leftover prospect clones from timed-out or failed requests. */
-export async function sweepStalePreviewVoices(deleteVoice: (voiceId: string) => Promise<boolean>) {
+export async function sweepStalePreviewVoices(
+  deleteVoice: (voiceId: string) => Promise<boolean>,
+  findVoiceId: (name: string) => Promise<string>,
+) {
   const cutoff = new Date(Date.now() - 2 * 60_000).toISOString();
   const { data, error } = await createAdminClient()
     .from('ava_voice_preview_leads')
     .select('id, temp_voice_id')
-    .not('temp_voice_id', 'is', null)
     .is('voice_deleted_at', null)
     .lt('created_at', cutoff)
     .limit(10);
@@ -127,9 +161,14 @@ export async function sweepStalePreviewVoices(deleteVoice: (voiceId: string) => 
     return;
   }
   for (const row of data ?? []) {
-    const voiceId = String((row as { temp_voice_id?: string | null }).temp_voice_id || '');
-    if (!voiceId) continue;
+    const leadId = String((row as { id: string }).id);
+    let voiceId = String((row as { temp_voice_id?: string | null }).temp_voice_id || '');
+    if (!voiceId) voiceId = await findVoiceId(`preview-${leadId}`);
+    if (!voiceId) {
+      await finishVoicePreview(leadId, 'failed', true);
+      continue;
+    }
     const deleted = await deleteVoice(voiceId);
-    if (deleted) await finishVoicePreview(String((row as { id: string }).id), 'failed', true);
+    if (deleted) await finishVoicePreview(leadId, 'failed', true);
   }
 }
