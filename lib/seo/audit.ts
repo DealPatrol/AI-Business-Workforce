@@ -110,8 +110,12 @@ export function resolveRouteSeo(route: string, companyNames: string[]): Resolved
     return ER_DEMO_NICHES.map((niche) =>
       absolute(
         `/receptionist/${niche.slug}`,
-        `AI Receptionist for ${niche.name} Shops`,
-        `Hear a sample ${niche.name} call, then talk to a demo receptionist in your browser. Core $397/mo.`,
+        niche.slug === 'ecommerce'
+          ? 'AI Receptionist for Ecommerce | Executive Receptionist'
+          : `AI Receptionist for ${niche.name} Shops`,
+        niche.slug === 'ecommerce'
+          ? 'Ava, the AI receptionist for ecommerce stores, takes caller details 24/7 and emails you a summary. Hear the demo. Core is $397/mo with no setup fee.'
+          : `Hear a sample ${niche.name} call, then talk to a demo receptionist in your browser. Core $397/mo.`,
         true,
       ),
     );

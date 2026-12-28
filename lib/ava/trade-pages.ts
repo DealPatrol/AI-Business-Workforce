@@ -42,6 +42,8 @@ export type AvaGuide = {
   costNote?: string;
   cityNotes?: GuideCityNote[];
   areaServed?: string[];
+  /** Optional internal link shown at the end of the main guide content. */
+  closingLink?: { href: string; before: string; label: string; after: string };
 };
 
 const blsSource: GuideSource = {
@@ -1643,6 +1645,12 @@ export const AVA_GUIDES: AvaGuide[] = [
     ],
     related: ['ai-receptionist-for-hvac-and-plumbing-in-alabama', 'ai-answering-service-huntsville-al', 'ai-answering-service-decatur-al', 'ai-answering-service-albertville-guntersville-al', 'ai-answering-service-for-contractors-alabama'],
     areaServed: ['Cullman', 'Hanceville', 'Good Hope', 'Vinemont', 'Cullman County', 'Alabama', 'United States'],
+    closingLink: {
+      href: '/ava/ai-answering-service-huntsville-al',
+      before: 'Looking for an ',
+      label: 'AI receptionist in Huntsville',
+      after: '? See how Ava handles calls for Huntsville and Madison County shops.',
+    },
   },
   {
     slug: 'ai-answering-service-huntsville-al',
@@ -1971,6 +1979,12 @@ export const AVA_GUIDES: AvaGuide[] = [
     ],
     related: ['ai-answering-service-decatur-al', 'ai-answering-service-huntsville-al', 'ai-answering-service-for-contractors-alabama', 'after-hours-answering-service'],
     areaServed: ['Florence', 'Muscle Shoals', 'Sheffield', 'Tuscumbia', 'Lauderdale County', 'Colbert County', 'Alabama', 'United States'],
+    closingLink: {
+      href: '/ava/ai-answering-service-huntsville-al',
+      before: 'Looking for an ',
+      label: 'AI receptionist in Huntsville',
+      after: '? See how Ava handles calls for Huntsville and Madison County shops.',
+    },
   },
   {
     slug: 'ai-answering-service-for-roofers-alabama',

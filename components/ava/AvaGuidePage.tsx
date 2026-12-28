@@ -357,6 +357,16 @@ export function AvaGuidePage({ guide, homeHref }: { guide: AvaGuide; homeHref: s
         </div>
       </section>
 
+      {guide.closingLink ? (
+        <section className="comparison">
+          <p className="city-crosslink">
+            {guide.closingLink.before}
+            <Link href={guide.closingLink.href}>{guide.closingLink.label}</Link>
+            {guide.closingLink.after}
+          </p>
+        </section>
+      ) : null}
+
       <section className="final-cta">
         <span className="kicker">HEAR IT, THEN START</span>
         <h2>Try the demo, then pick your plan.</h2>

@@ -226,6 +226,20 @@
   font-weight: 800;
 }
 
+.ava-sales .city-crosslink {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.ava-sales .city-crosslink a {
+  color: #1f6b3a;
+  font-weight: 750;
+  text-decoration: underline;
+}
+
 .ava-sales .cost-table-wrap {
   max-width: 920px;
   margin: 28px auto 0;
