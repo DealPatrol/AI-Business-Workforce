@@ -163,6 +163,25 @@ ${RETAINER_FAQS.map((faq) => `**${faq.q}** ${faq.a}`).join('\n\n')}
 `;
 }
 
+function gscPlan() {
+  return `# Search Console action plan
+
+Canonical page: ${ORIGIN}/search-console-action-plan
+
+Free public tool. Upload your own Google Search Console Performance export (Queries and Pages CSV, or the ZIP) or paste CSV. Processing stays in the visitor's browser. The file is not uploaded or stored. This public tool never connects to the site owner's Search Console account.
+
+## What the plan includes
+- Queries ranking 4-20 with high impressions
+- Pages with low click-through rate for their position
+- Question-style queries to answer for AI search
+- Suggested content
+- Downloadable Markdown and CSV
+- A clearly labeled SAMPLE DATASET
+
+Optional monthly done-for-you work is display only and leads to the contact form. Related monthly package: ${ORIGIN}/ai-visibility-retainer. No checkout on this page.
+`;
+}
+
 function aiTools() {
   const sections = AI_TOOL_CATEGORIES.map((category) => {
     const items = listingsForCategory(category.id)
@@ -206,6 +225,7 @@ export const FPG_MARKDOWN_PAGES: Record<string, () => string | null> = {
   'free-tools': tools,
   'ai-search-for-saas': saas,
   'ai-visibility-retainer': retainer,
+  'search-console-action-plan': gscPlan,
   'ai-tools-for-local-businesses': aiTools,
   ...Object.fromEntries(FPG_COMPETITORS.map((c) => [c.slug, () => vs(c.slug)])),
 };

@@ -41,7 +41,7 @@ a.card:hover { border-color: #4E5E52; }
 .crumbs a { color: #4E5E52; text-decoration: none; }
 .calc { background: #fff; border: 1px solid #E6E2D6; border-radius: 16px; padding: 20px; display: grid; gap: 14px; max-width: 640px; }
 .calc label { display: grid; gap: 6px; font-weight: 650; font-size: 15px; }
-.calc input, .calc select { min-height: 42px; border: 1px solid #D6DDD7; border-radius: 10px; padding: 0 12px; font-size: 16px; }
+.calc input, .calc select, .calc textarea { min-height: 42px; border: 1px solid #D6DDD7; border-radius: 10px; padding: 8px 12px; font-size: 16px; font-family: inherit; }
 .result { background: #EEF2EE; border-radius: 12px; padding: 14px 16px; font-size: 17px; line-height: 1.5; }
 .result strong { font-size: 22px; }
 .formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #4E5E52; }

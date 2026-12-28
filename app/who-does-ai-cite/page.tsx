@@ -220,7 +220,8 @@ export default function WhoDoesAiCitePage() {
             <Link href="/ai-tools-for-local-businesses">AI tools for local service businesses</Link> directory. Software companies
             can use <Link href="/ai-search-for-saas">AI Search Visibility for Software and SaaS</Link>. A fixed monthly package
             that tests 50 questions on ChatGPT and Google AI answers is the{' '}
-            <Link href="/ai-visibility-retainer">AI Visibility Retainer</Link>.
+            <Link href="/ai-visibility-retainer">AI Visibility Retainer</Link>. If you already export Search Console, the free{' '}
+            <Link href="/search-console-action-plan">Search Console action plan</Link> stays in your browser.
           </p>
         </section>
 

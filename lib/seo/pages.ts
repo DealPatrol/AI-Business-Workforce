@@ -256,6 +256,13 @@ const PAGES = {
     titleMode: 'absolute',
     receptionist: false,
   },
+  '/applicant-screening': {
+    title: 'AI Receptionist Applicant Screening for Trades',
+    description:
+      'Pre-screen trade applicants in your browser. Draft after-hours texts, paste replies, get interview questions. $49/mo display only.',
+    titleMode: 'absolute',
+    receptionist: true,
+  },
   '/ai-visibility-retainer': {
     title: 'AI Visibility Retainer | Front Porch Growth',
     description:

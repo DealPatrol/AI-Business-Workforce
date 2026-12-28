@@ -66,6 +66,11 @@ export const FPG_PAGE_SEO: Record<string, FpgPageSeo> = {
     description:
       'Compare your site with Top-3 competitors on 10 buyer keywords. Get remaining gaps and a 90-day weekly pace. Free.',
   },
+  '/search-console-action-plan': {
+    title: 'Search Console Action Plan | Front Porch Growth',
+    description:
+      'Upload your Search Console Queries and Pages CSV, or paste the rows. Get a monthly SEO and AI-search action plan. Free, in your browser.',
+  },
   '/chrome-extension': {
     title: 'Are you the answer? extension | Front Porch Growth',
     description:
@@ -120,6 +125,7 @@ export const FPG_EXTRA_INDEX_PATHS: string[] = [
   '/free-tools/postcard-cost-calculator',
   '/free-tools/postcard-roi-calculator',
   '/free-tools/top-3-calculator',
+  '/search-console-action-plan',
   '/chrome-extension',
   '/chrome-extension/privacy',
   ...FPG_COMPETITORS.map((c) => `/compare/${c.slug}`),

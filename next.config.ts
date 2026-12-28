@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
       afterFiles: [
         { source: '/:section(compare|industries|tools|templates).md', destination: '/md/:section' },
         { source: '/:section(compare|tools|templates|ava)/:slug.md', destination: '/md/:section/:slug' },
+        { source: '/applicant-screening.md', destination: '/md/applicant-screening' },
       ],
       fallback: [],
     };

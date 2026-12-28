@@ -26,6 +26,11 @@ export const ER_TOOLS: ErTool[] = [
     label: 'Holiday call coverage planner',
     blurb: 'Christmas and New Year’s: holiday greeting, forwarding codes, checklist and notes for whoever answers.',
   },
+  {
+    href: '/applicant-screening',
+    label: 'Applicant pre-screening demo',
+    blurb: 'Pick a trade role, edit job questions, copy after-hours text drafts, and paste replies. Nothing is sent. $49/mo display only.',
+  },
 ];
 
 /** Carrier forwarding steps, copied from each carrier's own support page on 2026-11-22. */
