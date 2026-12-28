@@ -193,6 +193,8 @@ export async function POST(request: NextRequest) {
               await finishDeskVoiceClone(reserved.id, 'failed', deleted);
             } else if (current?.custom_voice_id === createdId) {
               await finishDeskVoiceClone(reserved.id, 'done', false);
+            } else {
+              await finishDeskVoiceClone(reserved.id, 'failed', false);
             }
             throw error;
           }
@@ -208,8 +210,12 @@ export async function POST(request: NextRequest) {
             console.error('Previous Desk voice clone was not deleted', staleId);
           }
         }
-        await setCustomVoicePendingDelete(onboarding.id, undeleted[0] || null);
         await finishDeskVoiceClone(reserved.id, 'done', false);
+        try {
+          await setCustomVoicePendingDelete(onboarding.id, undeleted[0] || null, createdId);
+        } catch (pendingError) {
+          console.error('Pending Desk voice cleanup could not be saved', pendingError);
+        }
         return NextResponse.json({
           ok: true,
           voiceId: createdId,
@@ -225,7 +231,8 @@ export async function POST(request: NextRequest) {
           const deleted = await deleteCustomerVoice(createdId);
           await finishDeskVoiceClone(reserved.id, 'failed', deleted);
         } else if (!createdId) {
-          // Leave the reservation open. ElevenLabs may have created desk-<id> even if the id never came back.
+          // The request ended, so release the in-flight slot. Sweep still looks up desk-<id> while voice_deleted_at is null.
+          await finishDeskVoiceClone(reserved.id, 'failed', false);
         }
         throw error;
       }

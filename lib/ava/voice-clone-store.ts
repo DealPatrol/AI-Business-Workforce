@@ -83,19 +83,32 @@ export async function restoreSavedCustomVoice(
     voiceName: previous.custom_voice_name || 'Customer voice',
     expectedPreviousId: expectedCurrentId,
   });
-  await setCustomVoicePendingDelete(onboardingId, previous.custom_voice_pending_delete);
+  await setCustomVoicePendingDelete(
+    onboardingId,
+    previous.custom_voice_pending_delete,
+    previous.custom_voice_id,
+  );
 }
 
-/** Remembers a clone that still needs deletion, without changing the live saved voice. */
-export async function setCustomVoicePendingDelete(onboardingId: string, voiceId: string | null) {
-  const { error } = await createAdminClient()
+/** Remembers a clone that still needs deletion, only while this request's saved voice is still current. */
+export async function setCustomVoicePendingDelete(
+  onboardingId: string,
+  voiceId: string | null,
+  expectedCustomVoiceId: string | null,
+) {
+  let query = createAdminClient()
     .from('ava_onboardings')
     .update({
       custom_voice_pending_delete: voiceId,
       updated_at: new Date().toISOString(),
     })
     .eq('id', onboardingId);
+  query = expectedCustomVoiceId
+    ? query.eq('custom_voice_id', expectedCustomVoiceId)
+    : query.is('custom_voice_id', null);
+  const { data, error } = await query.select('id').maybeSingle();
   if (error) throw new Error(error.message);
+  if (!data) throw new Error('The pending voice cleanup could not be saved.');
 }
 
 export async function clearCustomVoice(onboardingId: string) {

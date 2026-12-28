@@ -116,5 +116,7 @@ describe('voice clone safety rails', () => {
     assert.match(read('lib/ava/voice-clone-store.ts'), /\.eq\('status', 'failed'\)/);
     assert.match(read('app/api/desk/voice/route.ts'), /current && current\.custom_voice_id !== createdId/);
     assert.match(read('lib/ava/voice-clone-store.ts'), /setCustomVoicePendingDelete/);
+    assert.match(read('lib/ava/voice-clone-store.ts'), /expectedCustomVoiceId/);
+    assert.match(read('app/api/desk/voice/route.ts'), /finishDeskVoiceClone\(reserved\.id, 'failed', false\)/);
   });
 });
