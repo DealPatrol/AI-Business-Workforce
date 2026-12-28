@@ -272,20 +272,28 @@ export async function applyVoiceToAgent(agentId: string, voiceId: string) {
   });
 }
 
-/** Deletes a customer clone. Stock voices (Jen and the previous Sarah) are never deleted. */
+/**
+ * Deletes a customer clone. Stock voices (Jen and the previous Sarah) are never deleted.
+ * Returns false when ElevenLabs still has the voice, so callers can keep the stored id and retry.
+ */
 export async function deleteCustomerVoice(voiceId: string | null | undefined) {
   const id = String(voiceId || '').trim();
-  if (!isElevenLabsVoiceId(id) || isProtectedVoiceId(id)) return;
+  if (!isElevenLabsVoiceId(id) || isProtectedVoiceId(id)) return true;
   const key = apiKey();
-  if (!key) return;
-  const res = await fetch(`${API}/voices/${encodeURIComponent(id)}`, {
-    method: 'DELETE',
-    headers: { 'xi-api-key': key },
-    cache: 'no-store',
-  });
-  if (!res.ok && res.status !== 404) {
+  if (!key) return false;
+  try {
+    const res = await fetch(`${API}/voices/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: { 'xi-api-key': key },
+      cache: 'no-store',
+    });
+    if (res.ok || res.status === 404) return true;
     const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
     console.error('Unable to delete ElevenLabs voice clone', res.status, detailText(data));
+    return false;
+  } catch (error) {
+    console.error('Unable to delete ElevenLabs voice clone', error);
+    return false;
   }
 }
 

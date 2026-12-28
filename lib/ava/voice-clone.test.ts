@@ -73,6 +73,8 @@ describe('voice clone safety rails', () => {
     assert.match(route, /isEditableAgent/);
     assert.match(route, /onboardingForOwnerEmail/);
     assert.match(route, /deleteCustomerVoice/);
+    assert.match(route, /expectedPreviousId/);
+    assert.match(route, /withVoiceCloneLock/);
     for (const id of SHARED_AGENT_IDS) assert.equal(isEditableAgent(id), false, id);
   });
 
@@ -81,6 +83,7 @@ describe('voice clone safety rails', () => {
     assert.match(route, /finally/);
     assert.match(route, /deleteCustomerVoice\(createdId\)/);
     assert.match(route, /createRateLimiter/);
+    assert.match(route, /perIpRequests/);
     assert.match(route, /VOICE_SAMPLE|readVoiceSample/);
     assert.doesNotMatch(route, /ELEVENLABS_API_KEY\s*=/);
   });
@@ -90,5 +93,11 @@ describe('voice clone safety rails', () => {
     assert.match(provisioning, /customerAgentVoiceId\(details\.customVoiceId\)/);
     assert.match(read('lib/ava/onboarding-store.ts'), /customVoiceId: row\.custom_voice_id/);
     assert.match(read('supabase/migrations/20261228180000_ava_custom_voice.sql'), /custom_voice_id/);
+  });
+
+  it('keeps the stored clone id when a voice read or delete fails', () => {
+    assert.match(read('lib/ava/voice-clone-store.ts'), /throw new Error\('The saved voice clone could not be read right now.'\)/);
+    assert.match(read('lib/ava/voice-clone.ts'), /return false/);
+    assert.match(read('app/api/desk/voice/route.ts'), /the old clone could not be deleted yet/);
   });
 });

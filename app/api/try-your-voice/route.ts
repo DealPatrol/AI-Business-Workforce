@@ -17,6 +17,7 @@ import { createRateLimiter } from '@/lib/rate-limit';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
+const perIpRequests = createRateLimiter(10, 10 * 60_000);
 const perIp = createRateLimiter(3, 10 * 60_000);
 const perEmail = createRateLimiter(2, 60 * 60_000);
 const globalLimit = createRateLimiter(30, 60 * 60_000);
@@ -38,18 +39,11 @@ export async function POST(request: NextRequest) {
   }
 
   const ip = clientIp(request.headers.get('x-forwarded-for')) || 'unknown';
-  const ipLimit = perIp(ip);
-  if (!ipLimit.ok) {
+  const requestLimit = perIpRequests(ip);
+  if (!requestLimit.ok) {
     return NextResponse.json(
       { error: 'Too many voice previews from this connection. Wait a few minutes and try again.' },
-      { status: 429, headers: { 'Retry-After': String(ipLimit.retryAfterSeconds) } },
-    );
-  }
-  const global = globalLimit('try-your-voice');
-  if (!global.ok) {
-    return NextResponse.json(
-      { error: 'Voice preview is busy right now. Try again in a little while.' },
-      { status: 429, headers: { 'Retry-After': String(global.retryAfterSeconds) } },
+      { status: 429, headers: { 'Retry-After': String(requestLimit.retryAfterSeconds) } },
     );
   }
 
@@ -67,14 +61,6 @@ export async function POST(request: NextRequest) {
   });
   if (!lead.ok) return NextResponse.json({ error: lead.error }, { status: 400 });
 
-  const emailLimit = perEmail(lead.email);
-  if (!emailLimit.ok) {
-    return NextResponse.json(
-      { error: 'That email already tried a preview recently. Check your inbox, or try again later.' },
-      { status: 429, headers: { 'Retry-After': String(emailLimit.retryAfterSeconds) } },
-    );
-  }
-
   if (!parseConsent(form.get('consent'))) {
     return NextResponse.json(
       { error: 'Confirm you are recording your own voice, or that you have the speaker’s written permission.' },
@@ -84,6 +70,28 @@ export async function POST(request: NextRequest) {
 
   const sample = await readVoiceSample(form.get('audio'));
   if (!sample.ok) return NextResponse.json({ error: sample.error }, { status: 400 });
+
+  const ipLimit = perIp(ip);
+  if (!ipLimit.ok) {
+    return NextResponse.json(
+      { error: 'Too many voice previews from this connection. Wait a few minutes and try again.' },
+      { status: 429, headers: { 'Retry-After': String(ipLimit.retryAfterSeconds) } },
+    );
+  }
+  const emailLimit = perEmail(lead.email);
+  if (!emailLimit.ok) {
+    return NextResponse.json(
+      { error: 'That email already tried a preview recently. Check your inbox, or try again later.' },
+      { status: 429, headers: { 'Retry-After': String(emailLimit.retryAfterSeconds) } },
+    );
+  }
+  const global = globalLimit('try-your-voice');
+  if (!global.ok) {
+    return NextResponse.json(
+      { error: 'Voice preview is busy right now. Try again in a little while.' },
+      { status: 429, headers: { 'Retry-After': String(global.retryAfterSeconds) } },
+    );
+  }
 
   let createdId = '';
   try {
@@ -105,7 +113,13 @@ export async function POST(request: NextRequest) {
     console.error('Unable to create prospect voice preview', error);
     return jsonError(error, 'The preview could not be created right now.');
   } finally {
-    if (createdId) await deleteCustomerVoice(createdId);
+    if (createdId) {
+      const deleted = await deleteCustomerVoice(createdId);
+      if (!deleted) {
+        const retried = await deleteCustomerVoice(createdId);
+        if (!retried) console.error('Temporary prospect voice clone was not deleted', createdId);
+      }
+    }
   }
 }
 

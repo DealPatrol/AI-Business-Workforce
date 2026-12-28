@@ -8,35 +8,29 @@ export type CustomVoiceRecord = {
 };
 
 export async function loadCustomVoice(onboardingId: string): Promise<CustomVoiceRecord> {
-  const empty = { custom_voice_id: null, custom_voice_name: null, custom_voice_consent_at: null };
-  try {
-    const { data, error } = await createAdminClient()
-      .from('ava_onboardings')
-      .select('custom_voice_id, custom_voice_name, custom_voice_consent_at')
-      .eq('id', onboardingId)
-      .maybeSingle();
-    if (error) {
-      console.error('Custom voice columns are not available yet', error.message);
-      return empty;
-    }
-    const row = data as CustomVoiceRecord | null;
-    return {
-      custom_voice_id: row?.custom_voice_id?.trim() || null,
-      custom_voice_name: row?.custom_voice_name?.trim() || null,
-      custom_voice_consent_at: row?.custom_voice_consent_at || null,
-    };
-  } catch (error) {
-    console.error('Custom voice could not be loaded', error);
-    return empty;
+  const { data, error } = await createAdminClient()
+    .from('ava_onboardings')
+    .select('custom_voice_id, custom_voice_name, custom_voice_consent_at')
+    .eq('id', onboardingId)
+    .maybeSingle();
+  if (error) {
+    console.error('Custom voice could not be loaded', error.message);
+    throw new Error('The saved voice clone could not be read right now.');
   }
+  const row = data as CustomVoiceRecord | null;
+  return {
+    custom_voice_id: row?.custom_voice_id?.trim() || null,
+    custom_voice_name: row?.custom_voice_name?.trim() || null,
+    custom_voice_consent_at: row?.custom_voice_consent_at || null,
+  };
 }
 
 export async function saveCustomVoice(
   onboardingId: string,
-  input: { voiceId: string; voiceName: string; consentIp?: string | null },
+  input: { voiceId: string; voiceName: string; consentIp?: string | null; expectedPreviousId?: string | null },
 ) {
   const now = new Date().toISOString();
-  const { error } = await createAdminClient()
+  let query = createAdminClient()
     .from('ava_onboardings')
     .update({
       custom_voice_id: input.voiceId,
@@ -47,7 +41,13 @@ export async function saveCustomVoice(
       updated_at: now,
     })
     .eq('id', onboardingId);
+  const previous = input.expectedPreviousId?.trim() || '';
+  query = previous ? query.eq('custom_voice_id', previous) : query.is('custom_voice_id', null);
+  const { data, error } = await query.select('custom_voice_id').maybeSingle();
   if (error) throw new Error(error.message);
+  if (!data) {
+    throw Object.assign(new Error('Another voice change finished first. Refresh and try again.'), { status: 409 });
+  }
 }
 
 export async function clearCustomVoice(onboardingId: string) {

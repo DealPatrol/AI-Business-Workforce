@@ -12,6 +12,7 @@ import {
   readVoiceSample,
   synthesizeGreeting,
 } from '@/lib/ava/voice-clone';
+import { withVoiceCloneLock } from '@/lib/ava/voice-clone-lock';
 import { clearCustomVoice, loadCustomVoice, saveCustomVoice } from '@/lib/ava/voice-clone-store';
 import { clientIp } from '@/lib/analytics/request-context';
 import { isEditableAgent } from '@/lib/desk/settings';
@@ -52,7 +53,18 @@ async function restoreDefaultVoice(onboarding: { id: string; elevenlabs_agent_id
     if (!hasKey) return NextResponse.json({ error: 'Voice changes are not available right now.' }, { status: 503 });
     await applyVoiceToAgent(agentId, AVA_VOICE.id);
   }
-  if (voice.custom_voice_id) await deleteCustomerVoice(voice.custom_voice_id);
+  if (voice.custom_voice_id) {
+    const deleted = await deleteCustomerVoice(voice.custom_voice_id);
+    if (!deleted) {
+      return NextResponse.json(
+        {
+          error:
+            'Jen is back on the receptionist, but the old clone could not be deleted yet. Try restore again so the voice slot is freed.',
+        },
+        { status: 503 },
+      );
+    }
+  }
   await clearCustomVoice(onboarding.id);
   return NextResponse.json({
     ok: true,
@@ -68,16 +80,21 @@ export async function GET() {
   const ctx = await ownerContext();
   if ('error' in ctx && ctx.error) return ctx.error;
   const { onboarding } = ctx as Exclude<typeof ctx, { error: NextResponse }>;
-  const voice = await loadCustomVoice(onboarding.id);
-  const agentId = onboarding.elevenlabs_agent_id?.trim() || '';
-  return NextResponse.json({
-    voiceId: voice.custom_voice_id,
-    voiceName: voice.custom_voice_name,
-    consentedAt: voice.custom_voice_consent_at,
-    defaultVoiceName: 'Jen',
-    editable: isEditableAgent(agentId),
-    liveVoiceId: customerAgentVoiceId(voice.custom_voice_id),
-  });
+  try {
+    const voice = await loadCustomVoice(onboarding.id);
+    const agentId = onboarding.elevenlabs_agent_id?.trim() || '';
+    return NextResponse.json({
+      voiceId: voice.custom_voice_id,
+      voiceName: voice.custom_voice_name,
+      consentedAt: voice.custom_voice_consent_at,
+      defaultVoiceName: 'Jen',
+      editable: isEditableAgent(agentId),
+      liveVoiceId: customerAgentVoiceId(voice.custom_voice_id),
+    });
+  } catch (error) {
+    console.error('Unable to read Desk voice', error);
+    return jsonError(error, 'The saved voice clone could not be read right now.');
+  }
 }
 
 /**
@@ -113,37 +130,48 @@ export async function POST(request: NextRequest) {
   const sample = await readVoiceSample(form.get('audio'));
   if (!sample.ok) return NextResponse.json({ error: sample.error }, { status: 400 });
 
-  const previous = await loadCustomVoice(onboarding.id);
   const voiceName = cleanVoiceName(form.get('voiceName'), `${onboarding.business_name || 'Customer'} voice`);
-  let createdId = '';
 
   try {
-    createdId = await cloneVoiceSample(sample.sample, voiceName);
-    const preview = await synthesizeGreeting(createdId, onboarding.business_name || 'our office');
-    const agentId = onboarding.elevenlabs_agent_id?.trim() || '';
-    const editable = isEditableAgent(agentId);
-    // Apply before deleting the previous clone so the live agent never points at a removed voice.
-    if (editable) await applyVoiceToAgent(agentId, createdId);
-    await saveCustomVoice(onboarding.id, {
-      voiceId: createdId,
-      voiceName,
-      consentIp: clientIp(request.headers.get('x-forwarded-for')),
-    });
-    if (previous.custom_voice_id && previous.custom_voice_id !== createdId) {
-      await deleteCustomerVoice(previous.custom_voice_id);
-    }
-    return NextResponse.json({
-      ok: true,
-      voiceId: createdId,
-      voiceName,
-      applied: editable,
-      preview: previewPayload(preview),
-      note: editable
-        ? 'Preview ready. Callers will hear this voice on the next call. Restore Jen any time.'
-        : 'Preview ready. The clone is saved and goes live on your own receptionist after that agent is ready.',
+    return await withVoiceCloneLock(onboarding.id, async () => {
+      const previous = await loadCustomVoice(onboarding.id);
+      let createdId = '';
+      let saved = false;
+      try {
+        createdId = await cloneVoiceSample(sample.sample, voiceName);
+        const preview = await synthesizeGreeting(createdId, onboarding.business_name || 'our office');
+        await saveCustomVoice(onboarding.id, {
+          voiceId: createdId,
+          voiceName,
+          consentIp: clientIp(request.headers.get('x-forwarded-for')),
+          expectedPreviousId: previous.custom_voice_id,
+        });
+        saved = true;
+        const agentId = onboarding.elevenlabs_agent_id?.trim() || '';
+        const editable = isEditableAgent(agentId);
+        if (editable) await applyVoiceToAgent(agentId, createdId);
+        if (previous.custom_voice_id && previous.custom_voice_id !== createdId) {
+          const deleted =
+            (await deleteCustomerVoice(previous.custom_voice_id)) ||
+            (await deleteCustomerVoice(previous.custom_voice_id));
+          if (!deleted) console.error('Previous Desk voice clone was not deleted', previous.custom_voice_id);
+        }
+        return NextResponse.json({
+          ok: true,
+          voiceId: createdId,
+          voiceName,
+          applied: editable,
+          preview: previewPayload(preview),
+          note: editable
+            ? 'Preview ready. Callers will hear this voice on the next call. Restore Jen any time.'
+            : 'Preview ready. The clone is saved and goes live on your own receptionist after that agent is ready.',
+        });
+      } catch (error) {
+        if (createdId && !saved) await deleteCustomerVoice(createdId);
+        throw error;
+      }
     });
   } catch (error) {
-    if (createdId) await deleteCustomerVoice(createdId);
     console.error('Unable to clone Desk voice', error);
     return jsonError(error, 'The voice sample could not be cloned right now.');
   }
@@ -160,11 +188,17 @@ export async function PUT(request: NextRequest) {
   const agentId = onboarding.elevenlabs_agent_id?.trim() || '';
   const editable = isEditableAgent(agentId);
   const hasKey = Boolean(process.env.ELEVENLABS_API_KEY?.trim());
-  const voice = await loadCustomVoice(onboarding.id);
+  let voice;
+  try {
+    voice = await loadCustomVoice(onboarding.id);
+  } catch (error) {
+    console.error('Unable to read Desk voice', error);
+    return jsonError(error, 'The saved voice clone could not be read right now.');
+  }
 
   if (action === 'restore') {
     try {
-      return await restoreDefaultVoice(onboarding);
+      return await withVoiceCloneLock(onboarding.id, () => restoreDefaultVoice(onboarding));
     } catch (error) {
       console.error('Unable to restore default Desk voice', error);
       return jsonError(error, 'The default voice could not be restored right now.');
@@ -212,7 +246,13 @@ export async function PATCH(request: NextRequest) {
     );
   }
 
-  const voice = await loadCustomVoice(onboarding.id);
+  let voice;
+  try {
+    voice = await loadCustomVoice(onboarding.id);
+  } catch (error) {
+    console.error('Unable to read Desk voice', error);
+    return jsonError(error, 'The saved voice clone could not be read right now.');
+  }
   if (!voice.custom_voice_id) {
     return NextResponse.json({ error: 'Clone a voice sample first.' }, { status: 400 });
   }
@@ -235,7 +275,7 @@ export async function DELETE() {
   if ('error' in ctx && ctx.error) return ctx.error;
   const { onboarding } = ctx as Exclude<typeof ctx, { error: NextResponse }>;
   try {
-    return await restoreDefaultVoice(onboarding);
+    return await withVoiceCloneLock(onboarding.id, () => restoreDefaultVoice(onboarding));
   } catch (error) {
     console.error('Unable to delete Desk voice clone', error);
     return jsonError(error, 'The cloned voice could not be deleted right now.');
