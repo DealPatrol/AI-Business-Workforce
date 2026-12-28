@@ -51,6 +51,7 @@ export const EXECUTIVE_RECEPTIONIST_INDEX: IndexEntry[] = [
   { path: '/tools/answering-service-cost-calculator', changeFrequency: 'monthly', priority: 0.75 },
   { path: '/tools/after-hours-greeting-generator', changeFrequency: 'monthly', priority: 0.75 },
   { path: '/tools/holiday-call-coverage-planner', changeFrequency: 'monthly', priority: 0.75 },
+  { path: '/applicant-screening', changeFrequency: 'monthly', priority: 0.75 },
   { path: '/templates', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/terms', changeFrequency: 'yearly', priority: 0.3 },
   { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },
@@ -116,7 +117,7 @@ export function frontPorchGrowthSitemap(origin: string, now: Date): MetadataRout
  * changed on every crawl (the same bug FPG_CONTENT_UPDATED fixed for Front Porch Growth).
  * Bump this date when Executive Receptionist pages change.
  */
-export const ER_CONTENT_UPDATED = new Date('2026-11-27T12:00:00.000Z');
+export const ER_CONTENT_UPDATED = new Date('2026-12-28T13:00:00.000Z');
 
 export function executiveReceptionistSitemap(origin: string, now: Date = ER_CONTENT_UPDATED): MetadataRoute.Sitemap {
   return [
@@ -134,7 +135,7 @@ export function executiveReceptionistSitemap(origin: string, now: Date = ER_CONT
  * changed on every crawl and search engines learn to ignore lastmod that always moves.
  * Bump this date when Front Porch Growth pages change.
  */
-export const FPG_CONTENT_UPDATED = new Date('2026-12-22T13:00:00.000Z');
+export const FPG_CONTENT_UPDATED = new Date('2026-12-28T13:00:00.000Z');
 
 export function sitemapForHost(hostHeader: string | null | undefined): MetadataRoute.Sitemap {
   const origin = publicIndexOrigin(hostHeader);

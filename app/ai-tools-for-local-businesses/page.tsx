@@ -151,7 +151,8 @@ export default function AiToolsForLocalBusinessesPage() {
             <Link href="/ai-search-for-saas">AI Search Visibility for Software and SaaS</Link>. Field guides include{' '}
             <Link href="/ai-search-visibility/hvac">HVAC</Link>, <Link href="/ai-search-visibility/plumbing">plumbing</Link>,{' '}
             <Link href="/ai-search-visibility/aeo-vs-seo">AEO vs SEO</Link>, and{' '}
-            <Link href="/ai-search-visibility/cost">what AEO costs</Link>.
+            <Link href="/ai-search-visibility/cost">what AEO costs</Link>. If you already have Search Console data, use the free{' '}
+            <Link href="/search-console-action-plan">Search Console action plan</Link>.
           </p>
         </section>
 

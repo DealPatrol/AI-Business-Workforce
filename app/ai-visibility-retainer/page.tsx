@@ -172,7 +172,9 @@ export default function AiVisibilityRetainerPage() {
               The free <Link href="/who-does-ai-cite">Who does AI cite?</Link> checker lists directories and local sources. It reads public
               pages and does not query ChatGPT, Perplexity, or Google AI. This retainer is the paid monthly test of 50 questions on ChatGPT
               and Google AI answers. Start with the free <Link href="/ai-search-visibility#gap-report">Gap Report</Link> if you want a
-              smaller first look.
+              smaller first look. If you already have a Search Console export, the free{' '}
+              <Link href="/search-console-action-plan">Search Console action plan</Link> turns Queries and Pages CSV into a monthly to-do
+              list in your browser.
             </p>
           </div>
         </section>

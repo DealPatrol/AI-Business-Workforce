@@ -26,6 +26,9 @@ ${aeo}
 ### AI search visibility for software and SaaS
 - [AI Search Visibility for Software & SaaS](${ORIGIN}/ai-search-for-saas): display prices only, no checkout on the page. $1,000 one-time AI Visibility Report, or $2,000/mo AI Search Engineering (SEO and AEO fixes ship as GitHub pull requests: schema, llms.txt, comparison and alternatives pages, FAQ content, internal links, metadata, sitemap). Free sample report checks on-site signals and does not query ChatGPT. Markdown: ${ORIGIN}/fpg-md/ai-search-for-saas.md
 
+### Search Console action plan
+- [Search Console action plan](${ORIGIN}/search-console-action-plan): free. Upload or paste your own Queries and Pages CSV, or the ZIP export. Processing stays in the browser and never connects to the site owner's Search Console. Output: queries ranking 4-20 with high impressions, pages with low CTR for their position, question-style queries for AI search, and suggested content. Download Markdown or CSV. Sample dataset is labeled. Optional monthly done-for-you is display only and uses the contact form. Link: ${ORIGIN}/ai-visibility-retainer. Markdown: ${ORIGIN}/fpg-md/search-console-action-plan.md
+
 ### AI visibility retainer
 - [AI Visibility Retainer](${ORIGIN}/ai-visibility-retainer): display price only, no checkout on the page. $2,000/mo fixed monthly package with a 3-month minimum noted for display only. Each month: 50 questions on ChatGPT and Google AI answers, a report on who gets cited, citation and directory fixes, and a monthly progress comparison. Ask about the month-one guarantee; terms are subject to agreement. Reddit mentions tier: research and drafted replies; nothing is posted without approval. Markdown: ${ORIGIN}/fpg-md/ai-visibility-retainer.md
 

@@ -29,6 +29,7 @@ const RECEPTIONIST_EXACT_PATHS = new Set([
   '/industries',
   '/tools',
   '/templates',
+  '/applicant-screening',
 ]);
 
 function normalize(pathname: string) {

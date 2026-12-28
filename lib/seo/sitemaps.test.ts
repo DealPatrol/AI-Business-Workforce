@@ -74,6 +74,7 @@ const FRONT_PORCH_PATHS = [
   '/free-tools/postcard-cost-calculator',
   '/free-tools/postcard-roi-calculator',
   '/free-tools/top-3-calculator',
+  '/search-console-action-plan',
   '/chrome-extension',
   '/chrome-extension/privacy',
   '/compare/front-porch-growth-vs-local-seo-bot',
@@ -137,7 +138,7 @@ describe('host sitemaps', () => {
     }
     assert.equal(paths.includes('/blog/is-my-business-in-chatgpt'), false);
     // /compare on executivereceptionist.com is the Ava comparison hub (a different page from FPG's /compare).
-    for (const path of ['/compare', '/compare/ava-vs-smith-ai', '/industries', '/tools', '/tools/call-forwarding-codes', '/templates']) {
+    for (const path of ['/compare', '/compare/ava-vs-smith-ai', '/industries', '/tools', '/tools/call-forwarding-codes', '/applicant-screening', '/templates']) {
       assert.ok(paths.includes(path), path);
     }
     for (const path of ['/postcards', '/receptionist', '/agents', '/trades/plumbers', '/missed-call']) {
@@ -199,9 +200,10 @@ describe('receptionist home redirects', () => {
     for (const path of ['/start', '/receptionist-demo', '/business', '/dental', '/law', '/salon', '/auto-repair', '/med-spa', '/real-estate']) {
       assert.equal(receptionistHomePath(path), path);
     }
-    for (const path of ['/', '/pricing', '/privacy', '/terms', '/sms', '/sms-consent', '/postcards', '/postcards/roofing', '/agents/estimate', '/google-profile', '/trades/hvac', '/onboarding/ava', '/buy/starter', '/api/checkout', '/missed-call', '/avatar']) {
+    for (const path of ['/', '/pricing', '/privacy', '/terms', '/sms', '/sms-consent', '/postcards', '/postcards/roofing', '/agents/estimate', '/google-profile', '/trades/hvac', '/onboarding/ava', '/buy/starter', '/api/checkout', '/missed-call', '/avatar', '/search-console-action-plan']) {
       assert.equal(receptionistHomePath(path), null, path);
     }
+    assert.equal(receptionistHomePath('/applicant-screening'), '/applicant-screening');
     assert.equal(hvacMergeTarget('/hvac'), null);
   });
 });
