@@ -58,6 +58,26 @@ describe('applicant screening templates', () => {
     assert.equal(skipped.missing.length, 2);
     assert.match(skipped.notes.join(' '), /on-call evenings/);
     assert.doesNotMatch(skipped.notes.join(' '), /How many years have you worked on residential HVAC\? → Yes, weekends/);
+    const timed = summarizeApplicantReply(
+      defaultQuestions('hvac'),
+      '1) Yes, Universal 2) 3.5 years 3) I can start at 7:30 and work 8-5 4) Yes, truck 5) Heat pumps',
+    );
+    assert.equal(timed.answered, 5);
+    assert.match(timed.notes.join(' '), /3\.5 years/);
+    assert.match(timed.notes.join(' '), /7:30/);
+    assert.match(timed.notes.join(' '), /8-5/);
+    const dotted = summarizeApplicantReply(defaultQuestions('hvac'), '1.Yes, Universal\n3.) Yes, weekends\n5- Heat pumps');
+    assert.equal(dotted.answered, 3);
+    assert.equal(dotted.missing.length, 2);
+    assert.match(dotted.notes.join(' '), /on-call evenings/);
+    assert.doesNotMatch(dotted.notes.join(' '), /How many years have you worked on residential HVAC\? → Yes, weekends/);
+    const hyphen = summarizeApplicantReply(
+      defaultQuestions('hvac'),
+      '1) Yes, Universal\n2) 6 years\n3-phase certified and weekends\n4) Yes, truck\n5) Heat pumps',
+    );
+    assert.equal(hyphen.answered, 4);
+    assert.ok(hyphen.missing.some((question) => /on-call evenings/.test(question)));
+    assert.match(hyphen.notes.join(' '), /3-phase certified and weekends/);
   });
 
   it('keeps consent rules and the display price on the page copy', () => {

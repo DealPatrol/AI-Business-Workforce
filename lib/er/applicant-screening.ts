@@ -126,15 +126,26 @@ export type ReplySummary = {
 };
 
 function numberedAnswers(text: string) {
-  const marker = /(^|[^\d])(\d{1,2})[).:-]\s*/g;
+  // `1)` and `1.)` can appear inline. Line-start `1.` and `1:` count unless a digit follows,
+  // so `3.5` and `7:30` stay inside the answer. Line-start `1-` counts only before whitespace,
+  // so `8-5` and `3-phase` stay inside the answer.
+  const marker = /(^|[^\d])(\d{1,2})(?:\.?\))\s*|(^|\n)[ \t]*(\d{1,2})(?:[.:](?!\d)|-(?=\s))\s*/g;
   const hits: Array<{ n: number; markerStart: number; contentStart: number }> = [];
   let match: RegExpExecArray | null;
   while ((match = marker.exec(text))) {
-    hits.push({
-      n: Number(match[2]),
-      markerStart: match.index + match[1].length,
-      contentStart: match.index + match[0].length,
-    });
+    if (match[2]) {
+      hits.push({
+        n: Number(match[2]),
+        markerStart: match.index + match[1].length,
+        contentStart: match.index + match[0].length,
+      });
+    } else {
+      hits.push({
+        n: Number(match[4]),
+        markerStart: match.index + match[3].length,
+        contentStart: match.index + match[0].length,
+      });
+    }
   }
   if (hits.length < 2) return null;
   const map = new Map<number, string>();
