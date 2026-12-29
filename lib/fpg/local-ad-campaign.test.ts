@@ -139,9 +139,14 @@ describe('local ad campaign builder', () => {
     assert.equal(campaign.google.headlines.some((line) => line.text === 'Homeowners with a warm'), false);
     const plan = campaign.abPlan.join('\n');
     assert.equal(plan.includes('Same-week emergency heat pump replacement visits'), false);
-    assert.match(plan, /full offer in the description/);
+    assert.match(plan, /full offer in the description|Shorten the offer yourself/);
     assert.equal(plan.includes('leads with the service and city: “Fort Payne”'), false);
     assert.equal(campaign.google.headlines.some((line) => /same-week emergency heat pump/i.test(line.text)), false);
+    const quoted = [...plan.matchAll(/“([^”]+)”/g)].map((match) => match[1]);
+    for (const line of quoted) {
+      assert.ok(campaign.google.headlines.some((headline) => headline.text === line), line);
+    }
+    assert.notEqual(quoted[0], quoted[1]);
   });
 
   it('keeps accented display paths readable and matches negative keywords as whole words', () => {
@@ -202,8 +207,24 @@ describe('local ad campaign builder', () => {
     assert.equal('error' in longCity, false);
     if ('error' in longCity) return;
     assert.equal(longCity.abPlan[1]?.includes('leads with the city: “drain cleaning”'), false);
-    assert.match(longCity.abPlan[1] ?? '', /city is longer than 30 characters/);
+    assert.match(longCity.abPlan[1] ?? '', /city line is not a separate headline|leads with the city/);
     assert.notEqual(longCity.abPlan[0], longCity.abPlan[1]);
+    const tooLongOffer = buildLocalAdCampaign({
+      businessName: 'North Alabama Comfort Systems LLC',
+      city: 'Fort Payne',
+      service: 'emergency heat pump replacement',
+      offer: 'Same-week emergency heat pump replacement visits for members only, with a written estimate after the diagnostic',
+      audience: '',
+    });
+    assert.equal('error' in tooLongOffer, false);
+    if ('error' in tooLongOffer) return;
+    assert.match(tooLongOffer.abPlan[1] ?? '', /Shorten the offer yourself/);
+    assert.equal(tooLongOffer.google.descriptions.some((line) => line.text.includes('members only')), false);
+    const quotedLong = [...tooLongOffer.abPlan.join('\n').matchAll(/“([^”]+)”/g)].map((match) => match[1]);
+    assert.notEqual(quotedLong[0], quotedLong[1]);
+    for (const line of quotedLong) {
+      assert.ok(tooLongOffer.google.headlines.some((headline) => headline.text === line), line);
+    }
     const long = buildLocalAdCampaign({
       businessName: 'North Alabama Comfort Systems and Indoor Air Quality',
       city: 'Fort Payne',

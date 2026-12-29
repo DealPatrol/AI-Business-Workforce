@@ -234,6 +234,7 @@ function googleDescriptions(input: LocalAdInput) {
       `${businessName} offers ${service} in ${city}.`,
       `${businessName} offers ${service} in ${city}. Call to ask a question.`,
       offer ? `${offer}. ${businessName} serves ${city}.` : `${who} can call ${businessName} for ${service}.`,
+      offer,
       audience ? `${audience}: ${businessName} does ${service} in ${city}.` : `${businessName} does ${service} in ${city}.`,
       audience ? `${audience}. Ask about ${service} in ${city}.` : '',
       offer ? `Ask ${businessName} about ${offer} in ${city}.` : `Ask ${businessName} about ${service} in ${city}.`,
@@ -293,42 +294,44 @@ function negativesFor(input: LocalAdInput) {
   return BASE_NEGATIVES.filter((word) => !includesFactWord(blob, word));
 }
 
-function fittingHeadline(candidates: string[]) {
-  return firstThatFits(candidates, GOOGLE_HEADLINE_MAX);
+function pickHeadline(headlines: string[], preferred: string[], avoid?: string) {
+  for (const candidate of preferred) {
+    if (candidate && headlines.includes(candidate) && candidate !== avoid) return candidate;
+  }
+  return headlines.find((line) => line !== avoid) || headlines[0] || '';
 }
 
-function abPlan(input: LocalAdInput) {
+function abPlan(input: LocalAdInput, headlines: CountedLine[], descriptions: CountedLine[]) {
+  const texts = headlines.map((line) => line.text);
   const serviceCity = `${input.service} in ${input.city}`;
-  const variantAHeadline = fittingHeadline([serviceCity, input.service, input.city, input.businessName]) || 'Call today';
+  const variantAHeadline = pickHeadline(texts, [serviceCity, input.service, input.businessName, input.city]);
   const variantA =
     variantAHeadline === serviceCity
       ? `Variant A leads with the service and city: “${variantAHeadline}”.`
       : `Variant A uses this headline: “${variantAHeadline}”.`;
 
   let variantB: string;
-  if (input.offer) {
-    if (input.offer.length <= GOOGLE_HEADLINE_MAX) {
-      variantB = `Variant B leads with the offer you typed: “${input.offer}”.`;
-    } else {
-      const headline = fittingHeadline([input.businessName, `Call ${input.businessName}`, input.service, input.city].filter((line) => line !== variantAHeadline)) || variantAHeadline;
-      variantB = `Variant B keeps the full offer in the description, because the offer is longer than 30 characters. Headline: “${headline}”.`;
-    }
+  if (input.offer && input.offer.length <= GOOGLE_HEADLINE_MAX && texts.includes(input.offer)) {
+    variantB = `Variant B leads with the offer you typed: “${input.offer}”.`;
+  } else if (input.offer) {
+    const headline = pickHeadline(texts, [input.businessName, input.service, input.city], variantAHeadline);
+    const offerInDescription = descriptions.some((line) => line.text.includes(input.offer));
+    variantB = offerInDescription
+      ? `Variant B keeps the full offer in the description, because the offer is longer than 30 characters. Headline: “${headline}”.`
+      : `Variant B cannot fit the full offer in a 30-character headline or a 90-character description. Shorten the offer yourself before you use it. Headline: “${headline}”.`;
+  } else if (input.audience && input.audience.length <= GOOGLE_HEADLINE_MAX && texts.includes(input.audience)) {
+    variantB = `Variant B leads with the audience you typed: “${input.audience}”.`;
   } else if (input.audience) {
-    if (input.audience.length <= GOOGLE_HEADLINE_MAX) {
-      variantB = `Variant B leads with the audience you typed: “${input.audience}”.`;
-    } else {
-      const headline = fittingHeadline([input.businessName, `Call ${input.businessName}`, input.service, input.city].filter((line) => line !== variantAHeadline)) || variantAHeadline;
-      variantB = `Variant B uses this headline, because the audience is longer than 30 characters: “${headline}”.`;
-    }
+    const headline = pickHeadline(texts, [input.businessName, input.service, input.city], variantAHeadline);
+    variantB = `Variant B uses this headline, because the audience is longer than 30 characters: “${headline}”.`;
   } else {
     const cityService = `${input.city} ${input.service}`;
-    if (cityService.length <= GOOGLE_HEADLINE_MAX) {
-      variantB = `Variant B leads with the city: “${cityService}”.`;
-    } else if (input.city.length <= GOOGLE_HEADLINE_MAX) {
-      variantB = `Variant B leads with the city: “${input.city}”.`;
+    const cityHeadline = pickHeadline(texts, [cityService, input.city], variantAHeadline);
+    if (cityHeadline && cityHeadline !== variantAHeadline && (cityHeadline === cityService || cityHeadline === input.city)) {
+      variantB = `Variant B leads with the city: “${cityHeadline}”.`;
     } else {
-      const headline = fittingHeadline([input.businessName, `Call ${input.businessName}`, input.service].filter((line) => line !== variantAHeadline)) || variantAHeadline;
-      variantB = `Variant B uses this headline, because the city is longer than 30 characters: “${headline}”.`;
+      const headline = pickHeadline(texts, [input.businessName, input.service], variantAHeadline);
+      variantB = `Variant B uses this headline, because the city line is not a separate headline: “${headline}”.`;
     }
   }
 
@@ -345,6 +348,8 @@ export function buildLocalAdCampaign(raw: Partial<LocalAdInput>, sample = false)
   const parsed = parseLocalAdInput(raw);
   if (!parsed.ok) return { error: parsed.error };
   const input = parsed.value;
+  const headlines = googleHeadlines(input);
+  const descriptions = googleDescriptions(input);
   const notes = [
     'Copy uses only the business name, city, service, offer, and audience you entered.',
     'Empty offer or audience fields are left out. No extra promise is added.',
@@ -356,8 +361,8 @@ export function buildLocalAdCampaign(raw: Partial<LocalAdInput>, sample = false)
     sample,
     input,
     google: {
-      headlines: googleHeadlines(input),
-      descriptions: googleDescriptions(input),
+      headlines,
+      descriptions,
       path1: counted(pathSlug(input.service) || 'service', GOOGLE_PATH_MAX),
       path2: counted(pathSlug(input.city) || 'city', GOOGLE_PATH_MAX),
     },
@@ -385,7 +390,7 @@ export function buildLocalAdCampaign(raw: Partial<LocalAdInput>, sample = false)
     },
     keywords: keywordsFor(input),
     negativeKeywords: negativesFor(input),
-    abPlan: abPlan(input),
+    abPlan: abPlan(input, headlines, descriptions),
     notes,
   };
 }
