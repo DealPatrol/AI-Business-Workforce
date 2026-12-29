@@ -109,6 +109,7 @@ export const FPG_FREE_TOOLS: FpgLink[] = [
   { href: '/free-tools/postcard-roi-calculator', label: 'Postcard break-even calculator', detail: 'How many jobs a mailing has to win to pay for itself, using your own numbers.' },
   { href: '/free-tools/top-3-calculator', label: 'Top-3 SEO ranking gap calculator', detail: 'Compare your site with the current Top-3 competitors on 10 buyer keywords, then get the remaining gap and a 13-week production pace. Free, in your browser.' },
   { href: '/search-console-action-plan', label: 'Search Console action plan', detail: 'Upload your own Queries and Pages export, or paste CSV. Get a monthly SEO and AI-search action plan. Files stay in your browser. Free.' },
+  { href: '/local-ad-campaign-builder', label: 'Local ad campaign builder', detail: 'Type your business, city, service, offer, and audience. Copy Google and Facebook ads, keywords, and an A/B plan. Nothing is published. Free.' },
   { href: '/radar', label: 'Customer Voice & Competitor Radar', detail: 'Paste public reviews for a free teaser of praise, complaints and competitor gaps. Unlock Google posts and AI-search FAQs.' },
   { href: '/lead-scout', label: 'Lead Scout', detail: 'Search public Google listings by trade and city. It contacts no one.' },
   { href: '/agents', label: 'Writing agents', detail: 'Draft estimates, review replies, job ads and service pages. Nothing is sent.' },

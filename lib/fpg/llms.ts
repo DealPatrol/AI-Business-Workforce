@@ -29,6 +29,9 @@ ${aeo}
 ### Search Console action plan
 - [Search Console action plan](${ORIGIN}/search-console-action-plan): free. Upload or paste your own Queries and Pages CSV, or the ZIP export. Processing stays in the browser and never connects to the site owner's Search Console. Output: queries ranking 4-20 with high impressions, pages with low CTR for their position, question-style queries for AI search, and suggested content. Download Markdown or CSV. Sample dataset is labeled. Optional monthly done-for-you is display only and uses the contact form. Link: ${ORIGIN}/ai-visibility-retainer. Markdown: ${ORIGIN}/fpg-md/search-console-action-plan.md
 
+### Local ad campaign builder
+- [Local ad campaign builder](${ORIGIN}/local-ad-campaign-builder): free. Type business name, city, service, offer, and audience. Copy Google search ads within character limits, Facebook and Instagram ads, keywords, negative keywords, and an A/B plan. Uses only facts you type. Sample demo is labeled. Does not publish ads or connect to ad accounts. Managed monthly ads $500/mo display only, no checkout. Ask on ${ORIGIN}/about. Markdown: ${ORIGIN}/fpg-md/local-ad-campaign-builder.md
+
 ### AI visibility retainer
 - [AI Visibility Retainer](${ORIGIN}/ai-visibility-retainer): display price only, no checkout on the page. $2,000/mo fixed monthly package with a 3-month minimum noted for display only. Each month: 50 questions on ChatGPT and Google AI answers, a report on who gets cited, citation and directory fixes, and a monthly progress comparison. Ask about the month-one guarantee; terms are subject to agreement. Reddit mentions tier: research and drafted replies; nothing is posted without approval. Markdown: ${ORIGIN}/fpg-md/ai-visibility-retainer.md
 

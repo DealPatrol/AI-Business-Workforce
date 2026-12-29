@@ -79,6 +79,9 @@ export default function TradesHubPage() {
             </li>
           </ul>
           <p className={styles.fine}>
+            Draft search and social ads for your trade with the free <Link href="/local-ad-campaign-builder">local ad campaign builder</Link>. Copy only; nothing is published.
+          </p>
+          <p className={styles.fine}>
             Looking for someone to answer the phone for your trade? The AI receptionist lives on <a href={ER_HOME}>Executive Receptionist</a>.
           </p>
         </section>

@@ -66,6 +66,12 @@ export default async function AgentPage({ params }: { params: Promise<{ slug: st
         <p>
           <Link href="/agents">All agents</Link>
         </p>
+        {agent.id === 'job-ad' ? (
+          <p>
+            For Google search ads, Facebook ads, keywords, and an A/B plan, use the{' '}
+            <Link href="/local-ad-campaign-builder">local ad campaign builder</Link>. It uses only the facts you type and does not publish ads.
+          </p>
+        ) : null}
         <AgentForm agent={agent} />
 
         <h2>How to use the {agent.title.toLowerCase()}</h2>

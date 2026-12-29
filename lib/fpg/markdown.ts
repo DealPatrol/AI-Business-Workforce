@@ -182,6 +182,21 @@ Optional monthly done-for-you work is display only and leads to the contact form
 `;
 }
 
+function localAdCampaign() {
+  return `# Local ad campaign builder
+
+Canonical page: ${ORIGIN}/local-ad-campaign-builder
+
+Free public tool. Type a business name, city, service, optional offer, and optional audience. The page builds Google search ads that stay inside headline, description, and path character limits, Facebook and Instagram ads, suggested keywords and negative keywords, and a simple A/B testing plan. Copy or download the draft. Templates run in the browser. No signup.
+
+The builder uses only claims and offers the visitor types. It does not invent testimonials, discounts, or guarantees. It does not publish ads, post, send email or texts, or connect to an ad account.
+
+A labeled SAMPLE DATASET uses a made-up shop so visitors can see the format with no signup.
+
+Optional managed monthly ads: $500/mo display only. No checkout on this page. Ask on ${ORIGIN}/about. Existing prices on this site are unchanged. Ad spend paid to Google or Meta is separate.
+`;
+}
+
 function aiTools() {
   const sections = AI_TOOL_CATEGORIES.map((category) => {
     const items = listingsForCategory(category.id)
@@ -226,6 +241,7 @@ export const FPG_MARKDOWN_PAGES: Record<string, () => string | null> = {
   'ai-search-for-saas': saas,
   'ai-visibility-retainer': retainer,
   'search-console-action-plan': gscPlan,
+  'local-ad-campaign-builder': localAdCampaign,
   'ai-tools-for-local-businesses': aiTools,
   ...Object.fromEntries(FPG_COMPETITORS.map((c) => [c.slug, () => vs(c.slug)])),
 };

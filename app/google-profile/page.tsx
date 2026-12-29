@@ -108,6 +108,10 @@ export default function GoogleProfilePage() {
         <p>
           Want more reviews after setup? See <Link href="/reputation">review requests</Link>.
         </p>
+        <p>
+          Need search ads that match the same city and services? Draft them with the free{' '}
+          <Link href="/local-ad-campaign-builder">local ad campaign builder</Link>. Copy only; nothing is published.
+        </p>
         <h2>Questions</h2>
         <section className={styles.faq}>
           {FAQS.map((faq) => (

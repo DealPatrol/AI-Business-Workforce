@@ -75,6 +75,10 @@ export default async function TradePage({ params }: { params: Promise<{ slug: st
         <p>
           <Link href="/agents">Open the writing agents</Link>
         </p>
+        <p>
+          Need Google and Facebook ads for this trade? Use the free{' '}
+          <Link href="/local-ad-campaign-builder">local ad campaign builder</Link>. It copies drafts only and does not publish ads.
+        </p>
         <section className={styles.faq}>
           {page.faqs.map((faq) => (
             <details key={faq.q}>
