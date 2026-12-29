@@ -1,4 +1,5 @@
 import { sendAvaLeadSms, type AvaLeadSmsResult } from '../ava/sms';
+import { photoQuoteEnabled } from '../photo-quote/flag';
 import { validateTwilioSignature } from './signature';
 import { createRateLimiter } from '../rate-limit';
 
@@ -46,6 +47,11 @@ export type MissedCallEnv = {
   MISSED_CALL_FORWARD_NUMBER?: string;
   MISSED_CALL_TEXT_TEMPLATE?: string;
   AVA_LEAD_SMS_TO?: string;
+  /** When "1", "true", or "yes", a missed call texts a photo-estimate link. Off when unset. */
+  PHOTO_QUOTE_ENABLED?: string;
+  NEXT_PUBLIC_APP_URL?: string;
+  NEXT_PUBLIC_SITE_URL?: string;
+  PHOTO_QUOTE_BUSINESS_NAME?: string;
 };
 
 export type TwilioRequest = {
@@ -58,6 +64,18 @@ export type TwilioRequest = {
 export type TwimlResponse = { status: number; body: string };
 
 export type SendSms = (opts: { to: string; body: string }) => Promise<AvaLeadSmsResult>;
+
+export type PhotoQuoteOffer = {
+  callerBody: string;
+  ownerNote?: string;
+};
+
+/** Build the photo-upload text for a missed call. Must not send SMS itself. */
+export type PreparePhotoQuote = (input: {
+  caller: string;
+  dialStatus: string;
+  env: MissedCallEnv;
+}) => Promise<PhotoQuoteOffer | null>;
 
 const XML_HEADER = '<?xml version="1.0" encoding="UTF-8"?>';
 
@@ -184,6 +202,7 @@ export type MissedCallOutcome = {
   missed: boolean;
   callerTexted?: AvaLeadSmsResult;
   ownerAlerted?: AvaLeadSmsResult;
+  photoQuote?: boolean;
 };
 
 /** POST /api/twilio/voice/status: Dial action callback. Texts back on a missed call. */
@@ -191,6 +210,7 @@ export async function handleVoiceStatus(
   req: TwilioRequest,
   env: MissedCallEnv,
   sendSms: SendSms = sendAvaLeadSms,
+  preparePhotoQuote?: PreparePhotoQuote,
 ): Promise<TwimlResponse & { outcome?: MissedCallOutcome }> {
   const auth = authorize(req, env);
   if (!auth.ok) return auth.response;
@@ -206,6 +226,8 @@ export async function handleVoiceStatus(
   const smsConfigured = Boolean(
     clean(env.TWILIO_ACCOUNT_SID) && clean(env.TWILIO_AUTH_TOKEN) && clean(env.TWILIO_FROM_NUMBER),
   );
+  let ownerNote = '';
+  let photoQuote = false;
 
   if (!smsConfigured) {
     console.error('Twilio SMS env (TWILIO_ACCOUNT_SID / TWILIO_FROM_NUMBER) missing; skipping text-back.');
@@ -215,22 +237,42 @@ export async function handleVoiceStatus(
     } else if (!callerTextLimiter(caller).ok) {
       outcome.callerTexted = { sent: false, skipped: true, error: 'Already texted this caller in the last 24h.' };
     } else {
-      outcome.callerTexted = await sendSms({ to: caller, body: missedCallTextBody(env) });
+      let body = missedCallTextBody(env);
+      if (preparePhotoQuote && photoQuoteEnabled(env)) {
+        try {
+          const offer = await preparePhotoQuote({ caller, dialStatus, env });
+          if (offer?.callerBody) {
+            body = offer.callerBody.slice(0, 600);
+            if (!/\bSTOP\b/i.test(body)) {
+              body = `${body.slice(0, 600 - OPT_OUT_NOTICE.length)}${OPT_OUT_NOTICE}`;
+            }
+            photoQuote = true;
+          }
+          if (offer?.ownerNote) ownerNote = offer.ownerNote.trim();
+        } catch (error) {
+          console.error('Photo quote link was not created; sending the standard missed-call text.', error);
+        }
+      }
+      outcome.callerTexted = await sendSms({ to: caller, body });
+      outcome.photoQuote = photoQuote;
     }
 
     const owner = ownerAlertNumber(env);
     if (owner && ownerAlertLimiter('owner').ok) {
       const textedNote = outcome.callerTexted?.sent ? 'Auto-text sent.' : 'Caller was NOT texted.';
+      const extra = ownerNote ? ` ${ownerNote}` : '';
       outcome.ownerAlerted = await sendSms({
         to: owner,
-        body: `Missed call from ${caller || 'unknown number'} (${dialStatus}). ${textedNote} Replies will be forwarded here.`,
+        body: `Missed call from ${caller || 'unknown number'} (${dialStatus}). ${textedNote} Replies will be forwarded here.${extra}`.slice(0, 1000),
       });
     }
   }
 
-  const say = outcome.callerTexted?.sent
-    ? '<Say voice="Polly.Joanna">Sorry we missed your call. We will text you right away so you can tell us what you need.</Say><Hangup/>'
-    : '<Say voice="Polly.Joanna">Sorry we missed your call. Please try again shortly.</Say><Hangup/>';
+  const say = !outcome.callerTexted?.sent
+    ? '<Say voice="Polly.Joanna">Sorry we missed your call. Please try again shortly.</Say><Hangup/>'
+    : photoQuote
+      ? '<Say voice="Polly.Joanna">Sorry we missed your call. We will text you a link to send photos of the job.</Say><Hangup/>'
+      : '<Say voice="Polly.Joanna">Sorry we missed your call. We will text you right away so you can tell us what you need.</Say><Hangup/>';
   return { status: 200, body: twiml(say), outcome };
 }
 
@@ -270,5 +312,9 @@ export function missedCallEnvFromProcess(): MissedCallEnv {
     MISSED_CALL_FORWARD_NUMBER: process.env.MISSED_CALL_FORWARD_NUMBER,
     MISSED_CALL_TEXT_TEMPLATE: process.env.MISSED_CALL_TEXT_TEMPLATE,
     AVA_LEAD_SMS_TO: process.env.AVA_LEAD_SMS_TO,
+    PHOTO_QUOTE_ENABLED: process.env.PHOTO_QUOTE_ENABLED,
+    NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+    PHOTO_QUOTE_BUSINESS_NAME: process.env.PHOTO_QUOTE_BUSINESS_NAME,
   };
 }
