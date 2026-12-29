@@ -5,11 +5,13 @@ import { VoicePicker } from '@/components/receptionist/VoicePicker';
 import { OfferPricingLayout } from '@/components/ava/OfferPricingLayout';
 import { IndustryDemo } from '@/components/receptionist/IndustryDemo';
 import { PlanCheckoutButton } from '@/components/ava/MonthlyPlans';
+import { AVA_DEMO_LINE } from '@/lib/ava/demo-line';
 import { AVA_OFFER } from '@/lib/ava/pricing';
 import { avaPlanOfferNodes, faqNode, jsonLdGraph } from '@/lib/ava/structured-data';
 import { EXAMPLE_NOTES, EXECUTIVE_FAQS, EXECUTIVE_INDUSTRIES } from '@/lib/executive-receptionist';
 import { ER_DEMO_NICHES, type ErDemoNiche } from '@/lib/er-demos';
 import { liveWidgetEnabled, realFaceEnabled } from '@/lib/live-receptionist/config';
+import { EXECUTIVE_RECEPTIONIST_ORIGIN } from '@/lib/site-url';
 import { FaceToFaceWidget } from '@/components/receptionist/live/FaceToFaceWidget';
 import styles from '@/app/receptionist/receptionist.module.css';
 
@@ -34,10 +36,17 @@ const storeTrustPoints = [
 ];
 
 const STORE_FAQS = [
-  { q: 'What does it cost for an online store?', a: `Stores use the same monthly plans. ${AVA_OFFER.summary}` },
   {
-    q: 'What does she do with calls that need a person?',
-    a: 'Damaged or wrong items, missing deliveries, double charges, and anyone who asks for a manager go to your team with the caller’s name, number, order number, and the reason. She never takes card numbers.',
+    q: 'What does the AI receptionist for ecommerce do?',
+    a: 'Ava is an AI receptionist that answers your business line 24/7. She tells callers she is AI, takes the caller\'s name, callback number, and details, and emails you a summary of every call.',
+  },
+  {
+    q: 'Can I hear Ava before signing up?',
+    a: `Yes. Call the demo line at ${AVA_DEMO_LINE.display}, where Ava answers as ${AVA_DEMO_LINE.answersAs}, or try the browser demo. For other questions, call Executive Receptionist at ${AVA_OFFER.contactPhoneDisplay}.`,
+  },
+  {
+    q: 'How much does the AI receptionist cost?',
+    a: 'Core is $397 a month for 300 AI minutes, then $0.35 per minute. Elite is $789 a month for 1,000 AI minutes, then $0.25 per minute. There is no setup fee.',
   },
 ];
 
@@ -52,17 +61,23 @@ export function ReceptionistLanding({ niche }: Props) {
   const lede = niche?.heroLede ?? defaultHero.lede;
   const isStore = niche?.slug === 'ecommerce';
   const trust = isStore ? storeTrustPoints : trustPoints;
+  const storePageUrl = `${EXECUTIVE_RECEPTIONIST_ORIGIN}/receptionist/ecommerce`;
+  const storeVisibleFaqs = isStore
+    ? [...STORE_FAQS, ...EXECUTIVE_FAQS.filter((faq) => faq.q !== 'What does it cost?')]
+    : [];
   const storeJsonLd = isStore
     ? jsonLdGraph([
         {
           '@type': 'Product',
           name: 'Executive Receptionist - Online Store',
-          description: 'AI phone receptionist for online stores: order status, shipping, returns, and sizing calls.',
-          image: 'https://executivereceptionist.com/er/og-default.png',
+          description:
+            'Ava, the AI receptionist for ecommerce stores, answers the business line 24/7, takes caller details, and emails a summary of every call.',
+          image: `${EXECUTIVE_RECEPTIONIST_ORIGIN}/er/og-default.png`,
           brand: { '@type': 'Brand', name: 'Executive Receptionist' },
-          offers: avaPlanOfferNodes('/receptionist/ecommerce#pricing'),
+          url: storePageUrl,
+          offers: avaPlanOfferNodes(storePageUrl),
         },
-        faqNode(STORE_FAQS),
+        faqNode(storeVisibleFaqs),
       ])
     : null;
 
@@ -104,8 +119,17 @@ export function ReceptionistLanding({ niche }: Props) {
           {isNiche
             ? `This page is for ${niche!.name.toLowerCase()} shops. Play the sample call, then talk to ${niche!.company} in your browser. It is a fictional demo shop, not a real dispatch line. Your browser will ask for microphone permission.`
             : 'Pick your trade below, play a sample call, then talk to that receptionist in your browser. Each demo is a fictional shop, not your business line. Your browser will ask for microphone permission.'}{' '}
-          Prefer to talk it through? Call{' '}
-          <a href={AVA_OFFER.contactPhoneHref}>{AVA_OFFER.contactPhoneDisplay}</a>.
+          {isStore ? (
+            <>
+              Prefer the phone? Call the demo line at{' '}
+              <a href={AVA_DEMO_LINE.href}>{AVA_DEMO_LINE.display}</a>. She answers as {AVA_DEMO_LINE.answersAs}.
+            </>
+          ) : (
+            <>
+              Prefer to talk it through? Call{' '}
+              <a href={AVA_OFFER.contactPhoneHref}>{AVA_OFFER.contactPhoneDisplay}</a>.
+            </>
+          )}
         </p>
         <ul className={styles.trust} aria-label="What you can check before you buy">
           {trust.map((point) => (
@@ -188,7 +212,7 @@ export function ReceptionistLanding({ niche }: Props) {
       <section className={styles.band} id="examples">
         <div className={styles.sectionHead}>
           <p className={styles.kicker}>Example notes</p>
-          <h2>Illustrations of the handoff. Not reviews from clients.</h2>
+          <h2>Illustrations of the emailed summary. Not reviews from clients.</h2>
         </div>
         <ul className={styles.examples}>
           {EXAMPLE_NOTES.map((note) => (
@@ -207,7 +231,7 @@ export function ReceptionistLanding({ niche }: Props) {
           <h2>Plain answers.</h2>
         </div>
         <div className={styles.faq}>
-          {(isStore ? [...STORE_FAQS, ...EXECUTIVE_FAQS.filter((faq) => faq.q !== 'What does it cost?')] : EXECUTIVE_FAQS).map((faq) => (
+          {(isStore ? storeVisibleFaqs : EXECUTIVE_FAQS).map((faq) => (
             <details key={faq.q}>
               <summary>{faq.q}</summary>
               <p>{faq.a}</p>

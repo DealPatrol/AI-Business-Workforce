@@ -181,7 +181,7 @@ export const ER_HOME_FAQS = [
   },
   {
     q: 'Will it text me or the caller?',
-    a: 'Not yet. Text confirmations are built and turn on after phone-carrier registration is approved. Until then, summaries and lead alerts arrive by email.',
+    a: 'No. Summaries and lead alerts arrive by email. Ava does not text you or the caller.',
   },
   {
     q: 'What languages does she speak?',

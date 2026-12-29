@@ -14,10 +14,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { industry } = await params;
   const niche = getErDemoNiche(industry);
   if (!niche) return {};
-  const title = niche.slug === 'ecommerce' ? 'AI Receptionist for Online Stores' : `AI Receptionist for ${niche.name} Shops`;
+  const title =
+    niche.slug === 'ecommerce'
+      ? 'AI Receptionist for Ecommerce | Executive Receptionist'
+      : `AI Receptionist for ${niche.name} Shops`;
   const description =
     niche.slug === 'ecommerce'
-      ? 'Hear a sample online-store call, then talk to the demo in your browser. Core $397/mo.'
+      ? 'Ava, the AI receptionist for ecommerce stores, takes caller details 24/7 and emails you a summary. Hear the demo. Core is $397/mo with no setup fee.'
       : `Hear a sample ${niche.name} call, then talk to a demo receptionist in your browser. Core $397/mo.`;
   const url = `${EXECUTIVE_RECEPTIONIST_ORIGIN}/receptionist/${niche.slug}`;
   return {

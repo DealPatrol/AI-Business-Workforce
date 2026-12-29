@@ -50,9 +50,9 @@ const PAGES = {
     receptionist: true,
   },
   '/receptionist': {
-    title: 'AI Receptionist for HVAC and Plumbing',
+    title: 'Ava: AI Receptionist for HVAC and Plumbing',
     description:
-      'AI Receptionist for HVAC and plumbing. It answers 24/7, takes the job details, and emails you a summary. Core $397/mo.',
+      'Ava answers your HVAC or plumbing business line 24/7, takes job details, and emails you a summary. Core $397/mo, no setup fee. Demo: (256) 952-4935.',
     titleMode: 'absolute',
     receptionist: true,
   },

@@ -147,6 +147,17 @@ export function ErHome({ niche }: { niche?: ErDemoNiche }) {
         <FeatureTabs features={ER_HOME_FEATURES} />
       </section>
 
+      <section className={styles.section} id="alabama">
+        <div className={styles.head}>
+          <h2>AI receptionist for Alabama home-service shops</h2>
+          <p>
+            Ava answers missed and after-hours calls for HVAC, plumbing, roofing, and electrical shops. See the pages
+            for an <Link href="/ava/ai-answering-service-huntsville-al">AI receptionist in Huntsville</Link> and an{' '}
+            <Link href="/ava/ai-answering-service-montgomery-al">AI receptionist in Montgomery</Link>.
+          </p>
+        </div>
+      </section>
+
       <section className={styles.demoStage} id="demo">
         <div className={styles.head}>
           <h2>Hear it. Then talk to it.</h2>
