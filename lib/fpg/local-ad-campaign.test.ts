@@ -108,6 +108,17 @@ describe('local ad campaign builder', () => {
     assert.equal(parseLocalAdInput({ businessName: '', city: 'Cullman', service: 'AC repair' }).ok, false);
     assert.equal(fitChars('Same-week AC repair visits for Cullman homes', 30).length <= 30, true);
     const sample = sampleLocalAdCampaign();
+    assert.equal(sample.google.descriptions.some((line) => line.text.includes('Homeowners with a warm upstairs')), true);
+    const sameOffer = buildLocalAdCampaign({
+      businessName: 'Porchlight Heating & Air',
+      city: 'Cullman',
+      service: 'AC repair',
+      offer: 'ac repair in cullman',
+      audience: '',
+    });
+    assert.equal('error' in sameOffer, false);
+    if ('error' in sameOffer) return;
+    assert.equal(sameOffer.abPlan.join('\n').includes('longer than 30 characters'), false);
     assert.equal(sample.google.headlines.some((line) => line.text === 'Homeowners with a warm'), false);
     assert.equal(sample.google.headlines.some((line) => line.text.includes('Porchlight Heating &') && !line.text.includes('Air')), false);
     const blank = buildLocalAdCampaign({

@@ -234,8 +234,8 @@ function googleDescriptions(input: LocalAdInput) {
       `${businessName} offers ${service} in ${city}.`,
       `${businessName} offers ${service} in ${city}. Call to ask a question.`,
       offer ? `${offer}. ${businessName} serves ${city}.` : `${who} can call ${businessName} for ${service}.`,
-      offer,
       audience ? `${audience}: ${businessName} does ${service} in ${city}.` : `${businessName} does ${service} in ${city}.`,
+      offer,
       audience ? `${audience}. Ask about ${service} in ${city}.` : '',
       offer ? `Ask ${businessName} about ${offer} in ${city}.` : `Ask ${businessName} about ${service} in ${city}.`,
       `${service} in ${city}. Contact ${businessName}.`,
@@ -294,9 +294,18 @@ function negativesFor(input: LocalAdInput) {
   return BASE_NEGATIVES.filter((word) => !includesFactWord(blob, word));
 }
 
+function sameLine(left: string, right: string) {
+  return left.toLowerCase() === right.toLowerCase();
+}
+
+function findHeadline(headlines: string[], candidate: string) {
+  return headlines.find((line) => sameLine(line, candidate)) || '';
+}
+
 function pickHeadline(headlines: string[], preferred: string[], avoid?: string) {
   for (const candidate of preferred) {
-    if (candidate && headlines.includes(candidate) && candidate !== avoid) return candidate;
+    const match = candidate ? findHeadline(headlines, candidate) : '';
+    if (match && match !== avoid) return match;
   }
   return headlines.find((line) => line !== avoid) || headlines[0] || '';
 }
@@ -311,16 +320,24 @@ function abPlan(input: LocalAdInput, headlines: CountedLine[], descriptions: Cou
       : `Variant A uses this headline: “${variantAHeadline}”.`;
 
   let variantB: string;
-  if (input.offer && input.offer.length <= GOOGLE_HEADLINE_MAX && texts.includes(input.offer)) {
-    variantB = `Variant B leads with the offer you typed: “${input.offer}”.`;
+  const offerHeadline = input.offer ? findHeadline(texts, input.offer) : '';
+  const audienceHeadline = input.audience ? findHeadline(texts, input.audience) : '';
+  if (input.offer && input.offer.length <= GOOGLE_HEADLINE_MAX && offerHeadline && offerHeadline !== variantAHeadline) {
+    variantB = `Variant B leads with the offer you typed: “${offerHeadline}”.`;
+  } else if (input.offer && input.offer.length <= GOOGLE_HEADLINE_MAX) {
+    const headline = pickHeadline(texts, [input.businessName, input.service, input.city], variantAHeadline);
+    variantB = `Variant B uses this headline, because the offer matches another headline: “${headline}”.`;
   } else if (input.offer) {
     const headline = pickHeadline(texts, [input.businessName, input.service, input.city], variantAHeadline);
-    const offerInDescription = descriptions.some((line) => line.text.includes(input.offer));
+    const offerInDescription = descriptions.some((line) => line.text.toLowerCase().includes(input.offer.toLowerCase()));
     variantB = offerInDescription
       ? `Variant B keeps the full offer in the description, because the offer is longer than 30 characters. Headline: “${headline}”.`
       : `Variant B cannot fit the full offer in a 30-character headline or a 90-character description. Shorten the offer yourself before you use it. Headline: “${headline}”.`;
-  } else if (input.audience && input.audience.length <= GOOGLE_HEADLINE_MAX && texts.includes(input.audience)) {
-    variantB = `Variant B leads with the audience you typed: “${input.audience}”.`;
+  } else if (input.audience && input.audience.length <= GOOGLE_HEADLINE_MAX && audienceHeadline && audienceHeadline !== variantAHeadline) {
+    variantB = `Variant B leads with the audience you typed: “${audienceHeadline}”.`;
+  } else if (input.audience && input.audience.length <= GOOGLE_HEADLINE_MAX) {
+    const headline = pickHeadline(texts, [input.businessName, input.service, input.city], variantAHeadline);
+    variantB = `Variant B uses this headline, because the audience matches another headline: “${headline}”.`;
   } else if (input.audience) {
     const headline = pickHeadline(texts, [input.businessName, input.service, input.city], variantAHeadline);
     variantB = `Variant B uses this headline, because the audience is longer than 30 characters: “${headline}”.`;
