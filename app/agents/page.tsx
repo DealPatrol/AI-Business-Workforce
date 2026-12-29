@@ -48,6 +48,10 @@ export default function AgentsPage() {
         <p>
           Six agents use the same OpenAI key already used for audits and Lead Finder. They are rate-limited. If the key is missing, you get that error instead of a fake draft.
         </p>
+        <p>
+          For a full local campaign with Google character limits, keywords, and an A/B plan, use the{' '}
+          <Link href="/local-ad-campaign-builder">local ad campaign builder</Link>. It runs on templates in the browser and does not need the AI key.
+        </p>
         <div className={styles.grid}>
           {AGENTS.map((agent) => (
             <article className={styles.card} key={agent.id}>

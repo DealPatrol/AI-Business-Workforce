@@ -71,6 +71,11 @@ export const FPG_PAGE_SEO: Record<string, FpgPageSeo> = {
     description:
       'Upload your Search Console Queries and Pages CSV, or paste the rows. Get a monthly SEO and AI-search action plan. Free, in your browser.',
   },
+  '/local-ad-campaign-builder': {
+    title: 'Free Local Ad Campaign Builder | Front Porch Growth',
+    description:
+      'Type your business, city, service, offer, and audience. Copy Google search ads, Facebook ads, keywords, and an A/B plan. Free.',
+  },
   '/chrome-extension': {
     title: 'Are you the answer? extension | Front Porch Growth',
     description:
@@ -126,6 +131,7 @@ export const FPG_EXTRA_INDEX_PATHS: string[] = [
   '/free-tools/postcard-roi-calculator',
   '/free-tools/top-3-calculator',
   '/search-console-action-plan',
+  '/local-ad-campaign-builder',
   '/chrome-extension',
   '/chrome-extension/privacy',
   ...FPG_COMPETITORS.map((c) => `/compare/${c.slug}`),
