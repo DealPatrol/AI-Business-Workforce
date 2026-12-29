@@ -105,14 +105,17 @@ export function cleanFact(value: string) {
   return value.replace(/\s+/g, ' ').trim();
 }
 
+const TRAILING_STOP = /\s+(a|an|the|and|or|of|for|to|with|in|on|at)$/i;
+
 export function fitChars(text: string, max: number) {
   const cleaned = cleanFact(text);
   if (!cleaned) return '';
   if (cleaned.length <= max) return cleaned;
   const cut = cleaned.slice(0, max);
   const lastSpace = cut.lastIndexOf(' ');
-  if (lastSpace >= Math.floor(max * 0.55)) return cut.slice(0, lastSpace).trim();
-  return cut.trim();
+  let fitted = lastSpace >= Math.floor(max * 0.55) ? cut.slice(0, lastSpace).trim() : cut.trim();
+  while (TRAILING_STOP.test(fitted)) fitted = fitted.replace(TRAILING_STOP, '').trim();
+  return fitted;
 }
 
 export function counted(text: string, max: number): CountedLine {
@@ -120,17 +123,32 @@ export function counted(text: string, max: number): CountedLine {
   return { text: fitted, chars: fitted.length, max };
 }
 
+function pushUnique(out: CountedLine[], seen: Set<string>, text: string, max: number, limit: number) {
+  if (!text || text.length > max || out.length >= limit) return;
+  const key = text.toLowerCase();
+  if (seen.has(key)) return;
+  seen.add(key);
+  out.push({ text, chars: text.length, max });
+}
+
 function uniqueFits(candidates: string[], max: number, limit: number) {
   const out: CountedLine[] = [];
   const seen = new Set<string>();
   for (const candidate of candidates) {
-    const text = cleanFact(candidate);
-    if (!text || text.length > max) continue;
-    const key = text.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out.push({ text, chars: text.length, max });
+    pushUnique(out, seen, cleanFact(candidate), max, limit);
     if (out.length >= limit) break;
+  }
+  return out;
+}
+
+/** Keep full lines first. If that leaves too few, shorten leftover facts on a word boundary. */
+function uniqueFitsAtLeast(candidates: string[], max: number, limit: number, minimum: number) {
+  const out = uniqueFits(candidates, max, limit);
+  if (out.length >= minimum) return out;
+  const seen = new Set(out.map((line) => line.text.toLowerCase()));
+  for (const candidate of candidates) {
+    pushUnique(out, seen, fitChars(candidate, max), max, limit);
+    if (out.length >= Math.max(minimum, limit) || out.length >= limit) break;
   }
   return out;
 }
@@ -145,6 +163,8 @@ function firstThatFits(candidates: string[], max: number) {
 
 function pathSlug(value: string) {
   const slug = cleanFact(value)
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
@@ -155,8 +175,9 @@ function pathSlug(value: string) {
   return lastDash >= 3 ? cut.slice(0, lastDash) : cut;
 }
 
-function includesFact(haystack: string, needle: string) {
-  return haystack.toLowerCase().includes(needle.toLowerCase());
+function includesFactWord(haystack: string, needle: string) {
+  const escaped = needle.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i').test(haystack);
 }
 
 export function parseLocalAdInput(raw: Partial<LocalAdInput>): { ok: true; value: LocalAdInput } | { ok: false; error: string } {
@@ -193,7 +214,19 @@ function googleHeadlines(input: LocalAdInput) {
     10,
   );
   if (preferred.length >= 5) return preferred;
-  return uniqueFits([...preferred.map((line) => line.text), service, city, `Call ${businessName}`, 'Call today'], GOOGLE_HEADLINE_MAX, 10);
+  const fromFacts = uniqueFitsAtLeast(
+    [...preferred.map((line) => line.text), service, businessName, `${service} in ${city}`, `${city} ${service}`, `Call ${businessName}`, offer, city],
+    GOOGLE_HEADLINE_MAX,
+    10,
+    5,
+  );
+  if (fromFacts.length >= 3) return fromFacts;
+  return uniqueFitsAtLeast(
+    [...fromFacts.map((line) => line.text), 'Call today', 'Ask a question', 'Request a visit'],
+    GOOGLE_HEADLINE_MAX,
+    10,
+    3,
+  );
 }
 
 function googleDescriptions(input: LocalAdInput) {
@@ -214,16 +247,17 @@ function googleDescriptions(input: LocalAdInput) {
     4,
   );
   if (lines.length >= 2) return lines;
-  return uniqueFits(
-    [...lines.map((line) => line.text), `${service} in ${city}.`, `Contact ${businessName}.`, businessName, service],
+  return uniqueFitsAtLeast(
+    [...lines.map((line) => line.text), `${service} in ${city}.`, `Contact ${businessName}.`, businessName, service, `${businessName} in ${city}.`],
     GOOGLE_DESCRIPTION_MAX,
     4,
+    2,
   );
 }
 
 function metaPrimary(input: LocalAdInput) {
   const { businessName, city, service, offer, audience } = input;
-  return uniqueFits(
+  return uniqueFitsAtLeast(
     [
       audience
         ? `${audience} in ${city}: ${businessName} does ${service}.`
@@ -231,9 +265,12 @@ function metaPrimary(input: LocalAdInput) {
       offer
         ? `${offer}. Message ${businessName} in ${city} to ask a question.`
         : `Need ${service} in ${city}? Contact ${businessName}.`,
+      `${businessName} does ${service} in ${city}.`,
+      `Contact ${businessName} about ${service}.`,
     ],
     META_PRIMARY_MAX,
     2,
+    1,
   );
 }
 
@@ -256,18 +293,44 @@ function keywordsFor(input: LocalAdInput) {
 
 function negativesFor(input: LocalAdInput) {
   const blob = `${input.businessName} ${input.city} ${input.service} ${input.offer} ${input.audience}`.toLowerCase();
-  return BASE_NEGATIVES.filter((word) => !includesFact(blob, word));
+  return BASE_NEGATIVES.filter((word) => !includesFactWord(blob, word));
+}
+
+function planHeadline(candidates: string[]) {
+  return firstThatFits(candidates, GOOGLE_HEADLINE_MAX) || fitChars(candidates.find((item) => cleanFact(item)) || '', GOOGLE_HEADLINE_MAX);
 }
 
 function abPlan(input: LocalAdInput) {
-  const variantA = firstThatFits([`${input.service} in ${input.city}`, input.service, input.city], GOOGLE_HEADLINE_MAX);
-  const variantB = input.offer
-    ? `Variant B leads with the offer you typed: “${firstThatFits([input.offer, input.service], GOOGLE_HEADLINE_MAX) || input.offer}”.`
-    : input.audience
-      ? `Variant B leads with the audience you typed: “${firstThatFits([input.audience, input.service], GOOGLE_HEADLINE_MAX) || input.audience}”.`
-      : `Variant B leads with the city: “${firstThatFits([`${input.city} ${input.service}`, input.city], GOOGLE_HEADLINE_MAX)}”.`;
+  const serviceCity = `${input.service} in ${input.city}`;
+  const variantAHeadline = planHeadline([serviceCity, input.service, input.city]);
+  const variantA =
+    variantAHeadline === serviceCity
+      ? `Variant A leads with the service and city: “${variantAHeadline}”.`
+      : `Variant A uses this headline: “${variantAHeadline}”.`;
+
+  let variantB: string;
+  if (input.offer) {
+    if (input.offer.length <= GOOGLE_HEADLINE_MAX) {
+      variantB = `Variant B leads with the offer you typed: “${input.offer}”.`;
+    } else {
+      const shortened = fitChars(input.offer, GOOGLE_HEADLINE_MAX);
+      variantB = shortened
+        ? `Variant B uses a shortened form of the offer you typed: “${shortened}”.`
+        : `Variant B uses this headline: “${planHeadline([input.service, input.city])}”.`;
+    }
+  } else if (input.audience) {
+    if (input.audience.length <= GOOGLE_HEADLINE_MAX) {
+      variantB = `Variant B leads with the audience you typed: “${input.audience}”.`;
+    } else {
+      variantB = `Variant B uses this headline, because the audience is longer than 30 characters: “${planHeadline([input.service, input.city])}”.`;
+    }
+  } else {
+    const cityHeadline = planHeadline([`${input.city} ${input.service}`, input.city, input.service]);
+    variantB = `Variant B leads with the city: “${cityHeadline}”.`;
+  }
+
   return [
-    `Variant A leads with the service and city: “${variantA}”.`,
+    variantA,
     variantB,
     'Run both versions for 14 days with the same daily budget and the same landing page.',
     'Keep the version that gets more calls or messages. Pause the other. Do not change bids and copy on the same day.',
@@ -297,7 +360,7 @@ export function buildLocalAdCampaign(raw: Partial<LocalAdInput>, sample = false)
     },
     meta: {
       primaryTexts: metaPrimary(input),
-      headlines: uniqueFits(
+      headlines: uniqueFitsAtLeast(
         [
           `${input.service} in ${input.city}`,
           input.offer,
@@ -308,11 +371,13 @@ export function buildLocalAdCampaign(raw: Partial<LocalAdInput>, sample = false)
         ],
         META_HEADLINE_MAX,
         3,
+        1,
       ),
-      descriptions: uniqueFits(
+      descriptions: uniqueFitsAtLeast(
         [input.offer, `${input.service} in ${input.city}`, input.businessName, input.service, input.city],
         META_LINK_DESCRIPTION_MAX,
         3,
+        1,
       ),
     },
     keywords: keywordsFor(input),

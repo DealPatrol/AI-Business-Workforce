@@ -120,6 +120,62 @@ describe('local ad campaign builder', () => {
     assert.equal('error' in blank, false);
     if ('error' in blank) return;
     assert.equal(blank.google.descriptions.some((line) => /the next$/i.test(line.text)), false);
+  });
+
+  it('keeps at least three Google headlines and honest A/B quotes when facts are long', () => {
+    const campaign = buildLocalAdCampaign({
+      businessName: 'North Alabama Comfort Systems LLC',
+      city: 'Fort Payne',
+      service: 'emergency heat pump replacement',
+      offer: 'Same-week emergency heat pump replacement visits',
+      audience: 'Homeowners with a warm upstairs and high bills',
+    });
+    assert.equal('error' in campaign, false);
+    if ('error' in campaign) return;
+    assert.ok(campaign.google.headlines.length >= 3, String(campaign.google.headlines.length));
+    assert.ok(campaign.google.descriptions.length >= 2);
+    assertFits(campaign.google.headlines, GOOGLE_HEADLINE_MAX);
+    assert.ok(campaign.google.headlines.some((line) => /heat pump|comfort systems|fort payne/i.test(line.text)));
+    assert.equal(campaign.google.headlines.some((line) => line.text === 'Homeowners with a warm'), false);
+    const plan = campaign.abPlan.join('\n');
+    assert.equal(plan.includes('Same-week emergency heat pump replacement visits'), false);
+    assert.match(plan, /shortened form of the offer/);
+    assert.equal(plan.includes('leads with the service and city: “Fort Payne”'), false);
+  });
+
+  it('keeps accented display paths readable and matches negative keywords as whole words', () => {
+    const accented = buildLocalAdCampaign({
+      businessName: 'Café Plumbing',
+      city: 'São Paulo',
+      service: 'réparation',
+      offer: '',
+      audience: '',
+    });
+    assert.equal('error' in accented, false);
+    if ('error' in accented) return;
+    assert.equal(accented.google.path1.text, 'reparation');
+    assert.equal(accented.google.path2.text, 'sao-paulo');
+    const jobber = buildLocalAdCampaign({
+      businessName: 'Jobber HVAC',
+      city: 'Cullman',
+      service: 'AC repair',
+      offer: '',
+      audience: '',
+    });
+    assert.equal('error' in jobber, false);
+    if ('error' in jobber) return;
+    assert.ok(jobber.negativeKeywords.includes('job'));
+    assert.ok(jobber.negativeKeywords.includes('jobs'));
+    const hiring = buildLocalAdCampaign({
+      businessName: 'Ridge Line Plumbing',
+      city: 'Huntsville',
+      service: 'drain cleaning',
+      offer: 'Now hiring helpers',
+      audience: '',
+    });
+    assert.equal('error' in hiring, false);
+    if ('error' in hiring) return;
+    assert.equal(hiring.negativeKeywords.includes('hiring'), false);
     const long = buildLocalAdCampaign({
       businessName: 'North Alabama Comfort Systems and Indoor Air Quality',
       city: 'Fort Payne',
