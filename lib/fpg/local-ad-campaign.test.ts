@@ -139,8 +139,9 @@ describe('local ad campaign builder', () => {
     assert.equal(campaign.google.headlines.some((line) => line.text === 'Homeowners with a warm'), false);
     const plan = campaign.abPlan.join('\n');
     assert.equal(plan.includes('Same-week emergency heat pump replacement visits'), false);
-    assert.match(plan, /shortened form of the offer/);
+    assert.match(plan, /full offer in the description/);
     assert.equal(plan.includes('leads with the service and city: “Fort Payne”'), false);
+    assert.equal(campaign.google.headlines.some((line) => /same-week emergency heat pump/i.test(line.text)), false);
   });
 
   it('keeps accented display paths readable and matches negative keywords as whole words', () => {
@@ -176,6 +177,33 @@ describe('local ad campaign builder', () => {
     assert.equal('error' in hiring, false);
     if ('error' in hiring) return;
     assert.equal(hiring.negativeKeywords.includes('hiring'), false);
+    const limitedOffer = buildLocalAdCampaign({
+      businessName: 'Ridge Line Plumbing',
+      city: 'Huntsville',
+      service: 'drain cleaning',
+      offer: 'Free roof inspection for members',
+      audience: '',
+    });
+    assert.equal('error' in limitedOffer, false);
+    if ('error' in limitedOffer) return;
+    const offerCopy = [
+      ...limitedOffer.google.headlines.map((line) => line.text),
+      ...limitedOffer.google.descriptions.map((line) => line.text),
+      ...limitedOffer.abPlan,
+    ].join('\n');
+    assert.equal(offerCopy.includes('Free roof inspection') && !offerCopy.includes('for members'), false);
+    const longCity = buildLocalAdCampaign({
+      businessName: 'Ridge Line Plumbing',
+      city: 'Truth or Consequences New Mexico Town',
+      service: 'drain cleaning',
+      offer: '',
+      audience: '',
+    });
+    assert.equal('error' in longCity, false);
+    if ('error' in longCity) return;
+    assert.equal(longCity.abPlan[1]?.includes('leads with the city: “drain cleaning”'), false);
+    assert.match(longCity.abPlan[1] ?? '', /city is longer than 30 characters/);
+    assert.notEqual(longCity.abPlan[0], longCity.abPlan[1]);
     const long = buildLocalAdCampaign({
       businessName: 'North Alabama Comfort Systems and Indoor Air Quality',
       city: 'Fort Payne',

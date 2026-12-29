@@ -105,17 +105,14 @@ export function cleanFact(value: string) {
   return value.replace(/\s+/g, ' ').trim();
 }
 
-const TRAILING_STOP = /\s+(a|an|the|and|or|of|for|to|with|in|on|at)$/i;
-
 export function fitChars(text: string, max: number) {
   const cleaned = cleanFact(text);
   if (!cleaned) return '';
   if (cleaned.length <= max) return cleaned;
   const cut = cleaned.slice(0, max);
   const lastSpace = cut.lastIndexOf(' ');
-  let fitted = lastSpace >= Math.floor(max * 0.55) ? cut.slice(0, lastSpace).trim() : cut.trim();
-  while (TRAILING_STOP.test(fitted)) fitted = fitted.replace(TRAILING_STOP, '').trim();
-  return fitted;
+  if (lastSpace >= Math.floor(max * 0.55)) return cut.slice(0, lastSpace).trim();
+  return cut.trim();
 }
 
 export function counted(text: string, max: number): CountedLine {
@@ -215,7 +212,7 @@ function googleHeadlines(input: LocalAdInput) {
   );
   if (preferred.length >= 5) return preferred;
   const fromFacts = uniqueFitsAtLeast(
-    [...preferred.map((line) => line.text), service, businessName, `${service} in ${city}`, `${city} ${service}`, `Call ${businessName}`, offer, city],
+    [...preferred.map((line) => line.text), service, businessName, `${service} in ${city}`, `${city} ${service}`, `Call ${businessName}`, city],
     GOOGLE_HEADLINE_MAX,
     10,
     5,
@@ -296,13 +293,13 @@ function negativesFor(input: LocalAdInput) {
   return BASE_NEGATIVES.filter((word) => !includesFactWord(blob, word));
 }
 
-function planHeadline(candidates: string[]) {
-  return firstThatFits(candidates, GOOGLE_HEADLINE_MAX) || fitChars(candidates.find((item) => cleanFact(item)) || '', GOOGLE_HEADLINE_MAX);
+function fittingHeadline(candidates: string[]) {
+  return firstThatFits(candidates, GOOGLE_HEADLINE_MAX);
 }
 
 function abPlan(input: LocalAdInput) {
   const serviceCity = `${input.service} in ${input.city}`;
-  const variantAHeadline = planHeadline([serviceCity, input.service, input.city]);
+  const variantAHeadline = fittingHeadline([serviceCity, input.service, input.city, input.businessName]) || 'Call today';
   const variantA =
     variantAHeadline === serviceCity
       ? `Variant A leads with the service and city: “${variantAHeadline}”.`
@@ -313,20 +310,26 @@ function abPlan(input: LocalAdInput) {
     if (input.offer.length <= GOOGLE_HEADLINE_MAX) {
       variantB = `Variant B leads with the offer you typed: “${input.offer}”.`;
     } else {
-      const shortened = fitChars(input.offer, GOOGLE_HEADLINE_MAX);
-      variantB = shortened
-        ? `Variant B uses a shortened form of the offer you typed: “${shortened}”.`
-        : `Variant B uses this headline: “${planHeadline([input.service, input.city])}”.`;
+      const headline = fittingHeadline([input.businessName, `Call ${input.businessName}`, input.service, input.city].filter((line) => line !== variantAHeadline)) || variantAHeadline;
+      variantB = `Variant B keeps the full offer in the description, because the offer is longer than 30 characters. Headline: “${headline}”.`;
     }
   } else if (input.audience) {
     if (input.audience.length <= GOOGLE_HEADLINE_MAX) {
       variantB = `Variant B leads with the audience you typed: “${input.audience}”.`;
     } else {
-      variantB = `Variant B uses this headline, because the audience is longer than 30 characters: “${planHeadline([input.service, input.city])}”.`;
+      const headline = fittingHeadline([input.businessName, `Call ${input.businessName}`, input.service, input.city].filter((line) => line !== variantAHeadline)) || variantAHeadline;
+      variantB = `Variant B uses this headline, because the audience is longer than 30 characters: “${headline}”.`;
     }
   } else {
-    const cityHeadline = planHeadline([`${input.city} ${input.service}`, input.city, input.service]);
-    variantB = `Variant B leads with the city: “${cityHeadline}”.`;
+    const cityService = `${input.city} ${input.service}`;
+    if (cityService.length <= GOOGLE_HEADLINE_MAX) {
+      variantB = `Variant B leads with the city: “${cityService}”.`;
+    } else if (input.city.length <= GOOGLE_HEADLINE_MAX) {
+      variantB = `Variant B leads with the city: “${input.city}”.`;
+    } else {
+      const headline = fittingHeadline([input.businessName, `Call ${input.businessName}`, input.service].filter((line) => line !== variantAHeadline)) || variantAHeadline;
+      variantB = `Variant B uses this headline, because the city is longer than 30 characters: “${headline}”.`;
+    }
   }
 
   return [
