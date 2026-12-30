@@ -82,6 +82,15 @@ function AboutBody({ er }: { er: boolean }) {
           </p>
         </>
       )}
+      <h2>For freelancers and agencies building their own service</h2>
+      <p>
+        Cole also publishes the{' '}
+        <a href="https://ai-employee-course-phi.vercel.app/learn/business-model/what-you-sell">
+          AI Receptionist Agency Playbook
+        </a>
+        . The first lesson is free, and the complete 32-lesson course with six templates costs $297 one time.
+        It teaches setup and sales; it is not access to Ava or a promise of income.
+      </p>
       <h2>Sites from the same maker</h2>
       <p>These are official sites Cole operates. Each one is its own brand with its own purpose.</p>
       <ul>

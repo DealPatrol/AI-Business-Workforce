@@ -12,6 +12,7 @@ export const metadata = fpgMetadata(PATH);
 
 const EXTERNAL = [
   { href: 'https://tryreputationflow.com/', label: 'Google review link and QR code (ReputationFlow)', detail: 'Make a review link or QR code without an account, on the sister site.' },
+  { href: 'https://ai-employee-course-phi.vercel.app/offer-builder', label: 'AI receptionist agency offer builder', detail: 'For freelancers and agencies: model your own pricing and sales funnel, with editable draft copy. The tool is free; the optional 32-lesson playbook is $297 one time.' },
 ];
 
 export default function FreeToolsPage() {
