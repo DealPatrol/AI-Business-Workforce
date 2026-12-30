@@ -23,6 +23,7 @@ import {
 import { TRADE_PAGES } from '@/lib/trades/pages';
 import { FPG_PAGE_SEO } from '@/lib/fpg/seo';
 import { FPG_AEO_PAGES } from '@/lib/fpg/aeo-pages';
+import { CREATOR_CITY_PAGES, creatorCityPath } from '@/lib/fpg/local-creator-booking';
 import { ER_DEMO_NICHES } from '@/lib/er-demos';
 
 export type ResolvedSeo = {
@@ -82,6 +83,9 @@ export function resolveRouteSeo(route: string, companyNames: string[]): Resolved
 
   if (route === '/ai-search-visibility/[slug]') {
     return FPG_AEO_PAGES.map((page) => absolute(`/ai-search-visibility/${page.slug}`, page.title, page.description, false));
+  }
+  if (route === '/local-creator-booking/[city]') {
+    return CREATOR_CITY_PAGES.map((page) => absolute(creatorCityPath(page.slug), page.title, page.description, false));
   }
   if (route === '/blog/[slug]') {
     return BLOG_POSTS.map((post) => absolute(`/blog/${post.slug}`, post.metaTitle, post.description, false));

@@ -82,6 +82,9 @@ export default function TradesHubPage() {
             Draft search and social ads for your trade with the free <Link href="/local-ad-campaign-builder">local ad campaign builder</Link>. Copy only; nothing is published.
           </p>
           <p className={styles.fine}>
+            Score local creators for a trade or restaurant with the free <Link href="/local-creator-booking">local creator booking tool</Link>. Copy-only drafts; nothing is sent or booked.
+          </p>
+          <p className={styles.fine}>
             Looking for someone to answer the phone for your trade? The AI receptionist lives on <a href={ER_HOME}>Executive Receptionist</a>.
           </p>
         </section>

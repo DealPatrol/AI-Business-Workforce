@@ -1,0 +1,18 @@
+.tool { display: grid; gap: 22px; margin-top: 8px; }
+.panel { background: #fff; border: 1px solid #E6E2D6; border-radius: 16px; padding: 20px; display: grid; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.grid2 > * { min-width: 0; }
+.panel label { display: grid; gap: 6px; font-weight: 650; font-size: 15px; min-width: 0; }
+.panel input, .panel select, .panel textarea { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; min-height: 42px; border: 1px solid #D6DDD7; border-radius: 10px; padding: 8px 12px; font-size: 16px; font-family: inherit; }
+.panel textarea { min-height: 120px; resize: vertical; }
+.score { font-size: 22px; font-weight: 800; }
+.band { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #EEF2EE; color: #4E5E52; }
+.draft { white-space: pre-wrap; background: #F7F5EF; border-radius: 12px; padding: 14px; font-size: 15px; line-height: 1.5; }
+.tableWrap { overflow-x: auto; }
+.cards { display: none; gap: 12px; }
+@media (max-width: 720px) {
+  .tableWrap { display: none; }
+  .cards { display: grid; }
+}
+.muted { color: #4E5E52; font-size: 14px; margin: 0; }
+.rowActions { display: flex; flex-wrap: wrap; gap: 8px; }

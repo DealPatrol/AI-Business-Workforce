@@ -182,6 +182,26 @@ Optional monthly done-for-you work is display only and leads to the contact form
 `;
 }
 
+function localCreatorBooking() {
+  return `# Local creator booking
+
+Canonical page: ${ORIGIN}/local-creator-booking
+
+Free public tool. A restaurant or local trade can add Instagram, TikTok, or YouTube creators, or upload a CSV. The page scores fit from city, niche, and engagement numbers the visitor types, then writes a collaboration draft to copy. Processing and the collaboration dashboard stay in the visitor's browser.
+
+The tool does not scrape Instagram, TikTok, or YouTube, does not use a paid API, and does not send messages, posts, or bookings. It does not claim a creator network. A labeled SAMPLE DATASET uses fictional creators.
+
+Every draft reminds the creator to disclose a sponsored or gifted collaboration.
+
+City guides (search advice only, no real creator roster):
+- ${ORIGIN}/local-creator-booking/huntsville
+- ${ORIGIN}/local-creator-booking/birmingham
+- ${ORIGIN}/local-creator-booking/mobile
+
+Optional managed local creator collaborations: $399/mo display only. No checkout on this page. Inquiry uses the existing contact form. Existing prices on this site are unchanged.
+`;
+}
+
 function localAdCampaign() {
   return `# Local ad campaign builder
 
@@ -242,6 +262,7 @@ export const FPG_MARKDOWN_PAGES: Record<string, () => string | null> = {
   'ai-visibility-retainer': retainer,
   'search-console-action-plan': gscPlan,
   'local-ad-campaign-builder': localAdCampaign,
+  'local-creator-booking': localCreatorBooking,
   'ai-tools-for-local-businesses': aiTools,
   ...Object.fromEntries(FPG_COMPETITORS.map((c) => [c.slug, () => vs(c.slug)])),
 };

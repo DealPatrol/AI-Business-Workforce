@@ -81,7 +81,8 @@ export default function ReputationPage() {
         </div>
         <p>
           A reply writer also lives on this site if you want a draft before you open ReputationFlow.{' '}
-          <Link href="/agents/review-reply">Write a review reply</Link>.
+          <Link href="/agents/review-reply">Write a review reply</Link>. Local shops that want creator drafts instead of review requests can use the{' '}
+          <Link href="/local-creator-booking">local creator booking tool</Link>.
         </p>
         <section className={styles.faq}>
           {FAQS.map((faq) => (
