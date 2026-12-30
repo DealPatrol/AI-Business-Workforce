@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { RadarApp } from '@/components/fpg/RadarApp';
 import { ClosingCards, Crumbs, FaqList, JsonLd } from '@/components/fpg/Blocks';
 import { SuiteShell } from '@/components/suite/SuiteShell';
@@ -11,8 +12,8 @@ export const metadata = fpgMetadata(PATH);
 
 const FAQS = [
   {
-    q: 'Does the free teaser invent customer reviews?',
-    a: 'No. Quotes come from review text you paste, or from live Google Places reviews only when that lookup is configured. If neither source is available, the report says so and asks you to paste reviews.',
+    q: 'Does the free preview invent customer reviews?',
+    a: 'No. Quotes come from review text you paste, or from live Google Places reviews only when those reviews are available. If neither source is available, the report says so and asks you to paste reviews.',
   },
   {
     q: 'What is free, and what costs $29?',
@@ -49,18 +50,26 @@ export default function RadarPage() {
       <div className={styles.wrap}>
         <Crumbs items={crumbs} />
         <section className={styles.hero}>
-          <span className={styles.eyebrow}>Lead magnet · free teaser</span>
+          <span className={styles.eyebrow}>Free preview</span>
           <h1>Turn real customer reviews into Google posts and AI-search answers.</h1>
           <p className={styles.lede}>
             Paste public reviews, name your town and nearby competitors, and get the top 3 findings free. Unlock the full one-page report for the competitor gaps, 5 Google Business Profile posts, and 5 FAQ blocks written from that same customer language.
           </p>
+          <div className={styles.actions}>
+            <Link className={styles.primary} href="/#gap-report">
+              Get My Free Report
+            </Link>
+            <Link className={styles.secondary} href="/pricing">
+              See Services and Prices
+            </Link>
+          </div>
         </section>
         <RadarApp />
         <section className={styles.section}>
           <span className={styles.kicker}>Questions</span>
           <FaqList faqs={FAQS} />
         </section>
-        <ClosingCards heading="Start with the free teaser, or pick a monthly plan." />
+        <ClosingCards heading="Start with the free preview, or pick a monthly plan." />
       </div>
     </SuiteShell>
   );

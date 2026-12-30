@@ -24,7 +24,7 @@ const HOME_FAQS = [
   },
   {
     q: 'Where is the AI receptionist?',
-    a: 'Ava, the AI receptionist, lives at Executive Receptionist (executivereceptionist.com). Front Porch Growth links there instead of republishing that product.',
+    a: 'Ava, the AI receptionist, is available at Executive Receptionist (executivereceptionist.com).',
   },
   {
     q: 'What does a YardMailer postcard cost?',
@@ -122,29 +122,23 @@ export default function SuiteHomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, '\\u003c') }} />
       <div className={fpg.wrap}>
         <section className={fpg.hero} id="start">
-          <span className={fpg.eyebrow}>Front Porch Growth · Free AI Visibility Gap Report</span>
-          <h1>When someone asks AI who to call, is your shop one of the names?</h1>
+          <span className={fpg.eyebrow}>Front Porch Growth · Marketing for local trades</span>
+          <h1 className={fpg.homeTitle}>We help local trades get found on Google and in AI answers, get reviews, and catch missed calls.</h1>
           <p className={fpg.lede}>
             Get a free AI Visibility Gap Report. We ask ChatGPT, Google AI Overviews and Perplexity the questions your customers ask in your town,
             show you which shop they name instead, and list the 5 biggest gaps on one page. No card, no call required.
           </p>
           <div className={fpg.actions}>
             <Link className={fpg.primary} href="#gap-report">
-              Get my free Gap Report
+              Get My Free Report
             </Link>
-            <Link className={fpg.secondary} href="/are-you-the-answer">
-              See a sample audit
-            </Link>
-            <Link className={fpg.secondary} href="/ai-visibility">
-              Grade my site free
-            </Link>
-            <Link className={fpg.secondary} href="/radar">
-              Customer Voice Radar
+            <Link className={fpg.secondary} href="/pricing">
+              See Services and Prices
             </Link>
           </div>
           <p className={fpg.fine}>
             Want reviews and a busier Google profile instead? <a href="#plans">See the three plans from $79/mo</a>. Questions first? Call{' '}
-            <a href={FPG_PUBLIC_PHONE_HREF}>{FPG_PUBLIC_PHONE}</a>. Need the phone answered? That is our sister brand,{' '}
+            <a href={FPG_PUBLIC_PHONE_HREF}>{FPG_PUBLIC_PHONE}</a>. Need the phone answered? Meet Ava at{' '}
             <a href={ER_HOME}>Executive Receptionist</a>.
           </p>
         </section>
@@ -386,10 +380,10 @@ export default function SuiteHomePage() {
         </section>
 
         <section className={fpg.section} id="receptionist">
-          <span className={fpg.kicker}>Sister brand</span>
+          <span className={fpg.kicker}>AI receptionist</span>
           <h2 className={fpg.h2}>Missing calls? That is Executive Receptionist.</h2>
           <p className={fpg.body}>
-            The AI receptionist, Ava, has her own site with her own plans and demo. Front Porch Growth links there instead of repeating it here.
+            Ava, the AI receptionist, has her own website with plans and a demo.
           </p>
           <div className={fpg.actions}>
             <a className={fpg.secondary} href={ER_HOME}>

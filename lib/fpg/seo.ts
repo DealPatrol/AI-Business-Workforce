@@ -29,7 +29,7 @@ export const FPG_PAGE_SEO: Record<string, FpgPageSeo> = {
   '/radar': {
     title: 'Customer Voice & Competitor Radar | Front Porch Growth',
     description:
-      'Paste public reviews for a free teaser of praise and complaints. Unlock competitor gaps, 5 Google posts and 5 AI-search FAQs.',
+      'Paste public reviews for a free preview of praise and complaints. Unlock competitor gaps, 5 Google posts and 5 AI-search FAQs.',
   },
   '/ai-tools-for-local-businesses': {
     title: 'AI Tools for Local Businesses | Front Porch Growth',

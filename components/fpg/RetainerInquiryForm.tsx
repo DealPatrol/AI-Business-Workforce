@@ -56,7 +56,7 @@ export function RetainerInquiryForm() {
     return (
       <div className={styles.form} role="status">
         <p style={{ margin: 0, fontWeight: 700 }}>Got it. Cole will reply by email about the retainer.</p>
-        <p className={styles.formNote}>Nothing is billed from this form. The price on this page is a display price.</p>
+        <p className={styles.formNote}>Nothing is billed from this form. The price on this page is confirmed with you before anything is billed.</p>
       </div>
     );
   }
@@ -113,7 +113,7 @@ export function RetainerInquiryForm() {
           The form could not send right now. <a href={fallback}>Email the same details to {CONTACT}</a> instead.
         </p>
       ) : null}
-      <p className={styles.formNote}>No checkout on this page. We use these details only to reply about this offer.</p>
+      <p className={styles.formNote}>You will not be charged on this page. We use these details only to reply about this offer.</p>
     </form>
   );
 }

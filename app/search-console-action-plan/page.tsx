@@ -100,13 +100,13 @@ export default function SearchConsoleActionPlanPage() {
         </section>
 
         <section className={styles.section} id="done-for-you" aria-labelledby="dfy-title">
-          <span className={styles.eyebrow}>OPTIONAL · DISPLAY ONLY</span>
+          <span className={styles.eyebrow}>OPTIONAL</span>
           <h2 id="dfy-title">Monthly done-for-you plan</h2>
           <p>
             If you want Front Porch Growth to run this work each month, the related monthly package already on this site is the{' '}
-            <Link href="/ai-visibility-retainer">AI Visibility Retainer</Link> at {RETAINER_PRICE_LABEL} display only. That retainer tests
+            <Link href="/ai-visibility-retainer">AI Visibility Retainer</Link> at {RETAINER_PRICE_LABEL}. We confirm the price before anything is billed. That retainer tests
             50 questions on ChatGPT and Google AI answers, reports who gets cited, and compares progress. Existing prices are unchanged.
-            There is no checkout on this page.
+            You will not be charged on this page.
           </p>
           <p>
             <a className={styles.primary} href="#contact">

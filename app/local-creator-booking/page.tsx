@@ -31,7 +31,7 @@ export default function Page() {
         'Track status and post URLs in this browser. The sample list is fictional and labeled.',
       ]}
       faqs={CREATOR_FAQS}
-      next={{ href: '#managed-creators', label: 'See the display-only managed option' }}
+      next={{ href: '#managed-creators', label: 'See the managed option' }}
     >
       <p className={styles.fine}>
         Demand signal, not our result: TryNearby’s founder has reported more than $1M ARR with 225+ restaurants paying $399/mo for booked local food-creator visits. Those figures are company-reported. Front Porch Growth does not operate TryNearby and does not claim that network.
@@ -49,11 +49,10 @@ export default function Page() {
         </ul>
       </section>
       <section className={styles.section} id="managed-creators">
-        <span className={styles.kicker}>Optional · display only</span>
+        <span className={styles.kicker}>Optional</span>
         <h2 className={styles.h2}>Managed local creator collaborations</h2>
         <p className={styles.body}>
-          If you want Front Porch Growth to help run local creator collaborations each month, the display price is {CREATOR_MANAGED_PRICE_LABEL}. This is a
-          display-only price. There is no checkout on this page, and existing prices on this site are unchanged. Creator fees, meals, or gifts are
+          If you want Front Porch Growth to help run local creator collaborations each month, the price is {CREATOR_MANAGED_PRICE_LABEL}. We confirm the price with you before anything is billed. You will not be charged on this page. Creator fees, meals, or gifts are
           separate and are not collected here.
         </p>
         <p className={styles.body}>

@@ -53,7 +53,7 @@ export function GscPlanInquiryForm() {
     return (
       <div className={styles.form} role="status">
         <p style={{ margin: 0, fontWeight: 700 }}>Got it. Cole will reply by email about the monthly plan.</p>
-        <p className={styles.formNote}>Nothing is billed from this form. The monthly plan on this page is display only.</p>
+        <p className={styles.formNote}>Nothing is billed from this form. The monthly plan on this page is confirmed on a call before any invoice.</p>
       </div>
     );
   }
@@ -110,7 +110,7 @@ export function GscPlanInquiryForm() {
           The form could not send right now. <a href={fallback}>Email the same details to {CONTACT}</a> instead.
         </p>
       ) : null}
-      <p className={styles.formNote}>No checkout on this page. We use these details only to reply about this offer.</p>
+      <p className={styles.formNote}>You will not be charged on this page. We use these details only to reply about this offer.</p>
     </form>
   );
 }

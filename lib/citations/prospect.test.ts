@@ -211,6 +211,6 @@ describe('citation page wiring', () => {
     assert.match(home, /who-does-ai-cite/);
     assert.equal(page.includes('buy.stripe.com'), false);
     assert.equal(page.includes('stripe.com'), false);
-    assert.match(page, /display-only/i);
+    assert.match(page, /not charged until we confirm it with you/i);
   });
 });

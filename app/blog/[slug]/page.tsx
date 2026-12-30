@@ -6,6 +6,10 @@ import { BlogChrome } from '@/components/blog/BlogChrome';
 import { JsonLd } from '@/components/ava/JsonLd';
 import { getBlogFaqs } from '@/lib/blog/faqs';
 import { BLOG_POSTS, blogOrigin, blogPostUrl, blogSlugs, brandForSite, getBlogPost, readingMinutes } from '@/lib/blog';
+import { FPG_UNLISTED_BLOG_SLUGS } from '@/lib/blog/index';
+import { requestHost } from '@/lib/seo/request-host';
+import { isExecutiveReceptionistHost } from '@/lib/site-url';
+import fpg from '@/components/fpg/fpg.module.css';
 import '../blog.css';
 
 export const dynamic = 'force-dynamic';
@@ -47,7 +51,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const origin = blogOrigin(post.site);
   const brand = brandForSite(post.site);
   const faqs = getBlogFaqs(post.slug);
-  const related = BLOG_POSTS.filter((item) => item.slug !== post.slug && item.site === post.site);
+  const executiveHost = isExecutiveReceptionistHost(await requestHost());
+  const related = BLOG_POSTS.filter(
+    (item) =>
+      item.slug !== post.slug &&
+      item.site === post.site &&
+      (executiveHost || !(FPG_UNLISTED_BLOG_SLUGS as readonly string[]).includes(item.slug)),
+  );
   return (
     <BlogChrome site={post.site}>
       <JsonLd
@@ -119,11 +129,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <p>
             {post.site === 'er'
               ? 'Core is $397 a month for 300 AI minutes, then $0.35 a minute, with no setup fee. Month to month, cancel anytime.'
-              : 'Free, about 15 seconds, no card. Real checks only, and no ranking promises.'}
+              : 'Free, no card. Real checks only, and no ranking promises.'}
           </p>
-          <a className="blog-cta-btn" href={post.ctaUrl}>
-            {post.ctaLabel}
-          </a>
+          {post.site === 'er' || executiveHost ? (
+            <a className="blog-cta-btn" href={post.ctaUrl}>
+              {post.ctaLabel}
+            </a>
+          ) : (
+            <div className={fpg.actions}>
+              <Link className={fpg.primary} href="/#gap-report">Get My Free Report</Link>
+              <Link className={fpg.secondary} href="/pricing">See Services and Prices</Link>
+            </div>
+          )}
         </aside>
         {related.length > 0 ? (
           <section className="blog-related">

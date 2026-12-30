@@ -1,13 +1,14 @@
 import { ErDemoBar, ErLinkColumns } from '@/components/er/ErSite';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import fpg from '@/components/fpg/fpg.module.css';
 import type { BlogSite } from '@/lib/blog';
 import { SisterSites } from '@/components/seo/SisterSites';
 
 export function BlogChrome({ site, children }: { site: BlogSite; children: ReactNode }) {
   const er = site === 'er';
   return (
-    <div className="blog-page">
+    <div className={er ? "blog-page" : "blog-page blog-page-fpg"}>
       {er ? <ErDemoBar /> : null}
       <nav className="blog-nav" aria-label="Main">
         <Link className="blog-brand" href="/">
@@ -22,15 +23,21 @@ export function BlogChrome({ site, children }: { site: BlogSite; children: React
               Get Core
             </a>
           ) : (
-            <a className="blog-nav-cta" href="/ai-visibility?utm_source=blog&utm_medium=nav&utm_campaign=blog">
-              Grade my site free
-            </a>
+            <Link className="blog-nav-cta" href="/?utm_source=blog&utm_medium=nav&utm_campaign=blog#gap-report">
+              Get My Free Report
+            </Link>
           )}
         </div>
       </nav>
       {children}
       {er ? <ErLinkColumns /> : null}
       <footer className="blog-footer">
+        {!er ? (
+          <div className={fpg.actions}>
+            <Link className={fpg.primary} href="/#gap-report">Get My Free Report</Link>
+            <Link className={fpg.secondary} href="/pricing">See Services and Prices</Link>
+          </div>
+        ) : null}
         <p>
           <Link href="/">Home</Link>
           <Link href="/blog">Blog</Link>

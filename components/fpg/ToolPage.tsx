@@ -49,6 +49,14 @@ export function FpgToolPage(props: {
           <span className={styles.eyebrow}>Free tool</span>
           <h1>{props.h1}</h1>
           <p className={styles.lede}>{props.lede}</p>
+          <div className={styles.actions}>
+            <Link className={styles.primary} href="/#gap-report">
+              Get My Free Report
+            </Link>
+            <Link className={styles.secondary} href="/pricing">
+              See Services and Prices
+            </Link>
+          </div>
           {props.children}
         </section>
         <section className={styles.section}>
@@ -60,10 +68,14 @@ export function FpgToolPage(props: {
             ))}
           </ul>
           <div className={styles.actions}>
-            <Link className={styles.primary} href={props.next.href}>
-              {props.next.label}
+            <Link className={styles.primary} href="/#gap-report">
+              Get My Free Report
+            </Link>
+            <Link className={styles.secondary} href="/pricing">
+              See Services and Prices
             </Link>
           </div>
+          <p className={styles.fine}><Link href={props.next.href} style={{ textDecoration: "underline" }}> {props.next.label} </Link></p>
         </section>
         <section className={styles.section}>
           <span className={styles.kicker}>Questions</span>

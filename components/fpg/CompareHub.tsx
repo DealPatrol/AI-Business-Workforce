@@ -17,7 +17,7 @@ const FAQS = [
   },
   {
     q: 'Where are the AI receptionist comparisons?',
-    a: 'On Executive Receptionist, the sister site that sells the AI receptionist. Front Porch Growth does not republish receptionist pricing or comparisons.',
+    a: 'On Executive Receptionist, the sister site that sells the AI receptionist. You can find receptionist prices and comparisons on that website.',
   },
   {
     q: 'Is Front Porch Growth a replacement for ServiceTitan, Jobber or Housecall Pro?',
@@ -52,6 +52,14 @@ export function FpgCompareHub() {
             Honest side-by-sides for postcards, Google profile setup, AI search visibility and review requests. Every competitor price comes from
             their own page, checked {FPG_COMPARE_CHECKED_LABEL}, and each page says where the other option is the better pick.
           </p>
+          <div className={styles.actions}>
+            <Link className={styles.primary} href="/#gap-report">
+              Get My Free Report
+            </Link>
+            <Link className={styles.secondary} href="/pricing">
+              See Services and Prices
+            </Link>
+          </div>
         </section>
 
         <section className={styles.section}>

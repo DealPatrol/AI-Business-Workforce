@@ -54,13 +54,14 @@ export function FpgVsPage({ slug }: { slug: string }) {
           <h1>{c.h1}</h1>
           <p className={styles.lede}>{c.fit}</p>
           <div className={styles.actions}>
-            <Link className={styles.primary} href={c.ourHref}>
-              See {c.ourProduct}
+            <Link className={styles.primary} href="/#gap-report">
+              Get My Free Report
             </Link>
             <Link className={styles.secondary} href="/pricing">
-              All Front Porch Growth prices
+              See Services and Prices
             </Link>
           </div>
+          <p className={styles.fine}><Link href={c.ourHref} style={{ textDecoration: "underline" }}> See {c.ourProduct} </Link></p>
           <p className={styles.fine}>Prices checked {FPG_COMPARE_CHECKED_LABEL} from each company’s own page. No ratings or reviews are quoted for either side.</p>
         </section>
 

@@ -105,7 +105,7 @@ export function AnswerAuditForm({ source }: { source: string }) {
         <input id={`${id}-company-site`} name="company_site" tabIndex={-1} autoComplete="off" />
       </div>
       <button type="submit" className={styles.primary} disabled={state === 'sending'}>
-        {state === 'sending' ? 'Sending…' : 'Get your free “Are you the answer?” audit'}
+        {state === 'sending' ? 'Sending…' : 'Get My Free Report'}
       </button>
       {state === 'error' ? (
         <p className={styles.error} role="alert">

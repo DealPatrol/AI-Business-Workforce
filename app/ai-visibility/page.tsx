@@ -134,13 +134,14 @@ export default function AiVisibilityPage() {
               We show you where you stand in both, in plain words, and help you fix what is keeping you out.
             </p>
             <div className={styles.actions}>
-              <a className={styles.primary} href="#grader">
-                Grade my site free
-              </a>
-              <a className={styles.secondary} href="#pricing">
-                See plans
-              </a>
+              <Link className={styles.primary} href="/#gap-report">
+                Get My Free Report
+              </Link>
+              <Link className={styles.secondary} href="/pricing">
+                See Services and Prices
+              </Link>
             </div>
+            <p className={styles.fine}><a href="#grader" style={{ textDecoration: "underline" }}> Grade my site free </a></p>
             <p className={styles.fine}>Free check, no card. Real results only. No ranking promises.</p>
           </div>
 
@@ -340,13 +341,14 @@ export default function AiVisibilityPage() {
           <h2 id="closing-title">Start with a free look at where you stand.</h2>
           <p>Fifteen seconds, no card. You keep the report either way.</p>
           <div className={styles.actions}>
-            <a className={styles.primary} href="#grader">
-              Grade my site free
-            </a>
-            <Link className={styles.secondary} href="/google-profile">
-              Or fix my Google profile ($99)
+            <Link className={styles.primary} href="/#gap-report">
+              Get My Free Report
+            </Link>
+            <Link className={styles.secondary} href="/pricing">
+              See Services and Prices
             </Link>
           </div>
+          <p className={styles.fine}><a href="#grader" style={{ textDecoration: "underline" }}> Grade my site free </a> {' · '} <Link href="/google-profile" style={{ textDecoration: "underline" }}> Or fix my Google profile ($99) </Link></p>
         </section>
       </main>
     </SuiteShell>

@@ -13,7 +13,7 @@ export const RETAINER_MINIMUM_LABEL = '3-month minimum';
 
 export const RETAINER_PAGE_TITLE = 'AI Visibility Retainer | Front Porch Growth';
 export const RETAINER_PAGE_DESCRIPTION =
-  'Monthly retainer: 50-question ChatGPT and Google AI test, citation report, directory fixes, and progress comparison. $2,000/mo display only.';
+  'Monthly retainer: 50-question ChatGPT and Google AI test, citation report, directory fixes, and progress comparison. $2,000/mo. Contact us to get started.';
 
 export const RETAINER_INTEREST = `Ask about the AI visibility retainer (${RETAINER_LEAD_SOURCE})`;
 
@@ -47,11 +47,11 @@ export const RETAINER_REDDIT_BODY =
 export const RETAINER_FAQS: Array<{ q: string; a: string }> = [
   {
     q: 'What does the monthly retainer include?',
-    a: 'Each month: a visibility test across 50 questions on ChatGPT and Google AI answers, a report on who gets cited, citation and directory fixes, and a monthly progress comparison. The $2,000/mo figure is a display price. There is no checkout on this page.',
+    a: 'Each month: a visibility test across 50 questions on ChatGPT and Google AI answers, a report on who gets cited, citation and directory fixes, and a monthly progress comparison. The $2,000/mo figure is confirmed with you before anything is billed. You will not be charged on this page.',
   },
   {
     q: 'Is the 3-month minimum charged here?',
-    a: 'No. The 3-month minimum is noted for display only. Nothing is billed from this page. Scope and term are confirmed on a call before any invoice.',
+    a: 'No. The 3-month minimum is to be confirmed before any invoice. Nothing is billed from this page. Scope and term are confirmed on a call before any invoice.',
   },
   {
     q: 'How is this different from AI Search Visibility plans and the SaaS offer?',

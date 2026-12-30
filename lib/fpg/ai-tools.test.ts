@@ -118,7 +118,7 @@ describe('AI tools directory wiring', () => {
     assert.match(page, /\/ai-search-for-saas/);
     assert.equal(page.includes('buy.stripe.com'), false);
     assert.equal(page.includes('stripe.com'), false);
-    assert.match(page, /no checkout/i);
+    assert.match(page, /You will not be charged on this page/);
     assert.equal(AI_TOOLS_FEATURED_PRICE_LABEL, '$4.99');
     assert.equal(AI_TOOLS_SPONSOR_PRICE_LABEL, '$10/week');
     const submitRoute = readFileSync(path.join(root, 'app/api/fpg/ai-tools-submit/route.ts'), 'utf8');
@@ -139,6 +139,6 @@ describe('AI tools directory wiring', () => {
       assert.match(source, /ai-tools-for-local-businesses/);
     }
     assert.match(cite, /does not query ChatGPT, Perplexity, or Google AI/);
-    assert.match(saas, /No checkout on this page/);
+    assert.match(saas, /You will not be charged on this page/);
   });
 });

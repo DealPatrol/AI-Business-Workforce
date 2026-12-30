@@ -32,11 +32,10 @@ export default function Page() {
     >
       <LocalAdCampaignBuilder />
       <section className={styles.section} id="managed-ads">
-        <span className={styles.kicker}>Optional · display only</span>
+        <span className={styles.kicker}>Optional</span>
         <h2 className={styles.h2}>Managed monthly ads</h2>
         <p className={styles.body}>
-          If you want Front Porch Growth to write and manage local ads each month, the display price is {LOCAL_AD_MANAGED_PRICE_LABEL}. This is a
-          display-only price. There is no checkout on this page, and existing prices on this site are unchanged. Ad spend paid to Google or Meta is
+          If you want Front Porch Growth to write and manage local ads each month, the price is {LOCAL_AD_MANAGED_PRICE_LABEL}. We confirm the price with you before anything is billed. You will not be charged on this page. Ad spend paid to Google or Meta is
           separate and is not collected here.
         </p>
         <p className={styles.body}>

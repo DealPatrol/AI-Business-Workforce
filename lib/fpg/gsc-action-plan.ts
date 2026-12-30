@@ -520,6 +520,6 @@ export const GSC_PLAN_FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: 'Does the monthly done-for-you plan check out here?',
-    a: 'No. The monthly plan is display only. Use the contact form on this page or read the AI Visibility Retainer. Existing prices and checkout on other pages are unchanged.',
+    a: 'No. The monthly plan is confirmed on a call before any invoice. Use the contact form on this page or read the AI Visibility Retainer. Existing prices and checkout on other pages are unchanged.',
   },
 ];

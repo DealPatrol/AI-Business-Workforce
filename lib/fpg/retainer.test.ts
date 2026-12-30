@@ -76,7 +76,7 @@ describe('AI visibility retainer wiring', () => {
     assert.equal(service?.label, 'AI Visibility Retainer');
     const row = fpgPriceRowsData().find((item) => item.href === RETAINER_PATH);
     assert.equal(row?.price, RETAINER_PRICE_LABEL);
-    assert.match(row?.billing ?? '', /no checkout/i);
+    assert.match(row?.billing ?? '', /confirmed before any invoice/i);
     const paths = frontPorchGrowthSitemap('https://frontporchgrowth.com', new Date('2026-12-23T00:00:00.000Z')).map(
       (item) => new URL(item.url).pathname,
     );
@@ -98,7 +98,7 @@ describe('AI visibility retainer wiring', () => {
     assert.match(offer, /Nothing is posted without approval/);
     assert.equal(page.includes('buy.stripe.com'), false);
     assert.equal(page.includes('stripe.com'), false);
-    assert.match(page, /No checkout on this page/);
+    assert.match(page, /You will not be charged on this page/);
   });
 
   it('cross-links the retainer from the AEO pages without changing those live prices', () => {

@@ -77,8 +77,7 @@ function AboutBody({ er }: { er: boolean }) {
           </p>
           <p>
             The AI receptionist named Ava lives on the sister site{' '}
-            <a href="https://executivereceptionist.com">Executive Receptionist</a>. Front Porch Growth links there
-            instead of republishing that product.
+            <a href="https://executivereceptionist.com">Executive Receptionist</a>. You can learn more about Ava on that website.
           </p>
         </>
       )}

@@ -38,11 +38,11 @@ export const SAAS_FIXES_SHIPPED = [
 export const SAAS_FAQS: Array<{ q: string; a: string }> = [
   {
     q: 'What is the difference between the free sample and the $1,000 report?',
-    a: 'The free sample scores public on-site signals from your homepage, robots.txt, sitemap.xml, and llms.txt. It does not ask ChatGPT, Perplexity, Claude, or Google whether they cite you. The $1,000 AI Visibility Report is a written review we prepare after you book a call. Both prices on this page are display prices. Nothing is charged here.',
+    a: 'The free sample scores public on-site signals from your homepage, robots.txt, sitemap.xml, and llms.txt. It does not ask ChatGPT, Perplexity, Claude, or Google whether they cite you. The $1,000 AI Visibility Report is a written review we prepare after you book a call. Both prices on this page are confirmed with you before anything is billed. Nothing is charged here.',
   },
   {
     q: 'What does the monthly plan actually ship?',
-    a: 'AI Search Engineering is $2,000 a month, display price. While the plan is active, SEO and AEO fixes ship as pull requests to your GitHub repository, on a daily cadence. The work covers schema, llms.txt, comparison and alternatives pages, FAQ content, internal links, metadata, and the sitemap. You review and merge each pull request. We do not push straight to your default branch.',
+    a: 'AI Search Engineering is $2,000 a month. While the plan is active, SEO and AEO fixes ship as pull requests to your GitHub repository, on a daily cadence. The work covers schema, llms.txt, comparison and alternatives pages, FAQ content, internal links, metadata, and the sitemap. You review and merge each pull request. We do not push straight to your default branch.',
   },
   {
     q: 'Will this get our product cited in ChatGPT?',
@@ -54,7 +54,7 @@ export const SAAS_FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: 'Is $1,000 or $2,000 charged on this page?',
-    a: 'No. Those are display prices so you can see the offer before a call. There is no checkout and no Stripe product for this offer. Book a call or request the full report and we confirm scope before any invoice.',
+    a: 'No. These prices show you the offer before a call. You will not be charged on this page. Book a call or request the full report and we confirm scope before any invoice.',
   },
   {
     q: 'Do you have case studies for this offer?',

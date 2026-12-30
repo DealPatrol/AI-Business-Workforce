@@ -42,6 +42,14 @@ export default function TradesHubPage() {
             Each page shows what Front Porch Growth does for that kind of shop: postcards with a concept for the homeowner’s own property, a cleaned-up
             Google profile, honest review requests, and AI search visibility starting with roofers.
           </p>
+          <div className={styles.actions}>
+            <Link className={styles.primary} href="/#gap-report">
+              Get My Free Report
+            </Link>
+            <Link className={styles.secondary} href="/pricing">
+              See Services and Prices
+            </Link>
+          </div>
         </section>
 
         <section className={styles.section}>

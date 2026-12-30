@@ -273,8 +273,8 @@ describe('local ad campaign page copy and wiring', () => {
 
   it('keeps managed ads display-only, with no checkout, and points at the existing contact page', () => {
     const page = readFileSync(path.join(root, 'app/local-ad-campaign-builder/page.tsx'), 'utf8');
-    assert.match(page, /display-only|display only/i);
-    assert.match(page, /no checkout/i);
+    assert.match(page, /We confirm the price with you before anything is billed/i);
+    assert.match(page, /You will not be charged on this page/i);
     assert.match(page, new RegExp(LOCAL_AD_CONTACT_PATH));
     assert.equal(page.includes('buy.stripe.com'), false);
     assert.equal(page.includes('stripe.com'), false);

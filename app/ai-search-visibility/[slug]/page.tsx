@@ -137,13 +137,14 @@ export default async function AiSearchVisibilityGuidePage({ params }: Props) {
             <h1 id="hero-title">{page.h1}</h1>
             <p className={styles.lede}>{page.directAnswer}</p>
             <div className={styles.actions}>
-              <a className={styles.primary} href="#gap-report">
-                Request my free Gap Report
-              </a>
-              <Link className={styles.secondary} href="/ai-visibility">
-                Or grade my site free
+              <Link className={styles.primary} href="#gap-report">
+                Get My Free Report
+              </Link>
+              <Link className={styles.secondary} href="/pricing">
+                See Services and Prices
               </Link>
             </div>
+            <p className={styles.fine}><Link href="/ai-visibility" style={{ textDecoration: "underline" }}> Or grade my site free </Link></p>
             <p className={styles.fine}>
               <Link href={HUB}>AI search visibility</Link> by Front Porch Growth, Hanceville, Alabama. Observations dated {AEO_CHECKED_LABEL}.
             </p>
@@ -286,11 +287,11 @@ export default async function AiSearchVisibilityGuidePage({ params }: Props) {
           <h2 id="closing-title">See who AI names in your town, and what it would take to add you.</h2>
           <p>Send your business name, website and town. Cole Collins, Front Porch Growth, Hanceville, Alabama. {FPG_PUBLIC_PHONE}.</p>
           <div className={styles.actions}>
-            <a className={styles.primary} href="#gap-report">
-              Request my free Gap Report
-            </a>
-            <Link className={styles.secondary} href={HUB}>
-              See plans
+            <Link className={styles.primary} href="#gap-report">
+              Get My Free Report
+            </Link>
+            <Link className={styles.secondary} href="/pricing">
+              See Services and Prices
             </Link>
           </div>
         </section>

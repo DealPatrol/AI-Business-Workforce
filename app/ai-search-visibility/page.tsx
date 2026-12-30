@@ -218,7 +218,6 @@ function jsonLd() {
 
 type PageProps = { searchParams: Promise<{ paid?: string | string[]; setup?: string | string[]; offer?: string | string[] }> };
 
-const FREE_REPORT_HREF = '/are-you-the-answer';
 
 const HOW_WE_CHECK = [
   { title: 'We ask the real tools', body: 'We ask ChatGPT and Google’s AI Overview the questions your customers ask.' },
@@ -233,8 +232,11 @@ function FreeReportCta({ id, eyebrow, heading, body }: { id: string; eyebrow: st
       <h2 id={id}>{heading}</h2>
       <p>{body}</p>
       <div className={styles.actions}>
-        <Link className={styles.primary} href={FREE_REPORT_HREF}>
-          Get my free “Are You the Answer?” report
+        <Link className={styles.primary} href="#gap-report">
+          Get My Free Report
+        </Link>
+        <Link className={styles.secondary} href="/pricing">
+          See Services and Prices
         </Link>
       </div>
       <p className={styles.fine}>Free, one page, no card. You’ll enter your business name, contact, website, towns served and trade.</p>
@@ -271,14 +273,11 @@ export default async function AiSearchVisibilityPage({ searchParams }: PageProps
             </p>
             <div className={styles.actions}>
               <a className={styles.primary} href="?offer=ai-visibility-snapshot#gap-report">
-                Get your free AI Visibility Snapshot
+                Get My Free Report
               </a>
-              <a className={styles.secondary} href="#gap-report">
-                Request my free Gap Report
-              </a>
-              <a className={styles.secondary} href="#pricing">
-                See plans
-              </a>
+              <Link className={styles.secondary} href="/pricing">
+                See Services and Prices
+              </Link>
             </div>
             <p className={styles.fine}>
               Free report, no card. We guarantee the work and the schedule, not an AI answer. A plain report every Friday, or that month is free.
@@ -523,13 +522,14 @@ export default async function AiSearchVisibilityPage({ searchParams }: PageProps
           <h2 id="closing-title">See who AI names in your town, and what it would take to add you.</h2>
           <p>Send your business name, website and town. Cole Collins, Front Porch Growth, Hanceville, Alabama.</p>
           <div className={styles.actions}>
-            <a className={styles.primary} href="#gap-report">
-              Request my free Gap Report
-            </a>
-            <Link className={styles.secondary} href="/ai-visibility">
-              Or grade my site free
+            <Link className={styles.primary} href="#gap-report">
+              Get My Free Report
+            </Link>
+            <Link className={styles.secondary} href="/pricing">
+              See Services and Prices
             </Link>
           </div>
+          <p className={styles.fine}><Link href="/ai-visibility" style={{ textDecoration: "underline" }}> Or grade my site free </Link></p>
         </section>
       </main>
     </SuiteShell>

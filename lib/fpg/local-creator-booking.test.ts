@@ -188,8 +188,8 @@ describe('local creator booking page copy and wiring', () => {
   it('keeps managed collaborations display-only and reuses the working gap-report form', () => {
     const page = readFileSync(path.join(root, 'app/local-creator-booking/page.tsx'), 'utf8');
     const form = readFileSync(path.join(root, 'components/fpg/LocalCreatorInquiryForm.tsx'), 'utf8');
-    assert.match(page, /display-only|display only/i);
-    assert.match(page, /no checkout/i);
+    assert.match(page, /We confirm the price with you before anything is billed/i);
+    assert.match(page, /You will not be charged on this page/i);
     assert.equal(page.includes('buy.stripe.com'), false);
     assert.equal(page.includes('stripe.com'), false);
     assert.equal(CREATOR_MANAGED_PRICE_LABEL, '$399/mo');
