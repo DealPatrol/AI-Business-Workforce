@@ -267,6 +267,9 @@ export default async function AiSearchVisibilityGuidePage({ params }: Props) {
             <li>
               <Link href="/ai-visibility-retainer">AI Visibility Retainer</Link>
             </li>
+            <li>
+              <Link href="/local-creator-booking">Local creator booking tool</Link>
+            </li>
           </ul>
         </section>
 

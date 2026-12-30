@@ -42,8 +42,8 @@ export default function Page() {
         <p className={styles.body}>
           Ask on the existing <Link href="/about">About</Link> page, call{' '}
           <a href={FPG_PUBLIC_PHONE_HREF}>{FPG_PUBLIC_PHONE}</a>, or email <a href={`mailto:${FPG_PUBLIC_EMAIL}`}>{FPG_PUBLIC_EMAIL}</a>. Related:{' '}
-          <Link href="/agents/job-ad">job and ad writer</Link>, <Link href="/google-profile">Google Business Profile setup</Link>, and{' '}
-          <Link href="/trades">industries</Link>.
+          <Link href="/agents/job-ad">job and ad writer</Link>, <Link href="/google-profile">Google Business Profile setup</Link>,{' '}
+          <Link href="/local-creator-booking">local creator booking</Link>, and <Link href="/trades">industries</Link>.
         </p>
       </section>
     </FpgToolPage>

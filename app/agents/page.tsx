@@ -52,6 +52,10 @@ export default function AgentsPage() {
           For a full local campaign with Google character limits, keywords, and an A/B plan, use the{' '}
           <Link href="/local-ad-campaign-builder">local ad campaign builder</Link>. It runs on templates in the browser and does not need the AI key.
         </p>
+        <p>
+          To score local creators and copy collaboration drafts, use the{' '}
+          <Link href="/local-creator-booking">local creator booking tool</Link>. Nothing is sent or booked.
+        </p>
         <div className={styles.grid}>
           {AGENTS.map((agent) => (
             <article className={styles.card} key={agent.id}>

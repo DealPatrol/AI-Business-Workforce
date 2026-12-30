@@ -76,6 +76,11 @@ export const FPG_PAGE_SEO: Record<string, FpgPageSeo> = {
     description:
       'Type your business, city, service, offer, and audience. Copy Google search ads, Facebook ads, keywords, and an A/B plan. Free.',
   },
+  '/local-creator-booking': {
+    title: 'Local Creator Booking Tool | Front Porch Growth',
+    description:
+      'Score local Instagram, TikTok, and YouTube creators for a restaurant or trade. Copy collab drafts. Free, in your browser.',
+  },
   '/chrome-extension': {
     title: 'Are you the answer? extension | Front Porch Growth',
     description:
@@ -132,6 +137,10 @@ export const FPG_EXTRA_INDEX_PATHS: string[] = [
   '/free-tools/top-3-calculator',
   '/search-console-action-plan',
   '/local-ad-campaign-builder',
+  '/local-creator-booking',
+  '/local-creator-booking/huntsville',
+  '/local-creator-booking/birmingham',
+  '/local-creator-booking/mobile',
   '/chrome-extension',
   '/chrome-extension/privacy',
   ...FPG_COMPETITORS.map((c) => `/compare/${c.slug}`),

@@ -32,6 +32,10 @@ ${aeo}
 ### Local ad campaign builder
 - [Local ad campaign builder](${ORIGIN}/local-ad-campaign-builder): free. Type business name, city, service, offer, and audience. Copy Google search ads within character limits, Facebook and Instagram ads, keywords, negative keywords, and an A/B plan. Uses only facts you type. Sample demo is labeled. Does not publish ads or connect to ad accounts. Managed monthly ads $500/mo display only, no checkout. Ask on ${ORIGIN}/about. Markdown: ${ORIGIN}/fpg-md/local-ad-campaign-builder.md
 
+### Local creator booking
+- [Local creator booking](${ORIGIN}/local-creator-booking): free. Add or upload a CSV of local Instagram, TikTok, or YouTube creators, score fit from city, niche, and engagement, and copy collaboration drafts that remind creators to disclose sponsored posts. Browser storage only. Does not scrape those platforms, send messages, or book anyone. Sample dataset is fictional and labeled. Managed collaborations $399/mo display only, no checkout. Inquiry uses the existing contact form. Markdown: ${ORIGIN}/fpg-md/local-creator-booking.md
+- City guides: [Huntsville](${ORIGIN}/local-creator-booking/huntsville), [Birmingham](${ORIGIN}/local-creator-booking/birmingham), [Mobile](${ORIGIN}/local-creator-booking/mobile). Search advice only; no real creator roster.
+
 ### AI visibility retainer
 - [AI Visibility Retainer](${ORIGIN}/ai-visibility-retainer): display price only, no checkout on the page. $2,000/mo fixed monthly package with a 3-month minimum noted for display only. Each month: 50 questions on ChatGPT and Google AI answers, a report on who gets cited, citation and directory fixes, and a monthly progress comparison. Ask about the month-one guarantee; terms are subject to agreement. Reddit mentions tier: research and drafted replies; nothing is posted without approval. Markdown: ${ORIGIN}/fpg-md/ai-visibility-retainer.md
 

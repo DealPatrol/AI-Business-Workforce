@@ -112,6 +112,10 @@ export default function GoogleProfilePage() {
           Need search ads that match the same city and services? Draft them with the free{' '}
           <Link href="/local-ad-campaign-builder">local ad campaign builder</Link>. Copy only; nothing is published.
         </p>
+        <p>
+          Tracking local creators for a restaurant or trade? Score a list you found yourself with the free{' '}
+          <Link href="/local-creator-booking">local creator booking tool</Link>. Copy-only drafts; nothing is sent.
+        </p>
         <h2>Questions</h2>
         <section className={styles.faq}>
           {FAQS.map((faq) => (
