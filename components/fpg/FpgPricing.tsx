@@ -32,9 +32,9 @@ export function FpgPricingTop({ planThanks }: { planThanks?: string | null } = {
           <Link className={fpg.primary} href="/#gap-report">
             Get My Free Report
           </Link>
-          <Link className={fpg.secondary} href="/pricing">
-            See Services and Prices
-          </Link>
+          <a className={fpg.secondary} href="#front-porch-growth-prices">
+            View All Prices
+          </a>
         </div>
         <p className={fpg.fine}>
           <Link href="/free-tools/postcard-cost-calculator">Price a postcard run</Link> · <Link href="/compare">Compare with alternatives</Link>

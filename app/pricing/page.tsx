@@ -134,7 +134,7 @@ export default async function PricingPage({ searchParams }: { searchParams?: Pro
   // Front Porch Growth: its own services only. The Executive Receptionist plans are not republished here;
   // #plans is kept as an anchor so older /pricing#plans links still land on the sister-brand pointer.
   return (
-    <SuiteShell>
+    <SuiteShell onPricingPage>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }} />
       <FpgPricingTop planThanks={planThanks} />
     </SuiteShell>

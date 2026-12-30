@@ -13,11 +13,13 @@ export function SuiteShell({
   footerMeta,
   showSisterSites = true,
   executive = false,
+  onPricingPage = false,
 }: {
   children: ReactNode;
   footerMeta?: ReactNode;
   showSisterSites?: boolean;
   executive?: boolean;
+  onPricingPage?: boolean;
 }) {
   const columns = fpgFooterColumns();
   return (
@@ -61,9 +63,15 @@ export function SuiteShell({
             <Link className={fpg.primary} href="/#gap-report">
               Get My Free Report
             </Link>
-            <Link className={fpg.secondary} href="/pricing">
-              See Services and Prices
-            </Link>
+            {onPricingPage ? (
+              <a className={fpg.secondary} href="#front-porch-growth-prices">
+                View All Prices
+              </a>
+            ) : (
+              <Link className={fpg.secondary} href="/pricing">
+                See Services and Prices
+              </Link>
+            )}
           </div>
         ) : null}
         <div className={fpg.footCols}>

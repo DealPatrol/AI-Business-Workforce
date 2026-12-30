@@ -57,3 +57,5 @@ a.card:hover { border-color: #4E5E52; }
 @media (max-width: 640px) {
   .hero h1.homeTitle { font-size: 32px; }
 }
+
+.wrap section#front-porch-growth-prices { scroll-margin-top: 12px; }
