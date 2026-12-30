@@ -415,7 +415,7 @@ export function platformFromUrl(value: string): CreatorPlatform | null {
   if (text.includes('instagram.com')) return 'instagram';
   if (text.includes('tiktok.com')) return 'tiktok';
   if (text.includes('youtube.com') || text.includes('youtu.be')) return 'youtube';
-  return parsePlatform(value);
+  return null;
 }
 
 function parseCount(value: string): number | null {
@@ -475,8 +475,7 @@ export function parseCreatorInput(input: CreatorInput): { ok: true; creator: Cre
   const rawHandle = String(input.handle ?? '');
   const handle = normalizeHandle(rawHandle);
   if (!handle) return { ok: false, error: 'Enter a creator handle.' };
-  const platform =
-    platformFromUrl(rawHandle) ?? platformFromUrl(String(input.platform ?? '')) ?? parsePlatform(String(input.platform ?? ''));
+  const platform = platformFromUrl(rawHandle) ?? parsePlatform(String(input.platform ?? ''));
   if (!platform) return { ok: false, error: 'Pick Instagram, TikTok, or YouTube.' };
   const followers = countOrNull(input.followers);
   return {
@@ -586,7 +585,8 @@ function locationScore(businessCity: string, creatorCity: string): { points: num
 
 function nicheHas(text: string, word: string) {
   const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  if (word.includes(' ') || word.length <= 4) return new RegExp(`\\b${escaped}\\b`, 'i').test(text);
+  if (word.includes(' ')) return new RegExp(`\\b${escaped}\\b`, 'i').test(text);
+  if (word.length <= 4) return new RegExp(`\\b${escaped}(?:s|es|ie|ies|ing|er|ers|y)?\\b`, 'i').test(text);
   return new RegExp(`\\b${escaped}`, 'i').test(text);
 }
 

@@ -102,6 +102,11 @@ describe('local creator booking scoring and drafts', () => {
     if (!pasted.ok) return;
     assert.equal(pasted.creator.platform, 'tiktok');
     assert.equal(pasted.creator.handle, 'demo.eats');
+    const named = parseCreatorInput({ handle: 'instant.eats', platform: 'tiktok', city: 'Huntsville', niche: 'food' });
+    assert.equal(named.ok, true);
+    if (!named.ok) return;
+    assert.equal(named.creator.platform, 'tiktok');
+    assert.equal(named.creator.handle, 'instant.eats');
     const mixed = parseCreatorInput({ handle: '@LocalEats', platform: 'instagram', city: 'Huntsville', niche: 'food' });
     assert.equal(mixed.ok, true);
     if (!mixed.ok) return;
@@ -117,6 +122,12 @@ describe('local creator booking scoring and drafts', () => {
     assert.ok(scoreCreator(SAMPLE_BUSINESS, weather.creator).nichePoints < 28);
     assert.ok(scoreCreator(SAMPLE_BUSINESS, barber.creator).nichePoints < 28);
     assert.ok(scoreCreator(SAMPLE_BUSINESS, street.creator).nichePoints >= 28);
+    const foodie = parseCreatorInput({ handle: 'plates', platform: 'instagram', city: 'Huntsville', niche: 'foodie tacos cafes bars' });
+    const roofing = parseCreatorInput({ handle: 'roofs', platform: 'youtube', city: 'Huntsville', niche: 'roofing' });
+    assert.equal(foodie.ok && roofing.ok, true);
+    if (!foodie.ok || !roofing.ok) return;
+    assert.ok(scoreCreator(SAMPLE_BUSINESS, foodie.creator).nichePoints >= 28);
+    assert.ok(scoreCreator({ ...SAMPLE_BUSINESS, kind: 'trade', niche: 'roofing' }, roofing.creator).nichePoints >= 28);
     const tradeBiz = { ...SAMPLE_BUSINESS, kind: 'trade' as const, niche: 'HVAC' };
     assert.ok(scoreCreator(tradeBiz, street.creator).nichePoints < 28);
     const mobile = { ...SAMPLE_BUSINESS, city: 'Mobile', niche: 'seafood' };
