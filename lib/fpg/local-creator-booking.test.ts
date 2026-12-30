@@ -16,8 +16,10 @@ import {
   SAMPLE_CSV,
   draftOffer,
   findCreatorLinks,
+  normalizeHandle,
   parseCreatorsCsv,
   parseCreatorInput,
+  safeHttpUrl,
   sampleScoredCreators,
   sanitizeWorkspace,
   scoreCreator,
@@ -89,6 +91,57 @@ describe('local creator booking scoring and drafts', () => {
     assert.equal(clean.creators[0]?.handle.includes('<'), false);
     assert.equal(clean.collabs[0]?.status, 'posted');
     assert.equal(clean.collabs[0]?.postUrl, '');
+  });
+
+  it('keeps YouTube channel URLs distinct, infers platform from a pasted URL, and ignores handle case', () => {
+    assert.equal(normalizeHandle('https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv'), 'UCabcdefghijklmnopqrstuv');
+    assert.equal(normalizeHandle('https://www.youtube.com/c/SampleGulfTable'), 'samplegulftable');
+    assert.notEqual(normalizeHandle('https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv'), 'channel');
+    const pasted = parseCreatorInput({ handle: 'https://www.tiktok.com/@Demo.Eats', platform: 'instagram' });
+    assert.equal(pasted.ok, true);
+    if (!pasted.ok) return;
+    assert.equal(pasted.creator.platform, 'tiktok');
+    assert.equal(pasted.creator.handle, 'demo.eats');
+    const mixed = parseCreatorInput({ handle: '@LocalEats', platform: 'instagram', city: 'Huntsville', niche: 'food' });
+    assert.equal(mixed.ok, true);
+    if (!mixed.ok) return;
+    assert.equal(mixed.creator.handle, 'localeats');
+  });
+
+  it('does not treat weather, barber, or street as food or tree niches, and scores county and city-in-location correctly', () => {
+    const weather = parseCreatorInput({ handle: 'wx', platform: 'instagram', city: 'Huntsville', niche: 'weather' });
+    const barber = parseCreatorInput({ handle: 'cuts', platform: 'instagram', city: 'Huntsville', niche: 'barber' });
+    const street = parseCreatorInput({ handle: 'roads', platform: 'youtube', city: 'Huntsville', niche: 'street food' });
+    assert.equal(weather.ok && barber.ok && street.ok, true);
+    if (!weather.ok || !barber.ok || !street.ok) return;
+    assert.ok(scoreCreator(SAMPLE_BUSINESS, weather.creator).nichePoints < 28);
+    assert.ok(scoreCreator(SAMPLE_BUSINESS, barber.creator).nichePoints < 28);
+    assert.ok(scoreCreator(SAMPLE_BUSINESS, street.creator).nichePoints >= 28);
+    const tradeBiz = { ...SAMPLE_BUSINESS, kind: 'trade' as const, niche: 'HVAC' };
+    assert.ok(scoreCreator(tradeBiz, street.creator).nichePoints < 28);
+    const mobile = { ...SAMPLE_BUSINESS, city: 'Mobile', niche: 'seafood' };
+    const county = parseCreatorInput({ handle: 'gulf', platform: 'youtube', city: 'Baldwin County', niche: 'seafood vlogs' });
+    assert.equal(county.ok, true);
+    if (!county.ok) return;
+    assert.equal(scoreCreator(mobile, county.creator).locationPoints, 28);
+    const greater = parseCreatorInput({ handle: 'hsv', platform: 'instagram', city: 'Greater Huntsville, AL', niche: 'food' });
+    assert.equal(greater.ok, true);
+    if (!greater.ok) return;
+    assert.equal(scoreCreator({ ...SAMPLE_BUSINESS, city: 'Huntsville, AL' }, greater.creator).locationPoints, 32);
+  });
+
+  it('encodes YouTube searches, keeps scheme-less post URLs, and reports CSV truncation', () => {
+    const links = findCreatorLinks('Huntsville', 'BBQ & wings', 'restaurant');
+    assert.match(links[2]!.href, /search_query=Huntsville%20BBQ%20%26%20wings/);
+    assert.equal(safeHttpUrl('instagram.com/p/abc'), 'https://instagram.com/p/abc');
+    assert.equal(safeHttpUrl('javascript:alert(1)'), '');
+    const rows = ['handle,platform,city,niche'];
+    for (let i = 0; i < 205; i += 1) rows.push(`creator${i},instagram,Huntsville,food`);
+    const parsed = parseCreatorsCsv(rows.join('\n'));
+    assert.equal(parsed.ok, true);
+    if (!parsed.ok) return;
+    assert.equal(parsed.creators.length, 200);
+    assert.equal(parsed.truncated, 5);
   });
 });
 

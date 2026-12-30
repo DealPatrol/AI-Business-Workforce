@@ -5,10 +5,12 @@ import styles from '@/components/fpg/fpg.module.css';
 import tool from '@/components/fpg/local-creator.module.css';
 import {
   COLLAB_STATUSES,
+  CREATOR_CSV_ROW_CAP,
   CREATOR_STORAGE_KEY,
   SAMPLE_BUSINESS,
   SAMPLE_CREATORS,
   SAMPLE_CSV,
+  capCreators,
   collabFromCreator,
   creatorsToCsv,
   draftOffer,
@@ -19,6 +21,7 @@ import {
   parseCreatorInput,
   parseCreatorsCsv,
   safeHttpUrl,
+  sameCreator,
   sanitizeWorkspace,
   scoreCreators,
   workspaceToJson,
@@ -145,10 +148,15 @@ export function LocalCreatorBooking() {
     }
     setError('');
     setSampleOn(false);
+    const already = workspace.creators.some((row) => sameCreator(row, parsed.creator));
+    if (!already && workspace.creators.length >= CREATOR_CSV_ROW_CAP) {
+      setError(`This browser list is capped at ${CREATOR_CSV_ROW_CAP} creators. Remove one before adding another.`);
+      return;
+    }
     setWorkspace((current) => ({
       ...current,
       business,
-      creators: [...current.creators.filter((row) => row.handle !== parsed.creator.handle || row.platform !== parsed.creator.platform), parsed.creator],
+      creators: [...current.creators.filter((row) => !sameCreator(row, parsed.creator)), parsed.creator],
     }));
     setCreatorForm({ handle: '', name: '', platform: 'instagram', city: businessForm.city, niche: '', followers: '', avgLikes: '', avgComments: '', avgViews: '', notes: '' });
   }
@@ -163,16 +171,20 @@ export function LocalCreatorBooking() {
     }
     setError('');
     setSampleOn(false);
-    setWorkspace((current) => {
-      const next = [...current.creators];
-      for (const creator of parsed.creators) {
-        const index = next.findIndex((row) => row.handle === creator.handle && row.platform === creator.platform);
-        if (index >= 0) next[index] = creator;
-        else next.push(creator);
-      }
-      return { ...current, business, creators: next };
-    });
-    setNotice(`Imported ${parsed.creators.length} creator${parsed.creators.length === 1 ? '' : 's'}${parsed.skipped ? `, skipped ${parsed.skipped}` : ''}.`);
+    const next = [...workspace.creators];
+    for (const creator of parsed.creators) {
+      const index = next.findIndex((row) => sameCreator(row, creator));
+      if (index >= 0) next[index] = creator;
+      else next.push(creator);
+    }
+    const capped = capCreators(next);
+    setWorkspace((current) => ({ ...current, business, creators: capped.creators }));
+    const extras = [
+      parsed.skipped ? `skipped ${parsed.skipped}` : '',
+      parsed.truncated ? `ignored ${parsed.truncated} rows past the ${CREATOR_CSV_ROW_CAP}-row cap` : '',
+      capped.dropped ? `kept the first ${CREATOR_CSV_ROW_CAP} creators in this browser` : '',
+    ].filter(Boolean);
+    setNotice(`Imported ${parsed.creators.length} creator${parsed.creators.length === 1 ? '' : 's'}${extras.length ? `, ${extras.join(', ')}` : ''}.`);
   }
 
   function addCollab(creator: CreatorRecord) {

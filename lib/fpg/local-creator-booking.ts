@@ -352,20 +352,52 @@ export function normalizePlace(value: string) {
   return value
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\b(al|alabama|city|county)\b/g, ' ')
+    .replace(/\b(al|alabama|city)\b/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
+function cleanHandleToken(value: string) {
+  const token = value.replace(/^@/, '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 80);
+  if (/^UC[\w-]{20,}$/.test(token)) return token;
+  return token.toLowerCase();
+}
+
+function profileUrl(value: string) {
+  const text = value.trim();
+  if (!text) return null;
+  try {
+    if (/^https?:\/\//i.test(text)) return new URL(text);
+    if (/^(www\.)?(instagram\.com|tiktok\.com|youtube\.com|youtu\.be)\//i.test(text)) return new URL(`https://${text}`);
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 export function normalizeHandle(value: string) {
-  return value
-    .trim()
-    .replace(/^@/, '')
-    .replace(/^https?:\/\/(www\.)?(instagram\.com|tiktok\.com|youtube\.com|youtu\.be)\//i, '')
-    .replace(/^@/, '')
-    .split(/[/?#]/)[0]
-    .replace(/[^a-zA-Z0-9._-]/g, '')
-    .slice(0, 80);
+  const url = profileUrl(value);
+  if (url) {
+    const host = url.hostname.replace(/^www\./, '').toLowerCase();
+    const parts = url.pathname.split('/').filter(Boolean);
+    if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtu.be') {
+      if (parts[0]?.startsWith('@')) return cleanHandleToken(parts[0]);
+      if ((parts[0] === 'channel' || parts[0] === 'c' || parts[0] === 'user') && parts[1]) return cleanHandleToken(parts[1]);
+      if (parts[0] && parts[0] !== 'watch' && parts[0] !== 'shorts') return cleanHandleToken(parts[0]);
+    }
+    if (host === 'tiktok.com' || host === 'vm.tiktok.com') {
+      const tagged = parts.find((part) => part.startsWith('@')) ?? parts[0] ?? '';
+      return cleanHandleToken(tagged);
+    }
+    if (host === 'instagram.com') {
+      if (parts[0] && !['p', 'reel', 'reels', 'stories', 'tv'].includes(parts[0].toLowerCase())) return cleanHandleToken(parts[0]);
+    }
+  }
+  return cleanHandleToken(value.trim().replace(/^@/, '').split(/[/?#]/)[0] ?? '');
+}
+
+export function sameCreator(a: { handle: string; platform: string }, b: { handle: string; platform: string }) {
+  return a.platform === b.platform && a.handle.toLowerCase() === b.handle.toLowerCase();
 }
 
 export function parsePlatform(value: string): CreatorPlatform | null {
@@ -440,9 +472,11 @@ function countOrNull(value: number | string | null | undefined) {
 }
 
 export function parseCreatorInput(input: CreatorInput): { ok: true; creator: CreatorRecord } | { ok: false; error: string } {
-  const handle = normalizeHandle(String(input.handle ?? ''));
+  const rawHandle = String(input.handle ?? '');
+  const handle = normalizeHandle(rawHandle);
   if (!handle) return { ok: false, error: 'Enter a creator handle.' };
-  const platform = platformFromUrl(String(input.platform ?? '')) ?? parsePlatform(String(input.platform ?? ''));
+  const platform =
+    platformFromUrl(rawHandle) ?? platformFromUrl(String(input.platform ?? '')) ?? parsePlatform(String(input.platform ?? ''));
   if (!platform) return { ok: false, error: 'Pick Instagram, TikTok, or YouTube.' };
   const followers = countOrNull(input.followers);
   return {
@@ -476,7 +510,9 @@ function cell(row: string[], index: number) {
   return index >= 0 ? String(row[index] ?? '').trim() : '';
 }
 
-export function parseCreatorsCsv(text: string): { ok: true; creators: CreatorRecord[]; skipped: number } | { ok: false; error: string } {
+export function parseCreatorsCsv(
+  text: string,
+): { ok: true; creators: CreatorRecord[]; skipped: number; truncated: number } | { ok: false; error: string } {
   if (text.length > CREATOR_CSV_CHAR_CAP) return { ok: false, error: 'That CSV is too large for this browser tool.' };
   const rows = parseCsv(text);
   if (rows.length < 2) return { ok: false, error: 'Add a header row and at least one creator.' };
@@ -486,7 +522,9 @@ export function parseCreatorsCsv(text: string): { ok: true; creators: CreatorRec
   if (handleI < 0) return { ok: false, error: 'The CSV needs a handle column.' };
   const creators: CreatorRecord[] = [];
   let skipped = 0;
-  for (const row of rows.slice(1, CREATOR_CSV_ROW_CAP + 1)) {
+  const dataRows = rows.slice(1);
+  const truncated = Math.max(0, dataRows.length - CREATOR_CSV_ROW_CAP);
+  for (const row of dataRows.slice(0, CREATOR_CSV_ROW_CAP)) {
     const rawHandle = cell(row, handleI);
     const platformGuess = cell(row, platformI) || rawHandle;
     const parsed = parseCreatorInput({
@@ -508,27 +546,48 @@ export function parseCreatorsCsv(text: string): { ok: true; creators: CreatorRec
     creators.push(parsed.creator);
   }
   if (!creators.length) return { ok: false, error: 'No usable creator rows were found. Check handle and platform.' };
-  return { ok: true, creators, skipped };
+  return { ok: true, creators, skipped, truncated };
+}
+
+function placeKeys(value: string) {
+  const full = normalizePlace(value);
+  const withoutCounty = full.replace(/\bcounty\b/g, ' ').replace(/\s+/g, ' ').trim();
+  return [...new Set([full, withoutCounty].filter(Boolean))];
 }
 
 function nearbyMatch(businessCity: string, creatorCity: string) {
-  const from = NEARBY[businessCity] ?? [];
-  if (from.includes(creatorCity)) return true;
-  const reverse = NEARBY[creatorCity] ?? [];
-  return reverse.includes(businessCity);
+  const businessKeys = placeKeys(businessCity);
+  const creatorKeys = placeKeys(creatorCity);
+  for (const biz of businessKeys) {
+    const from = NEARBY[biz] ?? [];
+    if (creatorKeys.some((key) => from.includes(key) || from.includes(`${key} county`))) return true;
+  }
+  for (const creator of creatorKeys) {
+    const reverse = NEARBY[creator] ?? [];
+    if (businessKeys.some((key) => reverse.includes(key) || reverse.includes(`${key} county`))) return true;
+  }
+  return false;
 }
 
 function locationScore(businessCity: string, creatorCity: string): { points: number; reason: string } {
   const biz = normalizePlace(businessCity);
   const creator = normalizePlace(creatorCity);
   if (!creator) return { points: 10, reason: 'Creator city is blank, so location is only partly scored.' };
-  if (biz && creator === biz) return { points: 40, reason: `Same city: ${creatorCity.trim()}.` };
-  if (biz && nearbyMatch(biz, creator)) return { points: 28, reason: `${creatorCity.trim()} is treated as nearby ${businessCity.trim()}.` };
+  if (biz && (creator === biz || placeKeys(businessCity).some((key) => placeKeys(creatorCity).includes(key)))) {
+    return { points: 40, reason: `Same city: ${creatorCity.trim()}.` };
+  }
+  if (biz && creator.includes(biz)) return { points: 32, reason: 'Creator location includes the business city.' };
+  if (biz && nearbyMatch(businessCity, creatorCity)) return { points: 28, reason: `${creatorCity.trim()} is treated as nearby ${businessCity.trim()}.` };
   if (/\balabama\b|\bal\b/i.test(creatorCity) && /\balabama\b|\bal\b/i.test(businessCity)) {
     return { points: 12, reason: 'Same state, different city.' };
   }
-  if (biz && creator.includes(biz)) return { points: 32, reason: 'Creator location includes the business city.' };
   return { points: 0, reason: `Creator city (${creatorCity.trim()}) does not match ${businessCity.trim()}.` };
+}
+
+function nicheHas(text: string, word: string) {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (word.includes(' ') || word.length <= 4) return new RegExp(`\\b${escaped}\\b`, 'i').test(text);
+  return new RegExp(`\\b${escaped}`, 'i').test(text);
 }
 
 function nicheScore(kind: BusinessKind, businessNiche: string, creatorNiche: string): { points: number; reason: string } {
@@ -536,8 +595,8 @@ function nicheScore(kind: BusinessKind, businessNiche: string, creatorNiche: str
   const biz = businessNiche.toLowerCase();
   if (!creator) return { points: 8, reason: 'Creator niche is blank, so niche is only partly scored.' };
   if (biz && creator.includes(biz)) return { points: 35, reason: `Niche mentions ${businessNiche.trim()}.` };
-  const foodHit = FOOD_WORDS.some((word) => creator.includes(word));
-  const tradeHit = TRADE_WORDS.some((word) => creator.includes(word));
+  const foodHit = FOOD_WORDS.some((word) => nicheHas(creator, word));
+  const tradeHit = TRADE_WORDS.some((word) => nicheHas(creator, word));
   if (kind === 'restaurant') {
     if (foodHit) return { points: 28, reason: 'Creator niche looks food-related.' };
     if (tradeHit) return { points: 4, reason: 'Creator niche looks like a trade channel, not a food account.' };
@@ -644,7 +703,6 @@ export function findCreatorLinks(city: string, niche: string, kind: BusinessKind
   const place = city.trim() || 'your city';
   const topic = niche.trim() || (kind === 'restaurant' ? 'food' : 'home service');
   const q = encodeURIComponent(`${place} ${topic}`);
-  const plain = `${place} ${topic}`.replace(/\s+/g, '+');
   return [
     {
       platform: 'Instagram',
@@ -658,7 +716,7 @@ export function findCreatorLinks(city: string, niche: string, kind: BusinessKind
     },
     {
       platform: 'YouTube',
-      href: `https://www.youtube.com/results?search_query=${plain}`,
+      href: `https://www.youtube.com/results?search_query=${q}`,
       detail: `Open YouTube search for “${place} ${topic}”. Prefer recent local videos over old travel clips.`,
     },
   ];
@@ -678,10 +736,11 @@ export function sanitizeWorkspace(raw: unknown): CreatorWorkspace {
       }
     : empty.business;
   const creators = Array.isArray(data.creators)
-    ? data.creators
-        .slice(0, CREATOR_CSV_ROW_CAP)
-        .map((row) => parseCreatorInput(row as CreatorInput))
-        .flatMap((row) => (row.ok ? [row.creator] : []))
+    ? capCreators(
+        data.creators
+          .map((row) => parseCreatorInput(row as CreatorInput))
+          .flatMap((row) => (row.ok ? [row.creator] : [])),
+      ).creators
     : [];
   const collabs = Array.isArray(data.collabs)
     ? data.collabs.slice(0, CREATOR_CSV_ROW_CAP).flatMap((row) => {
@@ -714,8 +773,11 @@ export function workspaceToJson(workspace: CreatorWorkspace) {
 }
 
 export function safeHttpUrl(value: string) {
-  const text = value.trim();
+  let text = value.trim();
   if (!text) return '';
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(text) && /^[a-z0-9.-]+\.[a-z]{2,}([/:?#]|$)/i.test(text)) {
+    text = `https://${text}`;
+  }
   try {
     const url = new URL(text);
     if (url.protocol !== 'http:' && url.protocol !== 'https:') return '';
@@ -723,6 +785,11 @@ export function safeHttpUrl(value: string) {
   } catch {
     return '';
   }
+}
+
+export function capCreators(creators: CreatorRecord[]) {
+  if (creators.length <= CREATOR_CSV_ROW_CAP) return { creators, dropped: 0 };
+  return { creators: creators.slice(0, CREATOR_CSV_ROW_CAP), dropped: creators.length - CREATOR_CSV_ROW_CAP };
 }
 
 export function collabFromCreator(creator: CreatorRecord, draft: string): CollabRecord {
