@@ -39,9 +39,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const executive = isExecutiveReceptionistHost(await requestHost());
   return (
-    <SuiteShell>
+    <SuiteShell executive={executive}>
       <article className={styles.legal}>
         <h1>Terms</h1>
         <p>

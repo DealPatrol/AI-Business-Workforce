@@ -29,13 +29,16 @@ export function FpgPricingTop({ planThanks }: { planThanks?: string | null } = {
           postcard plan, and the Google profile setup is a one-time fee.
         </p>
         <div className={fpg.actions}>
-          <Link className={fpg.primary} href="/free-tools/postcard-cost-calculator">
-            Price a postcard run
+          <Link className={fpg.primary} href="/#gap-report">
+            Get My Free Report
           </Link>
-          <Link className={fpg.secondary} href="/compare">
-            Compare with alternatives
-          </Link>
+          <a className={fpg.secondary} href="#front-porch-growth-prices">
+            View All Prices
+          </a>
         </div>
+        <p className={fpg.fine}>
+          <Link href="/free-tools/postcard-cost-calculator">Price a postcard run</Link> · <Link href="/compare">Compare with alternatives</Link>
+        </p>
       </section>
       <section className={fpg.section} id="front-porch-growth-prices">
         <span className={fpg.kicker}>Front Porch Growth services</span>
@@ -141,10 +144,10 @@ export function FpgPricingTop({ planThanks }: { planThanks?: string | null } = {
       </section>
       <section className={fpg.section} id="receptionist-plans">
         <span id="plans" />
-        <span className={fpg.kicker}>Sister brand</span>
+        <span className={fpg.kicker}>AI receptionist</span>
         <h2 className={fpg.h2}>Looking for the AI receptionist?</h2>
         <p className={fpg.body}>
-          The AI receptionist is a separate product from a sister brand, with its own site and plans:{' '}
+          The AI receptionist has its own website and plans:{' '}
           <a href={ER_PRICING}>executivereceptionist.com/pricing</a>.
         </p>
       </section>

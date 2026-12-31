@@ -74,7 +74,7 @@ function jsonLd() {
           name: RETAINER_NAME,
           price: RETAINER_PRICE,
           priceCurrency: 'USD',
-          description: `Monthly display price. ${RETAINER_MINIMUM_LABEL} noted for display only. No checkout on this page.`,
+          description: `Monthly price, confirmed before you pay. ${RETAINER_MINIMUM_LABEL} to be confirmed before any invoice. You will not be charged on this page.`,
           priceSpecification: {
             '@type': 'UnitPriceSpecification',
             price: RETAINER_PRICE,
@@ -109,7 +109,7 @@ function jsonLd() {
 
 export default function AiVisibilityRetainerPage() {
   return (
-    <SuiteShell footerMeta="Cole Collins, Front Porch Growth, Hanceville, Alabama. Display price only. No checkout on this page.">
+    <SuiteShell footerMeta="Cole Collins, Front Porch Growth, Hanceville, Alabama. We confirm the price with you before anything is billed. You will not be charged on this page.">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()).replace(/</g, '\\u003c') }} />
       <main className={styles.main}>
         <section className={styles.hero} aria-labelledby="hero-title">
@@ -121,15 +121,16 @@ export default function AiVisibilityRetainerPage() {
               who gets cited, fix citations and directories, and compare progress with the prior month.
             </p>
             <div className={styles.actions}>
-              <a className={styles.primary} href="#contact">
-                Ask about the retainer
-              </a>
-              <Link className={styles.secondary} href="/ai-search-visibility#gap-report">
-                Request the free Gap Report
+              <Link className={styles.primary} href="/#gap-report">
+                Get My Free Report
+              </Link>
+              <Link className={styles.secondary} href="/pricing">
+                See Services and Prices
               </Link>
             </div>
+            <p className={styles.fine}><a href="#contact" style={{ textDecoration: "underline" }}> Ask about the retainer </a>{' · '} <Link href="/ai-search-visibility#gap-report" style={{ textDecoration: "underline" }}>Learn about AI Search Visibility</Link></p>
             <p className={styles.fine}>
-              Display price: {RETAINER_PRICE_LABEL}. {RETAINER_MINIMUM_LABEL}, noted for display only. No checkout on this page. We do not
+              Price: {RETAINER_PRICE_LABEL}. {RETAINER_MINIMUM_LABEL}, to be confirmed before any invoice. You will not be charged on this page. We do not
               promise a citation.
             </p>
           </div>
@@ -137,7 +138,7 @@ export default function AiVisibilityRetainerPage() {
             <p className={styles.demoTag}>The monthly package</p>
             <div className={styles.demoHead}>
               <b>{RETAINER_PRICE_LABEL}</b>
-              <span>Display only. {RETAINER_MINIMUM_LABEL}.</span>
+              <span>Confirmed before you pay. {RETAINER_MINIMUM_LABEL}.</span>
             </div>
             <ul className={styles.demoList}>
               <li>
@@ -194,10 +195,10 @@ export default function AiVisibilityRetainerPage() {
         </section>
 
         <section id="pricing" className={styles.section} aria-labelledby="pricing-title">
-          <span className={styles.eyebrow}>DISPLAY PRICE</span>
-          <h2 id="pricing-title">One monthly retainer. It does not check out here.</h2>
+          <span className={styles.eyebrow}>PRICING</span>
+          <h2 id="pricing-title">One monthly retainer. Contact us to get started.</h2>
           <p className={styles.sectionLede}>
-            The amount is on the page so you can see the offer. There is no Stripe product and no payment link for it.
+            You will not be charged on this page. We confirm the work with you before anything is billed.
           </p>
           <div className={styles.tiers}>
             <article className={`${styles.tier} ${styles.tierFeatured}`} aria-labelledby="tier-retainer">
@@ -211,7 +212,7 @@ export default function AiVisibilityRetainerPage() {
                 {RETAINER_INCLUDED.map((item) => (
                   <li key={item.title}>{item.title}</li>
                 ))}
-                <li>{RETAINER_MINIMUM_LABEL}, noted for display only</li>
+                <li>{RETAINER_MINIMUM_LABEL}, to be confirmed before any invoice</li>
               </ul>
               <a className={styles.primary} href="#contact">
                 Ask about the retainer
@@ -219,7 +220,7 @@ export default function AiVisibilityRetainerPage() {
             </article>
           </div>
           <p className={styles.fine}>
-            {RETAINER_PRICE_LABEL} matches the existing $2,000/mo AI-search display price on the SaaS page. That SaaS plan is a different
+            {RETAINER_PRICE_LABEL} is the same monthly price as the $2,000/mo AI-search offer for software companies. That SaaS plan is a different
             offer. Local AI Search Visibility plans from $1,997/mo are unchanged.
           </p>
         </section>
@@ -254,7 +255,7 @@ export default function AiVisibilityRetainerPage() {
               <b>No binding month-one promise.</b> Ask us about the month-one guarantee. Terms are subject to agreement.
             </li>
             <li>
-              <b>No charge from this page.</b> {RETAINER_PRICE_LABEL} is a display price. The {RETAINER_MINIMUM_LABEL} is display only.
+              <b>No charge from this page.</b> {RETAINER_PRICE_LABEL} is confirmed with you before anything is billed. The {RETAINER_MINIMUM_LABEL} is confirmed on a call before any invoice.
             </li>
             <li>
               <b>Nothing posted without approval.</b> Reddit drafts stay drafts until you approve them.

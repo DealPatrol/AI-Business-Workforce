@@ -38,6 +38,14 @@ export function ClosingCards({ heading = 'Pick the next step.' }: { heading?: st
     <section className={styles.closing}>
       <span className={styles.kicker}>Start here</span>
       <h2 className={styles.h2}>{heading}</h2>
+      <div className={styles.actions}>
+        <Link className={styles.primary} href="/#gap-report">
+          Get My Free Report
+        </Link>
+        <Link className={styles.secondary} href="/pricing">
+          See Services and Prices
+        </Link>
+      </div>
       <ul className={styles.grid3}>
         <li>
           <Link className={styles.card} href="/ai-visibility">

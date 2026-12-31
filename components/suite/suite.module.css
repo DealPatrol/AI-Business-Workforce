@@ -514,3 +514,145 @@
 .sisterSites a {
   text-decoration: underline;
 }
+
+.brandCompact {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.brandCompact img {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.mobileMenu {
+  display: none;
+}
+
+.footerCta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  padding-bottom: 16px;
+}
+
+
+.page[data-fpg-shell] [id] {
+  scroll-margin-top: 12px;
+}
+
+@media (max-width: 1200px) {
+  .compactNav {
+    flex-wrap: nowrap;
+    min-height: 0;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .compactNav .brandCompact {
+    flex: 1 1 0;
+    margin-right: auto;
+  }
+
+  .compactNav .brandCompact img {
+    height: auto;
+    width: 100%;
+    max-width: 190px;
+    max-height: 36px;
+  }
+
+  .compactNav .navLinks {
+    display: none;
+  }
+
+  .compactNav .navCta {
+    flex: 0 0 auto;
+    margin-left: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .compactNav .mobileMenu {
+    display: block;
+    flex: 0 0 auto;
+    position: static;
+  }
+
+  .menuButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #D6DDD7;
+    border-radius: 9px;
+    background: #fff;
+    color: #1E2620;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .menuButton::-webkit-details-marker {
+    display: none;
+  }
+
+  .menuPanel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    padding: 8px 16px;
+    background: #F7F5EF;
+    border-bottom: 1px solid #E6E2D6;
+    box-shadow: 0 12px 24px rgba(30, 38, 32, 0.12);
+  }
+
+  .menuPanel a {
+    padding: 12px 4px;
+    border-bottom: 1px solid #E6E2D6;
+    color: #1E2620;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .menuPanel a:last-child {
+    border-bottom: 0;
+  }
+
+}
+
+@media (max-width: 340px) {
+  .compactNav {
+    padding: 8px 6px;
+    gap: 4px;
+  }
+  .compactNav .navCta {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .menuButton {
+    padding: 0 8px;
+  }
+}
+
+@media print {
+  .footerCta,
+  .mobileMenu {
+    display: none;
+  }
+}

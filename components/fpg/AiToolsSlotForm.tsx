@@ -54,7 +54,7 @@ export function AiToolsSlotForm() {
     return (
       <div className={styles.form} role="status">
         <p style={{ margin: 0, fontWeight: 700 }}>Got it. Cole will reply by email about the listing.</p>
-        <p className={styles.formNote}>Nothing is billed from this form. The prices on this page are display prices.</p>
+        <p className={styles.formNote}>Nothing is billed from this form. The prices on this page are confirmed with you before anything is billed.</p>
       </div>
     );
   }
@@ -104,7 +104,7 @@ export function AiToolsSlotForm() {
           The form could not send right now. <a href={fallback}>Email the same details to {CONTACT}</a> instead.
         </p>
       ) : null}
-      <p className={styles.formNote}>No checkout on this page. Display prices only until we confirm the listing with you.</p>
+      <p className={styles.formNote}>You will not be charged on this page. We confirm the price with you before anything is billed.</p>
     </form>
   );
 }

@@ -105,16 +105,16 @@ export default function AiToolsForLocalBusinessesPage() {
               unless this site already publishes them.
             </p>
             <div className={styles.actions}>
-              <a className={styles.primary} href="#directory">
-                Browse the directory
-              </a>
-              <a className={styles.secondary} href="#submit">
-                Submit a tool
-              </a>
+              <Link className={styles.primary} href="/#gap-report">
+                Get My Free Report
+              </Link>
+              <Link className={styles.secondary} href="/pricing">
+                See Services and Prices
+              </Link>
             </div>
+            <p className={styles.fine}><a href="#directory" style={{ textDecoration: "underline" }}> Browse the directory </a> {' · '} <a href="#submit" style={{ textDecoration: "underline" }}> Submit a tool </a></p>
             <p className={styles.fine}>
-              Free to browse and free to submit. Featured and sponsor slots are display prices only. There is no checkout
-              on this page.
+              Free to browse and free to submit. You can ask about featured and sponsor slots. You will not be charged on this page.
             </p>
           </div>
           <div className={styles.demo}>
@@ -161,7 +161,7 @@ export default function AiToolsForLocalBusinessesPage() {
           <h2 id="featured-title">One featured listing on this page</h2>
           <p className={styles.sectionLede}>
             The current featured listing is Front Porch Growth’s own AI Search Visibility service. A paid featured slot is{' '}
-            {AI_TOOLS_FEATURED_PRICE_LABEL}, display only. Ask with the form below. There is no checkout here.
+            {AI_TOOLS_FEATURED_PRICE_LABEL}, confirmed with you before anything is billed. Ask with the form below. You will not be charged on this page.
           </p>
           <div className={styles.cards}>
             {featured.map((listing) => (
@@ -177,7 +177,7 @@ export default function AiToolsForLocalBusinessesPage() {
             <article className={styles.card}>
               <h3>Available sponsor slot</h3>
               <p>
-                One sponsor slot on this directory. Display price {AI_TOOLS_SPONSOR_PRICE_LABEL}. We confirm the listing
+                One sponsor slot on this directory. Price: {AI_TOOLS_SPONSOR_PRICE_LABEL}. We confirm the listing
                 by email before anything is published. No card is taken on this page.
               </p>
               <p>
@@ -189,7 +189,7 @@ export default function AiToolsForLocalBusinessesPage() {
             <article className={styles.card}>
               <h3>Featured listing, {AI_TOOLS_FEATURED_PRICE_LABEL}</h3>
               <p>
-                A featured listing is {AI_TOOLS_FEATURED_PRICE_LABEL}, display only. Use the same form. Existing Front
+                A featured listing is {AI_TOOLS_FEATURED_PRICE_LABEL}, confirmed with you before anything is billed. Use the same form. Existing Front
                 Porch Growth service prices and checkout are unchanged.
               </p>
               <p>
@@ -239,8 +239,8 @@ export default function AiToolsForLocalBusinessesPage() {
         <section className={styles.closing} id="listing-request" aria-labelledby="listing-title">
           <h2 id="listing-title">Ask about a featured listing or sponsor slot</h2>
           <p>
-            Display prices: {AI_TOOLS_FEATURED_PRICE_LABEL} featured, {AI_TOOLS_SPONSOR_PRICE_LABEL} sponsor. Cole replies
-            by email. You can also write {FPG_PUBLIC_EMAIL}. No checkout on this page.
+            Pricing: {AI_TOOLS_FEATURED_PRICE_LABEL} featured, {AI_TOOLS_SPONSOR_PRICE_LABEL} sponsor. Cole replies
+            by email. You can also write {FPG_PUBLIC_EMAIL}. You will not be charged on this page.
           </p>
           <div className={styles.closingForm}>
             <AiToolsSlotForm />

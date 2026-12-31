@@ -98,7 +98,7 @@ export function GapReportForm({ source }: { source: string }) {
         <input id={`${id}-company-site`} name="company_site" tabIndex={-1} autoComplete="off" />
       </div>
       <button type="submit" className={styles.primary} disabled={state === 'sending'}>
-        {state === 'sending' ? 'Sending…' : 'Request my free Gap Report'}
+        {state === 'sending' ? 'Sending…' : 'Get My Free Report'}
       </button>
       {state === 'error' ? (
         <p className={styles.error} role="alert">

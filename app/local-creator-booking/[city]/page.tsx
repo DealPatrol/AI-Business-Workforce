@@ -112,10 +112,14 @@ export default async function Page({ params }: Props) {
             The tool scores location, niche, and engagement, then writes a copy-only draft that reminds the creator to disclose a sponsored collaboration.
           </p>
           <div className={styles.actions}>
-            <Link className={styles.primary} href={CREATOR_PATH}>
-              Open the free scoring tool
+            <Link className={styles.primary} href="/#gap-report">
+              Get My Free Report
+            </Link>
+            <Link className={styles.secondary} href="/pricing">
+              See Services and Prices
             </Link>
           </div>
+          <p className={styles.fine}><Link href={CREATOR_PATH} style={{ textDecoration: "underline" }}> Open the free scoring tool </Link></p>
         </section>
         <section className={styles.section}>
           <span className={styles.kicker}>Questions</span>

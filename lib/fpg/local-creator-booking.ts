@@ -241,7 +241,7 @@ export const CREATOR_FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: 'What is the $399/mo managed option?',
-    a: 'A display-only price if you want Front Porch Growth to help run collaborations each month. There is no checkout on this page, and existing prices on this site are unchanged.',
+    a: 'The monthly price if you want Front Porch Growth to help run collaborations each month. We confirm the price with you before anything is billed. You will not be charged on this page.',
   },
 ];
 
@@ -326,7 +326,7 @@ export const CREATOR_CITY_PAGES: CreatorCityPage[] = [
       },
       {
         q: 'Does Front Porch Growth book Mobile creators?',
-        a: 'Not from this free tool. Drafts are copy-only. The optional $399/mo managed line is display only, with no checkout on the page.',
+        a: 'Not from this free tool. Drafts are copy-only. The optional managed service is $399/mo. We confirm the price with you before anything is billed.',
       },
     ],
   },

@@ -214,10 +214,10 @@ export function RadarApp() {
           />
         </label>
         <p className={styles.note}>
-          The free teaser shows the top 3 findings. Quotes are copied from the text you paste, or from live Google reviews only when that lookup is configured. This tool never invents customer sentences.
+          The free preview shows the top 3 findings. Quotes are copied from the text you paste, or from live Google reviews only when those reviews are available. This tool never invents customer sentences.
         </p>
         <button className={fpg.primary} type="submit" disabled={busy}>
-          {busy ? 'Reading the reviews…' : 'Build my free teaser'}
+          {busy ? 'Reading the reviews…' : 'Build my free preview'}
         </button>
         {error ? <p className={styles.error}>{error}</p> : null}
         {canceled ? <p className={styles.note}>Checkout was canceled. The teaser is still free.</p> : null}
@@ -240,7 +240,7 @@ export function RadarApp() {
           </section>
 
           <section className={fpg.section}>
-            <span className={fpg.kicker}>Free teaser · top 3 findings</span>
+            <span className={fpg.kicker}>Free preview · top 3 findings</span>
             <h2 className={fpg.h2}>What the reviews say first</h2>
             <ul className={fpg.grid3}>
               {(teaser || report)!.findings.map((finding) => (

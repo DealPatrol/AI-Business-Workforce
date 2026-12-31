@@ -79,3 +79,19 @@
 .blog-footer { max-width: 1040px; margin: 0 auto; padding: 2rem 1.25rem 3rem; color: #5b6b60; font-size: 0.9rem; }
 .blog-footer a { color: inherit; margin-right: 1rem; }
 @media (max-width: 600px) { .blog-nav-links a:not(.blog-nav-cta) { display: none; } }
+
+.blog-page-fpg .blog-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex-wrap: nowrap;
+  background: #F7F5EF;
+}
+html:has(.blog-page-fpg) { scroll-padding-top: 80px; }
+.blog-page-fpg [id] { scroll-margin-top: 8px; }
+.blog-page-fpg .blog-footer div a { margin-right: 0; }
+@media (max-width: 600px) {
+  .blog-page-fpg .blog-nav { gap: 0.5rem; padding: 0.5rem 0.75rem; }
+  .blog-page-fpg .blog-brand { font-size: 0.9rem; }
+  .blog-page-fpg .blog-nav-cta { white-space: nowrap; font-size: 0.85rem; }
+}

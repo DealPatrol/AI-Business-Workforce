@@ -122,7 +122,7 @@ Canonical page: ${ORIGIN}${SAAS_PATH}
 
 Buyers ask ChatGPT, Perplexity, Claude, and Google AI Overviews which tool to use. Most SaaS sites are not cited because the on-site files and pages those systems can quote are missing.
 
-Prices below are display prices. This page has no checkout.
+Prices below are confirmed with you before anything is billed. You will not be charged on this page.
 
 - AI Visibility Report: ${SAAS_REPORT_PRICE_LABEL} one time. A written review and a prioritized fix list.
 - AI Search Engineering: ${SAAS_MONTHLY_PRICE_LABEL}. SEO and AEO fixes ship as GitHub pull requests you review. Daily cadence while the plan is active.
@@ -145,7 +145,7 @@ function retainer() {
 
 Canonical page: ${ORIGIN}${RETAINER_PATH}
 
-One fixed monthly retainer for AI visibility work. Display price: ${RETAINER_PRICE_LABEL}. ${RETAINER_MINIMUM_LABEL}, noted for display only. No checkout on this page.
+One fixed monthly retainer for AI visibility work. Price: ${RETAINER_PRICE_LABEL}. ${RETAINER_MINIMUM_LABEL}, to be confirmed before any invoice. You will not be charged on this page.
 
 This offer does not change local AI Search Visibility prices on ${ORIGIN}/ai-search-visibility (plans from $1,997/mo) or the SaaS offer on ${ORIGIN}${SAAS_PATH} ($1,000 report or $2,000/mo AI Search Engineering). The free checker at ${ORIGIN}/who-does-ai-cite does not query ChatGPT, Perplexity, or Google AI.
 
@@ -178,7 +178,7 @@ Free public tool. Upload your own Google Search Console Performance export (Quer
 - Downloadable Markdown and CSV
 - A clearly labeled SAMPLE DATASET
 
-Optional monthly done-for-you work is display only and leads to the contact form. Related monthly package: ${ORIGIN}/ai-visibility-retainer. No checkout on this page.
+Ask about optional monthly done-for-you work through the contact form. Related monthly package: ${ORIGIN}/ai-visibility-retainer. You will not be charged on this page.
 `;
 }
 
@@ -198,7 +198,7 @@ City guides (search advice only, no real creator roster):
 - ${ORIGIN}/local-creator-booking/birmingham
 - ${ORIGIN}/local-creator-booking/mobile
 
-Optional managed local creator collaborations: $399/mo display only. No checkout on this page. Inquiry uses the existing contact form. Existing prices on this site are unchanged.
+Optional managed local creator collaborations: $399/mo. We confirm the price with you before anything is billed. You will not be charged on this page. Inquiry uses the existing contact form. Existing prices on this site are unchanged.
 `;
 }
 
@@ -213,7 +213,7 @@ The builder uses only claims and offers the visitor types. It does not invent te
 
 A labeled SAMPLE DATASET uses a made-up shop so visitors can see the format with no signup.
 
-Optional managed monthly ads: $500/mo display only. No checkout on this page. Ask on ${ORIGIN}/about. Existing prices on this site are unchanged. Ad spend paid to Google or Meta is separate.
+Optional managed monthly ads: $500/mo. We confirm the price with you before anything is billed. You will not be charged on this page. Ask on ${ORIGIN}/about. Existing prices on this site are unchanged. Ad spend paid to Google or Meta is separate.
 `;
 }
 
@@ -230,7 +230,7 @@ Canonical page: ${ORIGIN}${AI_TOOLS_PATH}
 
 Public directory of tools for local service businesses. Free to browse. Submit a tool for review; submissions are never auto-published.
 
-Featured listing ${AI_TOOLS_FEATURED_PRICE_LABEL} and sponsor slot ${AI_TOOLS_SPONSOR_PRICE_LABEL} are display prices only. No checkout on this page.
+Featured listing ${AI_TOOLS_FEATURED_PRICE_LABEL} and sponsor slot ${AI_TOOLS_SPONSOR_PRICE_LABEL} are confirmed with you before anything is billed. You will not be charged on this page.
 
 Related: ${ORIGIN}/ai-search-visibility, ${ORIGIN}/who-does-ai-cite, ${ORIGIN}/ai-search-for-saas.
 

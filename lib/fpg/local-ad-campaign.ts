@@ -80,7 +80,7 @@ export const LOCAL_AD_FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: 'What is the managed monthly ads option?',
-    a: `If you want Front Porch Growth to run ads for you, managed monthly ads are ${LOCAL_AD_MANAGED_PRICE_LABEL} display only. There is no checkout on this page. Ask on the About page. Existing prices on this site are unchanged.`,
+    a: `If you want Front Porch Growth to run ads for you, managed monthly ads are ${LOCAL_AD_MANAGED_PRICE_LABEL}. We confirm the price with you before anything is billed. You will not be charged on this page. Ask on the About page. Existing prices on this site are unchanged.`,
   },
 ];
 

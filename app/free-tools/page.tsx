@@ -38,6 +38,14 @@ export default function FreeToolsPage() {
           <span className={styles.eyebrow}>Free tools</span>
           <h1>Free tools for the shop that markets itself.</h1>
           <p className={styles.lede}>Check what Google and AI can read about you, size the gap to the current Top 3, run the Chrome check on a listing, price a mailing, find local businesses, draft a local ad campaign, score local creators, or draft the writing nobody has time for. No card needed.</p>
+          <div className={styles.actions}>
+            <Link className={styles.primary} href="/#gap-report">
+              Get My Free Report
+            </Link>
+            <Link className={styles.secondary} href="/pricing">
+              See Services and Prices
+            </Link>
+          </div>
         </section>
         <section className={styles.section}>
           <ul className={styles.grid3}>

@@ -102,7 +102,7 @@ function jsonLd() {
             name: SAAS_REPORT_NAME,
             price: SAAS_REPORT_PRICE,
             priceCurrency: 'USD',
-            description: 'One-time display price. No checkout on this page. Book a call to request the written report.',
+            description: 'One-time price, confirmed before you pay. You will not be charged on this page. Book a call to request the written report.',
           },
           {
             '@type': 'Offer',
@@ -110,7 +110,7 @@ function jsonLd() {
             price: SAAS_MONTHLY_PRICE,
             priceCurrency: 'USD',
             description:
-              'Monthly display price. SEO and AEO fixes ship as GitHub pull requests. No checkout on this page.',
+              'Monthly price, confirmed before you pay. SEO and AEO fixes ship as GitHub pull requests. You will not be charged on this page.',
             priceSpecification: {
               '@type': 'UnitPriceSpecification',
               price: SAAS_MONTHLY_PRICE,
@@ -147,15 +147,16 @@ export default function AiSearchForSaasPage() {
               to a few pages. Most SaaS sites are not in that list, because the files and pages those systems can cite are missing.
             </p>
             <div className={styles.actions}>
-              <a className={styles.primary} href="#sample">
-                Run the free sample report
-              </a>
-              <a className={styles.secondary} href="#book">
-                Book a call / request the full report
-              </a>
+              <Link className={styles.primary} href="/#gap-report">
+                Get My Free Report
+              </Link>
+              <Link className={styles.secondary} href="/pricing">
+                See Services and Prices
+              </Link>
             </div>
+            <p className={styles.fine}><a href="#sample" style={{ textDecoration: "underline" }}> Run the free sample report </a> {' · '} <a href="#book" style={{ textDecoration: "underline" }}> Book a call / request the full report </a></p>
             <p className={styles.fine}>
-              Display prices: {SAAS_REPORT_PRICE_LABEL} one-time report, or {SAAS_MONTHLY_PRICE_LABEL}. No checkout on this page. We do not
+              Pricing: {SAAS_REPORT_PRICE_LABEL} one-time report, or {SAAS_MONTHLY_PRICE_LABEL}. You will not be charged on this page. We do not
               promise a citation.
             </p>
           </div>
@@ -226,10 +227,10 @@ export default function AiSearchForSaasPage() {
         </section>
 
         <section id="pricing" className={styles.section} aria-labelledby="pricing-title">
-          <span className={styles.eyebrow}>DISPLAY PRICES</span>
-          <h2 id="pricing-title">Two ways to start. Neither one checks out here.</h2>
+          <span className={styles.eyebrow}>PRICING</span>
+          <h2 id="pricing-title">Two ways to start. Contact us to get going.</h2>
           <p className={styles.sectionLede}>
-            These amounts are on the page so you can see the offer. There is no Stripe product and no payment link for them.
+            You will not be charged on this page. We confirm the work with you before anything is billed.
           </p>
           <div className={`${styles.tiers} ${styles.tiersFour}`}>
             <article className={styles.tier} aria-labelledby="tier-report">
@@ -269,8 +270,7 @@ export default function AiSearchForSaasPage() {
             </article>
           </div>
           <p className={styles.fine}>
-            The free sample below is a smaller automated check, not the {SAAS_REPORT_PRICE_LABEL} report. {SAAS_MONTHLY_PRICE_LABEL} is the
-            monthly display price.
+            The free sample below is a smaller automated check, not the {SAAS_REPORT_PRICE_LABEL} report. {SAAS_MONTHLY_PRICE_LABEL} is the monthly price.
           </p>
         </section>
 
@@ -308,7 +308,7 @@ export default function AiSearchForSaasPage() {
               <b>No citation guarantee.</b> The work makes citable pages easier to find. It does not promise you will be named.
             </li>
             <li>
-              <b>No charge from this page.</b> {SAAS_REPORT_PRICE_LABEL} and {SAAS_MONTHLY_PRICE_LABEL} are display prices.
+              <b>No charge from this page.</b> {SAAS_REPORT_PRICE_LABEL} and {SAAS_MONTHLY_PRICE_LABEL} are confirmed with you before anything is billed.
             </li>
           </ul>
         </section>

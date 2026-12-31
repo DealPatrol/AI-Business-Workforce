@@ -91,7 +91,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           ) : (
             <>
               Not a customer yet? You do not need an account to buy.{' '}
-              <Link href="/#pricing">See plans</Link> (Core is $397 a month, no setup fee).
+              <Link href="/pricing">See plans</Link> (Core is $397 a month, no setup fee).
             </>
           )}
         </p>

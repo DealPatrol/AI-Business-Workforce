@@ -36,3 +36,8 @@ body.top3-print #gap-report { scroll-margin-top: var(--top3-header-offset, 200px
   body.top3-print nav,
   body.top3-print footer { display: none !important; }
 }
+
+html:has([data-fpg-shell]) { scroll-padding-top: 88px; }
+@media (max-width: 1200px) {
+  html:has([data-fpg-shell]) { scroll-padding-top: 64px; }
+}

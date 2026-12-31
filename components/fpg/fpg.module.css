@@ -52,3 +52,10 @@ a.card:hover { border-color: #4E5E52; }
 .footCols a:hover { color: #4E5E52; text-decoration: underline; }
 .footMeta { font-size: 14px; color: #4E5E52; }
 .footMeta a { color: #4E5E52; }
+
+.hero h1.homeTitle { max-width: 24ch; line-height: 1.1; }
+@media (max-width: 640px) {
+  .hero h1.homeTitle { font-size: 32px; }
+}
+
+.wrap section#front-porch-growth-prices { scroll-margin-top: 12px; }

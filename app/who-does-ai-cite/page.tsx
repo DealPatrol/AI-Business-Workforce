@@ -58,7 +58,7 @@ const FAQS = [
   },
   {
     q: 'Is there a charge on this page?',
-    a: 'No. The checker is free. Done-for-you citation work lives with AI Search Visibility, and those published prices are unchanged. Any add-on mentioned from this list is display-only until we confirm it with you. There is no checkout here.',
+    a: 'No. The checker is free. Done-for-you citation work lives with AI Search Visibility, and those published prices are unchanged. Any add-on mentioned from this list is not charged until we confirm it with you. You will not be charged on this page.',
   },
 ];
 
@@ -121,13 +121,14 @@ export default function WhoDoesAiCitePage() {
               association. This page builds that list for one business. It tells you what we actually read, and what we are only suggesting.
             </p>
             <div className={styles.actions}>
-              <a className={styles.primary} href="#checker">
-                Build the free list
-              </a>
-              <a className={styles.secondary} href="#what-we-check">
-                What gets checked
-              </a>
+              <Link className={styles.primary} href="/#gap-report">
+                Get My Free Report
+              </Link>
+              <Link className={styles.secondary} href="/pricing">
+                See Services and Prices
+              </Link>
             </div>
+            <p className={styles.fine}><a href="#checker" style={{ textDecoration: "underline" }}> Build the free list </a> {' · '} <a href="#what-we-check" style={{ textDecoration: "underline" }}> What gets checked </a></p>
             <p className={styles.fine}>{CITATION_DISCLAIMER}</p>
           </div>
           <div className={styles.demo}>
@@ -213,9 +214,9 @@ export default function WhoDoesAiCitePage() {
           <span className={styles.eyebrow}>IF YOU WANT THE WORK DONE</span>
           <h2 id="addon-title">This page does not sell the outreach.</h2>
           <p>
-            The free list is the lead magnet. If you want Front Porch Growth to turn it into the actual citation work, that sits with{' '}
+            This list is free to use. If you want Front Porch Growth to turn it into the actual citation work, that sits with{' '}
             <Link href="/ai-search-visibility">AI Search Visibility</Link>. Those published prices are unchanged. Any add-on we describe from
-            this list is display-only until we confirm it with you. There is no checkout on this page. For a broader list of
+            this list is not charged until we confirm it with you. You will not be charged on this page. For a broader list of
             receptionist, review, booking, invoicing, and CRM tools, see the{' '}
             <Link href="/ai-tools-for-local-businesses">AI tools for local service businesses</Link> directory. Software companies
             can use <Link href="/ai-search-for-saas">AI Search Visibility for Software and SaaS</Link>. A fixed monthly package

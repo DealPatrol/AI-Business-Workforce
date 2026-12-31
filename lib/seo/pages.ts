@@ -266,7 +266,7 @@ const PAGES = {
   '/ai-visibility-retainer': {
     title: 'AI Visibility Retainer | Front Porch Growth',
     description:
-      'Monthly retainer: 50-question ChatGPT and Google AI test, citation report, directory fixes, and progress comparison. $2,000/mo display only.',
+      'Monthly retainer: 50-question ChatGPT and Google AI test, citation report, directory fixes, and progress comparison. $2,000/mo. Contact us to get started.',
     titleMode: 'absolute',
     receptionist: false,
   },

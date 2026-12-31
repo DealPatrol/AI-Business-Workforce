@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SuiteShell } from '@/components/suite/SuiteShell';
 import styles from '@/components/suite/suite.module.css';
+import fpg from '@/components/fpg/fpg.module.css';
 import { faqNode, jsonLdGraph } from '@/lib/ava/structured-data';
 import { TRADE_PAGES, getTradePage } from '@/lib/trades/pages';
 import { avaGuidePath } from '@/lib/seo/receptionist-home';
@@ -45,6 +46,14 @@ export default async function TradePage({ params }: { params: Promise<{ slug: st
         <span className={styles.eyebrow}>{page.name.toUpperCase()}</span>
         <h1>{page.h1}</h1>
         <p>{page.season}</p>
+        <div className={fpg.actions}>
+          <Link className={fpg.primary} href="/#gap-report">
+            Get My Free Report
+          </Link>
+          <Link className={fpg.secondary} href="/pricing">
+            See Services and Prices
+          </Link>
+        </div>
         <h2>Calls that show up</h2>
         <ul>
           {page.calls.map((call) => (

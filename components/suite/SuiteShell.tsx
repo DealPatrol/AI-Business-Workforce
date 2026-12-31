@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import styles from './suite.module.css';
 import fpg from '@/components/fpg/fpg.module.css';
+import { SuiteMobileMenu } from './SuiteMobileMenu';
 import { SisterSites } from '@/components/seo/SisterSites';
 import { FPG_NAV, FPG_PUBLIC_EMAIL, FPG_PUBLIC_PHONE, FPG_PUBLIC_PHONE_HREF, fpgFooterColumns } from '@/lib/fpg/site';
 
@@ -11,23 +12,27 @@ export function SuiteShell({
   children,
   footerMeta,
   showSisterSites = true,
+  executive = false,
+  onPricingPage = false,
 }: {
   children: ReactNode;
   footerMeta?: ReactNode;
   showSisterSites?: boolean;
+  executive?: boolean;
+  onPricingPage?: boolean;
 }) {
   const columns = fpgFooterColumns();
   return (
-    <div className={styles.page}>
-      <nav className={styles.nav} aria-label="Primary">
-        <Link className={styles.brand} href="/">
+    <div className={styles.page} data-fpg-shell={executive ? undefined : ''}>
+      <nav className={executive ? styles.nav : [styles.nav, styles.compactNav].join(" ")} aria-label="Primary">
+        <Link className={executive ? styles.brand : [styles.brand, styles.brandCompact].join(" ")} href="/">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand-header.png"
             alt="Front Porch Growth"
             width={275}
             height={36}
-            style={{ display: 'block', height: 36, width: 'auto', maxWidth: '62vw', objectFit: 'contain', objectPosition: 'left center' }}
+            style={executive ? { display: 'block', height: 36, width: 'auto', maxWidth: '62vw', objectFit: 'contain', objectPosition: 'left center' } : undefined}
           />
         </Link>
         <div className={styles.navLinks}>
@@ -38,12 +43,37 @@ export function SuiteShell({
           ))}
           <Link href={SIGN_IN.href}>{SIGN_IN.label}</Link>
         </div>
-        <Link className={styles.navCta} href="/ai-visibility">
-          Grade my site free
-        </Link>
+        {executive ? (
+          <Link className={styles.navCta} href="/ai-visibility">
+            Grade my site free
+          </Link>
+        ) : (
+          <>
+            <Link className={styles.navCta} href="/#gap-report">
+              Get My Free Report
+            </Link>
+            <SuiteMobileMenu />
+          </>
+        )}
       </nav>
       {children}
       <footer className={styles.footer}>
+        {!executive ? (
+          <div className={styles.footerCta}>
+            <Link className={fpg.primary} href="/#gap-report">
+              Get My Free Report
+            </Link>
+            {onPricingPage ? (
+              <a className={fpg.secondary} href="#front-porch-growth-prices">
+                View All Prices
+              </a>
+            ) : (
+              <Link className={fpg.secondary} href="/pricing">
+                See Services and Prices
+              </Link>
+            )}
+          </div>
+        ) : null}
         <div className={fpg.footCols}>
           {columns.map((column) => (
             <div key={column.title}>

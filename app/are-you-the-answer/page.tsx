@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { SuiteShell } from '@/components/suite/SuiteShell';
 import { AnswerAuditForm } from '@/components/visibility/AnswerAuditForm';
 import styles from '@/components/visibility/visibility.module.css';
+import local from '@/components/visibility/are-you-the-answer.module.css';
 import { metadataTitle, pageSeo, renderedTitle } from '@/lib/seo/pages';
 import { FPG_PUBLIC_EMAIL } from '@/lib/fpg/site';
 import { absoluteSiteUrl } from '@/lib/site-url';
@@ -49,8 +50,8 @@ const STEPS = [
   },
   {
     n: '4',
-    title: 'If you want us to do the work, we go month to month.',
-    body: 'We fix what AI search tools read, send a report every Friday, and guarantee the work and the schedule, not an AI answer. See the plans.',
+    title: 'If you want us to do the work, choose a plan.',
+    body: 'We fix what AI search tools read, send a report every Friday, and guarantee the work and the schedule, not an AI answer. Found and Recommended have a 90-day first term, then month to month with 30 days’ notice. Market Leader has a 6-month first term.',
   },
 ];
 
@@ -138,8 +139,8 @@ export default function AreYouTheAnswerPage() {
   return (
     <SuiteShell footerMeta="Cole Collins, Front Porch Growth, Hanceville, Alabama." showSisterSites={false}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()).replace(/</g, '\\u003c') }} />
-      <main className={styles.main}>
-        <section className={styles.hero} aria-labelledby="hero-title">
+      <main className={[styles.main, local.page].join(" ")}>
+        <section className={[styles.hero, local.hero].join(" ")} aria-labelledby="hero-title">
           <div>
             <span className={styles.eyebrow}>FREE AUDIT</span>
             <h1 id="hero-title">Are you the answer?</h1>
@@ -149,11 +150,11 @@ export default function AreYouTheAnswerPage() {
             </p>
             <div className={styles.actions}>
               <a className={styles.primary} href="#audit">
-                Get your free “Are you the answer?” audit
+                Get My Free Report
               </a>
-              <a className={styles.secondary} href="#pricing">
-                See pricing
-              </a>
+              <Link className={styles.secondary} href="/pricing">
+                See Services and Prices
+              </Link>
             </div>
             <p className={styles.fine}>Free report, no card. We never promise results from AI search tools.</p>
           </div>
@@ -164,7 +165,7 @@ export default function AreYouTheAnswerPage() {
             <p className={styles.sampleIntro}>
               Fictional demo shop. Every cell is illustrative. This is what the one-page scorecard looks like, not a real audit.
             </p>
-            <div className={styles.scorecardWrap}>
+            <div className={[styles.scorecardWrap, local.scroll].join(" ")} tabIndex={0} role="region" aria-label="Sample scorecard">
               <table className={styles.scorecard}>
                 <caption className={styles.sampleIntro} style={{ captionSide: 'top', textAlign: 'left' }}>
                   Sample 10-query scorecard
@@ -203,7 +204,7 @@ export default function AreYouTheAnswerPage() {
         <section className={styles.section} aria-labelledby="how-title">
           <span className={styles.eyebrow}>HOW IT WORKS</span>
           <h2 id="how-title">How the free audit works</h2>
-          <ol className={styles.steps}>
+          <ol className={[styles.steps, local.steps].join(" ")}>
             {STEPS.map((step) => (
               <li key={step.n}>
                 <span className={styles.stepNum} aria-hidden="true">
@@ -221,12 +222,12 @@ export default function AreYouTheAnswerPage() {
           <h2 id="pricing-title">If you want us to do the work</h2>
           <p className={styles.sectionLede}>The audit stays free either way. The published plans and prices are on the AI search visibility page.</p>
           <div className={styles.actions}>
-            <Link className={styles.primary} href="/ai-search-visibility#pricing">
-              See plans and prices
-            </Link>
-            <a className={styles.secondary} href="#audit">
-              Request a free audit
+            <a className={styles.primary} href="#audit">
+              Get My Free Report
             </a>
+            <Link className={styles.secondary} href="/pricing">
+              See Services and Prices
+            </Link>
           </div>
         </section>
 
