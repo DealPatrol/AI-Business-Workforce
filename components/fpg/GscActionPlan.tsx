@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import styles from '@/components/fpg/fpg.module.css';
+import { GscFixDrafts } from '@/components/fpg/GscFixDrafts';
 import {
   SAMPLE_PAGES_CSV,
   SAMPLE_QUERIES_CSV,
@@ -65,6 +66,7 @@ function PlanTables({ plan }: { plan: Plan }) {
           Download CSV plan
         </button>
       </div>
+      <GscFixDrafts plan={plan} />
     </div>
   );
 }
