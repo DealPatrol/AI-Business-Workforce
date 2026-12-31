@@ -8,6 +8,7 @@ import https from 'node:https';
 import { assertPublicUrl, pinnedLookup, resolvePublicAddress } from '@/lib/prospector/safe-fetch';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { decryptToken } from '@/lib/ava/booking/google';
+import { chatAlertBody } from './chat-alerts';
 
 export const WEBHOOK_SIGNATURE_HEADER = 'X-ER-Signature';
 
@@ -99,6 +100,19 @@ export async function deliverWebhook(url: string, secret: string, payload: unkno
     }
   }
   return { ok: false as const, status: 0, attempts: 2 };
+}
+
+/**
+ * Sends one call event to the owner's webhook. Slack, Discord, Google Chat, Teams and Telegram addresses get a
+ * readable lead alert; every other address gets the signed JSON event as before.
+ */
+export async function deliverCallEvent(
+  url: string,
+  secret: string,
+  event: ReturnType<typeof callCompletedPayload>,
+  post: Poster = pinnedPost,
+) {
+  return deliverWebhook(url, secret, chatAlertBody(url, event) ?? event, post);
 }
 
 export type WebhookConfig = { url: string; secret: string };

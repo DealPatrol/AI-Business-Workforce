@@ -4,7 +4,7 @@ import { onboardingForOwnerEmail } from '@/lib/ava/booking/owner';
 import {
   callCompletedPayload,
   cleanWebhookUrl,
-  deliverWebhook,
+  deliverCallEvent,
   newWebhookSecret,
   webhookForOnboarding,
 } from '@/lib/ava/integrations/webhook';
@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
     if (action === 'test') {
       const hook = await webhookForOnboarding(onboarding.id);
       if (!hook) return back(request, 'none');
-      const result = await deliverWebhook(
+      const result = await deliverCallEvent(
         hook.url,
         hook.secret,
         callCompletedPayload({

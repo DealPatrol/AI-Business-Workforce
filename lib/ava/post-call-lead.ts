@@ -6,7 +6,7 @@ import { decidePostCallGate, isNoContentCall, planPostCallEffects } from '@/lib/
 import { isJunkCallType, meterStoreCall } from '@/lib/ava/store-call-billing';
 import { findLeadByConversationId, insertLead } from '@/lib/leads/store';
 import { getSiteUrl } from '@/lib/site-url';
-import { callCompletedPayload, deliverWebhook, webhookForOnboarding } from '@/lib/ava/integrations/webhook';
+import { callCompletedPayload, deliverCallEvent, webhookForOnboarding } from '@/lib/ava/integrations/webhook';
 import { bookingLinks, bookingWindowLabel } from '@/lib/ava/booking/event';
 import { bookingForConversation, getCalendar } from '@/lib/ava/booking/store';
 import { SMS_SKIPPED_NO_CONSENT, decideOwnerSms } from '@/lib/ava/sms-consent';
@@ -537,7 +537,7 @@ export async function savePostCallLead(lead: ExtractedCallLead) {
   // Owner's Zapier/Make/custom webhook, if set. Never blocks or fails the lead.
   const hook = await webhookForOnboarding(match.id);
   if (hook) {
-    const delivery = await deliverWebhook(
+    const delivery = await deliverCallEvent(
       hook.url,
       hook.secret,
       callCompletedPayload({
