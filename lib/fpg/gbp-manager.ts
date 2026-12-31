@@ -196,7 +196,7 @@ export function parseBusiness(input: Partial<GbpBusiness> | GbpBusiness): GbpBus
     towns: cleanFact(input.towns ?? '').slice(0, 200),
     services: cleanFact(input.services ?? '').slice(0, 240),
     phone: cleanFact(input.phone ?? '').slice(0, 40),
-    offer: cleanFact(input.offer ?? '').slice(0, 160),
+    offer: cleanFact(input.offer ?? '').slice(0, 300),
     month: cleanFact(input.month ?? '').slice(0, 40),
   };
 }
@@ -216,10 +216,7 @@ export function parseReviews(text: string): GbpReviewInput[] {
   return blocks.map((block, index) => {
     const lines = block.split('\n').map((line) => line.trim()).filter(Boolean);
     const first = lines[0] ?? '';
-    const ratingMatch =
-      first.match(/^(\d)\s*(?:\/\s*5|stars?)\b/i) ||
-      first.match(/^rating\s*[:\-]?\s*(\d)/i) ||
-      block.match(/\b([1-5])\s*stars?\b/i);
+    const ratingMatch = first.match(/^(\d)\s*(?:\/\s*5|stars?)\b/i) || first.match(/^rating\s*[:\-]?\s*(\d)/i);
     const rating = ratingMatch ? Number(ratingMatch[1]) : null;
     const reviewerMatch = first.match(/(?:stars?|rating[:\s-]*\d)\s*[—\-:|]\s*(.+)$/i);
     const reviewer = cleanFact(reviewerMatch?.[1] ?? '').slice(0, 80);
@@ -259,11 +256,11 @@ export function draftWeeklyPosts(businessInput: GbpBusiness): GbpDraft[] {
   const weeks = [
     {
       label: `Week 1 · ${month}`,
-      text: `${business.name} is booking ${business.trade} work in ${business.city}. This week we are focused on ${services} for homes in ${towns}.${offerLine(business)}${contactLine(business)} If you need a visit, send the details and we will confirm a time.`,
+      text: `${business.name} offers ${business.trade} service in ${business.city}. This week: ${services} in ${towns}.${offerLine(business)}${contactLine(business)} Send the details and we will confirm a time.`,
     },
     {
       label: `Week 2 · ${month}`,
-      text: `Need ${business.trade} help in ${towns}? ${business.name} handles ${services}. Tell us the town, what is going on, and the best number to reach you.${contactLine(business)} We only list services and towns you typed on this page.`,
+      text: `Need ${business.trade} help in ${towns}? ${business.name} handles ${services}. Tell us the town, what is going on, and the best number to reach you.${contactLine(business)}`,
     },
     {
       label: `Week 3 · ${month}`,
@@ -490,10 +487,18 @@ export function sanitizeWorkspace(value: unknown): GbpWorkspace {
 
 export function generateDrafts(workspace: GbpWorkspace): GbpWorkspace {
   const business = parseBusiness(workspace.business);
+  const leavingSample = workspace.sample;
   return {
     ...workspace,
     sample: false,
-    business,
+    business: {
+      ...workspace.business,
+      name: business.name,
+      trade: business.trade,
+      city: business.city,
+    },
+    rankings: leavingSample ? workspace.rankings.filter((row) => !row.id.startsWith('sample-')) : workspace.rankings,
+    listings: leavingSample ? workspace.listings.filter((row) => !row.id.startsWith('sample-')) : workspace.listings,
     posts: draftWeeklyPosts(business),
     replies: draftReviewReplies(business, workspace.reviewsText),
   };

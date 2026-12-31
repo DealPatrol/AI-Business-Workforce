@@ -45,6 +45,7 @@ describe('google business profile manager drafts', () => {
       assert.ok(post.text.length <= GBP_POST_MAX);
       assert.equal(post.approved, false);
       assert.equal(/discount|% off|guarantee/i.test(post.text), false);
+      assert.equal(/typed on this page|is booking|for homes/i.test(post.text), false);
     }
   });
 
@@ -63,6 +64,8 @@ describe('google business profile manager drafts', () => {
     assert.match(replies[0]?.text ?? '', /thank you/i);
     assert.match(replies[1]?.text ?? '', /sorry/i);
     assert.equal(replies.some((reply) => /we posted|published/i.test(reply.text)), false);
+    const unlabeled = parseReviews('They mentioned another shop with 5 stars, then fixed our leak.');
+    assert.equal(unlabeled[0]?.rating, null);
   });
 
   it('does not invent rankings, citations, or profile numbers', () => {
@@ -78,6 +81,17 @@ describe('google business profile manager drafts', () => {
     assert.match(report, /does not invent citations/);
     assert.match(report, /Calls: not entered/);
     assert.equal(/position 1|#1|ranked first/i.test(report), false);
+  });
+
+  it('drops sample ranks when the visitor drafts their own month', () => {
+    const next = generateDrafts({
+      ...sampleWorkspace(),
+      business: { ...SAMPLE_GBP_BUSINESS, name: 'Ridge Line Plumbing', trade: 'Plumbing', city: 'Huntsville' },
+    });
+    assert.equal(next.sample, false);
+    assert.equal(next.rankings.length, 0);
+    assert.equal(next.listings.length, 0);
+    assert.match(buildMonthlyReport(next), /No ranking rows were entered/);
   });
 
   it('restates only the ranking and listing rows the visitor typed', () => {

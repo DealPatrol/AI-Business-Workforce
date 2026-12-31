@@ -83,7 +83,6 @@ export function GbpManager() {
   function updateBusiness<K extends keyof GbpWorkspace['business']>(key: K, value: string) {
     setWorkspace((current) => ({
       ...current,
-      sample: false,
       business: { ...current.business, [key]: value },
     }));
   }
@@ -91,7 +90,6 @@ export function GbpManager() {
   function updateDraft(kind: 'posts' | 'replies', id: string, patch: Partial<GbpDraft>) {
     setWorkspace((current) => ({
       ...current,
-      sample: false,
       [kind]: current[kind].map((item) => (item.id === id ? { ...item, ...patch } : item)),
     }));
   }
@@ -180,7 +178,7 @@ export function GbpManager() {
           Customer reviews to answer (paste, one review per block)
           <textarea
             value={workspace.reviewsText}
-            onChange={(event) => setWorkspace((current) => ({ ...current, sample: false, reviewsText: event.target.value }))}
+            onChange={(event) => setWorkspace((current) => ({ ...current, reviewsText: event.target.value }))}
             placeholder={'5 stars — Jordan M.\nShowed up the same afternoon.'}
           />
         </label>
@@ -263,7 +261,6 @@ export function GbpManager() {
               onChange={(event) =>
                 setWorkspace((current) => ({
                   ...current,
-                  sample: false,
                   rankings: current.rankings.map((item) => (item.id === row.id ? { ...item, query: event.target.value } : item)),
                 }))
               }
@@ -275,7 +272,6 @@ export function GbpManager() {
               onChange={(event) =>
                 setWorkspace((current) => ({
                   ...current,
-                  sample: false,
                   rankings: current.rankings.map((item) => (item.id === row.id ? { ...item, town: event.target.value } : item)),
                 }))
               }
@@ -287,7 +283,6 @@ export function GbpManager() {
               onChange={(event) =>
                 setWorkspace((current) => ({
                   ...current,
-                  sample: false,
                   rankings: current.rankings.map((item) => (item.id === row.id ? { ...item, position: event.target.value } : item)),
                 }))
               }
@@ -299,7 +294,6 @@ export function GbpManager() {
               onChange={(event) =>
                 setWorkspace((current) => ({
                   ...current,
-                  sample: false,
                   rankings: current.rankings.map((item) => (item.id === row.id ? { ...item, notes: event.target.value } : item)),
                 }))
               }
@@ -315,7 +309,6 @@ export function GbpManager() {
               onChange={(event) =>
                 setWorkspace((current) => ({
                   ...current,
-                  sample: false,
                   listings: current.listings.map((item) => (item.id === row.id ? { ...item, directory: event.target.value } : item)),
                 }))
               }
@@ -326,7 +319,6 @@ export function GbpManager() {
               onChange={(event) =>
                 setWorkspace((current) => ({
                   ...current,
-                  sample: false,
                   listings: current.listings.map((item) =>
                     item.id === row.id ? { ...item, status: event.target.value as ListingStatus } : item,
                   ),
@@ -346,7 +338,6 @@ export function GbpManager() {
               onChange={(event) =>
                 setWorkspace((current) => ({
                   ...current,
-                  sample: false,
                   listings: current.listings.map((item) => (item.id === row.id ? { ...item, notes: event.target.value } : item)),
                 }))
               }
@@ -358,7 +349,7 @@ export function GbpManager() {
             Calls this month (optional)
             <input
               value={workspace.metrics.calls}
-              onChange={(event) => setWorkspace((current) => ({ ...current, sample: false, metrics: { ...current.metrics, calls: event.target.value } }))}
+              onChange={(event) => setWorkspace((current) => ({ ...current,  metrics: { ...current.metrics, calls: event.target.value } }))}
             />
           </label>
           <label>
@@ -366,7 +357,7 @@ export function GbpManager() {
             <input
               value={workspace.metrics.directions}
               onChange={(event) =>
-                setWorkspace((current) => ({ ...current, sample: false, metrics: { ...current.metrics, directions: event.target.value } }))
+                setWorkspace((current) => ({ ...current,  metrics: { ...current.metrics, directions: event.target.value } }))
               }
             />
           </label>
@@ -375,7 +366,7 @@ export function GbpManager() {
             <input
               value={workspace.metrics.websiteClicks}
               onChange={(event) =>
-                setWorkspace((current) => ({ ...current, sample: false, metrics: { ...current.metrics, websiteClicks: event.target.value } }))
+                setWorkspace((current) => ({ ...current,  metrics: { ...current.metrics, websiteClicks: event.target.value } }))
               }
             />
           </label>
@@ -388,7 +379,6 @@ export function GbpManager() {
             onClick={() =>
               setWorkspace((current) => ({
                 ...current,
-                sample: false,
                 rankings: [...current.rankings, { id: newId('rank'), query: '', town: current.business.city, position: '', notes: '' } satisfies GbpRankRow],
               }))
             }
@@ -402,7 +392,6 @@ export function GbpManager() {
             onClick={() =>
               setWorkspace((current) => ({
                 ...current,
-                sample: false,
                 listings: [
                   ...current.listings,
                   { id: newId('listing'), directory: '', status: 'not-checked', notes: '' } satisfies GbpListingRow,

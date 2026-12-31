@@ -7,7 +7,8 @@
 .panel textarea { min-height: 120px; resize: vertical; }
 .draft { border: 1px solid #E6E2D6; border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
 .draftHead { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
-.approve { display: flex; gap: 8px; align-items: center; font-weight: 650; }
+.panel label.approve { display: flex; flex-direction: row; gap: 8px; align-items: center; font-weight: 650; }
+.panel .approve input { min-height: 18px; width: 18px; padding: 0; border: 0; }
 .rowActions { display: flex; flex-wrap: wrap; gap: 8px; }
 .rankRow, .listRow { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
 .report { white-space: pre-wrap; background: #F7F5EF; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.55; }
