@@ -56,6 +56,10 @@ export default function AgentsPage() {
           To score local creators and copy collaboration drafts, use the{' '}
           <Link href="/local-creator-booking">local creator booking tool</Link>. Nothing is sent or booked.
         </p>
+        <p>
+          For a month of Google post drafts and review replies that stay in the browser, use the{' '}
+          <Link href="/google-business-profile-manager">Google Business Profile manager</Link>. It does not need the AI key.
+        </p>
         <div className={styles.grid}>
           {AGENTS.map((agent) => (
             <article className={styles.card} key={agent.id}>

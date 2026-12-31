@@ -93,6 +93,9 @@ export default function TradesHubPage() {
             Score local creators for a trade or restaurant with the free <Link href="/local-creator-booking">local creator booking tool</Link>. Copy-only drafts; nothing is sent or booked.
           </p>
           <p className={styles.fine}>
+            Draft a month of Google posts and review replies for your trade with the free <Link href="/google-business-profile-manager">Google Business Profile manager</Link>. Nothing is posted.
+          </p>
+          <p className={styles.fine}>
             Looking for someone to answer the phone for your trade? The AI receptionist lives on <a href={ER_HOME}>Executive Receptionist</a>.
           </p>
         </section>

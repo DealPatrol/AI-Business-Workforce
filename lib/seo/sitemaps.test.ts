@@ -80,6 +80,7 @@ const FRONT_PORCH_PATHS = [
   '/local-creator-booking/huntsville',
   '/local-creator-booking/birmingham',
   '/local-creator-booking/mobile',
+  '/google-business-profile-manager',
   '/chrome-extension',
   '/chrome-extension/privacy',
   '/compare/front-porch-growth-vs-local-seo-bot',
@@ -205,7 +206,7 @@ describe('receptionist home redirects', () => {
     for (const path of ['/start', '/receptionist-demo', '/business', '/dental', '/law', '/salon', '/auto-repair', '/med-spa', '/real-estate']) {
       assert.equal(receptionistHomePath(path), path);
     }
-    for (const path of ['/', '/pricing', '/privacy', '/terms', '/sms', '/sms-consent', '/postcards', '/postcards/roofing', '/agents/estimate', '/google-profile', '/trades/hvac', '/onboarding/ava', '/buy/starter', '/api/checkout', '/missed-call', '/avatar', '/search-console-action-plan', '/local-ad-campaign-builder', '/local-creator-booking']) {
+    for (const path of ['/', '/pricing', '/privacy', '/terms', '/sms', '/sms-consent', '/postcards', '/postcards/roofing', '/agents/estimate', '/google-profile', '/trades/hvac', '/onboarding/ava', '/buy/starter', '/api/checkout', '/missed-call', '/avatar', '/search-console-action-plan', '/local-ad-campaign-builder', '/local-creator-booking', '/google-business-profile-manager']) {
       assert.equal(receptionistHomePath(path), null, path);
     }
     assert.equal(receptionistHomePath('/applicant-screening'), '/applicant-screening');

@@ -92,6 +92,10 @@ export default async function TradePage({ params }: { params: Promise<{ slug: st
           Want local creator drafts for this trade? Use the free{' '}
           <Link href="/local-creator-booking">local creator booking tool</Link>. It scores a list you provide and does not message anyone.
         </p>
+        <p>
+          Need Google post drafts and review replies for this trade? Use the free{' '}
+          <Link href="/google-business-profile-manager">Google Business Profile manager</Link>. It copies drafts only and does not post.
+        </p>
         <section className={styles.faq}>
           {page.faqs.map((faq) => (
             <details key={faq.q}>

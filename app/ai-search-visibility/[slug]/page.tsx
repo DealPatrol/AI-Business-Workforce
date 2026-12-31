@@ -271,6 +271,9 @@ export default async function AiSearchVisibilityGuidePage({ params }: Props) {
             <li>
               <Link href="/local-creator-booking">Local creator booking tool</Link>
             </li>
+            <li>
+              <Link href="/google-business-profile-manager">Google Business Profile manager</Link>
+            </li>
           </ul>
         </section>
 

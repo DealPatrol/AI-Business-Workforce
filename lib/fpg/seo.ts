@@ -81,6 +81,11 @@ export const FPG_PAGE_SEO: Record<string, FpgPageSeo> = {
     description:
       'Score local Instagram, TikTok, and YouTube creators for a restaurant or trade. Copy collab drafts. Free, in your browser.',
   },
+  '/google-business-profile-manager': {
+    title: 'Free Google Business Profile Manager | Front Porch Growth',
+    description:
+      'Draft a month of Google posts, review replies, and a monthly report from facts you type. Free, in your browser. Nothing is posted.',
+  },
   '/chrome-extension': {
     title: 'Are you the answer? extension | Front Porch Growth',
     description:
@@ -141,6 +146,7 @@ export const FPG_EXTRA_INDEX_PATHS: string[] = [
   '/local-creator-booking/huntsville',
   '/local-creator-booking/birmingham',
   '/local-creator-booking/mobile',
+  '/google-business-profile-manager',
   '/chrome-extension',
   '/chrome-extension/privacy',
   ...FPG_COMPETITORS.map((c) => `/compare/${c.slug}`),
