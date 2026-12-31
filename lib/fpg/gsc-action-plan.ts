@@ -515,6 +515,10 @@ export const GSC_PLAN_FAQS: Array<{ q: string; a: string }> = [
     a: 'Queries ranking 4–20 with high impressions, pages whose click-through is low for their position, question-style queries to answer for AI search, and suggested content for this month.',
   },
   {
+    q: 'Does it write the fixes too?',
+    a: 'Yes. Draft the fixes turns the plan into one rolling draft: new titles and meta descriptions, answer-first sections, FAQ answers with FAQPage markup, and a release log that tells you when to measure each change, 14 days after you publish it. Anything only you know, like prices, is left as an [EDIT] marker.',
+  },
+  {
     q: 'Is the sample dataset real?',
     a: 'No. The sample is labeled SAMPLE DATASET. It uses a made-up shop and made-up numbers so you can see the plan before you upload your own export.',
   },
