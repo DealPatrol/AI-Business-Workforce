@@ -164,7 +164,7 @@ describe('Google Calendar sync', () => {
     assert.equal(url.searchParams.get('prompt'), 'consent');
     assert.deepEqual(url.searchParams.get('scope')?.split(' '), [...GOOGLE_CALENDAR_SCOPES]);
     assert.deepEqual([...GOOGLE_CALENDAR_SCOPES], [
-      'https://www.googleapis.com/auth/calendar.events',
+      'https://www.googleapis.com/auth/calendar.events.owned',
       'https://www.googleapis.com/auth/calendar.freebusy',
     ]);
   });

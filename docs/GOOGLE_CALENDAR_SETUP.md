@@ -34,7 +34,7 @@ If Google is slow (over 2.5 s) or down during a call, Ava falls back to her own 
    - Authorized domains: `executivereceptionist.com` (add `frontporchgrowth.com` too if owners also sign in there).
 6. **Data Access** (https://console.cloud.google.com/auth/scopes) → **Add or remove scopes** and add exactly these two
    (paste them in "Manually add scopes"):
-   - `https://www.googleapis.com/auth/calendar.events`
+   - `https://www.googleapis.com/auth/calendar.events.owned`
    - `https://www.googleapis.com/auth/calendar.freebusy`
 
    Both are "sensitive" (not "restricted"): no security assessment, just Google's app verification (step 6).
@@ -80,7 +80,7 @@ Redeploy. The Connect button appears on the Desk booking panel (home-service pla
   It typically takes a few business days. Suggested justifications:
   - `calendar.freebusy`: "Read only the owner's busy time ranges so the AI receptionist never offers a callback
     window that conflicts with the owner's schedule. No event titles or details are read."
-  - `calendar.events`: "Create one event on the owner's calendar for each appointment the AI receptionist books
+  - `calendar.events.owned`: "Create one event on the owner's calendar for each appointment the AI receptionist books
     by phone, so the owner sees it alongside their other jobs."
 
 ## 7. Check it
