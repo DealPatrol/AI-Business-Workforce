@@ -34,6 +34,9 @@ ${aeo}
 
 ### Local creator booking
 - [Local creator booking](${ORIGIN}/local-creator-booking): free. Add or upload a CSV of local Instagram, TikTok, or YouTube creators, score fit from city, niche, and engagement, and copy collaboration drafts that remind creators to disclose sponsored posts. Browser storage only. Does not scrape those platforms, send messages, or book anyone. Sample dataset is fictional and labeled. Managed collaborations $399/mo. Contact us before paying. Inquiry uses the existing contact form. Markdown: ${ORIGIN}/fpg-md/local-creator-booking.md
+
+### Google Business Profile manager
+- [Google Business Profile manager](${ORIGIN}/google-business-profile-manager): free. Type business details with no signup. Get a month of weekly Google post drafts, draft replies to reviews you paste in, and a monthly report that uses only ranking and directory rows you enter. Edit, approve, copy, download, or print. Browser storage only. Does not connect to Google, post, publish replies, or send email or texts. Sample demo is labeled and uses a made-up shop. Managed starter $99/mo. You approve each item. Contact us before paying. Inquiry uses the existing contact form. Existing Profile Care prices are unchanged. Markdown: ${ORIGIN}/fpg-md/google-business-profile-manager.md
 - City guides: [Huntsville](${ORIGIN}/local-creator-booking/huntsville), [Birmingham](${ORIGIN}/local-creator-booking/birmingham), [Mobile](${ORIGIN}/local-creator-booking/mobile). Search advice only; no real creator roster.
 
 ### AI visibility retainer

@@ -72,6 +72,12 @@ export default async function AgentPage({ params }: { params: Promise<{ slug: st
             <Link href="/local-ad-campaign-builder">local ad campaign builder</Link>. It uses only the facts you type and does not publish ads.
           </p>
         ) : null}
+        {agent.id === 'review-reply' ? (
+          <p>
+            For a month of Google post drafts plus replies to several pasted reviews, use the{' '}
+            <Link href="/google-business-profile-manager">Google Business Profile manager</Link>. Templates run in the browser and do not publish a reply.
+          </p>
+        ) : null}
         <AgentForm agent={agent} />
 
         <h2>How to use the {agent.title.toLowerCase()}</h2>

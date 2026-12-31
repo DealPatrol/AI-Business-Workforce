@@ -202,6 +202,21 @@ Optional managed local creator collaborations: $399/mo. We confirm the price wit
 `;
 }
 
+function gbpManager() {
+  return `# Google Business Profile manager
+
+Canonical page: ${ORIGIN}/google-business-profile-manager
+
+Free public tool. Type a business name, trade, city, towns, services, phone, and an optional offer. The page drafts a month of weekly Google Business Profile posts, draft replies to customer reviews you paste in, and a monthly report. Processing and saved drafts stay in the visitor's browser. No signup.
+
+The tool uses only facts the visitor types. The monthly report uses ranking rows and directory listing rows the visitor enters. It does not invent rankings, citations, or results. It does not connect to a Google account, post, publish review replies, or send email or texts.
+
+A labeled SAMPLE DEMO uses a made-up shop. Sample ranks are made up and labeled.
+
+Optional managed Google Business Profile starter: $99/mo. The business owner approves each item. We confirm the price with you before anything is billed. You will not be charged on this page. Inquiry uses the existing contact form. Existing Google profile setup ($99 one time) and Profile Care ($99/mo or $179/mo) prices are unchanged.
+`;
+}
+
 function localAdCampaign() {
   return `# Local ad campaign builder
 
@@ -263,6 +278,7 @@ export const FPG_MARKDOWN_PAGES: Record<string, () => string | null> = {
   'search-console-action-plan': gscPlan,
   'local-ad-campaign-builder': localAdCampaign,
   'local-creator-booking': localCreatorBooking,
+  'google-business-profile-manager': gbpManager,
   'ai-tools-for-local-businesses': aiTools,
   ...Object.fromEntries(FPG_COMPETITORS.map((c) => [c.slug, () => vs(c.slug)])),
 };

@@ -44,6 +44,7 @@ export function gapLeadSubject(interest: string) {
   if (interest.toLowerCase().includes('ai-visibility-retainer')) return 'AI visibility retainer request';
   if (interest.toLowerCase().includes('search-console-action-plan')) return 'Search Console action plan request';
   if (interest.toLowerCase().includes('local-creator-booking')) return 'Local creator booking request';
+  if (interest.toLowerCase().includes('google-business-profile-manager')) return 'Google Business Profile starter request';
   if (interest.startsWith('Google profile care')) return 'Google profile care request';
   if (interest.includes('Are you the answer')) return 'Are you the answer? audit request';
   if (interest.toLowerCase().includes('citation-prospecting')) return 'Citation prospecting request';
@@ -58,6 +59,7 @@ export function gapLeadHeading(interest: string) {
   if (interest.toLowerCase().includes('ai-visibility-retainer')) return 'New AI visibility retainer request';
   if (interest.toLowerCase().includes('search-console-action-plan')) return 'New Search Console action plan request';
   if (interest.toLowerCase().includes('local-creator-booking')) return 'New local creator booking request';
+  if (interest.toLowerCase().includes('google-business-profile-manager')) return 'New Google Business Profile starter request';
   if (interest.startsWith('Google profile care')) return 'New Google profile care request';
   if (interest.includes('Are you the answer')) return 'New Are you the answer? audit request';
   if (interest.toLowerCase().includes('citation-prospecting')) return 'New citation prospecting request';

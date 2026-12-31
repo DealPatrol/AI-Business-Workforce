@@ -115,6 +115,9 @@ export default async function GoogleProfileManagementPage({ searchParams }: Page
               <Link className={styles.btnGhost} href="/google-profile">
                 One-time setup, $99
               </Link>
+              <Link className={styles.btnGhost} href="/google-business-profile-manager">
+                Free draft tool
+              </Link>
             </div>
           </div>
         </section>

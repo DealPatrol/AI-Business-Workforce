@@ -111,6 +111,7 @@ export const FPG_FREE_TOOLS: FpgLink[] = [
   { href: '/search-console-action-plan', label: 'Search Console action plan', detail: 'Upload your own Queries and Pages export, or paste CSV. Get a monthly SEO and AI-search action plan. Files stay in your browser. Free.' },
   { href: '/local-ad-campaign-builder', label: 'Local ad campaign builder', detail: 'Type your business, city, service, offer, and audience. Copy Google and Facebook ads, keywords, and an A/B plan. Nothing is published. Free.' },
   { href: '/local-creator-booking', label: 'Local creator booking', detail: 'Add or upload local Instagram, TikTok, or YouTube creators, score fit, and copy collaboration drafts. Nothing is sent or booked. Free, in your browser.' },
+  { href: '/google-business-profile-manager', label: 'Google Business Profile manager', detail: 'Type your business details and get a month of weekly Google post drafts, review reply drafts, and a monthly report. Nothing is posted. Free, in your browser.' },
   { href: '/radar', label: 'Customer Voice & Competitor Radar', detail: 'Paste public reviews for a free preview of praise, complaints and competitor gaps. Unlock Google posts and AI-search FAQs.' },
   { href: '/lead-scout', label: 'Lead Scout', detail: 'Search public Google listings by trade and city. It contacts no one.' },
   { href: '/agents', label: 'Writing agents', detail: 'Draft estimates, review replies, job ads and service pages. Nothing is sent.' },

@@ -82,7 +82,8 @@ export default function ReputationPage() {
         <p>
           A reply writer also lives on this site if you want a draft before you open ReputationFlow.{' '}
           <Link href="/agents/review-reply">Write a review reply</Link>. Local shops that want creator drafts instead of review requests can use the{' '}
-          <Link href="/local-creator-booking">local creator booking tool</Link>.
+          <Link href="/local-creator-booking">local creator booking tool</Link>. For a month of Google post drafts and review replies you approve yourself, use the{' '}
+          <Link href="/google-business-profile-manager">Google Business Profile manager</Link>. Nothing is posted.
         </p>
         <section className={styles.faq}>
           {FAQS.map((faq) => (

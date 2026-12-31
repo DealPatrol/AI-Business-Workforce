@@ -116,6 +116,10 @@ export default function GoogleProfilePage() {
           Tracking local creators for a restaurant or trade? Score a list you found yourself with the free{' '}
           <Link href="/local-creator-booking">local creator booking tool</Link>. Copy-only drafts; nothing is sent.
         </p>
+        <p>
+          Want a month of Google post drafts and review replies you can edit yourself? Use the free{' '}
+          <Link href="/google-business-profile-manager">Google Business Profile manager</Link>. Nothing is posted.
+        </p>
         <h2>Questions</h2>
         <section className={styles.faq}>
           {FAQS.map((faq) => (

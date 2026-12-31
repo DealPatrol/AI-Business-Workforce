@@ -30,6 +30,7 @@ export function fpgPriceRowsData(): Row[] {
     { product: 'Review requests (ReputationFlow)', href: '/reputation', what: 'Free starter link, or email requests and reply drafts', price: '$0 or $20/mo', billing: 'On tryreputationflow.com' },
     { product: 'Business lead lists', href: '/leads', what: 'Spreadsheet of businesses with their published emails', price: 'From $20', billing: 'One time' },
     { product: 'Customer Voice & Competitor Radar', href: '/radar', what: 'Free preview of review themes; full report with Google posts and AI-search FAQs', price: 'Free preview · $29 report or $29/mo', billing: 'One time or monthly refresh' },
+    { product: 'Google Business Profile manager', href: '/google-business-profile-manager', what: 'Free drafts for weekly posts, review replies, and a monthly report. Optional managed starter; you approve each item', price: 'Free tool · $99/mo starter', billing: 'Starter confirmed before any invoice' },
     { product: 'Free tools', href: '/free-tools', what: 'Grader, postcard calculators, Lead Scout, writing agents', price: 'Free', billing: 'No card' },
   ];
 }
