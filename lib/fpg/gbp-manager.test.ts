@@ -13,6 +13,7 @@ import {
   GBP_MANAGER_PRICE_LABEL,
   GBP_POST_MAX,
   SAMPLE_GBP_BUSINESS,
+  SAMPLE_GBP_RANKINGS,
   SAMPLE_GBP_REVIEWS,
   buildMonthlyReport,
   draftReviewReplies,
@@ -66,6 +67,12 @@ describe('google business profile manager drafts', () => {
     assert.equal(replies.some((reply) => /we posted|published/i.test(reply.text)), false);
     const unlabeled = parseReviews('They mentioned another shop with 5 stars, then fixed our leak.');
     assert.equal(unlabeled[0]?.rating, null);
+    const namedFirst = parseReviews('Riley P. — 5 stars\nFixed the leak the same day.');
+    assert.equal(namedFirst[0]?.rating, 5);
+    assert.equal(namedFirst[0]?.reviewer, 'Riley P.');
+    const ratingSecond = parseReviews('Morgan T.\n2 stars\nThey arrived late and did not call.');
+    assert.equal(ratingSecond[0]?.rating, 2);
+    assert.equal(ratingSecond[0]?.reviewer, 'Morgan T.');
   });
 
   it('does not invent rankings, citations, or profile numbers', () => {
@@ -92,6 +99,12 @@ describe('google business profile manager drafts', () => {
     assert.equal(next.rankings.length, 0);
     assert.equal(next.listings.length, 0);
     assert.match(buildMonthlyReport(next), /No ranking rows were entered/);
+    const edited = generateDrafts({
+      ...sampleWorkspace(),
+      rankings: [{ ...SAMPLE_GBP_RANKINGS[0]!, query: 'drain cleaning', town: 'Huntsville', position: '6', notes: 'checked myself' }],
+    });
+    assert.equal(edited.rankings[0]?.position, '6');
+    assert.match(buildMonthlyReport(edited), /drain cleaning in Huntsville: entered rank: 6/);
   });
 
   it('restates only the ranking and listing rows the visitor typed', () => {

@@ -215,20 +215,33 @@ export function parseReviews(text: string): GbpReviewInput[] {
 
   return blocks.map((block, index) => {
     const lines = block.split('\n').map((line) => line.trim()).filter(Boolean);
-    const first = lines[0] ?? '';
-    const ratingMatch = first.match(/^(\d)\s*(?:\/\s*5|stars?)\b/i) || first.match(/^rating\s*[:\-]?\s*(\d)/i);
-    const rating = ratingMatch ? Number(ratingMatch[1]) : null;
-    const reviewerMatch = first.match(/(?:stars?|rating[:\s-]*\d)\s*[—\-:|]\s*(.+)$/i);
-    const reviewer = cleanFact(reviewerMatch?.[1] ?? '').slice(0, 80);
-    const bodyLines = ratingMatch && lines.length > 1 ? lines.slice(1) : lines;
-    const body = clip(bodyLines.join(' ').replace(/^(?:rating\s*[:\-]?\s*)?[1-5]\s*(?:\/\s*5|stars?)?\s*[—\-:|]?\s*/i, ''), 1200);
+    const header = readReviewHeader(lines[0] ?? '') ?? (lines[1] ? readReviewHeader(lines[1]) : null);
+    const headerIndex = header ? (readReviewHeader(lines[0] ?? '') ? 0 : 1) : -1;
+    const reviewerFromNameLine =
+      headerIndex === 1 && lines[0] && !readReviewHeader(lines[0]) ? cleanFact(lines[0]).slice(0, 80) : '';
+    const bodyLines = lines.filter((_, lineIndex) => lineIndex !== headerIndex && !(headerIndex === 1 && lineIndex === 0 && reviewerFromNameLine));
+    const body = clip(bodyLines.join(' '), 1200);
     return {
       id: `review-${index + 1}`,
-      rating: rating && rating >= 1 && rating <= 5 ? rating : null,
-      reviewer,
+      rating: header?.rating ?? null,
+      reviewer: header?.reviewer || reviewerFromNameLine,
       text: body || clip(block, 1200),
     };
   });
+}
+
+function readReviewHeader(line: string): { rating: number; reviewer: string } | null {
+  const leading = line.match(/^(\d)\s*(?:\/\s*5|stars?)\b(?:\s*[—\-:|]\s*(.+))?$/i) || line.match(/^rating\s*[:\-]?\s*(\d)(?:\s*[—\-:|]\s*(.+))?$/i);
+  if (leading) {
+    const rating = Number(leading[1]);
+    if (rating >= 1 && rating <= 5) return { rating, reviewer: cleanFact(leading[2] ?? '').slice(0, 80) };
+  }
+  const trailing = line.match(/^(.{1,80}?)\s*[—\-:|]\s*(\d)\s*(?:\/\s*5|stars?)\s*$/i);
+  if (trailing) {
+    const rating = Number(trailing[2]);
+    if (rating >= 1 && rating <= 5) return { rating, reviewer: cleanFact(trailing[1] ?? '').slice(0, 80) };
+  }
+  return null;
 }
 
 function townsPhrase(business: GbpBusiness) {
@@ -485,7 +498,25 @@ export function sanitizeWorkspace(value: unknown): GbpWorkspace {
   };
 }
 
-export function generateDrafts(workspace: GbpWorkspace): GbpWorkspace {
+function isUneditedSampleRank(row: GbpRankRow) {
+  return SAMPLE_GBP_RANKINGS.some(
+    (sample) =>
+      sample.id === row.id &&
+      sample.query === row.query &&
+      sample.town === row.town &&
+      sample.position === row.position &&
+      sample.notes === row.notes,
+  );
+}
+
+function isUneditedSampleListing(row: GbpListingRow) {
+  return SAMPLE_GBP_LISTINGS.some(
+    (sample) =>
+      sample.id === row.id && sample.directory === row.directory && sample.status === row.status && sample.notes === row.notes,
+  );
+}
+
+export function generateDrafts(workspace: GbpWorkspace) {
   const business = parseBusiness(workspace.business);
   const leavingSample = workspace.sample;
   return {
@@ -497,8 +528,8 @@ export function generateDrafts(workspace: GbpWorkspace): GbpWorkspace {
       trade: business.trade,
       city: business.city,
     },
-    rankings: leavingSample ? workspace.rankings.filter((row) => !row.id.startsWith('sample-')) : workspace.rankings,
-    listings: leavingSample ? workspace.listings.filter((row) => !row.id.startsWith('sample-')) : workspace.listings,
+    rankings: leavingSample ? workspace.rankings.filter((row) => !isUneditedSampleRank(row)) : workspace.rankings,
+    listings: leavingSample ? workspace.listings.filter((row) => !isUneditedSampleListing(row)) : workspace.listings,
     posts: draftWeeklyPosts(business),
     replies: draftReviewReplies(business, workspace.reviewsText),
   };
