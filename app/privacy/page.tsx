@@ -142,6 +142,45 @@ export default function PrivacyPage() {
           tags are not added to the page.
         </p>
 
+        <h2 id="google-calendar">Google Calendar data</h2>
+        <p>
+          Connecting Google Calendar is optional. If a business owner clicks Connect Google Calendar in the Desk and
+          gives permission, we access that owner&apos;s primary Google Calendar in two ways:
+        </p>
+        <ul>
+          <li>
+            <strong>Busy times.</strong> We read the time ranges when the owner is busy so the receptionist can avoid
+            offering those times to callers. We do not read event titles, guests, or details, and we do not store the
+            busy times.
+          </li>
+          <li>
+            <strong>Bookings.</strong> When the receptionist books a visit, we add an event to the calendar with the
+            caller&apos;s name, callback number, service address, issue, and arrival window. If that booking is moved or
+            canceled, we update or delete that same event. We do not change the owner&apos;s other events.
+          </li>
+        </ul>
+        <p>
+          We store an encrypted Google access credential (a refresh token), the calendar&apos;s identifier, the date it was
+          connected, and the ID of each event we create. We use Google Calendar data only to provide these scheduling
+          features. We do not sell it, use it for advertising, or use it to train AI models. We share it only with the
+          service providers that host and run Executive Receptionist, as needed to provide these features, or when the
+          law requires it.
+        </p>
+        <p>
+          The owner can disconnect at any time in the Desk. That revokes our access and deletes the stored credential.
+          Events already added stay on the owner&apos;s calendar. Access can also be removed at{' '}
+          <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. To ask us to delete
+          any other data we hold, email <a href="mailto:colecollins763@gmail.com">colecollins763@gmail.com</a>.
+        </p>
+        <p>
+          Executive Receptionist&apos;s use and transfer to any other app of information received from Google APIs will
+          adhere to the{' '}
+          <a href="https://developers.google.com/terms/api-services-user-data-policy">
+            Google API Services User Data Policy
+          </a>
+          , including the Limited Use requirements.
+        </p>
+
         <h2>How we use this</h2>
         <p>
           We use the information above to set up Executive Receptionist, send lead alerts to the owner by email and, with the owner&apos;s consent, by text, send a single transactional missed-call callback text to a caller when that program is running, operate the service,

@@ -9,7 +9,7 @@ import type { BookedRange } from '@/lib/ava/booking/slots';
  * Everything is hidden unless GOOGLE_CALENDAR_CLIENT_ID and GOOGLE_CALENDAR_CLIENT_SECRET are set.
  */
 export const GOOGLE_CALENDAR_SCOPES = [
-  'https://www.googleapis.com/auth/calendar.events',
+  'https://www.googleapis.com/auth/calendar.events.owned',
   'https://www.googleapis.com/auth/calendar.freebusy',
 ] as const;
 
