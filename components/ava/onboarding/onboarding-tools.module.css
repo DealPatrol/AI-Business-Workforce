@@ -10,10 +10,13 @@
 .found { margin: 10px 0 0; padding: 0; list-style: none; font-size: 14px; display: grid; gap: 4px; }
 .found b { display: inline-block; min-width: 92px; }
 .modes { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-.modes label { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid #c9d4cb; border-radius: 999px; background: #fff; font-size: 14px; cursor: pointer; }
+.modes label { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid #c9d4cb; border-radius: 999px; background: #fff; font-size: 14px; cursor: pointer; white-space: nowrap; }
 .codes { margin: 10px 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .codes code { display: inline-block; padding: 6px 10px; border-radius: 8px; background: #1E2620; color: #f6f1e8; font-size: 16px; letter-spacing: 0.02em; }
 .small { font-size: 13px !important; }
+.box ol.small { margin: 8px 0 10px; padding-left: 18px; color: #4c574f; line-height: 1.5; }
+.box h3 { margin-top: 16px; }
+.box h3:first-child { margin-top: 0; }
 .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 14px; }
 @media (max-width: 720px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .plans label { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid #c9d4cb; border-radius: 12px; background: #fff; cursor: pointer; font-size: 14px; }

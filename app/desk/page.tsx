@@ -885,8 +885,9 @@ export default async function DeskPage({
             <div>
               <h3 className={styles.subhead}>Ring your team first, then Ava</h3>
               <p className={styles.muted}>
-                Forward only the calls you miss: your phone rings first, and Ava answers the rest. Pick your carrier for the
-                codes.
+                Forward only the calls you miss: your phone rings first, and Ava answers the rest. Turn on forwarding when
+                busy so line 2 can roll to Ava while you are talking on line 1. Pick your carrier for the codes, or use the
+                office-system steps if you have a multi-line PBX or VoIP.
               </p>
               <CarrierForwarding avaNumber={onboarding.phone_number} />
             </div>
