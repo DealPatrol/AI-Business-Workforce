@@ -247,7 +247,7 @@ export function mergeOverflowLeadFields(
   incoming: { caller: string; recordingUrl?: string },
 ): { callerPhone: string | null; summary: string } {
   const existingSummary = String(existing?.summary || '');
-  const existingRecording = existingSummary.includes('Recording:') ? existingSummary : '';
+  const existingRecording = /Recording(?: pending)?:/.test(existingSummary) ? existingSummary : '';
   const summary = incoming.recordingUrl
     ? overflowLeadSummary(incoming.recordingUrl)
     : existingRecording || overflowLeadSummary();
@@ -377,9 +377,11 @@ async function claimRecordingOnLead(input: {
         onboarding_id: input.shop.onboardingId,
       });
       if (!error) return true;
-      if (/duplicate|unique/i.test(error.message)) return false;
-      console.error('Overflow recording claim failed', error.message);
-      return true;
+      if (!/duplicate|unique/i.test(error.message)) {
+        console.error('Overflow recording claim failed', error.message);
+        return true;
+      }
+      // The overflow save may have inserted the same call first. Claim that row if it is not already a recording.
     }
     const { data, error } = await supabase
       .from('ava_call_leads')
@@ -576,7 +578,10 @@ async function deliverOverflowRecording(
     console.error('Overflow recording arrived before the shop could be resolved', callSid || recordingUrl);
     return;
   }
-  if (!(await claimRecordingOnLead({ callSid, recordingUrl, shop, caller }))) return;
+  if (!(await claimRecordingOnLead({ callSid, recordingUrl, shop, caller }))) {
+    deliveredRecordings.delete(recordingDeliveryKey(req.params));
+    return;
+  }
 
   await saveOverflowLead({ shop, caller, callSid });
   let emailed = false;

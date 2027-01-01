@@ -183,6 +183,14 @@ test('a later overflow save keeps the recording link and caller number', () => {
   );
   assert.equal(merged.callerPhone, '+12565550111');
   assert.match(merged.summary, /RE123/);
+  const pending = mergeOverflowLeadFields(
+    {
+      caller_phone: '+12565550111',
+      summary: 'Caller reached overflow voicemail. Recording pending: https://api.twilio.com/recordings/RE123',
+    },
+    { caller: '' },
+  );
+  assert.match(pending.summary, /Recording pending:/);
 });
 
 test('hangup recording callback recovers caller and shop from the Twilio call', async () => {
