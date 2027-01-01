@@ -321,31 +321,108 @@ function claimRecordingDelivery(key: string): boolean {
   return true;
 }
 
-async function recordingAlreadySaved(callSid: string, recordingUrl: string): Promise<boolean> {
-  const lead = await loadOverflowLead(callSid);
-  return Boolean(lead?.summary && recordingUrl && lead.summary.includes(recordingUrl));
+function recordingDeliveredSummary(recordingUrl: string): string {
+  return overflowLeadSummary(recordingUrl);
 }
 
-/** Cross-instance claim: only the first writer of a recording summary may email the link. */
-async function claimRecordingOnLead(callSid: string, recordingUrl: string): Promise<boolean> {
-  if (!callSid || !recordingUrl || !isSupabaseConfigured()) return true;
+function recordingPendingSummary(recordingUrl: string): string {
+  return `Caller reached overflow voicemail. Recording pending: ${recordingUrl}`;
+}
+
+async function recordingAlreadySaved(callSid: string, recordingUrl: string): Promise<boolean> {
+  const lead = await loadOverflowLead(callSid);
+  return Boolean(lead?.summary && recordingUrl && lead.summary.includes(recordingDeliveredSummary(recordingUrl)));
+}
+
+async function withOverflowTimeout<T>(work: Promise<T>, label: string): Promise<T | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
+    return await Promise.race([
+      work,
+      new Promise<null>((resolve) => {
+        timer = setTimeout(() => {
+          console.error(label);
+          resolve(null);
+        }, OVERFLOW_NOTIFY_TIMEOUT_MS);
+      }),
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+/**
+ * Cross-instance claim. A missing lead is inserted as pending so two callbacks cannot both win.
+ * The recording URL is marked delivered only after the owner email succeeds.
+ */
+async function claimRecordingOnLead(input: {
+  callSid: string;
+  recordingUrl: string;
+  shop: OverflowShop;
+  caller: string;
+}): Promise<boolean> {
+  if (!input.callSid || !input.recordingUrl || !isSupabaseConfigured()) return true;
+  try {
+    const existing = await loadOverflowLead(input.callSid);
+    if (existing?.summary?.includes(recordingDeliveredSummary(input.recordingUrl))) return false;
+    if (existing?.summary?.includes('Recording pending:')) return false;
     const supabase = createAdminClient();
+    if (!existing) {
+      const { error } = await supabase.from('ava_call_leads').insert({
+        conversation_id: `overflow:${input.callSid}`,
+        business_name: input.shop.businessName || null,
+        caller_phone: input.caller || null,
+        service_job_type: 'Overflow voicemail',
+        summary: recordingPendingSummary(input.recordingUrl),
+        onboarding_id: input.shop.onboardingId,
+      });
+      if (!error) return true;
+      if (/duplicate|unique/i.test(error.message)) return false;
+      console.error('Overflow recording claim failed', error.message);
+      return true;
+    }
     const { data, error } = await supabase
       .from('ava_call_leads')
-      .update({ summary: overflowLeadSummary(recordingUrl) })
-      .eq('conversation_id', `overflow:${callSid}`)
-      .not('summary', 'like', '%Recording:%')
+      .update({ summary: recordingPendingSummary(input.recordingUrl) })
+      .eq('conversation_id', `overflow:${input.callSid}`)
+      .not('summary', 'like', '%Recording%')
       .select('conversation_id');
     if (error) {
       console.error('Overflow recording claim failed', error.message);
       return true;
     }
-    if (data?.length) return true;
-    return !(await recordingAlreadySaved(callSid, recordingUrl));
+    return Boolean(data?.length);
   } catch (error) {
     console.error('Overflow recording claim failed', error instanceof Error ? error.message : error);
     return true;
+  }
+}
+
+async function markRecordingDelivered(callSid: string, recordingUrl: string) {
+  if (!callSid || !recordingUrl || !isSupabaseConfigured()) return;
+  try {
+    const supabase = createAdminClient();
+    await supabase
+      .from('ava_call_leads')
+      .update({ summary: recordingDeliveredSummary(recordingUrl) })
+      .eq('conversation_id', `overflow:${callSid}`);
+  } catch (error) {
+    console.error('Overflow recording delivery mark failed', error instanceof Error ? error.message : error);
+  }
+}
+
+async function releaseRecordingClaim(callSid: string, recordingUrl: string) {
+  deliveredRecordings.delete(callSid);
+  if (!callSid || !recordingUrl || !isSupabaseConfigured()) return;
+  try {
+    const supabase = createAdminClient();
+    await supabase
+      .from('ava_call_leads')
+      .update({ summary: overflowLeadSummary() })
+      .eq('conversation_id', `overflow:${callSid}`)
+      .eq('summary', recordingPendingSummary(recordingUrl));
+  } catch (error) {
+    console.error('Overflow recording claim release failed', error instanceof Error ? error.message : error);
   }
 }
 
@@ -441,19 +518,20 @@ export async function finishOverflowIncoming(
   const to = clean(req.params.To);
   const callSid = clean(req.params.CallSid);
   const shop = await resolveShop(to, lookup);
-  // Save first so a recording callback can find the shop and caller by CallSid.
-  await saveOverflowLead({ shop, caller, callSid });
-  try {
-    await notify({
-      shop,
-      caller,
-      receptionistNumber: to,
-      reason: overflowReason(req.params),
-      sendSms: true,
-    });
-  } catch (error) {
+  const notifyOwner = notify({
+    shop,
+    caller,
+    receptionistNumber: to,
+    reason: overflowReason(req.params),
+    sendSms: true,
+  }).catch((error) => {
     console.error('Overflow notify failed', error instanceof Error ? error.message : error);
-  }
+  });
+  // Save beside the alert so a stalled lead write cannot hold up the owner email or SMS.
+  await Promise.all([
+    notifyOwner,
+    withOverflowTimeout(saveOverflowLead({ shop, caller, callSid }), 'Overflow lead save timed out.'),
+  ]);
 }
 
 async function deliverOverflowRecording(
@@ -498,11 +576,12 @@ async function deliverOverflowRecording(
     console.error('Overflow recording arrived before the shop could be resolved', callSid || recordingUrl);
     return;
   }
-  if (!(await claimRecordingOnLead(callSid, recordingUrl))) return;
+  if (!(await claimRecordingOnLead({ callSid, recordingUrl, shop, caller }))) return;
 
-  await saveOverflowLead({ shop, caller, callSid, recordingUrl });
+  await saveOverflowLead({ shop, caller, callSid });
+  let emailed = false;
   try {
-    await notify({
+    const result = await notify({
       shop,
       caller,
       receptionistNumber: to,
@@ -511,8 +590,15 @@ async function deliverOverflowRecording(
       recordingDuration: clean(req.params.RecordingDuration),
       sendSms: false,
     });
+    emailed = result.emailed;
   } catch (error) {
     console.error('Overflow recording notify failed', error instanceof Error ? error.message : error);
+  }
+  if (emailed) {
+    await markRecordingDelivered(callSid, recordingUrl);
+    await saveOverflowLead({ shop, caller, callSid, recordingUrl });
+  } else {
+    await releaseRecordingClaim(callSid, recordingUrl);
   }
 }
 
