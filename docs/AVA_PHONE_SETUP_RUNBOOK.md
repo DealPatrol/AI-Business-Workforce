@@ -18,10 +18,11 @@ Never use the shared founding Payment Link for this handoff. Visual Canvasser al
 
 1. In ElevenLabs ConvAI, create an agent for the customer or duplicate the Executive Receptionist template agent. The browser demo uses `ELEVENLABS_API_KEY` and `ELEVENLABS_AGENT_ID`.
 2. Put the onboarding answers into the agent prompt/knowledge: greeting, services, hours, qualification and booking rules, escalation and urgent rules, and staff handoff.
-3. Attach a phone number in ElevenLabs. If Twilio is the source, buy/select the number in Twilio and import it into ElevenLabs.
-4. Give the customer the Executive Receptionist number, or have the customer/carrier forward the existing business line to it.
-5. Confirm lead summaries reach the intended email/inbox. `AVA_LEAD_NOTIFICATION_EMAIL` controls the existing Executive Receptionist lead email destination. Optional Twilio SMS alerts (`TWILIO_*` + `AVA_LEAD_SMS_TO`) are additive when configured — they are not live until those env vars are set and tested.
-6. **Calendar and in-call booking (required before go-live).** New signups do not get booking automatically: provisioning
+3. Attach a phone number in ElevenLabs. If Twilio is the source, buy/select the number in Twilio and import it into ElevenLabs. Leave the Twilio Voice webhook on ElevenLabs (native integration). That path lets one receptionist number take more than one call at a time; this app does not serialize calls per customer.
+4. On that same Twilio number, set Voice Fallback URL (“Primary handler fails”) to `https://<your-domain>/api/twilio/receptionist/overflow` (HTTP POST). If ElevenLabs errors or Twilio cannot get TwiML from the primary handler, the caller hears a short message, can leave a voicemail, and the owner gets one email and, when SMS consent is on file, one lead text. The recording link is emailed when Twilio finishes the voicemail, including if the caller hangs up. This fallback does not fire for a successful ElevenLabs queue hold.
+5. Give the customer the Executive Receptionist number, or have the customer/carrier forward the existing business line to it. For “line 2 while line 1 is busy,” the customer must turn on conditional forwarding (busy / no answer / unreachable) or PBX overflow. Codes and office-system steps are on Desk and `/onboarding/ava`.
+6. Confirm lead summaries reach the intended email/inbox. `AVA_LEAD_NOTIFICATION_EMAIL` controls the existing Executive Receptionist lead email destination. Optional Twilio SMS alerts (`TWILIO_*` + `AVA_LEAD_SMS_TO`) are additive when configured — they are not live until those env vars are set and tested.
+7. **Calendar and in-call booking (required before go-live).** New signups do not get booking automatically: provisioning
    attaches no booking tools and booking stays off. In the Desk (`/desk` → Booking calendar), set the bookable hours,
    window length, jobs per window, notice, horizon and blackout dates, check **Let Ava book jobs on calls**, and save. The
    Desk must say "Ava can now book open windows on calls." (that save attaches `check_availability` and `book_appointment`
@@ -29,8 +30,8 @@ Never use the shared founding Payment Link for this handoff. Visual Canvasser al
    (see `docs/GOOGLE_CALENDAR_SETUP.md`). Then make **one real test booking** on the customer's line and confirm it shows
    in the Desk calendar (and on Google, if connected) before go-live; cancel it afterwards. If the customer doesn't want
    booking, leave it off and never tell them Ava books visits.
-7. Make a live test call with the customer. Test normal, booking, out-of-hours, urgent, and staff-handoff cases.
-8. Launch only after the test passes. Do not describe phone, SMS, calendar writes, or transfers as live until each is configured and tested.
+8. Make a live test call with the customer. Test normal, booking, out-of-hours, urgent, and staff-handoff cases. If they use a multi-line or forwarded number, also place a second call while the first is still up and confirm both can be answered, or that the busy line rolls to Ava.
+9. Launch only after the test passes. Do not describe phone, SMS, calendar writes, or transfers as live until each is configured and tested.
 
 ## Provisioning slice in this repo
 

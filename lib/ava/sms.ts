@@ -23,6 +23,7 @@ export function isAvaLeadSmsConfigured(): boolean {
 export async function sendAvaLeadSms(opts: {
   to?: string;
   body: string;
+  timeoutMs?: number;
 }): Promise<AvaLeadSmsResult> {
   const accountSid = process.env.TWILIO_ACCOUNT_SID?.trim();
   const authToken = process.env.TWILIO_AUTH_TOKEN?.trim();
@@ -50,6 +51,7 @@ export async function sendAvaLeadSms(opts: {
           'Content-Type': 'application/x-www-form-urlencoded',
         },
         body: params.toString(),
+        ...(opts.timeoutMs ? { signal: AbortSignal.timeout(opts.timeoutMs) } : {}),
       },
     );
     const result = (await response.json().catch(() => ({}))) as {

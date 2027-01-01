@@ -618,6 +618,13 @@ function AvaOnboardingForm() {
                   your number and you test one live call first).
                 </span>
               </label>
+              <p className={styles.notice}>
+                You can give callers a new receptionist number, or keep your current cell, office, or
+                published number and forward calls to Ava. To keep your number, use conditional
+                forwarding: when busy, unanswered, or unreachable. That is what lets Ava pick up line 2
+                while you are talking on line 1. Ava can take more than one call at the same time.
+              </p>
+              <CarrierForwarding />
               <label className={styles.consent}>
                 <input type="checkbox" name="channelWebChat" value="true" defaultChecked={false} />
                 <span>

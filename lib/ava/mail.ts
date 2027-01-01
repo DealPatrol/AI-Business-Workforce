@@ -58,6 +58,7 @@ type SendEmailInput = {
   from?: string;
   /** When set, used instead of RESEND_API_KEY. Receptionist callers leave this unset. */
   apiKey?: string;
+  timeoutMs?: number;
 };
 
 export async function sendResendEmail(input: SendEmailInput) {
@@ -84,6 +85,7 @@ export async function sendResendEmail(input: SendEmailInput) {
       html: input.html,
       ...(input.replyTo ? { reply_to: input.replyTo } : {}),
     }),
+    ...(input.timeoutMs ? { signal: AbortSignal.timeout(input.timeoutMs) } : {}),
   });
   const result = (await response.json().catch(() => ({}))) as { message?: string; id?: string };
   if (!response.ok) {
