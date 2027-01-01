@@ -235,6 +235,50 @@ export async function notifyOverflowOwner(input: {
   return { emailed, sms };
 }
 
+export function overflowLeadSummary(recordingUrl?: string): string {
+  return recordingUrl
+    ? `Caller reached overflow voicemail. Recording: ${recordingUrl}`
+    : 'Caller reached overflow voicemail because the receptionist could not take the call.';
+}
+
+/** Keep a saved recording URL and caller number if a later write does not have them. */
+export function mergeOverflowLeadFields(
+  existing: { caller_phone?: string | null; summary?: string | null } | null,
+  incoming: { caller: string; recordingUrl?: string },
+): { callerPhone: string | null; summary: string } {
+  const existingSummary = String(existing?.summary || '');
+  const existingRecording = existingSummary.includes('Recording:') ? existingSummary : '';
+  const summary = incoming.recordingUrl
+    ? overflowLeadSummary(incoming.recordingUrl)
+    : existingRecording || overflowLeadSummary();
+  return {
+    callerPhone: incoming.caller || existing?.caller_phone || null,
+    summary,
+  };
+}
+
+type OverflowLeadRow = {
+  caller_phone?: string | null;
+  summary?: string | null;
+  onboarding_id?: string | null;
+  business_name?: string | null;
+};
+
+async function loadOverflowLead(callSid: string): Promise<OverflowLeadRow | null> {
+  if (!callSid || !isSupabaseConfigured()) return null;
+  const supabase = createAdminClient();
+  const { data, error } = await supabase
+    .from('ava_call_leads')
+    .select('caller_phone, summary, onboarding_id, business_name')
+    .eq('conversation_id', `overflow:${callSid}`)
+    .limit(1);
+  if (error) {
+    console.error('Overflow lead load failed', error.message);
+    return null;
+  }
+  return data?.[0] ?? null;
+}
+
 async function saveOverflowLead(input: {
   shop: OverflowShop | null;
   caller: string;
@@ -243,17 +287,19 @@ async function saveOverflowLead(input: {
 }) {
   if (!input.shop || !isSupabaseConfigured() || !input.callSid) return;
   try {
+    const existing = await loadOverflowLead(input.callSid);
+    const merged = mergeOverflowLeadFields(existing, {
+      caller: input.caller,
+      recordingUrl: input.recordingUrl,
+    });
     const supabase = createAdminClient();
-    const summary = input.recordingUrl
-      ? `Caller reached overflow voicemail. Recording: ${input.recordingUrl}`
-      : 'Caller reached overflow voicemail because the receptionist could not take the call.';
     await supabase.from('ava_call_leads').upsert(
       {
         conversation_id: `overflow:${input.callSid}`,
         business_name: input.shop.businessName || null,
-        caller_phone: input.caller || null,
+        caller_phone: merged.callerPhone,
         service_job_type: 'Overflow voicemail',
-        summary,
+        summary: merged.summary,
         onboarding_id: input.shop.onboardingId,
       },
       { onConflict: 'conversation_id' },
@@ -263,8 +309,9 @@ async function saveOverflowLead(input: {
   }
 }
 
-function recordingDeliveryKey(params: Record<string, string>): string {
-  return clean(params.RecordingSid) || clean(params.CallSid) || clean(params.RecordingUrl);
+/** Both Twilio recording callbacks include CallSid. RecordingSid is only on the status callback. */
+export function recordingDeliveryKey(params: Record<string, string>): string {
+  return clean(params.CallSid) || clean(params.RecordingUrl) || clean(params.RecordingSid);
 }
 
 function claimRecordingDelivery(key: string): boolean {
@@ -272,6 +319,62 @@ function claimRecordingDelivery(key: string): boolean {
   if (deliveredRecordings.has(key)) return false;
   deliveredRecordings.add(key);
   return true;
+}
+
+async function recordingAlreadySaved(callSid: string, recordingUrl: string): Promise<boolean> {
+  const lead = await loadOverflowLead(callSid);
+  return Boolean(lead?.summary && recordingUrl && lead.summary.includes(recordingUrl));
+}
+
+/** Cross-instance claim: only the first writer of a recording summary may email the link. */
+async function claimRecordingOnLead(callSid: string, recordingUrl: string): Promise<boolean> {
+  if (!callSid || !recordingUrl || !isSupabaseConfigured()) return true;
+  try {
+    const supabase = createAdminClient();
+    const { data, error } = await supabase
+      .from('ava_call_leads')
+      .update({ summary: overflowLeadSummary(recordingUrl) })
+      .eq('conversation_id', `overflow:${callSid}`)
+      .not('summary', 'like', '%Recording:%')
+      .select('conversation_id');
+    if (error) {
+      console.error('Overflow recording claim failed', error.message);
+      return true;
+    }
+    if (data?.length) return true;
+    return !(await recordingAlreadySaved(callSid, recordingUrl));
+  } catch (error) {
+    console.error('Overflow recording claim failed', error instanceof Error ? error.message : error);
+    return true;
+  }
+}
+
+export async function fetchTwilioCallParties(
+  callSid: string,
+): Promise<{ from: string; to: string } | null> {
+  const accountSid = clean(process.env.TWILIO_ACCOUNT_SID);
+  const authToken = clean(process.env.TWILIO_AUTH_TOKEN);
+  if (!accountSid || !authToken || !callSid) return null;
+  try {
+    const credentials = Buffer.from(`${accountSid}:${authToken}`).toString('base64');
+    const response = await fetch(
+      `https://api.twilio.com/2010-04-01/Accounts/${encodeURIComponent(accountSid)}/Calls/${encodeURIComponent(callSid)}.json`,
+      {
+        headers: { Authorization: `Basic ${credentials}` },
+        signal: AbortSignal.timeout(OVERFLOW_NOTIFY_TIMEOUT_MS),
+      },
+    );
+    if (!response.ok) return null;
+    const body = (await response.json().catch(() => ({}))) as { from?: string; to?: string };
+    return { from: clean(body.from), to: clean(body.to) };
+  } catch (error) {
+    console.error('Overflow Twilio call lookup failed', error instanceof Error ? error.message : error);
+    return null;
+  }
+}
+
+function sleep(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 async function resolveShop(to: string, lookup: OverflowLookup): Promise<OverflowShop | null> {
@@ -283,17 +386,13 @@ async function resolveShop(to: string, lookup: OverflowLookup): Promise<Overflow
   }
 }
 
-async function shopFromOverflowLead(callSid: string): Promise<OverflowShop | null> {
+async function shopFromOverflowLead(callSid: string): Promise<{ shop: OverflowShop; caller: string } | null> {
   if (!callSid || !isSupabaseConfigured()) return null;
   try {
+    const lead = await loadOverflowLead(callSid);
+    if (!lead?.onboarding_id) return null;
+    const onboardingId = String(lead.onboarding_id);
     const supabase = createAdminClient();
-    const { data, error } = await supabase
-      .from('ava_call_leads')
-      .select('onboarding_id, business_name, caller_phone')
-      .eq('conversation_id', `overflow:${callSid}`)
-      .limit(1);
-    if (error || !data?.[0]?.onboarding_id) return null;
-    const onboardingId = String(data[0].onboarding_id);
     const { data: rows, error: onboardingError } = await supabase
       .from('ava_onboardings')
       .select('id, business_name, staff_email, staff_phone, staff_contact, sms_consent, phone_number')
@@ -305,11 +404,14 @@ async function shopFromOverflowLead(callSid: string): Promise<OverflowShop | nul
       [row.staff_phone, row.staff_email, row.staff_contact].filter(Boolean).join(' '),
     );
     return {
-      onboardingId,
-      businessName: String(row.business_name || data[0].business_name || '').trim(),
-      staffEmail: String(row.staff_email || '').trim() || parsed.email || avaOwnerEmail(),
-      staffPhone: toE164(String(row.staff_phone || '')) || parsed.phone,
-      smsConsent: row.sms_consent === true,
+      caller: String(lead.caller_phone || ''),
+      shop: {
+        onboardingId,
+        businessName: String(row.business_name || lead.business_name || '').trim(),
+        staffEmail: String(row.staff_email || '').trim() || parsed.email || avaOwnerEmail(),
+        staffPhone: toE164(String(row.staff_phone || '')) || parsed.phone,
+        smsConsent: row.sms_consent === true,
+      },
     };
   } catch (error) {
     console.error('Overflow lead shop lookup failed', error instanceof Error ? error.message : error);
@@ -339,6 +441,8 @@ export async function finishOverflowIncoming(
   const to = clean(req.params.To);
   const callSid = clean(req.params.CallSid);
   const shop = await resolveShop(to, lookup);
+  // Save first so a recording callback can find the shop and caller by CallSid.
+  await saveOverflowLead({ shop, caller, callSid });
   try {
     await notify({
       shop,
@@ -350,7 +454,6 @@ export async function finishOverflowIncoming(
   } catch (error) {
     console.error('Overflow notify failed', error instanceof Error ? error.message : error);
   }
-  await saveOverflowLead({ shop, caller, callSid });
 }
 
 async function deliverOverflowRecording(
@@ -362,12 +465,42 @@ async function deliverOverflowRecording(
   if (!recordingUrl) return;
   const status = clean(req.params.RecordingStatus).toLowerCase();
   if (status && status !== 'completed') return;
+  const callSid = clean(req.params.CallSid);
+  if (await recordingAlreadySaved(callSid, recordingUrl)) return;
   if (!claimRecordingDelivery(recordingDeliveryKey(req.params))) return;
 
-  const callSid = clean(req.params.CallSid);
-  const to = clean(req.params.To);
-  const caller = clean(req.params.From);
-  const shop = (to ? await resolveShop(to, lookup) : null) || (await shopFromOverflowLead(callSid));
+  let to = clean(req.params.To);
+  let caller = clean(req.params.From);
+  if ((!to || !caller) && callSid) {
+    const parties = await fetchTwilioCallParties(callSid);
+    to = to || parties?.to || '';
+    caller = caller || parties?.from || '';
+  }
+
+  let shop = to ? await resolveShop(to, lookup) : null;
+  for (let attempt = 0; !shop && callSid && attempt < 6; attempt += 1) {
+    const fromLead = await shopFromOverflowLead(callSid);
+    if (fromLead) {
+      shop = fromLead.shop;
+      caller = caller || fromLead.caller;
+      break;
+    }
+    await sleep(250);
+  }
+  if (!caller && callSid) {
+    const lead = await loadOverflowLead(callSid);
+    caller = String(lead?.caller_phone || '');
+  }
+
+  // Do not email the operator as if this were the customer when the shop is still unknown.
+  if (!shop) {
+    deliveredRecordings.delete(recordingDeliveryKey(req.params));
+    console.error('Overflow recording arrived before the shop could be resolved', callSid || recordingUrl);
+    return;
+  }
+  if (!(await claimRecordingOnLead(callSid, recordingUrl))) return;
+
+  await saveOverflowLead({ shop, caller, callSid, recordingUrl });
   try {
     await notify({
       shop,
@@ -381,7 +514,6 @@ async function deliverOverflowRecording(
   } catch (error) {
     console.error('Overflow recording notify failed', error instanceof Error ? error.message : error);
   }
-  await saveOverflowLead({ shop, caller, callSid, recordingUrl });
 }
 
 /** POST overflow complete: thank the caller immediately. Recording delivery runs after the response. */

@@ -11,6 +11,8 @@ import {
   overflowCompleteTwiml,
   overflowSmsBody,
   overflowTwiml,
+  mergeOverflowLeadFields,
+  recordingDeliveryKey,
   resetOverflowLimitsForTests,
   type OverflowNotify,
   type OverflowShop,
@@ -148,20 +150,76 @@ test('action and recording callbacks deliver the same recording only once', asyn
     notices.push(input.recordingUrl || '');
     return { emailed: true };
   };
-  const params = {
+  const actionParams = {
     From: '+12565550111',
     To: '+12565550100',
+    CallSid: 'CAaaa',
+    RecordingUrl: 'https://api.twilio.com/recordings/RE123',
+    RecordingDuration: '12',
+  };
+  const statusParams = {
     CallSid: 'CAaaa',
     RecordingSid: 'REaaa',
     RecordingUrl: 'https://api.twilio.com/recordings/RE123',
     RecordingDuration: '12',
     RecordingStatus: 'completed',
   };
-  await finishOverflowComplete(signed(COMPLETE_URL, params), async () => shop, notify);
-  const recordingReq = signed(RECORDING_URL, params);
+  assert.equal(recordingDeliveryKey(actionParams), 'CAaaa');
+  assert.equal(recordingDeliveryKey(statusParams), 'CAaaa');
+  await finishOverflowComplete(signed(COMPLETE_URL, actionParams), async () => shop, notify);
+  const recordingReq = signed(RECORDING_URL, statusParams);
   assert.equal(handleOverflowRecording(recordingReq, env).status, 200);
   await finishOverflowRecording(recordingReq, async () => shop, notify);
   assert.deepEqual(notices, ['https://api.twilio.com/recordings/RE123']);
+});
+
+test('a later overflow save keeps the recording link and caller number', () => {
+  const merged = mergeOverflowLeadFields(
+    {
+      caller_phone: '+12565550111',
+      summary: 'Caller reached overflow voicemail. Recording: https://api.twilio.com/recordings/RE123',
+    },
+    { caller: '' },
+  );
+  assert.equal(merged.callerPhone, '+12565550111');
+  assert.match(merged.summary, /RE123/);
+});
+
+test('hangup recording callback recovers caller and shop from the Twilio call', async () => {
+  const previousSid = process.env.TWILIO_ACCOUNT_SID;
+  const previousToken = process.env.TWILIO_AUTH_TOKEN;
+  const originalFetch = globalThis.fetch;
+  process.env.TWILIO_ACCOUNT_SID = 'ACtest';
+  process.env.TWILIO_AUTH_TOKEN = 'token';
+  globalThis.fetch = (async (input: RequestInfo | URL) => {
+    if (String(input).includes('/Calls/CAhang.json')) {
+      return new Response(JSON.stringify({ from: '+12565550111', to: '+12565550100' }), { status: 200 });
+    }
+    return originalFetch(input);
+  }) as typeof fetch;
+
+  try {
+    const notices: Array<{ caller: string; shop: string | undefined }> = [];
+    const notify: OverflowNotify = async (input) => {
+      notices.push({ caller: input.caller, shop: input.shop?.businessName });
+      return { emailed: true };
+    };
+    const req = signed(RECORDING_URL, {
+      CallSid: 'CAhang',
+      RecordingSid: 'REhang',
+      RecordingUrl: 'https://api.twilio.com/recordings/REhang',
+      RecordingDuration: '9',
+      RecordingStatus: 'completed',
+    });
+    await finishOverflowRecording(req, async (to) => (to === '+12565550100' ? shop : null), notify);
+    assert.deepEqual(notices, [{ caller: '+12565550111', shop: 'Porchlight Heating & Air' }]);
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (previousSid === undefined) delete process.env.TWILIO_ACCOUNT_SID;
+    else process.env.TWILIO_ACCOUNT_SID = previousSid;
+    if (previousToken === undefined) delete process.env.TWILIO_AUTH_TOKEN;
+    else process.env.TWILIO_AUTH_TOKEN = previousToken;
+  }
 });
 
 test('overflow SMS includes the caller number and STOP', () => {
