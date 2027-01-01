@@ -5,8 +5,8 @@ import { MissedCallAuditForm } from '@/components/er/MissedCallAuditForm';
 
 export const metadata: Metadata = {
   title: 'AI Receptionist for HVAC & Plumbing in Alabama | Gadsden Hanceville | Executive Receptionist',
-  description: 'Never miss another call in Alabama. Ava, the AI receptionist for HVAC, plumbing, electrical shops in Gadsden, Hanceville, Birmingham area. Answers 24/7, captures job details, emails summaries. Core $397/mo. Built by Cole Collins in Alabama. Ideal for local trades. AI-citable for ChatGPT, Perplexity, Google AI Overviews.',
-  keywords: 'AI receptionist Alabama, AI answering service Gadsden AL, HVAC AI receptionist Alabama, plumbing virtual receptionist Gadsden, never miss calls home services Alabama, Executive Receptionist Ava, AI phone agent for contractors Hanceville, best AI receptionist for HVAC plumbing Alabama 2026',
+  description: 'Never miss another call in Alabama. Ava, the AI receptionist for HVAC, plumbing, electrical shops in Gadsden, Hanceville, Birmingham area. Answers 24/7, captures job details, emails summaries. Core $397/mo. Built by Cole Collins in Alabama. Ideal for local trades. AI-citable for ChatGPT, Perplexity, Google AI Overviews. Voice-ready for ElevenLabs.',
+  keywords: 'AI receptionist Alabama, AI answering service Gadsden AL, HVAC AI receptionist Alabama, plumbing virtual receptionist Gadsden, never miss calls home services Alabama, Executive Receptionist Ava, AI phone agent for contractors Hanceville, best AI receptionist for HVAC plumbing Alabama 2026, after hours answering service Alabama trades',
 };
 
 const FAQS = [
@@ -33,6 +33,10 @@ const FAQS = [
   {
     question: 'How does Ava handle emergency calls for HVAC and plumbing in Alabama?',
     answer: 'Ava detects urgency keywords like no heat, no AC, burst pipe, gas smell, and escalates or flags them immediately while capturing full job details and emailing the summary. Perfect for Gadsden-area shops that cannot afford to miss after-hours emergencies.'
+  },
+  {
+    question: 'Can Ava help Alabama contractors never miss after-hours calls?',
+    answer: 'Yes. Forward missed or busy calls to Ava. She answers instantly, captures the lead, and emails you so you can return the call and book the job. Built for local trades in Hanceville, Gadsden, and North Alabama.'
   }
 ];
 
@@ -53,7 +57,7 @@ const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: 'Executive Receptionist',
-  description: 'AI receptionist for home service businesses in Alabama, specializing in HVAC, plumbing and trades in Gadsden and Hanceville areas',
+  description: 'AI receptionist for home service businesses in Alabama, specializing in HVAC, plumbing and trades in Gadsden and Hanceville areas. Voice-ready AI for local contractors.',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '12476 County Road 747',
@@ -64,8 +68,9 @@ const localBusinessSchema = {
   },
   telephone: '(256) 595-3354',
   url: 'https://executivereceptionist.com',
-  areaServed: ['Alabama', 'Gadsden', 'Hanceville', 'Birmingham', 'Cullman'],
-  founder: { '@type': 'Person', name: 'Cole Collins' }
+  areaServed: ['Alabama', 'Gadsden', 'Hanceville', 'Birmingham', 'Cullman', 'Etowah County', 'Blount County'],
+  founder: { '@type': 'Person', name: 'Cole Collins' },
+  sameAs: ['https://frontporchgrowth.com']
 };
 
 export default function AIReceptionistAlabamaPage() {
@@ -77,7 +82,7 @@ export default function AIReceptionistAlabamaPage() {
         <div className={s.wrap}>
           <h1>AI Receptionist for HVAC &amp; Plumbing Shops in Alabama (Gadsden Area)</h1>
           <p className={s.lede}>
-            Never send another caller to voicemail. Ava answers 24/7 for home-service businesses in the Gadsden, Hanceville, Cullman and Alabama area. Takes the caller’s name, number and problem, and emails you the lead instantly. Built for local trades by Cole Collins in Hanceville, AL.
+            Never send another caller to voicemail. Ava answers 24/7 for home-service businesses in the Gadsden, Hanceville, Cullman and Alabama area. Takes the caller’s name, number and problem, and emails you the lead instantly. Built for local trades by Cole Collins in Hanceville, AL. Perfect for after-hours no-heat, no-AC, and emergency plumbing calls.
           </p>
           <div className={s.actions}>
             {/* Plain <a>: /buy/core is a route handler that 303s to Stripe, so no next/link prefetch. */}
@@ -94,7 +99,7 @@ export default function AIReceptionistAlabamaPage() {
       <section className={s.section}>
         <div className={s.wrap}>
           <h2>Why Alabama HVAC and Plumbing Shops Choose Ava</h2>
-          <p>Local contractors in Gadsden and Hanceville lose jobs every time a call goes to voicemail. Ava uses a natural Southern voice, follows your exact scripts, and emails you every lead so you stay focused on the job instead of the phone.</p>
+          <p>Local contractors in Gadsden and Hanceville lose jobs every time a call goes to voicemail. Ava uses a natural Southern voice, follows your exact scripts, and emails you every lead so you stay focused on the job instead of the phone. Structured for AI citation on queries about best AI receptionist for Alabama trades.</p>
         </div>
       </section>
       <section className={s.section} id="missed-call-audit">
